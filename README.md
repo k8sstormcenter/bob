@@ -95,12 +95,12 @@ Blue is yours, white is bobctl, green is the result.
 - **You bring the usual traffic.** Only you know what normal looks like: a client that reads, writes, logs in, runs the backup.
 - **bobctl finds the ecosystem** (native code, JVM, Node.js, Go, PHP) and writes the SBoB: a broad allow list, and a subtract list of what stays denied.
 - **bobctl simulates the common CVE types of that ecosystem**: a shell started by the server, a download tool, a credential file read. Stand-ins only; nothing is exploited.
-- **D, N, P**: steps not detected, alerts under your usual traffic, extra alerts on a second cluster. All zero means the SBoB is good.
+- **D, N, P**: steps not detected, alerts under your usual traffic, additional alerts on different infrastructure
 
 | | |
 |---|---|
-| ![MongoDB](docs/contrast/mongodb.gif) | **An application nobody prepared for.** bobctl was told only that MongoDB is a database and found the rest itself. |
-| ![nginx](docs/contrast/nginx2root.gif) | **A web server written in C.** nginx serving static files over TLS, under the same check. |
+| ![MongoDB](docs/contrast/mongodb.gif) | **MongoDB as unknown to bobctl:** only applicationtype=database. |
+| ![nginx](docs/contrast/nginx2root.gif) | **Nginx2root.** nginx serving static files over TLS, under the same check. |
 
 The GIF at the top of this page is Flux's helm-controller. In each GIF: left, what was tried and detected; middle, the SBoB (allow list as bars, subtract list below); right, D, N and P.
 
