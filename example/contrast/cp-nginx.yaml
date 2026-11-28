@@ -10,7 +10,7 @@ metadata:
   labels:
     kubescape.io/workload-container-name: nginx
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: cc9d11d
+    signature.kubescape.io/generator-ref: 05f6902
     signature.kubescape.io/matcher-version: 759ea1ea57079998
   name: sim-nginx-nginx
   namespace: sim-nginx
@@ -164,7 +164,7 @@ spec:
   imageTag: docker.io/library/nginx:1.28.3
   ingress:
     - {dns: "", dnsNames: null, entity: host, identifier: 'entity:host', ipAddress: "", namespaceSelector: null, podSelector: null, ports: [{name: TCP-80, port: 80, protocol: TCP}], type: internal}
-    - {dns: "", dnsNames: null, identifier: 'pods:app=traffic', ipAddress: "", namespaceSelector: null, podSelector: {matchLabels: {app: traffic}}, ports: [{name: TCP-80, port: 80, protocol: TCP}, {name: TCP-443, port: 443, protocol: TCP}, {name: TCP-8080, port: 8080, protocol: TCP}], type: internal}
+    - {dns: "", dnsNames: null, identifier: 'pods:app=traffic', ipAddress: "", namespaceSelector: null, podSelector: {matchLabels: {app: traffic}}, ports: [{name: TCP-8080, port: 8080, protocol: TCP}, {name: TCP-80, port: 80, protocol: TCP}, {name: TCP-443, port: 443, protocol: TCP}], type: internal}
   opens:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /, processes: [/usr/bin/find]}
     - {flags: [O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /dev/null, processes: [/usr/bin/dash]}
@@ -240,6 +240,10 @@ spec:
     - {flags: [O_CLOEXEC, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html/errors/⋯, processes: [/usr/bin/tar]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html/files, processes: [/usr/bin/du, /usr/bin/find, /usr/bin/ls, /usr/sbin/nginx]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html/files/archive, processes: [/usr/bin/du, /usr/bin/find, /usr/sbin/nginx]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html/protected/report.pdf, processes: [/usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html/upload/batch-6, processes: [/usr/bin/find]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html/upload/batch-6/deep, processes: [/usr/bin/find]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html/upload/batch-6/deep/tree, processes: [/usr/bin/find]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html/⋯, processes: [/usr/bin/du, /usr/bin/find, /usr/bin/tar]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/zoneinfo/*, processes: [/usr/bin/basename, /usr/bin/cat, /usr/bin/cp, /usr/bin/cut, /usr/bin/dash, /usr/bin/df, /usr/bin/dpkg-query, /usr/bin/du, /usr/bin/find, /usr/bin/grep, /usr/bin/gzip, /usr/bin/ls, /usr/bin/mawk, /usr/bin/md5sum, /usr/bin/mv, /usr/bin/openssl, /usr/bin/rm, /usr/bin/sed, /usr/bin/sleep, /usr/bin/sort, /usr/bin/tail, /usr/bin/tar, /usr/bin/touch, /usr/bin/uniq, /usr/bin/wc, /usr/sbin/nginx]}
     - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_RDWR], path: /var/cache/nginx/client_temp/⋯, processes: [/usr/sbin/nginx]}

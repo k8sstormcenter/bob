@@ -10,7 +10,7 @@ metadata:
   labels:
     kubescape.io/workload-container-name: mariadb
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 5ad01a5
+    signature.kubescape.io/generator-ref: 05f6902
     signature.kubescape.io/matcher-version: 759ea1ea57079998
   name: sim-mariadb-mariadb
   namespace: sim-mariadb
@@ -24,7 +24,6 @@ spec:
     - CAP_SETGID
     - CAP_SETPCAP
     - CAP_SETUID
-    - CAP_SYS_ADMIN
   egress: null
   endpoints: null
   execs:
@@ -104,7 +103,7 @@ spec:
     - {args: [mariadbd, ⋯⋯], path: /usr/sbin/mariadbd}
     - {argsRegex: 'mariadbd( [^ ]*)*', path: /usr/sbin/mariadbd}
   identifiedCallStacks: null
-  imageID: docker.io/library/mariadb@sha256:a8992b5e5404d11e03c54a31d0c1bdea3fd116d283aa6d1a627551f29045309b
+  imageID: docker.io/library/mariadb@sha256:3142de550b6cd60c30636e2b260eb2f923fe10a5675e88dc86a8ea09eacda8c5
   imageTag: docker.io/library/mariadb:11.4
   ingress:
     - {dns: "", dnsNames: null, identifier: 'pods:app=traffic', ipAddress: "", namespaceSelector: null, podSelector: {matchLabels: {app: traffic}}, ports: [{name: TCP-3306, port: 3306, protocol: TCP}], type: internal}
@@ -193,6 +192,7 @@ spec:
     - {flags: [O_RDONLY], path: /var/lib/mysql/*, processes: [/usr/bin/bash]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/lib/mysql/*, processes: [/usr/bin/du, /usr/bin/find, /usr/bin/mariadb-backup]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/lib/mysql/*, processes: [/usr/bin/du, /usr/bin/find, /usr/bin/mariadb-backup, /usr/sbin/mariadbd]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/lib/mysql/*, processes: [/usr/bin/find, /usr/bin/mariadb-backup, /usr/sbin/mariadbd]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/mysql/*, processes: [/usr/bin/mariadb]}
     - {flags: [O_APPEND, O_CLOEXEC, O_CREAT, O_DIRECT, O_DIRECTORY, O_EXCL, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /var/lib/mysql/*, processes: [/usr/bin/mariadb-backup, /usr/sbin/mariadbd]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/mysql/*, processes: [/usr/bin/mariadb-binlog]}
