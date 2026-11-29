@@ -7,7 +7,8 @@
 # Copies the SBoBs of a Contrast run into example/, but only those whose gate passed in that run.
 # A file is the run's artifact with the licence header in front; nothing else is changed.
 # An example is not replaced when the run's SBoB says the same and only the generator version differs.
-# The fragments of a placed SBoB go beside it: <example file without .yaml>.<fragment>.yaml (base, operations, init-<container>).
+# The fragments of a placed SBoB go beside it: <example file without .yaml>.<fragment>.yaml (base, overlay-<name>, admission,
+# and the same for each init container as init-<container>.<fragment>). They are unsigned: sign them with your own keys.
 # A fragment file the run no longer produces is removed.
 # usage: place-example-sbobs.sh <directory with the downloaded sbob-* artifacts> [mapping file] [report file]
 set -euo pipefail
@@ -32,7 +33,7 @@ place_fragments() {
     { header; cat "$g"; } > "$fdest"
     fragments=$((fragments + 1))
   done
-  for g in "$stem".base.yaml "$stem".operations.yaml "$stem".init-*.yaml; do
+  for g in "$stem".base.yaml "$stem".operations.yaml "$stem".admission.yaml "$stem".overlay-*.yaml "$stem".init-*.yaml; do
     [ -f "$g" ] || continue
     case "$keep" in *" $g "*) ;; *) rm -f "$g" ;; esac
   done
