@@ -62,6 +62,16 @@ runs:
         echo "${{ inputs.bobctl-sha256 }}  bin/bobctl" | sha256sum -c -
         chmod +x bin/bobctl
         bin/bobctl version
+        . .github/contrast/pins.env
+        if [ -n "${SIGN_OBJECT_TAG:-}" ]; then
+          (
+            API=https://api.github.com/repos/entlein/node-agent/releases
+            ASSET=$(curl -fsSL -H "Authorization: Bearer ${{ inputs.entlein-pat }}" "$API/tags/$SIGN_OBJECT_TAG" | jq -r '.assets[] | select(.name=="sign-object-linux-amd64") | .id')
+            curl -fsSL -H "Authorization: Bearer ${{ inputs.entlein-pat }}" -H "Accept: application/octet-stream" -o bin/sign-object "$API/assets/$ASSET"
+            echo "$SIGN_OBJECT_SHA256  bin/sign-object" | sha256sum -c -
+            chmod +x bin/sign-object
+          ) || { rm -f bin/sign-object; echo "::warning::the fragment signer $SIGN_OBJECT_TAG could not be fetched: fragments cannot be signed in this job"; }
+        fi
 
     - name: Set up k3s natively on the runner VM
       shell: bash
