@@ -115,6 +115,8 @@ runs:
         set -euo pipefail
         APP="${{ inputs.app }}"
         mkdir -p out
+        B="$GITHUB_WORKSPACE/bin/bobctl" env -u GH_TOKEN pkg/workloads/run-live.sh "$GITHUB_WORKSPACE/out" trust > /tmp/trust.out 2>&1 || true
+        grep -E '^[0-9]{2}:[0-9]{2}:[0-9]{2} ' out/run.log || tail -2 /tmp/trust.out
         for a in ${APP//+/ }; do
           if [ -f ".github/contrast/$a.pre.sh" ]; then bash ".github/contrast/$a.pre.sh"; else echo "no preparation for $a"; fi
         done

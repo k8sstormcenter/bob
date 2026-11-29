@@ -86,6 +86,7 @@ runs:
           sleep 5
         done
         sleep 30
+        B="$GITHUB_WORKSPACE/bin/bobctl" env -u GH_TOKEN pkg/workloads/run-live.sh "$GITHUB_WORKSPACE/out" trust > /tmp/trust-b.out 2>&1 || true
         for a in ${APP//+/ }; do
           if [ -f ".github/contrast/$a.pre.sh" ]; then bash ".github/contrast/$a.pre.sh" || echo "preparation of $a failed on the second cluster"; fi
         done
