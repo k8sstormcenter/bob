@@ -16,7 +16,7 @@ SRC=${1:?directory with the downloaded sbob-* artifacts}
 MAP=${2:-.github/contrast/examples.txt}
 REPORT=${3:-/dev/stdout}
 placed=0 held=0 same=0 fragments=0
-content() { grep -v -e '^#' -e 'signature.kubescape.io/generator-ref:' "$1"; }
+content() { grep -v -e '^#' -e 'signature.kubescape.io/generator-ref:' -e 'sbob/generator-ref:' "$1"; }
 header() {
   echo '# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>'
   echo '# SPDX-License-Identifier: Apache-2.0'
