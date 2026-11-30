@@ -7,13 +7,37 @@
 # Copies the SBoBs of a Contrast run into example/, but only those whose gate passed in that run.
 # A file is the run's artifact with the licence header in front; nothing else is changed.
 # An example is not replaced when the run's SBoB says the same and only the generator version differs.
+# The fragments of a placed SBoB go beside it: <example file without .yaml>.<fragment>.yaml (base, overlay-<name>, admission,
+# and the same for each init container as init-<container>.<fragment>). They are unsigned: sign them with your own keys.
+# A fragment file the run no longer produces is removed.
 # usage: place-example-sbobs.sh <directory with the downloaded sbob-* artifacts> [mapping file] [report file]
 set -euo pipefail
 SRC=${1:?directory with the downloaded sbob-* artifacts}
 MAP=${2:-.github/contrast/examples.txt}
 REPORT=${3:-/dev/stdout}
-placed=0 held=0 same=0
-content() { grep -v -e '^#' -e 'signature.kubescape.io/generator-ref:' "$1"; }
+placed=0 held=0 same=0 fragments=0
+content() { grep -v -e '^#' -e 'signature.kubescape.io/generator-ref:' -e 'sbob/generator-ref:' "$1"; }
+header() {
+  echo '# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>'
+  echo '# SPDX-License-Identifier: Apache-2.0'
+  echo '# Licensed under the Apache License, Version 2.0; see LICENSE.'
+  echo '# All trademarks are expressly reserved.'
+}
+place_fragments() {
+  local dir=$1 app=$2 dest=$3 stem=${3%.yaml} g part fdest keep=" "
+  for g in "$dir/$app"-fragment-*.yaml; do
+    [ -f "$g" ] && grep -q '^kind: ContainerProfile' "$g" || continue
+    part=$(basename "$g" .yaml); part=${part#"$app"-fragment-}
+    fdest="$stem.$part.yaml"; keep="$keep$fdest "
+    [ -f "$fdest" ] && cmp -s <(content "$fdest") <(content "$g") && continue
+    { header; cat "$g"; } > "$fdest"
+    fragments=$((fragments + 1))
+  done
+  for g in "$stem".base.yaml "$stem".operations.yaml "$stem".admission.yaml "$stem".overlay-*.yaml "$stem".init-*.yaml; do
+    [ -f "$g" ] || continue
+    case "$keep" in *" $g "*) ;; *) rm -f "$g" ;; esac
+  done
+}
 {
   echo "| Application | Gate | Example file | Why |"
   echo "|---|---|---|---|"
@@ -37,16 +61,12 @@ while IFS= read -r f; do
   if [ -f "$dest" ] && cmp -s <(content "$dest") <(content "$f"); then
     echo "| $app | pass | $dest left as it is | the run's SBoB says the same as the example; only the generator version differs |" >> "$REPORT"
     same=$((same + 1))
+    place_fragments "$(dirname "$f")" "$app" "$dest"
     continue
   fi
   mkdir -p "$(dirname "$dest")"
-  {
-    echo '# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>'
-    echo '# SPDX-License-Identifier: Apache-2.0'
-    echo '# Licensed under the Apache License, Version 2.0; see LICENSE.'
-    echo '# All trademarks are expressly reserved.'
-    cat "$f"
-  } > "$dest"
+  { header; cat "$f"; } > "$dest"
+  place_fragments "$(dirname "$f")" "$app" "$dest"
   echo "| $app | pass | $dest | $(jq -r '"\(.steps_detected) of \(.steps_ran) simulated steps detected, \(.benign_causes) alert causes under usual traffic"' "$gate") |" >> "$REPORT"
   placed=$((placed + 1))
 done < <(find "$SRC" -type f -name '*-sbob.yaml' | sort)
@@ -66,4 +86,4 @@ done < <(find "$SRC" -type f -name '*-sbob.yaml' | sort)
   echo
   echo "$ok of $n unknown applications pass the gate."
 } >> "$REPORT"
-echo "placed $placed, unchanged $same, held back $held" >&2
+echo "placed $placed, unchanged $same, held back $held, fragment files written $fragments" >&2

@@ -62,6 +62,16 @@ runs:
         echo "${{ inputs.bobctl-sha256 }}  bin/bobctl" | sha256sum -c -
         chmod +x bin/bobctl
         bin/bobctl version
+        . .github/contrast/pins.env
+        if [ -n "${SIGN_OBJECT_TAG:-}" ]; then
+          (
+            API=https://api.github.com/repos/entlein/node-agent/releases
+            ASSET=$(curl -fsSL -H "Authorization: Bearer ${{ inputs.entlein-pat }}" "$API/tags/$SIGN_OBJECT_TAG" | jq -r '.assets[] | select(.name=="sign-object-linux-amd64") | .id')
+            curl -fsSL -H "Authorization: Bearer ${{ inputs.entlein-pat }}" -H "Accept: application/octet-stream" -o bin/sign-object "$API/assets/$ASSET"
+            echo "$SIGN_OBJECT_SHA256  bin/sign-object" | sha256sum -c -
+            chmod +x bin/sign-object
+          ) || { rm -f bin/sign-object; echo "::warning::the fragment signer $SIGN_OBJECT_TAG could not be fetched: fragments cannot be signed in this job"; }
+        fi
 
     - name: Set up k3s natively on the runner VM
       shell: bash
@@ -105,6 +115,8 @@ runs:
         set -euo pipefail
         APP="${{ inputs.app }}"
         mkdir -p out
+        B="$GITHUB_WORKSPACE/bin/bobctl" env -u GH_TOKEN pkg/workloads/run-live.sh "$GITHUB_WORKSPACE/out" trust > /tmp/trust.out 2>&1 || true
+        grep -E '^[0-9]{2}:[0-9]{2}:[0-9]{2} ' out/run.log || tail -2 /tmp/trust.out
         for a in ${APP//+/ }; do
           if [ -f ".github/contrast/$a.pre.sh" ]; then bash ".github/contrast/$a.pre.sh"; else echo "no preparation for $a"; fi
         done

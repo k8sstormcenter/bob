@@ -86,6 +86,7 @@ runs:
           sleep 5
         done
         sleep 30
+        B="$GITHUB_WORKSPACE/bin/bobctl" env -u GH_TOKEN pkg/workloads/run-live.sh "$GITHUB_WORKSPACE/out" trust > /tmp/trust-b.out 2>&1 || true
         for a in ${APP//+/ }; do
           if [ -f ".github/contrast/$a.pre.sh" ]; then bash ".github/contrast/$a.pre.sh" || echo "preparation of $a failed on the second cluster"; fi
         done
@@ -107,6 +108,7 @@ runs:
             [ -f "out/$A/$f" ] && cp "out/$A/$f" "artifacts/$A-$f"
           done
           [ -f "out/$A/sbob.yaml" ] && cp "out/$A/sbob.yaml" "sbob/$A-sbob.yaml"
+          for f in out/$A/publish/*.yaml; do [ -f "$f" ] && cp "$f" "sbob/$A-fragment-$(basename "$f")"; done
           [ -f "out/$A/gate.json" ] && cp "out/$A/gate.json" "sbob/$A-gate.json" && cp "out/$A/gate.json" "artifacts/$A-gate.json"
           for f in out/$A/previous-*.log; do [ -f "$f" ] && cp "$f" "artifacts/$A-$(basename "$f")"; done
           for f in out/$A/in/*.yaml; do [ -f "$f" ] && cp "$f" "artifacts/$A-learned-$(basename "$f")"; done
