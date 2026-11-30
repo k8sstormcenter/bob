@@ -12,14 +12,14 @@ metadata:
     sbob/bundle: sim-registry-registry
     sbob/fragment-class: base
     sbob/generator: bobctl
-    sbob/generator-ref: 0f73ec1
-    sbob/matcher-version: 759ea1ea57079998
+    sbob/generator-ref: 886ade0
+    sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
     signature.kubescape.io/bundle: sim-registry-registry
     signature.kubescape.io/fragment-class: base
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 0f73ec1
-    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/generator-ref: 886ade0
+    signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
   name: sim-registry-registry-base
   namespace: sim-registry
@@ -58,8 +58,6 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/fd, processes: [/bin/registry]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/limits, processes: [/bin/registry]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/stat, processes: [/bin/registry]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/*, processes: [/runc]}
-    - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
     - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/bin/registry]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/local/share/mime/globs2, processes: [/bin/registry]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/mime/globs2, processes: [/bin/registry]}
@@ -113,12 +111,16 @@ spec:
       - path: /*/apt-get
       - path: /*/aria2c
       - path: /*/arp
+      - path: /*/ash
       - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
         path: /*/ash
       - argsRegex: .*stratum\+(tcp|ssl)://.*
         path: /*/ash
       - path: /*/auditctl
       - path: /*/autossh
+      - argsRegex: '[^ ]+( .*)? (-d|-D|--decode)( .*)?'
+        path: /*/base64
+      - path: /*/bash
       - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
         path: /*/bash
       - argsRegex: .*stratum\+(tcp|ssl)://.*
@@ -135,6 +137,7 @@ spec:
       - path: /*/cloudflared
       - path: /*/cpuminer
       - path: /*/curl
+      - path: /*/dash
       - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
         path: /*/dash
       - argsRegex: .*stratum\+(tcp|ssl)://.*
@@ -175,8 +178,14 @@ spec:
       - path: /*/nft
       - path: /*/ngrok
       - path: /*/nmap
+      - argsRegex: '[^ ]+( -[A-Za-z-]+)* (-e|-p|--eval|--print) .*'
+        path: /*/node
       - path: /*/npc
       - path: /*/nps
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
+        path: /*/perl
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -r .*'
+        path: /*/php
       - path: /*/pip
       - path: /*/pip3
       - path: /*/pkexec
@@ -184,12 +193,19 @@ spec:
       - path: /*/printenv
       - path: /*/proxychains
       - path: /*/proxychains4
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
+        path: /*/python
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
+        path: /*/python3
       - path: /*/rmmod
       - path: /*/rpm
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
+        path: /*/ruby
       - path: /*/scp
       - path: /*/setcap
       - path: /*/setenforce
       - path: /*/sftp
+      - path: /*/sh
       - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
         path: /*/sh
       - argsRegex: .*stratum\+(tcp|ssl)://.*
@@ -218,6 +234,7 @@ spec:
       - path: /*/zgrab
       - path: /*/zgrab2
       - path: /*/zmap
+      - path: /*/zsh
       - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
         path: /*/zsh
       - argsRegex: .*stratum\+(tcp|ssl)://.*

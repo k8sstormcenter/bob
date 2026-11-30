@@ -12,14 +12,14 @@ metadata:
     sbob/bundle: sim-redis-redis
     sbob/fragment-class: base
     sbob/generator: bobctl
-    sbob/generator-ref: 0f73ec1
-    sbob/matcher-version: 759ea1ea57079998
+    sbob/generator-ref: 886ade0
+    sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
     signature.kubescape.io/bundle: sim-redis-redis
     signature.kubescape.io/fragment-class: base
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 0f73ec1
-    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/generator-ref: 886ade0
+    signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
   name: sim-redis-redis-base
   namespace: sim-redis
@@ -84,8 +84,6 @@ spec:
     - {flags: [O_RDONLY], path: /proc/⋯/smaps, processes: [/usr/local/bin/redis-server]}
     - {flags: [O_RDONLY], path: /proc/⋯/stat, processes: [/usr/local/bin/redis-server]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/status, processes: [/usr/bin/setpriv]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/*, processes: [/runc]}
-    - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
     - {flags: [O_RDONLY], path: /sys/devices/*, processes: [/usr/local/bin/redis-server]}
     - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/enabled, processes: [/usr/local/bin/redis-cli, /usr/local/bin/redis-server]}
     - {flags: [O_CREAT, O_RDONLY, O_WRONLY], path: /tmp/⋯, processes: [/usr/local/bin/redis-cli, /usr/local/bin/redis-server]}
@@ -369,5 +367,6 @@ spec:
         path: /var/run/secrets/kubernetes.io/serviceaccount/⋯/token
       - flags: null
         path: /var/spool/cron/*
-  syscalls: null
+  syscalls:
+    - unshare
 status: {}

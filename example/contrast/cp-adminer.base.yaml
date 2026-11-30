@@ -12,23 +12,21 @@ metadata:
     sbob/bundle: sim-adminer-adminer
     sbob/fragment-class: base
     sbob/generator: bobctl
-    sbob/generator-ref: 0f73ec1
-    sbob/matcher-version: 759ea1ea57079998
+    sbob/generator-ref: 886ade0
+    sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
     signature.kubescape.io/bundle: sim-adminer-adminer
     signature.kubescape.io/fragment-class: base
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 0f73ec1
-    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/generator-ref: 886ade0
+    signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
   name: sim-adminer-adminer-base
   namespace: sim-adminer
 spec:
   architectures:
     - amd64
-  capabilities:
-    - CAP_DAC_OVERRIDE
-    - CAP_DAC_READ_SEARCH
+  capabilities: null
   egress: null
   endpoints: null
   execs:
@@ -95,8 +93,6 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/services, processes: [/bin/dash, /bin/touch, /usr/bin/php7.4]}
     - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/php7.4]}
     - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/x86_64-linux-gnu/*, processes: [/bin/dash, /bin/touch, /usr/bin/php7.4]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/*, processes: [/runc]}
-    - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
     - {flags: [O_CREAT, O_EXCL, O_RDWR, O_TRUNC, O_WRONLY], path: /tmp/*, processes: [/usr/bin/php7.4]}
     - {flags: [O_RDONLY], path: /usr/bin/php-cli-server.ini, processes: [/usr/bin/php7.4]}
     - {flags: [O_RDONLY], path: /usr/bin/php.ini, processes: [/usr/bin/php7.4]}

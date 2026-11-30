@@ -10,11 +10,11 @@ metadata:
   labels:
     kubescape.io/workload-container-name: zot
     sbob/generator: bobctl
-    sbob/generator-ref: 895ba97
-    sbob/matcher-version: 759ea1ea57079998
+    sbob/generator-ref: "5992621"
+    sbob/matcher-version: b8bd756992d2e456
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 895ba97
-    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/generator-ref: "5992621"
+    signature.kubescape.io/matcher-version: b8bd756992d2e456
   name: sim-zot-zot
   namespace: sim-zot
 spec:
@@ -59,7 +59,7 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/services, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /etc/ssl/certs, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ssl/certs/ca-certificates.crt, processes: [/usr/local/bin/zot-linux-amd64]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/zot/⋯/config.json, processes: [/usr/local/bin/zot-linux-amd64]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/zot/..⋯/config.json, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /github.com/aquasecurity/⋯/pkg/metadata/metadata.go, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [MAPPED], path: /lib/*, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/stat, processes: [/usr/local/bin/zot-linux-amd64]}
@@ -69,8 +69,6 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/mountinfo, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/net/*, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/stat, processes: [/usr/local/bin/zot-linux-amd64]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/*, processes: [/runc]}
-    - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /sys/kernel/mm/hugepages, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/usr/local/bin/zot-linux-amd64]}

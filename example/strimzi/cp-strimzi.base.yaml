@@ -12,28 +12,26 @@ metadata:
     sbob/bundle: sim-strimzi-kafka
     sbob/fragment-class: base
     sbob/generator: bobctl
-    sbob/generator-ref: 0f73ec1
-    sbob/matcher-version: 759ea1ea57079998
+    sbob/generator-ref: 886ade0
+    sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
     signature.kubescape.io/bundle: sim-strimzi-kafka
     signature.kubescape.io/fragment-class: base
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 0f73ec1
-    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/generator-ref: 886ade0
+    signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
   name: sim-strimzi-kafka-base
   namespace: sim-strimzi
 spec:
   architectures:
     - amd64
-  capabilities:
-    - CAP_DAC_OVERRIDE
-    - CAP_DAC_READ_SEARCH
+  capabilities: null
   egress: null
   endpoints: null
   execs:
-    - {args: [./bin/kafka-storage.sh, format, -t=WdmEAgrUSg27NQMvNpQOsw, -r=4.3-IV0, -c=/tmp/strimzi.properties, -g], path: /usr/bin/bash}
-    - {argsRegex: '\./bin/kafka-storage\.sh format -t=[A-Za-z0-9_-]+ -r=4\.3-IV0 -c=/tmp/strimzi\.properties -g', path: /usr/bin/bash}
+    - {args: [./bin/kafka-storage.sh, format, ⋯, -r=4.3-IV0, -c=/tmp/strimzi.properties, -g], path: /usr/bin/bash}
+    - {argsRegex: '\./bin/kafka-storage\.sh format [^ ]* -r=4\.3-IV0 -c=/tmp/strimzi\.properties -g', path: /usr/bin/bash}
     - {args: [/opt/kafka/bin/kafka-run-class.sh, ⋯⋯], path: /usr/bin/bash}
     - {argsRegex: '/opt/kafka/bin/kafka-run-class\.sh( [^ ]*)*', path: /usr/bin/bash}
     - {args: [/opt/kafka/bin/kafka-server-start.sh, ⋯⋯], path: /usr/bin/bash}
@@ -150,6 +148,10 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /lib64/*, processes: [/usr/bin/grep]}
     - {flags: [MAPPED], path: /lib64/*, processes: [/usr/bin/tini]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /lib64/*, processes: [/usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib64/glibc-hwcaps/⋯/libnss_sss.so.2, processes: [/usr/bin/bash, /usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib64/libnss_sss.so.2, processes: [/usr/bin/bash, /usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib64/tls/*, processes: [/usr/bin/bash, /usr/bin/coreutils, /usr/bin/curl, /usr/bin/gawk, /usr/bin/grep, /usr/bin/hostname, /usr/bin/sed, /usr/bin/tini, /usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib64/x86_64/*, processes: [/usr/bin/bash, /usr/bin/coreutils, /usr/bin/curl, /usr/bin/gawk, /usr/bin/grep, /usr/bin/hostname, /usr/bin/sed, /usr/bin/tini, /usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
     - {flags: [O_RDONLY], path: /opt/kafka, processes: [/usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
     - {flags: [O_RDONLY], path: /opt/kafka/bin/kafka-run-class.sh, processes: [/usr/bin/bash]}
     - {flags: [O_RDONLY], path: /opt/kafka/bin/kafka-server-start.sh, processes: [/usr/bin/bash]}
@@ -165,11 +167,11 @@ spec:
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/kafka/connect/transforms/build/libs, processes: [/usr/bin/bash]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/kafka/core/build, processes: [/usr/bin/bash]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/kafka/core/build/libs, processes: [/usr/bin/bash]}
-    - {flags: [O_RDONLY], path: /opt/kafka/custom-config/⋯/agent.config, processes: [/usr/bin/bash]}
-    - {flags: [O_RDONLY], path: /opt/kafka/custom-config/⋯/cluster.id, processes: [/usr/bin/coreutils]}
-    - {flags: [O_RDONLY], path: /opt/kafka/custom-config/⋯/log4j2.properties, processes: [/usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
-    - {flags: [O_RDONLY], path: /opt/kafka/custom-config/⋯/metadata.version, processes: [/usr/bin/coreutils]}
-    - {flags: [O_RDONLY], path: /opt/kafka/custom-config/⋯/server.config, processes: [/usr/bin/bash]}
+    - {flags: [O_RDONLY], path: /opt/kafka/custom-config/..⋯/agent.config, processes: [/usr/bin/bash]}
+    - {flags: [O_RDONLY], path: /opt/kafka/custom-config/..⋯/cluster.id, processes: [/usr/bin/coreutils]}
+    - {flags: [O_RDONLY], path: /opt/kafka/custom-config/..⋯/log4j2.properties, processes: [/usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
+    - {flags: [O_RDONLY], path: /opt/kafka/custom-config/..⋯/metadata.version, processes: [/usr/bin/coreutils]}
+    - {flags: [O_RDONLY], path: /opt/kafka/custom-config/..⋯/server.config, processes: [/usr/bin/bash]}
     - {flags: [O_RDONLY], path: /opt/kafka/dynamic_resources.sh, processes: [/usr/bin/bash]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/kafka/examples/build/libs, processes: [/usr/bin/bash]}
     - {flags: [O_RDONLY], path: /opt/kafka/kafka_liveness.sh, processes: [/usr/bin/bash]}
@@ -202,10 +204,8 @@ spec:
     - {flags: [O_RDONLY], path: /proc/⋯/maps, processes: [/usr/bin/gawk, /usr/bin/grep]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/mountinfo, processes: [/usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
     - {flags: [O_RDONLY], path: /proc/⋯/net/*, processes: [/usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/*, processes: [/runc]}
-    - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
-    - {flags: [O_RDONLY], path: /run/secrets/kubernetes.io/serviceaccount/⋯/ca.crt, processes: [/usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
-    - {flags: [O_RDONLY], path: /run/secrets/kubernetes.io/serviceaccount/⋯/namespace, processes: [/usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
+    - {flags: [O_RDONLY], path: /run/secrets/kubernetes.io/serviceaccount/..⋯/ca.crt, processes: [/usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
+    - {flags: [O_RDONLY], path: /run/secrets/kubernetes.io/serviceaccount/..⋯/namespace, processes: [/usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
     - {flags: [O_RDONLY], path: /run/secrets/kubernetes.io/serviceaccount/⋯/token, processes: [/usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /sys/devices/*, processes: [/usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
@@ -219,6 +219,8 @@ spec:
     - {flags: [MAPPED], path: /usr/bin/tini, processes: [/usr/bin/tini]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/lib/*, processes: [/usr/bin/bash, /usr/bin/coreutils, /usr/bin/curl, /usr/bin/gawk, /usr/bin/grep, /usr/bin/hostname, /usr/bin/sed, /usr/bin/tini, /usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
     - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib64/*, processes: [/usr/bin/bash, /usr/bin/coreutils, /usr/bin/curl, /usr/bin/gawk, /usr/bin/grep, /usr/bin/hostname, /usr/bin/sed, /usr/bin/tini, /usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib64/tls/*, processes: [/usr/bin/bash, /usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib64/x86_64/*, processes: [/usr/bin/bash, /usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
     - {flags: [O_RDONLY], path: /usr/share/crypto-policies/DEFAULT/java.txt, processes: [/usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}
     - {flags: [O_RDONLY], path: /usr/share/crypto-policies/DEFAULT/opensslcnf.txt, processes: [/usr/bin/curl]}
     - {flags: [O_RDONLY], path: /usr/share/javazi-1.8/tzdb.dat, processes: [/usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64/bin/java]}

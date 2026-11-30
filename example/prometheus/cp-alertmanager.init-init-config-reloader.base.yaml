@@ -12,23 +12,21 @@ metadata:
     sbob/bundle: sim-alertmanager-init-config-reloader
     sbob/fragment-class: base
     sbob/generator: bobctl
-    sbob/generator-ref: 0f73ec1
-    sbob/matcher-version: 759ea1ea57079998
+    sbob/generator-ref: 886ade0
+    sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
     signature.kubescape.io/bundle: sim-alertmanager-init-config-reloader
     signature.kubescape.io/fragment-class: base
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 0f73ec1
-    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/generator-ref: 886ade0
+    signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
   name: sim-alertmanager-init-config-reloader-base
   namespace: sim-prometheus
 spec:
   architectures:
     - amd64
-  capabilities:
-    - CAP_DAC_OVERRIDE
-    - CAP_DAC_READ_SEARCH
+  capabilities: null
   egress: null
   endpoints: null
   execs:
@@ -41,8 +39,8 @@ spec:
   opens:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /bin/prometheus-config-reloader, processes: [/bin/prometheus-config-reloader]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/alertmanager/config, processes: [/bin/prometheus-config-reloader]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/alertmanager/config/⋯, processes: [/bin/prometheus-config-reloader]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/alertmanager/config/⋯/alertmanager.yaml.gz, processes: [/bin/prometheus-config-reloader]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/alertmanager/config/..⋯, processes: [/bin/prometheus-config-reloader]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/alertmanager/config/..⋯/alertmanager.yaml.gz, processes: [/bin/prometheus-config-reloader]}
     - {flags: [O_CLOEXEC, O_CREAT, O_TRUNC, O_WRONLY], path: /etc/alertmanager/config_out/alertmanager.env.yaml.tmp, processes: [/bin/prometheus-config-reloader]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/apache/mime.types, processes: [/bin/prometheus-config-reloader]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/apache2/mime.types, processes: [/bin/prometheus-config-reloader]}
@@ -53,8 +51,6 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/bin/prometheus-config-reloader]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/cgroup, processes: [/bin/prometheus-config-reloader]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/mountinfo, processes: [/bin/prometheus-config-reloader]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/*, processes: [/runc]}
-    - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/bin/prometheus-config-reloader]}
     - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/bin/prometheus-config-reloader]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/local/share/mime/globs2, processes: [/bin/prometheus-config-reloader]}

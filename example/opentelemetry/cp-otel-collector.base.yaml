@@ -12,14 +12,14 @@ metadata:
     sbob/bundle: sim-otel-collector-opentelemetry-collector
     sbob/fragment-class: base
     sbob/generator: bobctl
-    sbob/generator-ref: 0f73ec1
-    sbob/matcher-version: 759ea1ea57079998
+    sbob/generator-ref: 886ade0
+    sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
     signature.kubescape.io/bundle: sim-otel-collector-opentelemetry-collector
     signature.kubescape.io/fragment-class: base
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 0f73ec1
-    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/generator-ref: 886ade0
+    signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
   name: sim-otel-collector-opentelemetry-collector-base
   namespace: sim-otel
@@ -41,7 +41,7 @@ spec:
   imageTag: docker.io/otel/opentelemetry-collector-k8s:0.165.0
   ingress: null
   opens:
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /conf/⋯/relay.yaml, processes: [/otelcol-k8s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /conf/..⋯/relay.yaml, processes: [/otelcol-k8s]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/apache/mime.types, processes: [/otelcol-k8s]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/apache2/mime.types, processes: [/otelcol-k8s]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/otelcol-k8s]}
@@ -61,6 +61,7 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /hostfs/proc/⋯/net/tcp, processes: [/otelcol-k8s]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /hostfs/proc/⋯/net/tcp6, processes: [/otelcol-k8s]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /hostfs/proc/⋯/status, processes: [/otelcol-k8s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /hostfs/run/udev/data, processes: [/otelcol-k8s]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /hostfs/run/udev/data/⋯, processes: [/otelcol-k8s]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: '/hostfs/sys/dev/block/7:0/device/model', processes: [/otelcol-k8s]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: '/hostfs/sys/dev/block/7:0/device/serial', processes: [/otelcol-k8s]}
@@ -77,13 +78,11 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/stat, processes: [/otelcol-k8s]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/statm, processes: [/otelcol-k8s]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/status, processes: [/otelcol-k8s]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/*, processes: [/runc]}
-    - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/otelcol-k8s]}
     - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/otelcol-k8s]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/local/share/mime/globs2, processes: [/otelcol-k8s]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/mime/globs2, processes: [/otelcol-k8s]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/run/secrets/kubernetes.io/serviceaccount/⋯/ca.crt, processes: [/otelcol-k8s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/run/secrets/kubernetes.io/serviceaccount/..⋯/ca.crt, processes: [/otelcol-k8s]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /var/run/secrets/kubernetes.io/serviceaccount/⋯/token, processes: [/otelcol-k8s]}
   rulePolicies:
     R0002:

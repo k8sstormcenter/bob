@@ -12,14 +12,14 @@ metadata:
     sbob/bundle: sim-cnpg-postgres
     sbob/fragment-class: base
     sbob/generator: bobctl
-    sbob/generator-ref: 0f73ec1
-    sbob/matcher-version: 759ea1ea57079998
+    sbob/generator-ref: 886ade0
+    sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
     signature.kubescape.io/bundle: sim-cnpg-postgres
     signature.kubescape.io/fragment-class: base
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 0f73ec1
-    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/generator-ref: 886ade0
+    signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
   name: sim-cnpg-postgres-base
   namespace: sim-cnpg
@@ -27,8 +27,6 @@ spec:
   architectures:
     - amd64
   capabilities:
-    - CAP_DAC_OVERRIDE
-    - CAP_DAC_READ_SEARCH
     - CAP_NET_ADMIN
     - CAP_SYS_RESOURCE
   egress: null
@@ -38,7 +36,7 @@ spec:
     - {argsRegex: /controller/manager instance run --status-port-tls --log-level=info, path: /controller/manager}
     - {args: [/controller/manager, wal-archive, --log-destination, /controller/log/postgres.json, pg_wal/⋯], path: /controller/manager}
     - {argsRegex: '/controller/manager wal-archive --log-destination /controller/log/postgres\.json pg_wal/[^/ ]*', path: /controller/manager}
-    - {args: [/bin/sh, -c, --, /controller/manager wal-archive --log-destination /controller/log/postgres.json pg_wal/000000010000000000000001], path: /usr/bin/dash}
+    - {path: /usr/bin/dash}
     - {args: [/bin/sh, -c, --, /controller/manager wal-archive --log-destination /controller/log/postgres.json pg_wal/000000010000000000000002], path: /usr/bin/dash}
     - {args: [/bin/sh, -c, --, /controller/manager wal-archive --log-destination /controller/log/postgres.json pg_wal/000000010000000000000003], path: /usr/bin/dash}
     - {argsRegex: '/bin/sh -c -- /controller/manager\x20wal-archive\x20--log-destination\x20/controller/log/postgres\.json\x20pg_wal/[0-9A-Fa-f-]+', path: /usr/bin/dash}
@@ -60,7 +58,7 @@ spec:
     - {args: [postgres, -D, /var/lib/postgresql/data/pgdata], path: /usr/lib/postgresql/⋯/bin/postgres}
     - {argsRegex: postgres -D /var/lib/postgresql/data/pgdata, path: /usr/lib/postgresql/⋯/bin/postgres}
   identifiedCallStacks: null
-  imageID: ghcr.io/cloudnative-pg/postgresql@sha256:c437b7c6c00aa7e66f5d6de1dd83602391fdebd4ff776ffb1ab7aaba5e7351ad
+  imageID: ghcr.io/cloudnative-pg/postgresql@sha256:bd21f0fc02b23e32e05f17102d6facd6c55c5fcde38687b2c1ccbeebd306788f
   imageTag: ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie
   ingress: null
   opens:
@@ -105,9 +103,7 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/mountinfo, processes: [/controller/manager]}
     - {flags: [O_WRONLY], path: /proc/⋯/oom_score_adj, processes: [/usr/lib/postgresql/18/bin/postgres]}
     - {flags: [O_RDONLY], path: /proc/⋯/status, processes: [/usr/lib/postgresql/18/bin/postgres]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/*, processes: [/runc]}
-    - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /run/secrets/kubernetes.io/serviceaccount/⋯/ca.crt, processes: [/controller/manager]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /run/secrets/kubernetes.io/serviceaccount/..⋯/ca.crt, processes: [/controller/manager]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /run/secrets/kubernetes.io/serviceaccount/⋯/token, processes: [/controller/manager]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /sys/devices/*, processes: [/usr/lib/postgresql/18/bin/postgres]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/controller/manager]}
