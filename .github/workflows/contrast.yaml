@@ -63,7 +63,7 @@ jobs:
         run: |
           set -euo pipefail
           . .github/contrast/pins.env
-          [ "$WANT" = all ] && WANT="$ALL_APPS"
+          if [ "$WANT" = all ]; then WANT=$(printf '%s\n' $ALL_APPS | grep -vxF -f <(grep -v '^#' .github/contrast/parked.txt | cut -d'|' -f1) | tr '\n' ' '); fi
           {
             echo "apps=$(printf '%s\n' $WANT | jq -R . | jq -sc .)"
             echo "pkg_ref=${IN_PKG_REF:-$PKG_REF}"
@@ -212,7 +212,7 @@ jobs:
           git -C pkg checkout -q FETCH_HEAD
           [ -f pkg/corpus/collect.py ] || { echo "this pkg revision has no corpus/collect.py" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
           python3 -I pkg/corpus/collect.py dl "${{ github.run_id }}" "$CHART_VER" "$BOBCTL_TAG@$(git -C pkg rev-parse --short HEAD)" > run.json
-          python3 -I - run.json >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          python3 -I - run.json .github/contrast/parked.txt >> "$GITHUB_STEP_SUMMARY" <<'PY'
           import json, sys
           r = json.load(open(sys.argv[1]))
           print("| application | type | known | ecosystem traits | gate | detected | missed | not landed | D | N | P |")
@@ -224,6 +224,10 @@ jobs:
               g = a.get("gate") or {}
               k = g.get("kpi") or {}
               print("| %s | %s | %s | %s | %s | %d | %d | %d | %s | %s | %s |" % (app, g.get("type", ""), g.get("corpus", ""), ", ".join(g.get("traits") or []), "pass" if g.get("pass") else "held", n.get("detected", 0), n.get("missed", 0), n.get("not-landed", 0), k.get("detectability"), k.get("noisiness"), k.get("portability")))
+          for line in open(sys.argv[2]):
+              app, _, why = line.strip().partition("|")
+              if app and not app.startswith("#") and app not in r["apps"]:
+                  print("| %s | | | | parked: %s | | | | | | |" % (app, why))
           PY
 
       - name: Upload the record
