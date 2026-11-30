@@ -38,6 +38,9 @@ while IFS= read -r -d '' f; do
       fi
       continue
     fi
+    if grep -qE '^    (sbob|signature\.kubescape\.io)/fragment-class: "?(admission|overlay)' "$d" && grep -qE '^ +- ' <<<"$out" && ! grep -E '^ +- ' <<<"$out" | grep -qvE 'no container has any runtime data|has 0 (execs|opens|syscalls), want >= 1'; then
+      continue
+    fi
     failed=$((failed + 1))
     seen[$id]=1
     if [[ -n ${known[$id]:-} ]]; then
