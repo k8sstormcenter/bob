@@ -104,10 +104,35 @@ Blue is yours, white is bobctl, green is the result.
 
 The GIF at the top of this page is Flux's helm-controller. In each GIF: left, what was tried and detected; middle, the SBoB (allow list as bars, subtract list below); right, D, N and P.
 
+## An SBoB now comes in pieces 🧩
+
+One file per container still works. But `nobody knows everything`: the vendor knows the software, you know your backups, your platform knows your network. So the same SBoB now also ships as a **bundle** of fragments, and everybody writes (and signs) only the piece they actually know.
+
+| fragment | what's in it | who knows that |
+|---|---|---|
+| `base` | what the software needs anywhere: its programs, the files they open | the vendor |
+| `overlay` | what you run inside the container on top: a backup, a dump | you, operating it |
+| `admission` | who it talks to in `this` cluster | your platform |
+| `runtime` | what runc does to set the container up, before your program even starts | learned per cluster, examples coming |
+
+- One bundle per container, named `<label>-<container>`. The agent glues together every fragment carrying that name.
+- In `example/` the pieces sit right next to the whole: `cp-redis.yaml` = `cp-redis.base.yaml` + `cp-redis.overlay-operations.yaml` + `cp-redis.admission.yaml`. Init containers get their own.
+- `bobctl bundle sbob.yaml --name <label>-<container> -d fragments/` cuts an SBoB into pieces for you.
+- ⚠️ The examples are `unsigned`. The agent only takes a fragment that is signed by a key it trusts for that kind of fragment, and a bundle that doesn't verify means deny-all. Bring your own keys. Signing ships with the agent release on the roadmap above.
+
+## Also new
+
+- **Tighter paths.** `/etc/envoy/..⋯` now means the dated ConfigMap directory and nothing else. Before, we had to allow any name in there, which is exactly where an attacker would drop a file. Needs bobctl v0.1.32 or newer and the kubescape-operator chart `1.41.0-duckling231` or newer.
+- **runc is not your app.** What the container runtime does to start a container, or to get you in with `kubectl exec`, no longer pollutes the application's profile. It gets its own.
+- **Coming: know what it was learned on.** A node's profile already comes in parts: kernel, packages, container runtime, and your own. Next, each part will say in plain text where it comes from: kernel release and build, the OS and its package database, the runtime and CNI with their versions. Readable by a human, no decoder ring, with a short hash of the same fields next to it for machines. `Specified, not shipped yet`: no agent writes it today.
+- **Same SBoB, different cluster.** Every SBoB gets bound a second time on a fresh cluster with a different CNI and different addresses. If it only alerts there, it wasn't portable: that's the P in D · N · P.
+- **No half-learned profiles.** If the sensor wasn't watching from the container's first breath, `--require-complete` says no.
+- **PostgreSQL sits this round out.** Its learned profile is too fat for storage right now, so it's parked in `.github/contrast/parked.txt` with that reason until storage can take it. The run shows it as parked, with no pass and no fail.
+
 ## Using bobctl
 
 ```bash
-curl -fsSL -o bobctl https://github.com/k8sstormcenter/bob/releases/download/v0.1.31/bobctl-linux-amd64
+curl -fsSL -o bobctl https://github.com/k8sstormcenter/bob/releases/download/v0.1.33/bobctl-linux-amd64
 chmod +x bobctl && sudo mv bobctl /usr/local/bin/
 ```
 Release binaries are cosign-signed (`bobctl-linux-amd64.sigstore.json`). Versions are currently being published in rapid succession, verbs and functionality are changing.
@@ -118,6 +143,7 @@ Release binaries are cosign-signed (`bobctl-linux-amd64.sigstore.json`). Version
 | turn it into an SBoB | `bobctl generalize -d profiles/ --sbob <label>-<container> -n NS -o sbob.yaml` |
 | check that the agent will accept it | `bobctl validate --file sbob.yaml` |
 | put it on the cluster | `bobctl apply -f sbob.yaml -n NS`, then label the pod template `kubescape.io/user-defined-profile: <label>` |
+| split it into fragments | `bobctl bundle sbob.yaml --name <label>-<container> -d fragments/` |
 | see what changed between two versions | `bobctl diff --file-a old.yaml --file-b new.yaml` |
 | check recorded alerts against it, offline | `bobctl replay -p sbob.yaml -a alerts/` |
 | run a suite of your own against it | `bobctl simulate --suite suite.yaml -n NS` |
