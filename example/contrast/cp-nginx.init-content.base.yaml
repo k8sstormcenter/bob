@@ -1,0 +1,123 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
+kind: ContainerProfile
+metadata:
+  annotations:
+    kubescape.io/managed-by: User
+  labels:
+    kubescape.io/workload-container-name: content
+    sbob/bundle: sim-nginx-content
+    sbob/fragment-class: base
+    sbob/generator: bobctl
+    sbob/generator-ref: 0f73ec1
+    sbob/matcher-version: 759ea1ea57079998
+    sbob/version: "1"
+    signature.kubescape.io/bundle: sim-nginx-content
+    signature.kubescape.io/fragment-class: base
+    signature.kubescape.io/generator: bobctl
+    signature.kubescape.io/generator-ref: 0f73ec1
+    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/version: "1"
+  name: sim-nginx-content-base
+  namespace: sim-nginx
+spec:
+  architectures:
+    - amd64
+  capabilities:
+    - CAP_CHOWN
+  egress: null
+  endpoints: null
+  execs:
+    - {args: [/usr/bin/chown, -R, '101:101', /usr/share/nginx/html/upload], path: /usr/bin/chown}
+    - {argsRegex: '/usr/bin/chown -R 101:101 /usr/share/nginx/html/upload', path: /usr/bin/chown}
+    - {args: [/bin/sh, -c, gzip], path: /usr/bin/dash}
+    - {argsRegex: /bin/sh -c gzip, path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, /work/content.sh], path: /usr/bin/dash}
+    - {argsRegex: /usr/bin/sh /work/content\.sh, path: /usr/bin/dash}
+    - {args: [/usr/bin/gzip], path: /usr/bin/gzip}
+    - {argsRegex: /usr/bin/gzip, path: /usr/bin/gzip}
+    - {args: [/usr/bin/head, -c, ⋯, /dev/urandom], path: /usr/bin/head}
+    - {argsRegex: '/usr/bin/head -c [^ ]* /dev/urandom', path: /usr/bin/head}
+    - {args: [/usr/bin/awk, '{printf "%s{\"id\":%d,\"sku\":\"sku-%d\",\"qty\":%d}", (NR>1?",":""), $1, $1, $1%50}'], path: /usr/bin/mawk}
+    - {argsRegex: '/usr/bin/awk \{printf\x20"%s\{\\"id\\":%d,\\"sku\\":\\"sku-%d\\",\\"qty\\":%d\}",\x20\(NR>1\?",":""\),\x20\$1,\x20\$1,\x20\$1%50\}', path: /usr/bin/mawk}
+    - {args: [/usr/bin/awk, '{printf ".c%d { margin: %dpx; padding: %dpx; color: #%06x; }\n", $1, $1%17, $1%13, $1*4099}'], path: /usr/bin/mawk}
+    - {argsRegex: '/usr/bin/awk \{printf\x20"\.c%d\x20\{\x20margin:\x20%dpx;\x20padding:\x20%dpx;\x20color:\x20#%06x;\x20\}\\n",\x20\$1,\x20\$1%17,\x20\$1%13,\x20\$1\*4099\}', path: /usr/bin/mawk}
+    - {args: [/usr/bin/awk, '{printf "<url><loc>http://nginx/docs/page-%d.html</loc></url>\n", $1}'], path: /usr/bin/mawk}
+    - {argsRegex: '/usr/bin/awk \{printf\x20"<url><loc>http://nginx/docs/page-%d\.html</loc></url>\\n",\x20\$1\}', path: /usr/bin/mawk}
+    - {args: [/usr/bin/awk, '{printf "export const route%d = \"/app/view/%d\";\n", $1, $1}'], path: /usr/bin/mawk}
+    - {argsRegex: '/usr/bin/awk \{printf\x20"export\x20const\x20route%d\x20=\x20\\"/app/view/%d\\";\\n",\x20\$1,\x20\$1\}', path: /usr/bin/mawk}
+    - {args: [/usr/bin/awk, '{printf "export function f%d(a, b) { return a * %d + b; }\n", $1, $1}'], path: /usr/bin/mawk}
+    - {argsRegex: '/usr/bin/awk \{printf\x20"export\x20function\x20f%d\(a,\x20b\)\x20\{\x20return\x20a\x20\*\x20%d\x20\+\x20b;\x20\}\\n",\x20\$1,\x20\$1\}', path: /usr/bin/mawk}
+    - {args: [/usr/bin/mkdir, -p, /usr/share/nginx/html/assets, /usr/share/nginx/html/files/archive, /usr/share/nginx/html/app, /usr/share/nginx/html/docs, /usr/share/nginx/html/protected, /usr/share/nginx/html/private, /usr/share/nginx/html/upload, /usr/share/nginx/html/errors], path: /usr/bin/mkdir}
+    - {argsRegex: /usr/bin/mkdir -p /usr/share/nginx/html/assets /usr/share/nginx/html/files/archive /usr/share/nginx/html/app /usr/share/nginx/html/docs /usr/share/nginx/html/protected /usr/share/nginx/html/private /usr/share/nginx/html/upload /usr/share/nginx/html/errors, path: /usr/bin/mkdir}
+    - {args: [/usr/bin/openssl, req, -x509, -newkey, 'rsa:2048', -nodes, -days, ⋯, -subj, /CN=nginx.sim-nginx.svc, -addext, 'subjectAltName=DNS:nginx,DNS:nginx.sim-nginx.svc', -keyout, /etc/nginx/tls/tls.key, -out, /etc/nginx/tls/tls.crt], path: /usr/bin/openssl}
+    - {argsRegex: '/usr/bin/openssl req -x509 -newkey rsa:2048 -nodes -days [^ ]* -subj /CN=nginx\.sim-nginx\.svc -addext subjectAltName=DNS:nginx,DNS:nginx\.sim-nginx\.svc -keyout /etc/nginx/tls/tls\.key -out /etc/nginx/tls/tls\.crt', path: /usr/bin/openssl}
+    - {args: [/usr/bin/seq, ⋯, ⋯], path: /usr/bin/seq}
+    - {argsRegex: '/usr/bin/seq [^ ]* [^ ]*', path: /usr/bin/seq}
+    - {args: [/usr/bin/tar, czf, /usr/share/nginx/html/files/archive/site-assets.tar.gz, -C, /usr/share/nginx/html, assets], path: /usr/bin/tar}
+    - {argsRegex: /usr/bin/tar czf /usr/share/nginx/html/files/archive/site-assets\.tar\.gz -C /usr/share/nginx/html assets, path: /usr/bin/tar}
+  identifiedCallStacks: null
+  imageID: docker.io/library/nginx@sha256:146adea4768b83c607d0bdfa4188464e3da6e0a3ad4475db1d1d8f64f27c29cc
+  imageTag: docker.io/library/nginx:1.28.3
+  ingress: null
+  opens:
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /dev/null, processes: [/usr/bin/dash]}
+    - {flags: [O_RDONLY], path: /dev/urandom, processes: [/usr/bin/head]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/gai.conf, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/gzip, /usr/bin/head, /usr/bin/mawk, /usr/bin/mkdir, /usr/bin/openssl, /usr/bin/seq, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/gzip, /usr/bin/head, /usr/bin/mawk, /usr/bin/mkdir, /usr/bin/openssl, /usr/bin/seq, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/host.conf, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/gzip, /usr/bin/head, /usr/bin/mawk, /usr/bin/mkdir, /usr/bin/openssl, /usr/bin/seq, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/gzip, /usr/bin/head, /usr/bin/mawk, /usr/bin/mkdir, /usr/bin/openssl, /usr/bin/seq, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/gzip, /usr/bin/head, /usr/bin/mawk, /usr/bin/mkdir, /usr/bin/openssl, /usr/bin/seq, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/localtime, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/gzip, /usr/bin/head, /usr/bin/mawk, /usr/bin/mkdir, /usr/bin/openssl, /usr/bin/seq, /usr/bin/tar]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /etc/nginx/tls/tls.crt, processes: [/usr/bin/openssl]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /etc/nginx/tls/tls.key, processes: [/usr/bin/openssl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/gzip, /usr/bin/head, /usr/bin/mawk, /usr/bin/mkdir, /usr/bin/openssl, /usr/bin/seq, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/gzip, /usr/bin/head, /usr/bin/mawk, /usr/bin/mkdir, /usr/bin/openssl, /usr/bin/seq, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/protocols, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/gzip, /usr/bin/head, /usr/bin/mawk, /usr/bin/mkdir, /usr/bin/openssl, /usr/bin/seq, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/gzip, /usr/bin/head, /usr/bin/mawk, /usr/bin/mkdir, /usr/bin/openssl, /usr/bin/seq, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/services, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/gzip, /usr/bin/head, /usr/bin/mawk, /usr/bin/mkdir, /usr/bin/openssl, /usr/bin/seq, /usr/bin/tar]}
+    - {flags: [O_RDONLY], path: /etc/ssl/openssl.cnf, processes: [/usr/bin/openssl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/gzip, /usr/bin/head, /usr/bin/mawk, /usr/bin/mkdir, /usr/bin/openssl, /usr/bin/seq, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/mawk]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/mkdir, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/openssl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/filesystems, processes: [/usr/bin/mkdir, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/*, processes: [/runc]}
+    - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/*, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/gzip, /usr/bin/head, /usr/bin/mawk, /usr/bin/mkdir, /usr/bin/openssl, /usr/bin/seq, /usr/bin/tar]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /usr/share/*, processes: [/usr/bin/dash]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html, processes: [/usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html/assets, processes: [/usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_TRUNC, O_WRONLY], path: /usr/share/nginx/html/assets/app.js, processes: [/usr/bin/dash, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_TRUNC, O_WRONLY], path: /usr/share/nginx/html/assets/data.json, processes: [/usr/bin/dash, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_TRUNC, O_WRONLY], path: /usr/share/nginx/html/assets/font.woff2, processes: [/usr/bin/dash, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_TRUNC, O_WRONLY], path: /usr/share/nginx/html/assets/logo.png, processes: [/usr/bin/dash, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_TRUNC, O_WRONLY], path: /usr/share/nginx/html/assets/logo.svg, processes: [/usr/bin/dash, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_TRUNC, O_WRONLY], path: /usr/share/nginx/html/assets/photo.jpg, processes: [/usr/bin/dash, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_TRUNC, O_WRONLY], path: /usr/share/nginx/html/assets/site.css, processes: [/usr/bin/dash, /usr/bin/tar]}
+    - {flags: [O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html/files, processes: [/usr/bin/mkdir]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html/upload, processes: [/usr/bin/chown]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/zoneinfo/*, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/gzip, /usr/bin/head, /usr/bin/mawk, /usr/bin/mkdir, /usr/bin/openssl, /usr/bin/seq, /usr/bin/tar]}
+    - {flags: [O_RDONLY], path: /work/⋯/content.sh, processes: [/usr/bin/dash]}
+  rulePolicies:
+    R0002:
+      processAllowed:
+        - runc:[1:INIT]
+        - runc:[1:CHILD]
+        - runc:[2:INIT]
+        - runc:[3:INIT]
+    R0004:
+      processAllowed:
+        - runc:[1:INIT]
+        - runc:[1:CHILD]
+        - runc:[2:INIT]
+        - runc:[3:INIT]
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  syscalls: null
+status: {}

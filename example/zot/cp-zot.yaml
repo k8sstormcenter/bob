@@ -9,8 +9,11 @@ metadata:
     kubescape.io/managed-by: User
   labels:
     kubescape.io/workload-container-name: zot
+    sbob/generator: bobctl
+    sbob/generator-ref: 895ba97
+    sbob/matcher-version: 759ea1ea57079998
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 5f5dea6
+    signature.kubescape.io/generator-ref: 895ba97
     signature.kubescape.io/matcher-version: 759ea1ea57079998
   name: sim-zot-zot
   namespace: sim-zot
@@ -19,10 +22,6 @@ spec:
     - amd64
   capabilities:
     - CAP_NET_ADMIN
-    - CAP_SETGID
-    - CAP_SETPCAP
-    - CAP_SETUID
-    - CAP_SYS_ADMIN
     - CAP_SYS_RESOURCE
   egress:
     - {dns: "", dnsNames: null, identifier: 'address:127.0.0.1', ipAddress: 127.0.0.1, namespaceSelector: null, podSelector: null, ports: [{name: TCP-5000, port: 5000, protocol: TCP}], type: external}
@@ -42,49 +41,45 @@ spec:
     - {dns: "", dnsNames: null, identifier: 'pods:app=upstream', ipAddress: "", namespaceSelector: null, podSelector: {matchLabels: {app: upstream}}, ports: [{name: TCP-5000, port: 5000, protocol: TCP}], type: internal}
   opens:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /dev/tty, processes: [/usr/local/bin/zot-linux-amd64]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/apache/mime.types, processes: [/runc, /usr/local/bin/zot-linux-amd64]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/apache2/mime.types, processes: [/runc, /usr/local/bin/zot-linux-amd64]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/apache/mime.types, processes: [/usr/local/bin/zot-linux-amd64]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/apache2/mime.types, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/gai.conf, processes: [/usr/local/bin/zot-linux-amd64]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/runc, /usr/local/bin/zot-linux-amd64]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/host.conf, processes: [/usr/local/bin/zot-linux-amd64]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/runc, /usr/local/bin/zot-linux-amd64]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/httpd/conf/mime.types, processes: [/runc, /usr/local/bin/zot-linux-amd64]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/usr/local/bin/zot-linux-amd64]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/httpd/conf/mime.types, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_RDONLY], path: /etc/localtime, processes: [/usr/local/bin/zot-linux-amd64]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/mime.types, processes: [/runc, /usr/local/bin/zot-linux-amd64]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/runc, /usr/local/bin/zot-linux-amd64]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/runc, /usr/local/bin/zot-linux-amd64]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/mime.types, processes: [/usr/local/bin/zot-linux-amd64]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/usr/local/bin/zot-linux-amd64]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /etc/pki/tls/certs, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/protocols, processes: [/usr/local/bin/zot-linux-amd64]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/runc, /usr/local/bin/zot-linux-amd64]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/services, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /etc/ssl/certs, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ssl/certs/ca-certificates.crt, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/zot/⋯/config.json, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /github.com/aquasecurity/⋯/pkg/metadata/metadata.go, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [MAPPED], path: /lib/*, processes: [/usr/local/bin/zot-linux-amd64]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/filesystems, processes: [/runc]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/stat, processes: [/usr/local/bin/zot-linux-amd64]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/kernel/cap_last_cap, processes: [/runc]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/user/max_inotify_watches, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/cgroup, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/limits, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/mountinfo, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/net/*, processes: [/usr/local/bin/zot-linux-amd64]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/setgroups, processes: [/runc]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/stat, processes: [/usr/local/bin/zot-linux-amd64]}
-    - {flags: [O_CLOEXEC, O_RDONLY, O_WRONLY], path: /proc/⋯/task/*, processes: [/runc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/*, processes: [/runc]}
     - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /runc, processes: [/runc]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /sys/kernel/mm/hugepages, processes: [/usr/local/bin/zot-linux-amd64]}
-    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/runc, /usr/local/bin/zot-linux-amd64]}
+    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /tmp, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_CREAT, O_DIRECTORY, O_NOFOLLOW, O_RDONLY, O_RDWR, O_TRUNC], path: /tmp/*, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [MAPPED], path: /usr/lib/*, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/local/bin/zot-linux-amd64, processes: [/usr/local/bin/zot-linux-amd64]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/local/share/mime/globs2, processes: [/runc, /usr/local/bin/zot-linux-amd64]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/mime/globs2, processes: [/runc, /usr/local/bin/zot-linux-amd64]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/local/share/mime/globs2, processes: [/usr/local/bin/zot-linux-amd64]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/mime/globs2, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /var/lib/registry, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /var/lib/registry/_trivy, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /var/lib/registry/_trivy/db, processes: [/usr/local/bin/zot-linux-amd64]}
@@ -146,6 +141,7 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/registry/sim/mirror/app/blobs/sha256, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_WRONLY], path: /var/lib/registry/sim/mirror/app/blobs/sha256/⋯, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_WRONLY], path: /var/lib/registry/sim/mirror/app/index.json, processes: [/usr/local/bin/zot-linux-amd64]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_WRONLY], path: /var/lib/registry/sim/mirror/app/oci-layout, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /var/lib/registry/sim/mirror/base, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /var/lib/registry/sim/mirror/base/.sync, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/registry/sim/mirror/base/.uploads, processes: [/usr/local/bin/zot-linux-amd64]}
@@ -154,6 +150,9 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/registry/sim/mirror/base/blobs/sha256, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_WRONLY], path: /var/lib/registry/sim/mirror/base/blobs/sha256/⋯, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_WRONLY], path: /var/lib/registry/sim/mirror/base/index.json, processes: [/usr/local/bin/zot-linux-amd64]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_WRONLY], path: /var/lib/registry/sim/mirror/base/oci-layout, processes: [/usr/local/bin/zot-linux-amd64]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_WRONLY], path: /var/lib/registry/sim/mirror/blobs/index.json, processes: [/usr/local/bin/zot-linux-amd64]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_WRONLY], path: /var/lib/registry/sim/mirror/blobs/oci-layout, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /var/lib/registry/sim/models/.sync, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOFOLLOW, O_RDONLY], path: /var/lib/registry/sim/models/.uploads, processes: [/usr/local/bin/zot-linux-amd64]}
     - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_WRONLY], path: /var/lib/registry/sim/models/.uploads/⋯, processes: [/usr/local/bin/zot-linux-amd64]}
@@ -166,14 +165,14 @@ spec:
   rulePolicies:
     R0002:
       processAllowed:
-        - runc:[1:INIT]
         - runc:[1:CHILD]
+        - runc:[1:INIT]
         - runc:[2:INIT]
         - runc:[3:INIT]
     R0004:
       processAllowed:
-        - runc:[1:INIT]
         - runc:[1:CHILD]
+        - runc:[1:INIT]
         - runc:[2:INIT]
         - runc:[3:INIT]
   seccompProfile:

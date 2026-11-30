@@ -1,0 +1,71 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
+kind: ContainerProfile
+metadata:
+  annotations:
+    kubescape.io/managed-by: User
+  labels:
+    kubescape.io/workload-container-name: alertmanager
+    sbob/bundle: sim-alertmanager-alertmanager
+    sbob/fragment-class: overlay
+    sbob/generator: bobctl
+    sbob/generator-ref: 0f73ec1
+    sbob/matcher-version: 759ea1ea57079998
+    sbob/version: "1"
+    signature.kubescape.io/bundle: sim-alertmanager-alertmanager
+    signature.kubescape.io/fragment-class: overlay
+    signature.kubescape.io/generator: bobctl
+    signature.kubescape.io/generator-ref: 0f73ec1
+    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/version: "1"
+  name: sim-alertmanager-alertmanager-overlay-operations
+  namespace: sim-prometheus
+spec:
+  architectures: null
+  capabilities: null
+  egress: null
+  endpoints: null
+  execs:
+    - {args: [/bin/alertmanager, --version], path: /bin/alertmanager}
+    - {argsRegex: /bin/alertmanager --version, path: /bin/alertmanager}
+    - {args: [/bin/amtool, '--alertmanager.url=http://localhost:9093', alert, query], path: /bin/amtool}
+    - {argsRegex: '/bin/amtool --alertmanager\.url=http://localhost:9093 alert query', path: /bin/amtool}
+    - {args: [/bin/amtool, '--alertmanager.url=http://localhost:9093', cluster, show], path: /bin/amtool}
+    - {argsRegex: '/bin/amtool --alertmanager\.url=http://localhost:9093 cluster show', path: /bin/amtool}
+    - {args: [/bin/amtool, '--alertmanager.url=http://localhost:9093', config, show], path: /bin/amtool}
+    - {argsRegex: '/bin/amtool --alertmanager\.url=http://localhost:9093 config show', path: /bin/amtool}
+    - {args: [/bin/amtool, --version], path: /bin/amtool}
+    - {argsRegex: /bin/amtool --version, path: /bin/amtool}
+    - {args: [/bin/amtool, check-config, /etc/alertmanager/config_out/alertmanager.env.yaml], path: /bin/amtool}
+    - {argsRegex: /bin/amtool check-config /etc/alertmanager/config_out/alertmanager\.env\.yaml, path: /bin/amtool}
+  identifiedCallStacks: null
+  imageID: ""
+  imageTag: ""
+  ingress: null
+  opens:
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /bin/amtool, processes: [/bin/amtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/alertmanager/config, processes: [/bin/amtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/alertmanager/config_out/alertmanager.env.yaml, processes: [/bin/amtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/apache/mime.types, processes: [/bin/amtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/apache2/mime.types, processes: [/bin/amtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/bin/amtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/httpd/conf/mime.types, processes: [/bin/amtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/mime.types, processes: [/bin/amtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/bin/amtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/bin/amtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/bin/amtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/cgroup, processes: [/bin/amtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/mountinfo, processes: [/bin/amtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/bin/amtool]}
+    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/bin/amtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/local/share/mime/globs2, processes: [/bin/amtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/mime/globs2, processes: [/bin/amtool]}
+  rulePolicies: null
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  syscalls: null
+status: {}

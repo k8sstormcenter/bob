@@ -1,0 +1,76 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
+kind: ContainerProfile
+metadata:
+  annotations:
+    kubescape.io/managed-by: User
+  labels:
+    kubescape.io/workload-container-name: envoy
+    sbob/bundle: sim-envoy-gateway-envoy
+    sbob/fragment-class: admission
+    sbob/generator: bobctl
+    sbob/generator-ref: 0f73ec1
+    sbob/matcher-version: 759ea1ea57079998
+    sbob/version: "1"
+    signature.kubescape.io/bundle: sim-envoy-gateway-envoy
+    signature.kubescape.io/fragment-class: admission
+    signature.kubescape.io/generator: bobctl
+    signature.kubescape.io/generator-ref: 0f73ec1
+    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/version: "1"
+  name: sim-envoy-gateway-envoy-admission
+  namespace: envoy-gateway-system
+spec:
+  architectures: null
+  capabilities: null
+  egress:
+    - {dns: envoy-gateway.envoy-gateway-system.svc.cluster.local., dnsNames: [envoy-gateway., envoy-gateway.cluster.local., envoy-gateway.envoy-gateway-system.svc.cluster.local., envoy-gateway.svc.cluster.local.], identifier: 'dns:envoy-gateway', ipAddress: "", namespaceSelector: null, podSelector: null, ports: [{name: lookup-only, port: null, protocol: ""}], type: external}
+    - {dns: "", dnsNames: null, identifier: 'pods:metadata.name=sim-envoy-gateway/app=backend', ipAddress: "", namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: sim-envoy-gateway}}, podSelector: {matchLabels: {app: backend}}, ports: [{name: TCP-8081, port: 8081, protocol: TCP}, {name: TCP-8082, port: 8082, protocol: TCP}], type: internal}
+    - {dns: "", dnsNames: null, identifier: 'service:envoy-gateway-system/envoy-gateway', ipAddress: "", namespaceSelector: null, podSelector: {matchLabels: {app.kubernetes.io/instance: eg, app.kubernetes.io/name: gateway-helm, control-plane: envoy-gateway}}, ports: [{name: TCP-18000, port: 18000, protocol: TCP}], serviceRefName: envoy-gateway, serviceRefNamespace: envoy-gateway-system, type: internal}
+    - {dns: "", dnsNames: [kube-dns., kube-dns.cluster.local., kube-dns.kube-system.svc.cluster.local., kube-dns.svc.cluster.local.], identifier: 'service:kube-system/kube-dns', ipAddress: "", namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}, podSelector: {matchLabels: {k8s-app: kube-dns}}, ports: [{name: UDP-53, port: 53, protocol: UDP}], serviceRefName: kube-dns, serviceRefNamespace: kube-system, type: internal}
+  endpoints: null
+  execs: null
+  identifiedCallStacks: null
+  imageID: ""
+  imageTag: ""
+  ingress:
+    - {dns: "", dnsNames: null, identifier: 'address:127.0.0.1', ipAddress: 127.0.0.1, namespaceSelector: null, podSelector: null, ports: [{name: TCP-19000, port: 19000, protocol: TCP}], type: external}
+    - {dns: "", dnsNames: null, entity: host, identifier: 'entity:host', ipAddress: "", namespaceSelector: null, podSelector: null, ports: [{name: TCP-19002, port: 19002, protocol: TCP}, {name: TCP-19003, port: 19003, protocol: TCP}], type: internal}
+    - {dns: "", dnsNames: null, identifier: 'pods:metadata.name=sim-envoy-gateway/app=traffic', ipAddress: "", namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: sim-envoy-gateway}}, podSelector: {matchLabels: {app: traffic}}, ports: [{name: TCP-10080, port: 10080, protocol: TCP}], type: internal}
+  opens: null
+  rulePolicies: null
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  subtract:
+    egress:
+      - dns: ""
+        dnsNames: null
+        identifier: signature-metadata-egress-ecs
+        ipAddress: 169.254.170.2
+        namespaceSelector: null
+        podSelector: null
+        ports: null
+        type: external
+      - dns: ""
+        dnsNames:
+          - metadata.google.internal.
+        identifier: signature-metadata-egress-name
+        ipAddress: ""
+        namespaceSelector: null
+        podSelector: null
+        ports: null
+        type: external
+      - dns: ""
+        dnsNames: null
+        identifier: signature-metadata-egress-v4
+        ipAddress: 169.254.169.254
+        namespaceSelector: null
+        podSelector: null
+        ports: null
+        type: external
+  syscalls: null
+status: {}

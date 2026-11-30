@@ -1,0 +1,95 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
+kind: ContainerProfile
+metadata:
+  annotations:
+    kubescape.io/managed-by: User
+  labels:
+    kubescape.io/workload-container-name: redis
+    sbob/bundle: sim-redis-redis
+    sbob/fragment-class: overlay
+    sbob/generator: bobctl
+    sbob/generator-ref: 0f73ec1
+    sbob/matcher-version: 759ea1ea57079998
+    sbob/version: "1"
+    signature.kubescape.io/bundle: sim-redis-redis
+    signature.kubescape.io/fragment-class: overlay
+    signature.kubescape.io/generator: bobctl
+    signature.kubescape.io/generator-ref: 0f73ec1
+    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/version: "1"
+  name: sim-redis-redis-overlay-operations
+  namespace: sim-redis
+spec:
+  architectures: null
+  capabilities: null
+  egress: null
+  endpoints: null
+  execs:
+    - {args: [/usr/bin/cp, /data/dump.rdb, /data/backup.rdb], path: /usr/bin/cp}
+    - {argsRegex: /usr/bin/cp /data/dump\.rdb /data/backup\.rdb, path: /usr/bin/cp}
+    - {args: [/usr/bin/sh, -c, ls -la /data /data/appendonlydir], path: /usr/bin/dash}
+    - {argsRegex: /usr/bin/sh -c ls\x20-la\x20/data\x20/data/appendonlydir, path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, 'printf ''SET bulk:1 a\r\nSET bulk:2 b\r\nDEL bulk:1 bulk:2\r\n'' | redis-cli --pipe > /dev/null'], path: /usr/bin/dash}
+    - {argsRegex: '/usr/bin/sh -c printf\x20''SET\x20bulk:1\x20a\\r\\nSET\x20bulk:2\x20b\\r\\nDEL\x20bulk:1\x20bulk:2\\r\\n''\x20\|\x20redis-cli\x20--pipe\x20>\x20/dev/null', path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, redis-check-aof /data/appendonlydir/appendonly.aof.manifest > /dev/null], path: /usr/bin/dash}
+    - {argsRegex: /usr/bin/sh -c redis-check-aof\x20/data/appendonlydir/appendonly\.aof\.manifest\x20>\x20/dev/null, path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, 'redis-cli --rdb /tmp/hook.rdb > /dev/null && redis-check-rdb /tmp/hook.rdb > /dev/null; rc=$?; rm -f /tmp/hook.rdb; exit $rc'], path: /usr/bin/dash}
+    - {argsRegex: '/usr/bin/sh -c redis-cli\x20--rdb\x20/tmp/hook\.rdb\x20>\x20/dev/null\x20&&\x20redis-check-rdb\x20/tmp/hook\.rdb\x20>\x20/dev/null;\x20rc=\$\?;\x20rm\x20-f\x20/tmp/hook\.rdb;\x20exit\x20\$rc', path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, redis-cli bgsave > /dev/null; sleep 2; cp /data/dump.rdb /data/backup.rdb && rm -f /data/backup.rdb], path: /usr/bin/dash}
+    - {argsRegex: /usr/bin/sh -c redis-cli\x20bgsave\x20>\x20/dev/null;\x20sleep\x202;\x20cp\x20/data/dump\.rdb\x20/data/backup\.rdb\x20&&\x20rm\x20-f\x20/data/backup\.rdb, path: /usr/bin/dash}
+    - {args: [/usr/bin/du, -sh, /data], path: /usr/bin/du}
+    - {argsRegex: /usr/bin/du -sh /data, path: /usr/bin/du}
+    - {args: [/usr/bin/ls, -la, /data, /data/appendonlydir], path: /usr/bin/ls}
+    - {argsRegex: /usr/bin/ls -la /data /data/appendonlydir, path: /usr/bin/ls}
+    - {args: [/usr/bin/rm, -f, /data/backup.rdb], path: /usr/bin/rm}
+    - {argsRegex: /usr/bin/rm -f /data/backup\.rdb, path: /usr/bin/rm}
+    - {args: [/usr/bin/rm, -f, /tmp/⋯], path: /usr/bin/rm}
+    - {argsRegex: '/usr/bin/rm -f /tmp/[^/ ]*', path: /usr/bin/rm}
+    - {args: [/usr/bin/sleep, ⋯], path: /usr/bin/sleep}
+    - {argsRegex: '/usr/bin/sleep [^ ]*', path: /usr/bin/sleep}
+    - {args: [/usr/local/bin/redis-benchmark, ⋯⋯], path: /usr/local/bin/redis-benchmark}
+    - {argsRegex: '/usr/local/bin/redis-benchmark( [^ ]*)*', path: /usr/local/bin/redis-benchmark}
+    - {args: [/usr/local/bin/redis-check-aof, ⋯⋯], path: /usr/local/bin/redis-server}
+    - {argsRegex: '/usr/local/bin/redis-check-aof( [^ ]*)*', path: /usr/local/bin/redis-server}
+    - {args: [/usr/local/bin/redis-check-rdb, ⋯⋯], path: /usr/local/bin/redis-server}
+    - {argsRegex: '/usr/local/bin/redis-check-rdb( [^ ]*)*', path: /usr/local/bin/redis-server}
+  identifiedCallStacks: null
+  imageID: ""
+  imageTag: ""
+  ingress: null
+  opens:
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /data, processes: [/usr/bin/du, /usr/bin/ls]}
+    - {flags: [O_CREAT, O_DIRECTORY, O_EXCL, O_RDONLY, O_WRONLY], path: /data/*, processes: [/usr/bin/cp]}
+    - {flags: [O_RDONLY], path: /data/*, processes: [/usr/bin/cp]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /data/*, processes: [/usr/bin/du, /usr/bin/ls]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/gai.conf, processes: [/usr/bin/cp, /usr/bin/du, /usr/bin/ls, /usr/bin/rm, /usr/bin/sleep, /usr/local/bin/redis-benchmark]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/usr/bin/cp, /usr/bin/du, /usr/bin/ls, /usr/bin/rm, /usr/bin/sleep, /usr/local/bin/redis-benchmark]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/host.conf, processes: [/usr/bin/cp, /usr/bin/du, /usr/bin/ls, /usr/bin/rm, /usr/bin/sleep, /usr/local/bin/redis-benchmark]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/usr/bin/cp, /usr/bin/du, /usr/bin/ls, /usr/bin/rm, /usr/bin/sleep, /usr/local/bin/redis-benchmark]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache, processes: [/usr/bin/cp, /usr/bin/du, /usr/bin/ls, /usr/bin/rm, /usr/bin/sleep, /usr/local/bin/redis-benchmark]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/localtime, processes: [/usr/bin/cp, /usr/bin/du, /usr/bin/ls, /usr/bin/rm, /usr/bin/sleep, /usr/local/bin/redis-benchmark]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/usr/bin/cp, /usr/bin/du, /usr/bin/ls, /usr/bin/rm, /usr/bin/sleep, /usr/local/bin/redis-benchmark]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/usr/bin/cp, /usr/bin/du, /usr/bin/ls, /usr/bin/rm, /usr/bin/sleep, /usr/local/bin/redis-benchmark]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/protocols, processes: [/usr/bin/cp, /usr/bin/du, /usr/bin/ls, /usr/bin/rm, /usr/bin/sleep, /usr/local/bin/redis-benchmark]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/usr/bin/cp, /usr/bin/du, /usr/bin/ls, /usr/bin/rm, /usr/bin/sleep, /usr/local/bin/redis-benchmark]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/services, processes: [/usr/bin/cp, /usr/bin/du, /usr/bin/ls, /usr/bin/rm, /usr/bin/sleep, /usr/local/bin/redis-benchmark]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/cp]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/cp, /usr/bin/du, /usr/bin/ls, /usr/bin/rm, /usr/bin/sleep, /usr/local/bin/redis-benchmark]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/cp, /usr/bin/ls]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/local/bin/redis-benchmark]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/local/bin/redis-benchmark]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/filesystems, processes: [/usr/bin/cp, /usr/bin/ls]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/vm/overcommit_memory, processes: [/usr/local/bin/redis-benchmark]}
+    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/enabled, processes: [/usr/local/bin/redis-benchmark]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/*, processes: [/usr/bin/cp, /usr/bin/du, /usr/bin/ls, /usr/bin/rm, /usr/bin/sleep, /usr/local/bin/redis-benchmark]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/zoneinfo/*, processes: [/usr/bin/cp, /usr/bin/du, /usr/bin/ls, /usr/bin/rm, /usr/bin/sleep, /usr/local/bin/redis-benchmark]}
+  rulePolicies: null
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  syscalls: null
+status: {}

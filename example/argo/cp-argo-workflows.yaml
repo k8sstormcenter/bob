@@ -9,8 +9,11 @@ metadata:
     kubescape.io/managed-by: User
   labels:
     kubescape.io/workload-container-name: workflow-controller
+    sbob/generator: bobctl
+    sbob/generator-ref: 895ba97
+    sbob/matcher-version: 759ea1ea57079998
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: e8b39b6
+    signature.kubescape.io/generator-ref: 895ba97
     signature.kubescape.io/matcher-version: 759ea1ea57079998
   name: sim-argo-workflows-workflow-controller
   namespace: sim-argo
@@ -62,14 +65,14 @@ spec:
   rulePolicies:
     R0002:
       processAllowed:
-        - runc:[1:INIT]
         - runc:[1:CHILD]
+        - runc:[1:INIT]
         - runc:[2:INIT]
         - runc:[3:INIT]
     R0004:
       processAllowed:
-        - runc:[1:INIT]
         - runc:[1:CHILD]
+        - runc:[1:INIT]
         - runc:[2:INIT]
         - runc:[3:INIT]
     R0006:
