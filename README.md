@@ -104,30 +104,30 @@ Blue is yours, white is bobctl, green is the result.
 
 The GIF at the top of this page is Flux's helm-controller. In each GIF: left, what was tried and detected; middle, the SBoB (allow list as bars, subtract list below); right, D, N and P.
 
-## An SBoB in fragments
+## An SBoB now comes in pieces 🧩
 
-One file per container is still the simplest SBoB. The examples now also come as a **bundle**: the same content split into fragments, so that each party writes and signs only what it knows.
+One file per container still works. But `nobody knows everything`: the vendor knows the software, you know your backups, your platform knows your network. So the same SBoB now also ships as a **bundle** of fragments, and everybody writes (and signs) only the piece they actually know.
 
-| fragment | holds | written by |
+| fragment | what's in it | who knows that |
 |---|---|---|
-| `base` | what the software needs wherever it runs: its programs, the files they open | the vendor |
-| `overlay` | later additions, for example what operators run inside the container (a backup, a dump) | whoever operates it |
-| `admission` | what the place of deployment adds: the network peers | the platform |
-| `runtime` | what the container runtime itself does while it sets a container up or enters it, before the program starts | learned per cluster; examples follow |
+| `base` | what the software needs anywhere: its programs, the files they open | the vendor |
+| `overlay` | what you run inside the container on top: a backup, a dump | you, operating it |
+| `admission` | who it talks to in `this` cluster | your platform |
+| `runtime` | what runc does to set the container up, before your program even starts | learned per cluster, examples coming |
 
-- A bundle governs one container and is named `<label>-<container>`. The agent assembles it from every fragment that carries that name.
-- Under `example/`, the fragments sit beside the SBoB they add up to: `cp-redis.yaml` and `cp-redis.base.yaml`, `cp-redis.overlay-operations.yaml`, `cp-redis.admission.yaml`. An init container has its own: `cp-<app>.init-<container>.base.yaml`.
-- `bobctl bundle base.yaml operations.yaml --name <label>-<container> -d out/` writes the fragments from an SBoB or from a base and its overlays.
-- The fragments here are unsigned. The agent only assembles fragments signed by a key that its trust policy lists for that class, and a bundle that does not verify denies everything. Sign them with your own keys; signing and the trust policy ship with the agent release on the roadmap above.
+- One bundle per container, named `<label>-<container>`. The agent glues together every fragment carrying that name.
+- In `example/` the pieces sit right next to the whole: `cp-redis.yaml` = `cp-redis.base.yaml` + `cp-redis.overlay-operations.yaml` + `cp-redis.admission.yaml`. Init containers get their own.
+- `bobctl bundle sbob.yaml --name <label>-<container> -d fragments/` cuts an SBoB into pieces for you.
+- ⚠️ The examples are `unsigned`. The agent only takes a fragment that is signed by a key it trusts for that kind of fragment, and a bundle that doesn't verify means deny-all. Bring your own keys. Signing ships with the agent release on the roadmap above.
 
-## What else is new
+## Also new
 
-- **Narrower path patterns.** A changing part inside a path segment is now a pattern of its own: `/etc/envoy/..⋯` matches the dated directory of a mounted ConfigMap and nothing else in `/etc/envoy`, where the SBoB used to allow any name there. bobctl writes these since v0.1.32; they need an agent that understands them (kubescape-operator chart `1.41.0-duckling231` or later).
-- **The runtime stage is kept apart.** What `runc` does to start a container, or to enter it for a `kubectl exec`, is no longer mixed into the application's profile. It is learned into a document of its own class, `runtime`.
-- **Host fingerprint.** A learned profile of a node comes in parts, and each part records what it was learned on: the kernel part its kernel release, build and architecture; the packages part the OS and its package database; the runtime part the container runtime, the CNI and their versions. The label `sbob/host-fingerprint` is a short hash of those fields, so two nodes with the same kernel, the same packages or the same runtime are recognisable as such.
-- **A second cluster.** Every SBoB is bound once more on a fresh cluster with another network plugin and other pod and service addresses. Alerts that appear only there are the P in D, N, P.
-- **Incomplete learning is refused.** `bobctl generalize --require-complete` and `bobctl learn --require-complete` reject a learned profile when the sensor did not see the container from its start.
-- **Parked applications.** An application that cannot pass for a reason outside its SBoB is listed in `.github/contrast/parked.txt` with the reason and shown as parked, neither pass nor fail. Today: PostgreSQL, whose learned profile exceeds the storage size limit.
+- **Tighter paths.** `/etc/envoy/..⋯` now means the dated ConfigMap directory and nothing else. Before, we had to allow any name in there, which is exactly where an attacker would drop a file. Needs bobctl v0.1.32 or newer and the kubescape-operator chart `1.41.0-duckling231` or newer.
+- **runc is not your app.** What the container runtime does to start a container, or to get you in with `kubectl exec`, no longer pollutes the application's profile. It gets its own.
+- **Know what it was learned on.** A node's profile comes in parts, and each part says in plain text where it comes from: kernel release and build, the OS and its package database, the container runtime and CNI with their versions. Readable by a human, no decoder ring. A short hash of the same fields sits next to it, so a machine can tell two nodes apart too.
+- **Same SBoB, different cluster.** Every SBoB gets bound a second time on a fresh cluster with a different CNI and different addresses. If it only alerts there, it wasn't portable: that's the P in D · N · P.
+- **No half-learned profiles.** If the sensor wasn't watching from the container's first breath, `--require-complete` says no.
+- **Parked is not failed.** An application that can't pass for reasons outside its SBoB sits in `.github/contrast/parked.txt` with the reason. Today that's PostgreSQL: its learned profile is too fat for storage.
 
 ## Using bobctl
 
