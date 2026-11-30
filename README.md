@@ -122,7 +122,7 @@ One file per container is still the simplest SBoB. The examples now also come as
 
 ## What else is new
 
-- **Narrower path patterns.** A changing part inside a path segment is now a pattern of its own: `/etc/envoy/..⋯` matches the dated directory of a mounted ConfigMap and nothing else in `/etc/envoy`, where the SBoB used to allow any name there. bobctl v0.1.32 writes these; they need an agent that understands them (kubescape-operator chart `1.41.0-duckling231` or later).
+- **Narrower path patterns.** A changing part inside a path segment is now a pattern of its own: `/etc/envoy/..⋯` matches the dated directory of a mounted ConfigMap and nothing else in `/etc/envoy`, where the SBoB used to allow any name there. bobctl writes these since v0.1.32; they need an agent that understands them (kubescape-operator chart `1.41.0-duckling231` or later).
 - **The runtime stage is kept apart.** What `runc` does to start a container, or to enter it for a `kubectl exec`, is no longer mixed into the application's profile. It is learned into a document of its own class, `runtime`.
 - **Host fingerprint.** A learned profile of a node comes in parts, and each part records what it was learned on: the kernel part its kernel release, build and architecture; the packages part the OS and its package database; the runtime part the container runtime, the CNI and their versions. The label `sbob/host-fingerprint` is a short hash of those fields, so two nodes with the same kernel, the same packages or the same runtime are recognisable as such, and a host fragment is not mistaken for one of another kernel.
 - **A second cluster.** Every SBoB is bound once more on a fresh cluster with another network plugin and other pod and service addresses. Alerts that appear only there are the P in D, N, P.
@@ -132,7 +132,7 @@ One file per container is still the simplest SBoB. The examples now also come as
 ## Using bobctl
 
 ```bash
-curl -fsSL -o bobctl https://github.com/k8sstormcenter/bob/releases/download/v0.1.31/bobctl-linux-amd64
+curl -fsSL -o bobctl https://github.com/k8sstormcenter/bob/releases/download/v0.1.33/bobctl-linux-amd64
 chmod +x bobctl && sudo mv bobctl /usr/local/bin/
 ```
 Release binaries are cosign-signed (`bobctl-linux-amd64.sigstore.json`). Versions are currently being published in rapid succession, verbs and functionality are changing.
