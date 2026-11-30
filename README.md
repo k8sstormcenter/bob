@@ -127,7 +127,7 @@ One file per container still works. But `nobody knows everything`: the vendor kn
 - **Coming: know what it was learned on.** A node's profile already comes in parts: kernel, packages, container runtime, and your own. Next, each part will say in plain text where it comes from: kernel release and build, the OS and its package database, the runtime and CNI with their versions. Readable by a human, no decoder ring, with a short hash of the same fields next to it for machines. `Specified, not shipped yet`: no agent writes it today.
 - **Same SBoB, different cluster.** Every SBoB gets bound a second time on a fresh cluster with a different CNI and different addresses. If it only alerts there, it wasn't portable: that's the P in D · N · P.
 - **No half-learned profiles.** If the sensor wasn't watching from the container's first breath, `--require-complete` says no.
-- **Parked is not failed.** An application that can't pass for reasons outside its SBoB sits in `.github/contrast/parked.txt` with the reason. Today that's PostgreSQL: its learned profile is too fat for storage.
+- **PostgreSQL sits this round out.** Its learned profile is too fat for storage right now, so it's parked in `.github/contrast/parked.txt` with that reason until storage can take it. The run shows it as parked, with no pass and no fail.
 
 ## Using bobctl
 
