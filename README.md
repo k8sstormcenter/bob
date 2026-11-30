@@ -104,6 +104,31 @@ Blue is yours, white is bobctl, green is the result.
 
 The GIF at the top of this page is Flux's helm-controller. In each GIF: left, what was tried and detected; middle, the SBoB (allow list as bars, subtract list below); right, D, N and P.
 
+## An SBoB in fragments
+
+One file per container is still the simplest SBoB. The examples now also come as a **bundle**: the same content split into fragments, so that each party writes and signs only what it knows.
+
+| fragment | holds | written by |
+|---|---|---|
+| `base` | what the software needs wherever it runs: its programs, the files they open | the vendor |
+| `overlay` | later additions, for example what operators run inside the container (a backup, a dump) | whoever operates it |
+| `admission` | what the place of deployment adds: the network peers | the platform |
+| `runtime` | what the container runtime itself does while it sets a container up or enters it, before the program starts | learned per cluster; examples follow |
+
+- A bundle governs one container and is named `<label>-<container>`. The agent assembles it from every fragment that carries that name.
+- Under `example/`, the fragments sit beside the SBoB they add up to: `cp-redis.yaml` and `cp-redis.base.yaml`, `cp-redis.overlay-operations.yaml`, `cp-redis.admission.yaml`. An init container has its own: `cp-<app>.init-<container>.base.yaml`.
+- `bobctl bundle base.yaml operations.yaml --name <label>-<container> -d out/` writes the fragments from an SBoB or from a base and its overlays.
+- The fragments here are unsigned. The agent only assembles fragments signed by a key that its trust policy lists for that class, and a bundle that does not verify denies everything. Sign them with your own keys; signing and the trust policy ship with the agent release on the roadmap above.
+
+## What else is new
+
+- **Narrower path patterns.** A changing part inside a path segment is now a pattern of its own: `/etc/envoy/..⋯` matches the dated directory of a mounted ConfigMap and nothing else in `/etc/envoy`, where the SBoB used to allow any name there. bobctl v0.1.32 writes these; they need an agent that understands them (kubescape-operator chart `1.41.0-duckling231` or later).
+- **The runtime stage is kept apart.** What `runc` does to start a container, or to enter it for a `kubectl exec`, is no longer mixed into the application's profile. It is learned into a document of its own class, `runtime`.
+- **Host fingerprint.** A learned profile of a node comes in parts, and each part records what it was learned on: the kernel part its kernel release, build and architecture; the packages part the OS and its package database; the runtime part the container runtime, the CNI and their versions. The label `sbob/host-fingerprint` is a short hash of those fields, so two nodes with the same kernel, the same packages or the same runtime are recognisable as such, and a host fragment is not mistaken for one of another kernel.
+- **A second cluster.** Every SBoB is bound once more on a fresh cluster with another network plugin and other pod and service addresses. Alerts that appear only there are the P in D, N, P.
+- **Incomplete learning is refused.** `bobctl generalize --require-complete` and `bobctl learn --require-complete` reject a learned profile when the sensor did not see the container from its start.
+- **Parked applications.** An application that cannot pass for a reason outside its SBoB is listed in `.github/contrast/parked.txt` with the reason and shown as parked, neither pass nor fail. Today: PostgreSQL, whose learned profile exceeds the storage size limit.
+
 ## Using bobctl
 
 ```bash
@@ -118,6 +143,7 @@ Release binaries are cosign-signed (`bobctl-linux-amd64.sigstore.json`). Version
 | turn it into an SBoB | `bobctl generalize -d profiles/ --sbob <label>-<container> -n NS -o sbob.yaml` |
 | check that the agent will accept it | `bobctl validate --file sbob.yaml` |
 | put it on the cluster | `bobctl apply -f sbob.yaml -n NS`, then label the pod template `kubescape.io/user-defined-profile: <label>` |
+| split it into fragments | `bobctl bundle sbob.yaml --name <label>-<container> -d fragments/` |
 | see what changed between two versions | `bobctl diff --file-a old.yaml --file-b new.yaml` |
 | check recorded alerts against it, offline | `bobctl replay -p sbob.yaml -a alerts/` |
 | run a suite of your own against it | `bobctl simulate --suite suite.yaml -n NS` |
