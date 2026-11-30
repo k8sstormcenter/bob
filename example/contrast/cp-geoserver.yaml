@@ -1,0 +1,954 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
+kind: ContainerProfile
+metadata:
+  annotations:
+    kubescape.io/managed-by: User
+  labels:
+    kubescape.io/workload-container-name: geoserver
+    sbob/generator: bobctl
+    sbob/generator-ref: 895ba97
+    sbob/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/generator: bobctl
+    signature.kubescape.io/generator-ref: 895ba97
+    signature.kubescape.io/matcher-version: 759ea1ea57079998
+  name: sim-geoserver-geoserver
+  namespace: sim-geoserver
+spec:
+  architectures:
+    - amd64
+  capabilities: null
+  egress: null
+  endpoints: null
+  execs:
+    - {args: [/opt/install-extensions.sh], path: /usr/bin/bash}
+    - {argsRegex: /opt/install-extensions\.sh, path: /usr/bin/bash}
+    - {args: [/opt/startup.sh], path: /usr/bin/bash}
+    - {argsRegex: /opt/startup\.sh, path: /usr/bin/bash}
+    - {args: [/usr/bin/cp, -r, /opt/apache-tomcat-9.0.86/webapps/geoserver/data/README.rst, /opt/apache-tomcat-9.0.86/webapps/geoserver/data/coverages, /opt/apache-tomcat-9.0.86/webapps/geoserver/data/data, /opt/apache-tomcat-9.0.86/webapps/geoserver/data/demo, /opt/apache-tomcat-9.0.86/webapps/geoserver/data/global.xml, /opt/apache-tomcat-9.0.86/webapps/geoserver/data/layergroups, /opt/apache-tomcat-9.0.86/webapps/geoserver/data/layouts, /opt/apache-tomcat-9.0.86/webapps/geoserver/data/logging.xml, /opt/apache-tomcat-9.0.86/webapps/geoserver/data/palettes, /opt/apache-tomcat-9.0.86/webapps/geoserver/data/plugIns, /opt/apache-tomcat-9.0.86/webapps/geoserver/data/security, /opt/apache-tomcat-9.0.86/webapps/geoserver/data/styles, /opt/apache-tomcat-9.0.86/webapps/geoserver/data/user_projections, /opt/apache-tomcat-9.0.86/webapps/geoserver/data/validation, /opt/apache-tomcat-9.0.86/webapps/geoserver/data/wcs.xml, /opt/apache-tomcat-9.0.86/webapps/geoserver/data/wfs.xml, /opt/apache-tomcat-9.0.86/webapps/geoserver/data/wms.xml, /opt/apache-tomcat-9.0.86/webapps/geoserver/data/wmts.xml], path: /usr/bin/cp}
+    - {argsRegex: /usr/bin/cp -r /opt/apache-tomcat-9\.0\.86/webapps/geoserver/data/README\.rst /opt/apache-tomcat-9\.0\.86/webapps/geoserver/data/coverages /opt/apache-tomcat-9\.0\.86/webapps/geoserver/data/data /opt/apache-tomcat-9\.0\.86/webapps/geoserver/data/demo /opt/apache-tomcat-9\.0\.86/webapps/geoserver/data/global\.xml /opt/apache-tomcat-9\.0\.86/webapps/geoserver/data/layergroups /opt/apache-tomcat-9\.0\.86/webapps/geoserver/data/layouts /opt/apache-tomcat-9\.0\.86/webapps/geoserver/data/logging\.xml /opt/apache-tomcat-9\.0\.86/webapps/geoserver/data/palettes /opt/apache-tomcat-9\.0\.86/webapps/geoserver/data/plugIns /opt/apache-tomcat-9\.0\.86/webapps/geoserver/data/security /opt/apache-tomcat-9\.0\.86/webapps/geoserver/data/styles /opt/apache-tomcat-9\.0\.86/webapps/geoserver/data/user_projections /opt/apache-tomcat-9\.0\.86/webapps/geoserver/data/validation /opt/apache-tomcat-9\.0\.86/webapps/geoserver/data/wcs\.xml /opt/apache-tomcat-9\.0\.86/webapps/geoserver/data/wfs\.xml /opt/apache-tomcat-9\.0\.86/webapps/geoserver/data/wms\.xml /opt/apache-tomcat-9\.0\.86/webapps/geoserver/data/wmts\.xml, path: /usr/bin/cp}
+    - {args: [/opt/apache-tomcat-9.0.86/bin/catalina.sh, run, -Dorg.apache.catalina.connector.RECYCLE_FACADES=true], path: /usr/bin/dash}
+    - {argsRegex: /opt/apache-tomcat-9\.0\.86/bin/catalina\.sh run -Dorg\.apache\.catalina\.connector\.RECYCLE_FACADES=true, path: /usr/bin/dash}
+    - {args: [/opt/apache-tomcat-9.0.86/bin/catalina.sh, version], path: /usr/bin/dash}
+    - {argsRegex: /opt/apache-tomcat-9\.0\.86/bin/catalina\.sh version, path: /usr/bin/dash}
+    - {args: [/opt/apache-tomcat-9.0.86/bin/version.sh], path: /usr/bin/dash}
+    - {argsRegex: /opt/apache-tomcat-9\.0\.86/bin/version\.sh, path: /usr/bin/dash}
+    - {args: [/usr/bin/which, java], path: /usr/bin/dash}
+    - {argsRegex: /usr/bin/which java, path: /usr/bin/dash}
+    - {args: [/usr/bin/dirname, /opt/apache-tomcat-9.0.86/bin/catalina.sh], path: /usr/bin/dirname}
+    - {argsRegex: /usr/bin/dirname /opt/apache-tomcat-9\.0\.86/bin/catalina\.sh, path: /usr/bin/dirname}
+    - {args: [/usr/bin/dirname, /opt/apache-tomcat-9.0.86/bin/version.sh], path: /usr/bin/dirname}
+    - {argsRegex: /usr/bin/dirname /opt/apache-tomcat-9\.0\.86/bin/version\.sh, path: /usr/bin/dirname}
+    - {args: [/usr/bin/dirname, /usr/bin], path: /usr/bin/dirname}
+    - {argsRegex: /usr/bin/dirname /usr/bin, path: /usr/bin/dirname}
+    - {args: [/usr/bin/dirname, /usr/bin/java], path: /usr/bin/dirname}
+    - {argsRegex: /usr/bin/dirname /usr/bin/java, path: /usr/bin/dirname}
+    - {args: [/usr/bin/envsubst], path: /usr/bin/envsubst}
+    - {argsRegex: /usr/bin/envsubst, path: /usr/bin/envsubst}
+    - {args: [/usr/bin/gdalinfo, /opt/geoserver_data/data/sf/sfdem.tif], path: /usr/bin/gdalinfo}
+    - {argsRegex: /usr/bin/gdalinfo /opt/geoserver_data/data/sf/sfdem\.tif, path: /usr/bin/gdalinfo}
+    - {args: [/usr/bin/head, -c, ⋯], path: /usr/bin/head}
+    - {argsRegex: '/usr/bin/head -c [^ ]*', path: /usr/bin/head}
+    - {args: [/usr/bin/ls, "-1", /opt/additional_fonts//*.ttf], path: /usr/bin/ls}
+    - {argsRegex: /usr/bin/ls -1 /opt/additional_fonts//\*\.ttf, path: /usr/bin/ls}
+    - {args: [/usr/bin/ls, "-1", /opt/additional_libs//*.jar], path: /usr/bin/ls}
+    - {argsRegex: /usr/bin/ls -1 /opt/additional_libs//\*\.jar, path: /usr/bin/ls}
+    - {args: [/usr/bin/md5sum], path: /usr/bin/md5sum}
+    - {argsRegex: /usr/bin/md5sum, path: /usr/bin/md5sum}
+    - {args: [/usr/bin/ogrinfo, -ro, -so, /opt/geoserver_data/data/shapefiles/states.shp, states], path: /usr/bin/ogrinfo}
+    - {argsRegex: /usr/bin/ogrinfo -ro -so /opt/geoserver_data/data/shapefiles/states\.shp states, path: /usr/bin/ogrinfo}
+    - {args: [/usr/bin/sed, -i, s/SHUTDOWN/⋯/g, /opt/apache-tomcat-9.0.86/conf/server.xml], path: /usr/bin/sed}
+    - {argsRegex: '/usr/bin/sed -i s/SHUTDOWN/[^/ ]*/g /opt/apache-tomcat-9\.0\.86/conf/server\.xml', path: /usr/bin/sed}
+    - {args: [/usr/bin/tr, ',', ' '], path: /usr/bin/tr}
+    - {argsRegex: '/usr/bin/tr , \x20', path: /usr/bin/tr}
+    - {args: [/usr/bin/uname], path: /usr/bin/uname}
+    - {argsRegex: /usr/bin/uname, path: /usr/bin/uname}
+    - {args: [/usr/bin/uname, -o], path: /usr/bin/uname}
+    - {argsRegex: /usr/bin/uname -o, path: /usr/bin/uname}
+    - {args: [/usr/bin/wc, -l], path: /usr/bin/wc}
+    - {argsRegex: /usr/bin/wc -l, path: /usr/bin/wc}
+    - {args: [/usr/bin/java, -Djava.util.logging.config.file=/opt/apache-tomcat-9.0.86/conf/logging.properties, -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager, -Djdk.tls.ephemeralDHKeySize=2048, -Djava.protocol.handler.pkgs=org.apache.catalina.webresources, -Dorg.apache.catalina.security.SecurityListener.UMASK=0027, -Xms256m, -Xmx1g, -Djava.awt.headless=true, -server, -Dfile.encoding=UTF-8, -Djavax.servlet.request.encoding=UTF-8, -Djavax.servlet.response.encoding=UTF-8, '-D-XX:SoftRefLRUPolicyMSPerMB=36000', '-Xbootclasspath/a:/opt/apache-tomcat-9.0.86/lib/marlin.jar', -Dsun.java2d.renderer=sun.java2d.marlin.DMarlinRenderingEngine, -Dorg.geotools.coverage.jaiext.enabled=true, -Dignore.endorsed.dirs=, -classpath, '/opt/apache-tomcat-9.0.86/bin/bootstrap.jar:/opt/apache-tomcat-9.0.86/bin/tomcat-juli.jar'], path: /usr/lib/jvm/java-11-openjdk-amd64/bin/java}
+    - {argsRegex: '/usr/bin/java -Djava\.util\.logging\.config\.file=/opt/apache-tomcat-9\.0\.86/conf/logging\.properties -Djava\.util\.logging\.manager=org\.apache\.juli\.ClassLoaderLogManager -Djdk\.tls\.ephemeralDHKeySize=2048 -Djava\.protocol\.handler\.pkgs=org\.apache\.catalina\.webresources -Dorg\.apache\.catalina\.security\.SecurityListener\.UMASK=0027 -Xms256m -Xmx1g -Djava\.awt\.headless=true -server -Dfile\.encoding=UTF-8 -Djavax\.servlet\.request\.encoding=UTF-8 -Djavax\.servlet\.response\.encoding=UTF-8 -D-XX:SoftRefLRUPolicyMSPerMB=36000 -Xbootclasspath/a:/opt/apache-tomcat-9\.0\.86/lib/marlin\.jar -Dsun\.java2d\.renderer=sun\.java2d\.marlin\.DMarlinRenderingEngine -Dorg\.geotools\.coverage\.jaiext\.enabled=true -Dignore\.endorsed\.dirs= -classpath /opt/apache-tomcat-9\.0\.86/bin/bootstrap\.jar:/opt/apache-tomcat-9\.0\.86/bin/tomcat-juli\.jar', path: /usr/lib/jvm/java-11-openjdk-amd64/bin/java}
+    - {args: [/usr/bin/java, -Djava.util.logging.config.file=/opt/apache-tomcat-9.0.86/conf/logging.properties, -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager, -Djdk.tls.ephemeralDHKeySize=2048, -Djava.protocol.handler.pkgs=org.apache.catalina.webresources, -Dorg.apache.catalina.security.SecurityListener.UMASK=0027, -Xms256m, -Xmx1g, -Djava.awt.headless=true, -server, -Dfile.encoding=UTF-8, -Djavax.servlet.request.encoding=UTF-8, -Djavax.servlet.response.encoding=UTF-8, '-D-XX:SoftRefLRUPolicyMSPerMB=36000', '-Xbootclasspath/a:/opt/apache-tomcat-9.0.86/lib/marlin.jar', -Dsun.java2d.renderer=sun.java2d.marlin.DMarlinRenderingEngine, -Dorg.geotools.coverage.jaiext.enabled=true, -Dignore.endorsed.dirs=, -classpath, '/opt/apache-tomcat-9.0.86/bin/bootstrap.jar:/opt/apache-tomcat-9.0.86/bin/tomcat-juli.jar', -Dcatalina.base=/opt/apache-tomcat-9.0.86, -Dcatalina.home=/opt/apache-tomcat-9.0.86, -Djava.io.tmpdir=/opt/apache-tomcat-9.0.86/temp, org.apache.catalina.startup.Bootstrap, -Dorg.apache.catalina.connector.RECYCLE_FACADES=true, start], path: /usr/lib/jvm/java-11-openjdk-amd64/bin/java}
+    - {argsRegex: '/usr/bin/java -Djava\.util\.logging\.config\.file=/opt/apache-tomcat-9\.0\.86/conf/logging\.properties -Djava\.util\.logging\.manager=org\.apache\.juli\.ClassLoaderLogManager -Djdk\.tls\.ephemeralDHKeySize=2048 -Djava\.protocol\.handler\.pkgs=org\.apache\.catalina\.webresources -Dorg\.apache\.catalina\.security\.SecurityListener\.UMASK=0027 -Xms256m -Xmx1g -Djava\.awt\.headless=true -server -Dfile\.encoding=UTF-8 -Djavax\.servlet\.request\.encoding=UTF-8 -Djavax\.servlet\.response\.encoding=UTF-8 -D-XX:SoftRefLRUPolicyMSPerMB=36000 -Xbootclasspath/a:/opt/apache-tomcat-9\.0\.86/lib/marlin\.jar -Dsun\.java2d\.renderer=sun\.java2d\.marlin\.DMarlinRenderingEngine -Dorg\.geotools\.coverage\.jaiext\.enabled=true -Dignore\.endorsed\.dirs= -classpath /opt/apache-tomcat-9\.0\.86/bin/bootstrap\.jar:/opt/apache-tomcat-9\.0\.86/bin/tomcat-juli\.jar -Dcatalina\.base=/opt/apache-tomcat-9\.0\.86 -Dcatalina\.home=/opt/apache-tomcat-9\.0\.86 -Djava\.io\.tmpdir=/opt/apache-tomcat-9\.0\.86/temp org\.apache\.catalina\.startup\.Bootstrap -Dorg\.apache\.catalina\.connector\.RECYCLE_FACADES=true start', path: /usr/lib/jvm/java-11-openjdk-amd64/bin/java}
+    - {args: [/usr/bin/java, -Djdk.tls.ephemeralDHKeySize=2048, -Djava.protocol.handler.pkgs=org.apache.catalina.webresources, -Dorg.apache.catalina.security.SecurityListener.UMASK=0027, -classpath, /opt/apache-tomcat-9.0.86/lib/catalina.jar, org.apache.catalina.util.ServerInfo], path: /usr/lib/jvm/java-11-openjdk-amd64/bin/java}
+    - {argsRegex: /usr/bin/java -Djdk\.tls\.ephemeralDHKeySize=2048 -Djava\.protocol\.handler\.pkgs=org\.apache\.catalina\.webresources -Dorg\.apache\.catalina\.security\.SecurityListener\.UMASK=0027 -classpath /opt/apache-tomcat-9\.0\.86/lib/catalina\.jar org\.apache\.catalina\.util\.ServerInfo, path: /usr/lib/jvm/java-11-openjdk-amd64/bin/java}
+    - {args: [/usr/bin/java, -version], path: /usr/lib/jvm/java-11-openjdk-amd64/bin/java}
+    - {argsRegex: /usr/bin/java -version, path: /usr/lib/jvm/java-11-openjdk-amd64/bin/java}
+  identifiedCallStacks: null
+  imageID: docker.osgeo.org/geoserver@sha256:c210398100dcefdb3de3a7ebe7d1c5068aa92ce6e490aebdeaa3c51a79c1eb57
+  imageTag: docker.osgeo.org/geoserver:2.25.1
+  ingress:
+    - {dns: "", dnsNames: null, entity: host, identifier: 'entity:host', ipAddress: "", namespaceSelector: null, podSelector: null, ports: [{name: TCP-8080, port: 8080, protocol: TCP}], type: internal}
+    - {dns: "", dnsNames: null, identifier: 'pods:app=traffic', ipAddress: "", namespaceSelector: null, podSelector: {matchLabels: {app: traffic}}, ports: [{name: TCP-8080, port: 8080, protocol: TCP}], type: internal}
+  opens:
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /dev/null, processes: [/usr/bin/bash, /usr/bin/dash]}
+    - {flags: [O_RDONLY], path: /dev/random, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_NONBLOCK, O_RDWR], path: /dev/tty, processes: [/usr/bin/bash]}
+    - {flags: [O_RDONLY], path: /dev/urandom, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /etc/fonts/conf.avail, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/10-antialias.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/10-autohint.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/10-hinting-full.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/10-hinting-medium.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/10-hinting-none.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/10-hinting-slight.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/10-no-sub-pixel.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/10-scale-bitmap-fonts.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/10-sub-pixel-bgr.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/10-sub-pixel-rgb.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/10-sub-pixel-vbgr.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/10-sub-pixel-vrgb.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/10-unhinted.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/11-lcdfilter-default.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/11-lcdfilter-legacy.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/11-lcdfilter-light.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/20-unhint-small-dejavu-lgc-sans-mono.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/20-unhint-small-dejavu-lgc-sans.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/20-unhint-small-dejavu-lgc-serif.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/20-unhint-small-dejavu-sans-mono.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/20-unhint-small-dejavu-sans.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/20-unhint-small-dejavu-serif.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/20-unhint-small-vera.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/25-unhint-nonlatin.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/30-metric-aliases.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/40-nonlatin.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/45-generic.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/45-latin.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/49-sansserif.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/50-user.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/51-local.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/53-monospace-lcd-filter.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/57-dejavu-sans-mono.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/57-dejavu-sans.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/57-dejavu-serif.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/58-dejavu-lgc-sans-mono.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/58-dejavu-lgc-sans.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/58-dejavu-lgc-serif.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/60-generic.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/60-latin.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/65-fonts-persian.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/65-khmer.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/65-nonlatin.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/69-unifont.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/70-force-bitmaps.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/70-no-bitmaps.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/70-yes-bitmaps.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/80-delicious.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/90-synthetic.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /etc/fonts/conf.d, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/fonts.conf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/gai.conf, processes: [/usr/bin/bash, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/envsubst, /usr/bin/gdalinfo, /usr/bin/head, /usr/bin/ls, /usr/bin/md5sum, /usr/bin/ogrinfo, /usr/bin/sed, /usr/bin/tr, /usr/bin/uname, /usr/bin/wc, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/usr/bin/bash, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/envsubst, /usr/bin/gdalinfo, /usr/bin/head, /usr/bin/ls, /usr/bin/md5sum, /usr/bin/ogrinfo, /usr/bin/sed, /usr/bin/tr, /usr/bin/uname, /usr/bin/wc, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/host.conf, processes: [/usr/bin/bash, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/envsubst, /usr/bin/gdalinfo, /usr/bin/head, /usr/bin/ls, /usr/bin/md5sum, /usr/bin/ogrinfo, /usr/bin/sed, /usr/bin/tr, /usr/bin/uname, /usr/bin/wc, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/usr/bin/bash, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/envsubst, /usr/bin/gdalinfo, /usr/bin/head, /usr/bin/ls, /usr/bin/md5sum, /usr/bin/ogrinfo, /usr/bin/sed, /usr/bin/tr, /usr/bin/uname, /usr/bin/wc, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /etc/java-11-openjdk/accessibility.properties, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /etc/java-11-openjdk/jvm-amd64.cfg, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /etc/java-11-openjdk/security/java.security, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /etc/java-11-openjdk/security/policy/unlimited/default_US_export.policy, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /etc/java-11-openjdk/security/policy/unlimited/default_local.policy, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache, processes: [/usr/bin/bash, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/envsubst, /usr/bin/gdalinfo, /usr/bin/head, /usr/bin/ls, /usr/bin/md5sum, /usr/bin/ogrinfo, /usr/bin/sed, /usr/bin/tr, /usr/bin/uname, /usr/bin/wc, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/localtime, processes: [/usr/bin/bash, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/envsubst, /usr/bin/gdalinfo, /usr/bin/head, /usr/bin/ls, /usr/bin/md5sum, /usr/bin/ogrinfo, /usr/bin/sed, /usr/bin/tr, /usr/bin/uname, /usr/bin/wc, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /etc/lsb-release, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/usr/bin/bash, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/envsubst, /usr/bin/gdalinfo, /usr/bin/head, /usr/bin/ls, /usr/bin/md5sum, /usr/bin/ogrinfo, /usr/bin/sed, /usr/bin/tr, /usr/bin/uname, /usr/bin/wc, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/usr/bin/bash, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/envsubst, /usr/bin/gdalinfo, /usr/bin/head, /usr/bin/ls, /usr/bin/md5sum, /usr/bin/ogrinfo, /usr/bin/sed, /usr/bin/tr, /usr/bin/uname, /usr/bin/wc, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/protocols, processes: [/usr/bin/bash, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/envsubst, /usr/bin/gdalinfo, /usr/bin/head, /usr/bin/ls, /usr/bin/md5sum, /usr/bin/ogrinfo, /usr/bin/sed, /usr/bin/tr, /usr/bin/uname, /usr/bin/wc, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/usr/bin/bash, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/envsubst, /usr/bin/gdalinfo, /usr/bin/head, /usr/bin/ls, /usr/bin/md5sum, /usr/bin/ogrinfo, /usr/bin/sed, /usr/bin/tr, /usr/bin/uname, /usr/bin/wc, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/services, processes: [/usr/bin/bash, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/envsubst, /usr/bin/gdalinfo, /usr/bin/head, /usr/bin/ls, /usr/bin/md5sum, /usr/bin/ogrinfo, /usr/bin/sed, /usr/bin/tr, /usr/bin/uname, /usr/bin/wc, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /etc/timezone, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/bash, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/envsubst, /usr/bin/head, /usr/bin/ls, /usr/bin/md5sum, /usr/bin/sed, /usr/bin/tr, /usr/bin/uname, /usr/bin/wc, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/bash, /usr/bin/cp, /usr/bin/ls, /usr/bin/sed]}
+    - {flags: [MAPPED, O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /lib/*, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/glibc-hwcaps/⋯/libfreetype.so, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/libfreetype.so, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/tls/*, processes: [/usr/bin/bash, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/envsubst, /usr/bin/gdalinfo, /usr/bin/head, /usr/bin/ls, /usr/bin/md5sum, /usr/bin/ogrinfo, /usr/bin/sed, /usr/bin/tr, /usr/bin/uname, /usr/bin/wc, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/x86_64-linux-gnu/*, processes: [/usr/bin/bash, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/envsubst, /usr/bin/gdalinfo, /usr/bin/head, /usr/bin/ls, /usr/bin/md5sum, /usr/bin/ogrinfo, /usr/bin/sed, /usr/bin/tr, /usr/bin/uname, /usr/bin/wc, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/x86_64/*, processes: [/usr/bin/bash, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/envsubst, /usr/bin/gdalinfo, /usr/bin/head, /usr/bin/ls, /usr/bin/md5sum, /usr/bin/ogrinfo, /usr/bin/sed, /usr/bin/tr, /usr/bin/uname, /usr/bin/wc, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /opt, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/additional_fonts, processes: [/usr/bin/bash]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/additional_libs, processes: [/usr/bin/bash]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/apache-tomcat-9.0.86/*, processes: [/usr/bin/bash]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /opt/apache-tomcat-9.0.86/*, processes: [/usr/bin/cp]}
+    - {flags: [O_RDONLY], path: /opt/apache-tomcat-9.0.86/*, processes: [/usr/bin/dash]}
+    - {flags: [MAPPED, O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/apache-tomcat-9.0.86/*, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /opt/apache-tomcat-9.0.86/conf/server.xml, processes: [/usr/bin/bash, /usr/bin/sed, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDWR], path: /opt/apache-tomcat-9.0.86/conf/⋯, processes: [/usr/bin/sed]}
+    - {flags: [O_APPEND, O_CREAT, O_WRONLY], path: /opt/apache-tomcat-9.0.86/logs/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /opt/apache-tomcat-9.0.86/temp/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_RDWR], path: /opt/apache-tomcat-9.0.86/work/Catalina/localhost/geoserver/wicket-filestore/*/data, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /opt/config/server.xml, processes: [/usr/bin/bash]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/README.rst, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/coverages/arc_sample/info.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/coverages/arc_sample/precip30min.asc, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/coverages/arc_sample/precip30min.prj, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/coverages/img_sample/Pk50095.prj, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/coverages/img_sample/Pk50095.tfw, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/coverages/img_sample/Pk50095.tif, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/coverages/img_sample/info.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/coverages/img_sample/usa.jpeg, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/coverages/img_sample/usa.meta, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/coverages/img_sample/usa.prj, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/coverages/mosaic_sample/mosaic.dbf, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/coverages/mosaic_sample/mosaic.prj, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/coverages/mosaic_sample/mosaic.properties, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/coverages/mosaic_sample/mosaic.shp, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/coverages/mosaic_sample/mosaic.shx, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/coverages/mosaic_sample/⋯, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/coverages/sfdem_sfdem/info.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_NOFOLLOW, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/ne/natural_earth.gpkg, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_NOFOLLOW, O_RDWR], path: /opt/geoserver_data/data/ne/natural_earth.gpkg-shm, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_NOFOLLOW, O_RDWR], path: /opt/geoserver_data/data/ne/natural_earth.gpkg-wal, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/data/nyc, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/nyc/giant_polygon.dbf, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/nyc/giant_polygon.prj, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/data/nyc/giant_polygon.qix, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/nyc/giant_polygon.shp, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/nyc/giant_polygon.shx, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/nyc/poi.dbf, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/nyc/poi.prj, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/data/nyc/poi.qix, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/nyc/poi.shp, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/nyc/poi.shx, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/nyc/poly_landmarks.dbf, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/nyc/poly_landmarks.prj, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/data/nyc/poly_landmarks.qix, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/nyc/poly_landmarks.shp, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/nyc/poly_landmarks.shx, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/nyc/tiger_roads.dbf, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/nyc/tiger_roads.prj, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/data/nyc/tiger_roads.qix, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/nyc/tiger_roads.shp, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/nyc/tiger_roads.shx, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/data/sf, processes: [/usr/bin/gdalinfo, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/archsites.dbf, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/archsites.prj, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/archsites.shp, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/archsites.shx, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/bugsites.dbf, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/bugsites.prj, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/bugsites.shp, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/bugsites.shx, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/restricted.dbf, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/restricted.prj, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/restricted.shp, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/restricted.shx, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/roads.dbf, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/roads.prj, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/roads.shp, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/roads.shx, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/sfdem.tif, processes: [/usr/bin/cp, /usr/bin/gdalinfo, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /opt/geoserver_data/data/sf/sfdem.tif.ovr, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/streams.dbf, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/streams.prj, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/streams.shp, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/streams.shx, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /opt/geoserver_data/data/shapefiles/states.CPG, processes: [/usr/bin/ogrinfo]}
+    - {flags: [O_RDONLY], path: /opt/geoserver_data/data/shapefiles/states.cpg, processes: [/usr/bin/ogrinfo]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/shapefiles/states.dbf, processes: [/usr/bin/cp, /usr/bin/ogrinfo, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/shapefiles/states.prj, processes: [/usr/bin/cp, /usr/bin/ogrinfo, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /opt/geoserver_data/data/shapefiles/states.qix, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/shapefiles/states.shp, processes: [/usr/bin/cp, /usr/bin/ogrinfo, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/shapefiles/states.shx, processes: [/usr/bin/cp, /usr/bin/ogrinfo, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/data/taz_shapes, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/taz_shapes/tasmania_cities.dbf, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/taz_shapes/tasmania_cities.prj, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/taz_shapes/tasmania_cities.shp, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/taz_shapes/tasmania_cities.shx, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/taz_shapes/tasmania_roads.dbf, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/taz_shapes/tasmania_roads.prj, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/taz_shapes/tasmania_roads.shp, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/taz_shapes/tasmania_roads.shx, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/taz_shapes/tasmania_state_boundaries.dbf, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/taz_shapes/tasmania_state_boundaries.prj, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/taz_shapes/tasmania_state_boundaries.shp, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/taz_shapes/tasmania_state_boundaries.shx, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/taz_shapes/tasmania_water_bodies.dbf, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/taz_shapes/tasmania_water_bodies.prj, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/taz_shapes/tasmania_water_bodies.shp, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/taz_shapes/tasmania_water_bodies.shx, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/demo/⋯, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/global.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/gwc-layers/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/gwc/tmp/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /opt/geoserver_data/gwc/topp_states/EPSG_4326_02/0_0/02_02.png, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/gwc/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/layergroups/spearfish.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/layergroups/tasmania.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/layergroups/tiger-ny.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/layouts/style-editor-legend.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/legendsamples/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/logging.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/logs/DEFAULT_LOGGING.xml, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/logs/GEOSERVER_DEVELOPER_LOGGING.xml, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/logs/GEOTOOLS_DEVELOPER_LOGGING.xml, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/logs/PRODUCTION_LOGGING.xml, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/logs/QUIET_LOGGING.xml, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/logs/TEST_LOGGING.xml, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/logs/VERBOSE_LOGGING.xml, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_APPEND, O_CREAT, O_EXCL, O_RDWR, O_WRONLY], path: /opt/geoserver_data/logs/geoserver.log, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/palettes/dem31.pal, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/palettes/ita31.pal, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/palettes/ny31.pal, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/palettes/popshade.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/AddressGap.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/AddressOverlap.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/AngleSize.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/Attribute.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/Constraint.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/ContainsIntegrity.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/CrossesIntegrity.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/DisjointIntegrity.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/Domain.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/Equality.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/GazetteerName.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/IntersectsIntegrity.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/IsValidGeometry.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/LineCoveredByFeatureLine.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/LineCoveredByPolygon.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/LineCoveredByPolygonBoundary.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/LineEndPointCoveredByLine.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/LineIntersectsLineWithNode.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/LineMustBeASinglePart.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/LineNoDangles.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/LineNoPseudoNode.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/LineNoSelfIntersect.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/LineNoSelfOverlapping.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/LineNotTouchingPolygonInterior.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/LinesNotIntersect.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/LinesNotOverlap.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/NameExists.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/NameInList.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/NullZero.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/OverlapsIntegrity.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/PointCoveredByEndPointOfLine.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/PointCoveredByLine.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/PointCoveredByPolygon.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/PointCoveredByPolygonBoundary.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/PointInsidePolygon.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/PolygonBoundaryCoveredByPolygon.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/PolygonCoveredByFeaturePolygon.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/PolygonCoveredByPolygon.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/PolygonNoGaps.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/PolygonNotCoveredByPolygon.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/PolygonNotOverlappingLine.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/PolygonNotOverlappingPolygon.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/Range.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/RelateIntegrity.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/SQL.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/SingleValue.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/StarNode.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/TouchesIntegrity.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/UniqueFID.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/Uniquity.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/plugIns/WithinIntegrity.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/auth/default/config.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/config.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/filter/anonymous/config.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/security/filter/anonymous/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/filter/basic/config.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/security/filter/basic/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/filter/contextAsc/config.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/security/filter/contextAsc/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/filter/contextNoAsc/config.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/security/filter/contextNoAsc/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/filter/exception/config.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/security/filter/exception/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/filter/form/config.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/security/filter/form/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/filter/formLogout/config.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/security/filter/formLogout/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/filter/interceptor/config.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/security/filter/interceptor/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/filter/rememberme/config.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/security/filter/rememberme/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/filter/restInterceptor/config.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/security/filter/restInterceptor/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/filter/roleFilter/config.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/security/filter/roleFilter/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/filter/sslFilter/config.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/security/filter/sslFilter/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/layers.properties, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/masterpw.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/masterpw/default/config.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/masterpw/default/passwd, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/security/pwpolicy/default/config.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/security/pwpolicy/master/config.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/rest.properties, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/role/default/config.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/role/default/roles.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/security/role/default/roles.xsd, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/services.properties, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/usergroup/default/config.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/security/usergroup/default/users.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/security/usergroup/default/users.xsd, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/security/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/Lakes.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/styles/NamedPlaces.sld, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/burg.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/burg.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/burg02.svg, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/capitals.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/capitals.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/cite_lakes.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/styles/default_generic.sld, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/default_line.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/styles/default_line2.sld, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/default_point.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/default_polygon.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/dem.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/dem.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/generic.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/giant_polygon.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/giant_polygon.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/grass.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/grass_fill.png, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/grass_poly.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/green.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/green.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/line.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/poi.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/poi.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/point.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/poly_landmarks.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/poly_landmarks.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/polygon.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/pophatch.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/pophatch.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/popshade.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/population.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/rain.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/rain.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/raster.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/raster.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/restricted.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/restricted.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/simpleRoads.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/simple_roads.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/simple_streams.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/simple_streams.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/tiger_roads.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/styles/tiger_roads.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/user_projections/epsg.properties, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/validation/FeatureCheck.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/validation/IntegrityCheck.xml, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/wcs.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/wfs.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/wms.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/wmts.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/cite, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/cite/namespace.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/cite/workspace.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/default.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/it.geosolutions, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/it.geosolutions/namespace.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/it.geosolutions/workspace.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/ne, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/ne/NaturalEarth, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/NaturalEarth/boundary_lines/featuretype.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/NaturalEarth/boundary_lines/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/NaturalEarth/coastlines/featuretype.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/NaturalEarth/coastlines/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/NaturalEarth/countries/featuretype.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/NaturalEarth/countries/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/NaturalEarth/datastore.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/NaturalEarth/disputed_areas/featuretype.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/NaturalEarth/disputed_areas/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/NaturalEarth/populated_places/featuretype.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/NaturalEarth/populated_places/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/ne/layergroups, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/layergroups/world.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/namespace.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/settings.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/ne/styles, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/styles/boundary_lines.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/styles/boundary_lines.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/styles/coastline.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/styles/coastline.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/styles/countries.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/styles/countries.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/styles/countries_mapcolor9.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/styles/countries_mapcolor9.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/styles/disputed.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/styles/disputed.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/styles/populated_places.sld, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/styles/populated_places.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/wcs.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/wfs.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/wms.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/wmts.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/ne/workspace.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/nurc, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/nurc/arcGridSample, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/nurc/arcGridSample/Arc_Sample/coverage.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/nurc/arcGridSample/Arc_Sample/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/nurc/arcGridSample/coveragestore.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/nurc/img_sample2, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/nurc/img_sample2/Pk50095/coverage.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/nurc/img_sample2/Pk50095/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/nurc/img_sample2/coveragestore.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/nurc/mosaic, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/nurc/mosaic/coveragestore.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/nurc/mosaic/mosaic/coverage.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/nurc/mosaic/mosaic/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/nurc/namespace.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/nurc/workspace.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/nurc/worldImageSample, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/nurc/worldImageSample/Img_Sample/coverage.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/nurc/worldImageSample/Img_Sample/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/nurc/worldImageSample/coveragestore.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/sde, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/sde/namespace.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/sde/workspace.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/sf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/sf/namespace.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/sf/sf, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/sf/sf/archsites/featuretype.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/sf/sf/archsites/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/sf/sf/bugsites/featuretype.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/sf/sf/bugsites/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/sf/sf/datastore.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/sf/sf/restricted/featuretype.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/sf/sf/restricted/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/sf/sf/roads/featuretype.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/sf/sf/roads/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/sf/sf/streams/featuretype.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/sf/sf/streams/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/sf/sfdem, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/sf/sfdem/coveragestore.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/sf/sfdem/sfdem/coverage.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/sf/sfdem/sfdem/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/sf/workspace.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/tiger, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/tiger/namespace.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/tiger/nyc, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/tiger/nyc/datastore.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/tiger/nyc/giant_polygon/featuretype.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/tiger/nyc/giant_polygon/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/tiger/nyc/poi/featuretype.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/tiger/nyc/poi/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/tiger/nyc/poly_landmarks/featuretype.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/tiger/nyc/poly_landmarks/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/tiger/nyc/tiger_roads/featuretype.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/tiger/nyc/tiger_roads/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/tiger/workspace.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/topp, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/topp/namespace.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/topp/states_shapefile, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/topp/states_shapefile/datastore.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/workspaces/topp/states_shapefile/states/description.ftl, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/topp/states_shapefile/states/featuretype.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/topp/states_shapefile/states/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/workspaces/topp/states_shapefile/states/title.ftl, processes: [/usr/bin/cp]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/workspaces/topp/taz_shapes, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/topp/taz_shapes/datastore.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/topp/taz_shapes/tasmania_cities/featuretype.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/topp/taz_shapes/tasmania_cities/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/topp/taz_shapes/tasmania_roads/featuretype.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/topp/taz_shapes/tasmania_roads/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/topp/taz_shapes/tasmania_state_boundaries/featuretype.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/topp/taz_shapes/tasmania_state_boundaries/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/topp/taz_shapes/tasmania_water_bodies/featuretype.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/topp/taz_shapes/tasmania_water_bodies/layer.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/workspaces/topp/workspace.xml, processes: [/usr/bin/cp, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/ol-demo.html, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/OpenLayers.js, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/blank.gif, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/close.gif, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/cloud-popup-relative.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/drag-rectangle-off.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/drag-rectangle-on.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/east-mini.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/layer-switcher-maximize.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/layer-switcher-minimize.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/marker-blue.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/marker-gold.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/marker-green.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/marker.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/measuring-stick-off.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/measuring-stick-on.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/north-mini.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/panning-hand-off.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/panning-hand-on.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/slider.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/south-mini.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/west-mini.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/zoom-minus-mini.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/zoom-plus-mini.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/zoom-world-mini.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/img/zoombar.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/ol-demo.cfg, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/readme.txt, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/framedCloud.css, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/add_point_off.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/add_point_on.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/blank.gif, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/close.gif, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/drag-rectangle-off.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/drag-rectangle-on.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/draw_line_off.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/draw_line_on.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/draw_point_off.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/draw_point_on.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/draw_polygon_off.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/draw_polygon_on.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/editing_tool_bar.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/move_feature_off.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/move_feature_on.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/overview_replacement.gif, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/pan_off.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/pan_on.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/panning-hand-off.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/panning-hand-on.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/remove_point_off.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/remove_point_on.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/view_next_off.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/view_next_on.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/view_previous_off.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/img/view_previous_on.png, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/openlayers/theme/default/style.css, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/styles/green.sld, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/styles/remoteOws.sld, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/styles/remoteTasmania.sld, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /opt/geoserver_data/www/wfs-t.html, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /opt/geoserver_data/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /opt/install-extensions.sh, processes: [/usr/bin/bash]}
+    - {flags: [O_RDONLY], path: /opt/startup.sh, processes: [/usr/bin/bash]}
+    - {flags: [O_RDONLY], path: /proc/cgroups, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/cpuinfo, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/filesystems, processes: [/usr/bin/cp, /usr/bin/ls, /usr/bin/sed]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/stat, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/vm/overcommit_memory, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /proc/⋯/cgroup, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDWR], path: /proc/⋯/coredump_filter, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /proc/⋯/fd, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /proc/⋯/map_files, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /proc/⋯/mountinfo, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /proc/⋯/net/*, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /proc/⋯/stat, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /proc/⋯/status, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/*, processes: [/runc]}
+    - {flags: [O_RDONLY], path: /root/.accessibility.properties, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY, O_RDWR], path: /root/.cache/fontconfig/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY, O_RDWR], path: /root/.fontconfig/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /root/.fonts/.uuid, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /root/.gdal/gdalrc, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CREAT, O_EXCL, O_RDWR], path: /root/.java/.userPrefs/.userRootModFile.root, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_TRUNC, O_WRONLY], path: /root/.java/fonts/11.0.21/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /root/.local/share/fonts/.uuid, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /root/.local/share/proj/proj.db, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_RDONLY], path: /root/.local/share/proj/proj.ini, processes: [/usr/bin/gdalinfo]}
+    - {flags: [O_RDONLY], path: /root/.mime.types, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /sys/devices/*, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /sys/fs/cgroup/*, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [MAPPED, O_CLOEXEC, O_CREAT, O_DIRECTORY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_RDWR], path: /tmp/*, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/X11R6/lib/X11/fonts, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/X11R6/lib/X11/fonts/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_RDONLY], path: /usr/bin/which.debianutils, processes: [/usr/bin/dash]}
+    - {flags: [O_RDONLY], path: /usr/etc/gdal/gdalrc, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [MAPPED, O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/lib/*, processes: [/usr/bin/bash, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/envsubst, /usr/bin/gdalinfo, /usr/bin/head, /usr/bin/ls, /usr/bin/md5sum, /usr/bin/ogrinfo, /usr/bin/sed, /usr/bin/tr, /usr/bin/uname, /usr/bin/wc, /usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/tls/*, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/*, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64/*, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/local/share/fonts, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_RDWR], path: /usr/local/share/fonts/⋯, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_DIRECTORY, O_EXCL, O_NONBLOCK, O_RDONLY, O_RDWR], path: /usr/share/*, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_NOFOLLOW, O_RDONLY], path: /usr/share/proj/proj.db, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_RDONLY], path: /usr/share/proj/proj.ini, processes: [/usr/bin/gdalinfo]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_RDONLY, O_RDWR], path: /var/cache/*, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /var/lib/defoma/x-ttcidfont-conf.d/dirs/TrueType, processes: [/usr/lib/jvm/java-11-openjdk-amd64/bin/java]}
+  rulePolicies:
+    R0002:
+      processAllowed:
+        - runc:[1:CHILD]
+        - runc:[1:INIT]
+        - runc:[2:INIT]
+        - runc:[3:INIT]
+    R0004:
+      processAllowed:
+        - runc:[1:CHILD]
+        - runc:[1:INIT]
+        - runc:[2:INIT]
+        - runc:[3:INIT]
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  subtract:
+    egress:
+      - dns: ""
+        dnsNames: null
+        identifier: signature-metadata-egress-ecs
+        ipAddress: 169.254.170.2
+        namespaceSelector: null
+        podSelector: null
+        ports: null
+        type: external
+      - dns: ""
+        dnsNames:
+          - metadata.google.internal.
+        identifier: signature-metadata-egress-name
+        ipAddress: ""
+        namespaceSelector: null
+        podSelector: null
+        ports: null
+        type: external
+      - dns: ""
+        dnsNames: null
+        identifier: signature-metadata-egress-v4
+        ipAddress: 169.254.169.254
+        namespaceSelector: null
+        podSelector: null
+        ports: null
+        type: external
+    execs:
+      - path: /*/apk
+      - path: /*/apt
+      - path: /*/apt-get
+      - path: /*/aria2c
+      - path: /*/arp
+      - path: /*/ash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/ash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/ash
+      - path: /*/auditctl
+      - path: /*/autossh
+      - argsRegex: '[^ ]+( .*)? (-d|-D|--decode)( .*)?'
+        path: /*/base64
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/bash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/bash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/busybox
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/busybox
+      - path: /*/capsh
+      - path: /*/chattr
+      - path: /*/chisel
+      - argsRegex: '[^ ]+ (.* )?(0?[4-7][0-7]{3}|[ugoa]*u[ugoa]*[+=][rwxXst]*s[rwxXst]*|[+=][rwxXst]*s[rwxXst]*)( .*)?'
+        path: /*/chmod
+      - path: /*/cloudflared
+      - path: /*/cpuminer
+      - path: /*/curl
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/dash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/dash
+      - path: /*/dbclient
+      - path: /*/depmod
+      - path: /*/dnf
+      - path: /*/doas
+      - path: /*/dpkg
+      - path: /*/dropbear
+      - path: /*/ethminer
+      - path: /*/frpc
+      - path: /*/frps
+      - path: /*/fscan
+      - path: /*/ftpget
+      - path: /*/gost
+      - path: /*/hostname
+      - path: /*/id
+      - path: /*/ifconfig
+      - path: /*/insmod
+      - path: /*/ip6tables
+      - path: /*/iptables
+      - path: /*/kdevtmpfsi
+      - path: /*/kinsing
+      - path: /*/kmod
+      - path: /*/lscpu
+      - path: /*/masscan
+      - path: /*/microdnf
+      - path: /*/minerd
+      - path: /*/modprobe
+      - path: /*/naabu
+      - path: /*/nc
+      - path: /*/nc.openbsd
+      - path: /*/nc.traditional
+      - path: /*/ncat
+      - path: /*/netcat
+      - path: /*/netstat
+      - path: /*/nft
+      - path: /*/ngrok
+      - path: /*/nmap
+      - argsRegex: '[^ ]+( -[A-Za-z-]+)* (-e|-p|--eval|--print) .*'
+        path: /*/node
+      - path: /*/npc
+      - path: /*/nps
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
+        path: /*/perl
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -r .*'
+        path: /*/php
+      - path: /*/pip
+      - path: /*/pip3
+      - path: /*/pkexec
+      - path: /*/pnscan
+      - path: /*/printenv
+      - path: /*/proxychains
+      - path: /*/proxychains4
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
+        path: /*/python
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
+        path: /*/python3
+      - path: /*/rmmod
+      - path: /*/rpm
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
+        path: /*/ruby
+      - path: /*/scp
+      - path: /*/setcap
+      - path: /*/setenforce
+      - path: /*/sftp
+      - path: /*/sh
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/sh
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/sh
+      - path: /*/shred
+      - path: /*/socat
+      - path: /*/ssh
+      - path: /*/ssh-add
+      - path: /*/ssh-agent
+      - path: /*/ssh-keygen
+      - path: /*/ssh-keyscan
+      - path: /*/sshd
+      - path: /*/sshpass
+      - path: /*/su
+      - path: /*/sudo
+      - path: /*/telnet
+      - path: /*/tftp
+      - path: /*/tmate
+      - path: /*/tor
+      - path: /*/wget
+      - path: /*/whoami
+      - path: /*/xmr-stak
+      - path: /*/xmrig
+      - path: /*/yum
+      - path: /*/zgrab
+      - path: /*/zgrab2
+      - path: /*/zmap
+      - path: /*/zsh
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/zsh
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/zsh
+      - path: /dev/fd/*
+      - path: /dev/shm/*
+      - path: /proc/*/fd/*
+      - path: /tmp/*
+      - path: /var/tmp/*
+    opens:
+      - flags: null
+        path: /*/.aws/*
+      - flags: null
+        path: /*/.bash_history
+      - flags: null
+        path: /*/.bash_profile
+      - flags: null
+        path: /*/.bashrc
+      - flags: null
+        path: /*/.config/autostart/*
+      - flags: null
+        path: /*/.config/gcloud/*
+      - flags: null
+        path: /*/.config/systemd/user/*
+      - flags: null
+        path: /*/.docker/config.json
+      - flags: null
+        path: /*/.env
+      - flags: null
+        path: /*/.git-credentials
+      - flags: null
+        path: /*/.htpasswd
+      - flags: null
+        path: /*/.kube/*
+      - flags: null
+        path: /*/.my.cnf
+      - flags: null
+        path: /*/.mysql_history
+      - flags: null
+        path: /*/.netrc
+      - flags: null
+        path: /*/.npmrc
+      - flags: null
+        path: /*/.pgpass
+      - flags: null
+        path: /*/.profile
+      - flags: null
+        path: /*/.psql_history
+      - flags: null
+        path: /*/.rediscli_history
+      - flags: null
+        path: /*/.ssh/*
+      - flags: null
+        path: /*/env.php
+      - flags: null
+        path: /*/terraform.tfstate
+      - flags: null
+        path: /*/wp-config.php
+      - flags: null
+        path: /etc/cron.d/*
+      - flags: null
+        path: /etc/cron.daily/*
+      - flags: null
+        path: /etc/cron.hourly/*
+      - flags: null
+        path: /etc/cron.monthly/*
+      - flags: null
+        path: /etc/cron.weekly/*
+      - flags: null
+        path: /etc/crontab
+      - flags: null
+        path: /etc/gshadow
+      - flags: null
+        path: /etc/init.d/*
+      - flags: null
+        path: /etc/ld.so.preload
+      - flags: null
+        path: /etc/mysql/*
+      - flags: null
+        path: /etc/mysql/debian.cnf
+      - flags: null
+        path: /etc/postgresql/*
+      - flags: null
+        path: /etc/profile.d/*
+      - flags: null
+        path: /etc/rc.local
+      - flags: null
+        path: /etc/shadow
+      - flags: null
+        path: /etc/sudoers
+      - flags: null
+        path: /etc/sudoers.d/*
+      - flags: null
+        path: /etc/systemd/system/*
+      - flags: null
+        path: /lib/systemd/system/*
+      - flags: null
+        path: /proc/*/environ
+      - flags: null
+        path: /proc/*/mem
+      - flags: null
+        path: /run/secrets/kubernetes.io/serviceaccount/token
+      - flags: null
+        path: /run/secrets/kubernetes.io/serviceaccount/⋯/token
+      - flags: null
+        path: /usr/lib/systemd/system/*
+      - flags: null
+        path: /var/lib/postgresql/*/pg_hba.conf
+      - flags: null
+        path: /var/lib/postgresql/*/pg_ident.conf
+      - flags: null
+        path: /var/lib/postgresql/*/postgresql.auto.conf
+      - flags: null
+        path: /var/run/secrets/kubernetes.io/serviceaccount/token
+      - flags: null
+        path: /var/run/secrets/kubernetes.io/serviceaccount/⋯/token
+      - flags: null
+        path: /var/spool/cron/*
+      - flags: null
+        path: /var/www/*/.htaccess
+  syscalls: null
+status: {}

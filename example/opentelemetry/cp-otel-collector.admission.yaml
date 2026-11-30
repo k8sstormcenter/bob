@@ -1,0 +1,74 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
+kind: ContainerProfile
+metadata:
+  annotations:
+    kubescape.io/managed-by: User
+  labels:
+    kubescape.io/workload-container-name: opentelemetry-collector
+    sbob/bundle: sim-otel-collector-opentelemetry-collector
+    sbob/fragment-class: admission
+    sbob/generator: bobctl
+    sbob/generator-ref: 0f73ec1
+    sbob/matcher-version: 759ea1ea57079998
+    sbob/version: "1"
+    signature.kubescape.io/bundle: sim-otel-collector-opentelemetry-collector
+    signature.kubescape.io/fragment-class: admission
+    signature.kubescape.io/generator: bobctl
+    signature.kubescape.io/generator-ref: 0f73ec1
+    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/version: "1"
+  name: sim-otel-collector-opentelemetry-collector-admission
+  namespace: sim-otel
+spec:
+  architectures: null
+  capabilities: null
+  egress:
+    - {dns: "", dnsNames: null, identifier: 'pods:component=agent-collector,instance=otel-collector,name=opentelemetry-collector', ipAddress: "", namespaceSelector: null, podSelector: {matchLabels: {app.kubernetes.io/instance: otel-collector, app.kubernetes.io/name: opentelemetry-collector, component: agent-collector}}, ports: [{name: TCP-8888, port: 8888, protocol: TCP}], type: internal}
+    - {dns: "", dnsNames: [kubernetes., kubernetes.cluster.local., kubernetes.default.svc.cluster.local., kubernetes.svc.cluster.local.], identifier: 'service:default/kubernetes', ipAddress: "", namespaceSelector: null, podSelector: null, ports: [{name: TCP-443, port: 443, protocol: TCP}, {name: TCP-10250, port: 10250, protocol: TCP}], serviceRefName: kubernetes, serviceRefNamespace: default, type: internal}
+  endpoints: null
+  execs: null
+  identifiedCallStacks: null
+  imageID: ""
+  imageTag: ""
+  ingress:
+    - {dns: "", dnsNames: null, entity: host, identifier: 'entity:host', ipAddress: "", namespaceSelector: null, podSelector: null, ports: [{name: TCP-13133, port: 13133, protocol: TCP}], type: internal}
+    - {dns: "", dnsNames: null, identifier: 'pods:app=traffic', ipAddress: "", namespaceSelector: null, podSelector: {matchLabels: {app: traffic}}, ports: [{name: TCP-4318, port: 4318, protocol: TCP}], type: internal}
+    - {dns: "", dnsNames: null, identifier: 'pods:component=agent-collector,instance=otel-collector,name=opentelemetry-collector', ipAddress: "", namespaceSelector: null, podSelector: {matchLabels: {app.kubernetes.io/instance: otel-collector, app.kubernetes.io/name: opentelemetry-collector, component: agent-collector}}, ports: [{name: TCP-8888, port: 8888, protocol: TCP}], type: internal}
+  opens: null
+  rulePolicies: null
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  subtract:
+    egress:
+      - dns: ""
+        dnsNames: null
+        identifier: signature-metadata-egress-ecs
+        ipAddress: 169.254.170.2
+        namespaceSelector: null
+        podSelector: null
+        ports: null
+        type: external
+      - dns: ""
+        dnsNames:
+          - metadata.google.internal.
+        identifier: signature-metadata-egress-name
+        ipAddress: ""
+        namespaceSelector: null
+        podSelector: null
+        ports: null
+        type: external
+      - dns: ""
+        dnsNames: null
+        identifier: signature-metadata-egress-v4
+        ipAddress: 169.254.169.254
+        namespaceSelector: null
+        podSelector: null
+        ports: null
+        type: external
+  syscalls: null
+status: {}

@@ -1,0 +1,163 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
+kind: ContainerProfile
+metadata:
+  annotations:
+    kubescape.io/managed-by: User
+  labels:
+    kubescape.io/workload-container-name: nginx
+    sbob/bundle: sim-nginx-nginx
+    sbob/fragment-class: overlay
+    sbob/generator: bobctl
+    sbob/generator-ref: 0f73ec1
+    sbob/matcher-version: 759ea1ea57079998
+    sbob/version: "1"
+    signature.kubescape.io/bundle: sim-nginx-nginx
+    signature.kubescape.io/fragment-class: overlay
+    signature.kubescape.io/generator: bobctl
+    signature.kubescape.io/generator-ref: 0f73ec1
+    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/version: "1"
+  name: sim-nginx-nginx-overlay-operations
+  namespace: sim-nginx
+spec:
+  architectures: null
+  capabilities: null
+  egress: null
+  endpoints: null
+  execs:
+    - {args: [/usr/bin/cat, /run/nginx.pid], path: /usr/bin/cat}
+    - {argsRegex: /usr/bin/cat /run/nginx\.pid, path: /usr/bin/cat}
+    - {args: [/usr/bin/cp, access.log, access.log.ops], path: /usr/bin/cp}
+    - {argsRegex: /usr/bin/cp access\.log access\.log\.ops, path: /usr/bin/cp}
+    - {args: [/usr/bin/sh, -c, 'awk ''{print $9}'' /var/log/nginx/access.log | sort | uniq -c'], path: /usr/bin/dash}
+    - {argsRegex: '/usr/bin/sh -c awk\x20''\{print\x20\$9\}''\x20/var/log/nginx/access\.log\x20\|\x20sort\x20\|\x20uniq\x20-c', path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, 'cd /var/log/nginx && cp access.log access.log.ops && : > access.log && nginx -s reopen && gzip -f access.log.ops && rm -f access.log.ops.gz'], path: /usr/bin/dash}
+    - {argsRegex: '/usr/bin/sh -c cd\x20/var/log/nginx\x20&&\x20cp\x20access\.log\x20access\.log\.ops\x20&&\x20:\x20>\x20access\.log\x20&&\x20nginx\x20-s\x20reopen\x20&&\x20gzip\x20-f\x20access\.log\.ops\x20&&\x20rm\x20-f\x20access\.log\.ops\.gz', path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, find /usr/share/nginx/html -type f | wc -l], path: /usr/bin/dash}
+    - {argsRegex: /usr/bin/sh -c find\x20/usr/share/nginx/html\x20-type\x20f\x20\|\x20wc\x20-l, path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, 'grep -c ''\[error\]'' /var/log/nginx/error.log; true'], path: /usr/bin/dash}
+    - {argsRegex: '/usr/bin/sh -c grep\x20-c\x20''\\\[error\\\]''\x20/var/log/nginx/error\.log;\x20true', path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, nginx -T > /dev/null], path: /usr/bin/dash}
+    - {argsRegex: /usr/bin/sh -c nginx\x20-T\x20>\x20/dev/null, path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, tar czf - -C /usr/share/nginx/html --exclude=./files . | wc -c], path: /usr/bin/dash}
+    - {argsRegex: /usr/bin/sh -c tar\x20czf\x20-\x20-C\x20/usr/share/nginx/html\x20--exclude=\./files\x20\.\x20\|\x20wc\x20-c, path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, 'tar czf /var/cache/nginx/conf-backup.tgz -C /etc nginx && tar tzf /var/cache/nginx/conf-backup.tgz > /dev/null; rc=$?; rm -f /var/cache/nginx/conf-backup.tgz; exit $rc'], path: /usr/bin/dash}
+    - {argsRegex: '/usr/bin/sh -c tar\x20czf\x20/var/cache/nginx/conf-backup\.tgz\x20-C\x20/etc\x20nginx\x20&&\x20tar\x20tzf\x20/var/cache/nginx/conf-backup\.tgz\x20>\x20/dev/null;\x20rc=\$\?;\x20rm\x20-f\x20/var/cache/nginx/conf-backup\.tgz;\x20exit\x20\$rc', path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, test -s /run/nginx.pid && kill -0 $(cat /run/nginx.pid)], path: /usr/bin/dash}
+    - {argsRegex: /usr/bin/sh -c test\x20-s\x20/run/nginx\.pid\x20&&\x20kill\x20-0\x20\$\(cat\x20/run/nginx\.pid\), path: /usr/bin/dash}
+    - {args: [/usr/bin/df, -h, /usr/share/nginx/html, /var/log/nginx], path: /usr/bin/df}
+    - {argsRegex: /usr/bin/df -h /usr/share/nginx/html /var/log/nginx, path: /usr/bin/df}
+    - {args: [/usr/bin/du, -sh, /usr/share/nginx/html], path: /usr/bin/du}
+    - {argsRegex: /usr/bin/du -sh /usr/share/nginx/html, path: /usr/bin/du}
+    - {args: [/usr/bin/du, -sh, /var/log/nginx], path: /usr/bin/du}
+    - {argsRegex: /usr/bin/du -sh /var/log/nginx, path: /usr/bin/du}
+    - {args: [/usr/bin/find, /usr/share/nginx/html, -type, f], path: /usr/bin/find}
+    - {argsRegex: /usr/bin/find /usr/share/nginx/html -type f, path: /usr/bin/find}
+    - {args: [/usr/bin/find, /usr/share/nginx/html/upload, -type, f, -mmin, "+60", -delete], path: /usr/bin/find}
+    - {argsRegex: /usr/bin/find /usr/share/nginx/html/upload -type f -mmin \+60 -delete, path: /usr/bin/find}
+    - {args: [/usr/bin/find, /var/log/nginx, -name, '*.gz', -mtime, "+7", -delete], path: /usr/bin/find}
+    - {argsRegex: /usr/bin/find /var/log/nginx -name \*\.gz -mtime \+7 -delete, path: /usr/bin/find}
+    - {args: [/usr/bin/grep, -c, '\[error\]', /var/log/nginx/error.log], path: /usr/bin/grep}
+    - {argsRegex: '/usr/bin/grep -c \\\[error\\\] /var/log/nginx/error\.log', path: /usr/bin/grep}
+    - {args: [/usr/bin/gzip], path: /usr/bin/gzip}
+    - {argsRegex: /usr/bin/gzip, path: /usr/bin/gzip}
+    - {args: [/usr/bin/gzip, -f, access.log.ops], path: /usr/bin/gzip}
+    - {argsRegex: /usr/bin/gzip -f access\.log\.ops, path: /usr/bin/gzip}
+    - {args: [/usr/bin/ls, -la, /usr/lib/nginx/modules], path: /usr/bin/ls}
+    - {argsRegex: /usr/bin/ls -la /usr/lib/nginx/modules, path: /usr/bin/ls}
+    - {args: [/usr/bin/ls, -la, /usr/share/nginx/html, /usr/share/nginx/html/files], path: /usr/bin/ls}
+    - {argsRegex: /usr/bin/ls -la /usr/share/nginx/html /usr/share/nginx/html/files, path: /usr/bin/ls}
+    - {args: [/usr/bin/ls, -la, /var/log/nginx], path: /usr/bin/ls}
+    - {argsRegex: /usr/bin/ls -la /var/log/nginx, path: /usr/bin/ls}
+    - {args: [/usr/bin/awk, '{print $9}', /var/log/nginx/access.log], path: /usr/bin/mawk}
+    - {argsRegex: '/usr/bin/awk \{print\x20\$9\} /var/log/nginx/access\.log', path: /usr/bin/mawk}
+    - {args: [/usr/bin/openssl, x509, -noout, -subject, -enddate, -checkend, ⋯, -in, /etc/nginx/tls/tls.crt], path: /usr/bin/openssl}
+    - {argsRegex: '/usr/bin/openssl x509 -noout -subject -enddate -checkend [^ ]* -in /etc/nginx/tls/tls\.crt', path: /usr/bin/openssl}
+    - {args: [/usr/bin/rm, -f, /var/cache/nginx/conf-backup.tgz], path: /usr/bin/rm}
+    - {argsRegex: /usr/bin/rm -f /var/cache/nginx/conf-backup\.tgz, path: /usr/bin/rm}
+    - {args: [/usr/bin/rm, -f, access.log.ops.gz], path: /usr/bin/rm}
+    - {argsRegex: /usr/bin/rm -f access\.log\.ops\.gz, path: /usr/bin/rm}
+    - {args: [/usr/bin/sort], path: /usr/bin/sort}
+    - {argsRegex: /usr/bin/sort, path: /usr/bin/sort}
+    - {args: [/usr/bin/tail, -n, ⋯, ⋯], path: /usr/bin/tail}
+    - {argsRegex: '/usr/bin/tail -n [^ ]* [^ ]*', path: /usr/bin/tail}
+    - {args: [/usr/bin/tar, czf, '-', -C, /usr/share/nginx/html, --exclude=./files, .], path: /usr/bin/tar}
+    - {argsRegex: /usr/bin/tar czf - -C /usr/share/nginx/html --exclude=\./files \., path: /usr/bin/tar}
+    - {args: [/usr/bin/tar, czf, /var/cache/nginx/conf-backup.tgz, -C, /etc, nginx], path: /usr/bin/tar}
+    - {argsRegex: /usr/bin/tar czf /var/cache/nginx/conf-backup\.tgz -C /etc nginx, path: /usr/bin/tar}
+    - {args: [/usr/bin/tar, tzf, /var/cache/nginx/conf-backup.tgz], path: /usr/bin/tar}
+    - {argsRegex: /usr/bin/tar tzf /var/cache/nginx/conf-backup\.tgz, path: /usr/bin/tar}
+    - {args: [/usr/bin/uniq, -c], path: /usr/bin/uniq}
+    - {argsRegex: /usr/bin/uniq -c, path: /usr/bin/uniq}
+    - {args: [/usr/bin/wc, -c], path: /usr/bin/wc}
+    - {argsRegex: /usr/bin/wc -c, path: /usr/bin/wc}
+    - {args: [/usr/bin/wc, -l], path: /usr/bin/wc}
+    - {argsRegex: /usr/bin/wc -l, path: /usr/bin/wc}
+  identifiedCallStacks: null
+  imageID: ""
+  imageTag: ""
+  ingress: null
+  opens:
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NONBLOCK, O_RDONLY], path: /etc, processes: [/usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/gai.conf, processes: [/usr/bin/cat, /usr/bin/cp, /usr/bin/df, /usr/bin/du, /usr/bin/ls, /usr/bin/openssl, /usr/bin/rm, /usr/bin/tail, /usr/bin/tar, /usr/bin/uniq, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/usr/bin/cat, /usr/bin/cp, /usr/bin/df, /usr/bin/du, /usr/bin/ls, /usr/bin/openssl, /usr/bin/rm, /usr/bin/tail, /usr/bin/tar, /usr/bin/uniq, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/host.conf, processes: [/usr/bin/cat, /usr/bin/cp, /usr/bin/df, /usr/bin/du, /usr/bin/ls, /usr/bin/openssl, /usr/bin/rm, /usr/bin/tail, /usr/bin/tar, /usr/bin/uniq, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/usr/bin/cat, /usr/bin/cp, /usr/bin/df, /usr/bin/du, /usr/bin/ls, /usr/bin/openssl, /usr/bin/rm, /usr/bin/tail, /usr/bin/tar, /usr/bin/uniq, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache, processes: [/usr/bin/cat, /usr/bin/cp, /usr/bin/df, /usr/bin/du, /usr/bin/ls, /usr/bin/openssl, /usr/bin/rm, /usr/bin/tail, /usr/bin/tar, /usr/bin/uniq, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/localtime, processes: [/usr/bin/cat, /usr/bin/cp, /usr/bin/df, /usr/bin/du, /usr/bin/ls, /usr/bin/openssl, /usr/bin/rm, /usr/bin/tail, /usr/bin/tar, /usr/bin/uniq, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /etc/nginx, processes: [/usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /etc/nginx/conf.d, processes: [/usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_WRONLY], path: /etc/nginx/conf.d/default.conf, processes: [/usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /etc/nginx/fastcgi_params, processes: [/usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /etc/nginx/htpasswd, processes: [/usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /etc/nginx/mime.types, processes: [/usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /etc/nginx/nginx.conf, processes: [/usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /etc/nginx/scgi_params, processes: [/usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /etc/nginx/tls, processes: [/usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /etc/nginx/tls/tls.crt, processes: [/usr/bin/openssl, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /etc/nginx/tls/tls.key, processes: [/usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /etc/nginx/uwsgi_params, processes: [/usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/usr/bin/cat, /usr/bin/cp, /usr/bin/df, /usr/bin/du, /usr/bin/ls, /usr/bin/openssl, /usr/bin/rm, /usr/bin/tail, /usr/bin/tar, /usr/bin/uniq, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/usr/bin/cat, /usr/bin/cp, /usr/bin/df, /usr/bin/du, /usr/bin/ls, /usr/bin/openssl, /usr/bin/rm, /usr/bin/tail, /usr/bin/tar, /usr/bin/uniq, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/protocols, processes: [/usr/bin/cat, /usr/bin/cp, /usr/bin/df, /usr/bin/du, /usr/bin/ls, /usr/bin/openssl, /usr/bin/rm, /usr/bin/tail, /usr/bin/tar, /usr/bin/uniq, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/usr/bin/cat, /usr/bin/cp, /usr/bin/df, /usr/bin/du, /usr/bin/ls, /usr/bin/openssl, /usr/bin/rm, /usr/bin/tail, /usr/bin/tar, /usr/bin/uniq, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/services, processes: [/usr/bin/cat, /usr/bin/cp, /usr/bin/df, /usr/bin/du, /usr/bin/ls, /usr/bin/openssl, /usr/bin/rm, /usr/bin/tail, /usr/bin/tar, /usr/bin/uniq, /usr/bin/wc]}
+    - {flags: [O_RDONLY], path: /etc/ssl/certs/ca-certificates.crt, processes: [/usr/bin/openssl]}
+    - {flags: [O_RDONLY], path: /etc/ssl/openssl.cnf, processes: [/usr/bin/openssl]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/cat, /usr/bin/cp, /usr/bin/df, /usr/bin/du, /usr/bin/ls, /usr/bin/openssl, /usr/bin/rm, /usr/bin/tail, /usr/bin/tar, /usr/bin/uniq, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/cp]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/cp, /usr/bin/ls, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/cp, /usr/bin/ls, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/cp, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /lib/*, processes: [/usr/bin/ls]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/openssl]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/openssl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/filesystems, processes: [/usr/bin/cp, /usr/bin/ls, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/mountinfo, processes: [/usr/bin/df]}
+    - {flags: [O_CREAT, O_RDONLY, O_RDWR, O_TRUNC], path: /run/nginx.pid, processes: [/usr/bin/cat]}
+    - {flags: [MAPPED, O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/lib/*, processes: [/usr/bin/cat, /usr/bin/cp, /usr/bin/df, /usr/bin/du, /usr/bin/ls, /usr/bin/openssl, /usr/bin/rm, /usr/bin/tail, /usr/bin/tar, /usr/bin/uniq, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/*, processes: [/usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html, processes: [/usr/bin/df, /usr/bin/du, /usr/bin/ls, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html, processes: [/usr/bin/du, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html/app, processes: [/usr/bin/du, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html/docs, processes: [/usr/bin/du, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html/errors/⋯, processes: [/usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html/files, processes: [/usr/bin/du, /usr/bin/ls]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html/files/archive, processes: [/usr/bin/du]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html/⋯, processes: [/usr/bin/du, /usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/zoneinfo/*, processes: [/usr/bin/cat, /usr/bin/cp, /usr/bin/df, /usr/bin/du, /usr/bin/ls, /usr/bin/openssl, /usr/bin/rm, /usr/bin/tail, /usr/bin/tar, /usr/bin/uniq, /usr/bin/wc]}
+    - {flags: [O_RDONLY], path: /var/cache/nginx/conf-backup.tgz, processes: [/usr/bin/tar]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/log/nginx, processes: [/usr/bin/df, /usr/bin/du, /usr/bin/ls]}
+    - {flags: [O_APPEND, O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/log/nginx/access.log, processes: [/usr/bin/cp, /usr/bin/tail]}
+    - {flags: [O_CREAT, O_DIRECTORY, O_EXCL, O_NOCTTY, O_NONBLOCK, O_RDONLY, O_WRONLY], path: /var/log/nginx/access.log.ops, processes: [/usr/bin/cp]}
+    - {flags: [O_APPEND, O_CREAT, O_NOCTTY, O_RDONLY, O_WRONLY], path: /var/log/nginx/error.log, processes: [/usr/bin/tail]}
+  rulePolicies: null
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  syscalls: null
+status: {}

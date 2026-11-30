@@ -1,0 +1,82 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
+kind: ContainerProfile
+metadata:
+  annotations:
+    kubescape.io/managed-by: User
+  labels:
+    kubescape.io/workload-container-name: prometheus
+    sbob/bundle: sim-prometheus-prometheus
+    sbob/fragment-class: overlay
+    sbob/generator: bobctl
+    sbob/generator-ref: 0f73ec1
+    sbob/matcher-version: 759ea1ea57079998
+    sbob/version: "1"
+    signature.kubescape.io/bundle: sim-prometheus-prometheus
+    signature.kubescape.io/fragment-class: overlay
+    signature.kubescape.io/generator: bobctl
+    signature.kubescape.io/generator-ref: 0f73ec1
+    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/version: "1"
+  name: sim-prometheus-prometheus-overlay-operations
+  namespace: sim-prometheus
+spec:
+  architectures: null
+  capabilities: null
+  egress: null
+  endpoints: null
+  execs:
+    - {args: [/bin/promtool, --version], path: /usr/bin/promtool}
+    - {argsRegex: /bin/promtool --version, path: /usr/bin/promtool}
+    - {args: [/bin/promtool, check, config, /etc/prometheus/config_out/prometheus.env.yaml], path: /usr/bin/promtool}
+    - {argsRegex: /bin/promtool check config /etc/prometheus/config_out/prometheus\.env\.yaml, path: /usr/bin/promtool}
+    - {args: [/bin/promtool, check, healthy, '--url=http://localhost:9090'], path: /usr/bin/promtool}
+    - {argsRegex: '/bin/promtool check healthy --url=http://localhost:9090', path: /usr/bin/promtool}
+    - {args: [/bin/promtool, check, ready, '--url=http://localhost:9090'], path: /usr/bin/promtool}
+    - {argsRegex: '/bin/promtool check ready --url=http://localhost:9090', path: /usr/bin/promtool}
+    - {args: [/bin/promtool, check, web-config, /etc/prometheus/web_config/web-config.yaml], path: /usr/bin/promtool}
+    - {argsRegex: /bin/promtool check web-config /etc/prometheus/web_config/web-config\.yaml, path: /usr/bin/promtool}
+    - {args: [/bin/promtool, query, instant, 'http://localhost:9090', count(up == 1)], path: /usr/bin/promtool}
+    - {argsRegex: '/bin/promtool query instant http://localhost:9090 count\(up\x20==\x201\)', path: /usr/bin/promtool}
+    - {args: [/bin/promtool, tsdb, list, /prometheus], path: /usr/bin/promtool}
+    - {argsRegex: /bin/promtool tsdb list /prometheus, path: /usr/bin/promtool}
+  identifiedCallStacks: null
+  imageID: ""
+  imageTag: ""
+  ingress: null
+  opens:
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/apache/mime.types, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/apache2/mime.types, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/httpd/conf/mime.types, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/mime.types, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/prometheus/config_out/prometheus.env.yaml, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/prometheus/rules/prometheus-prometheus-kube-prometheus-prometheus-rulefiles-0, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/prometheus/rules/prometheus-prometheus-kube-prometheus-prometheus-rulefiles-0/*, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/prometheus/rules/prometheus-prometheus-kube-prometheus-prometheus-rulefiles-1, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/prometheus/rules/prometheus-prometheus-kube-prometheus-prometheus-rulefiles-2, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/prometheus/web_config/web-config.yaml, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/cgroup, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/mountinfo, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /prometheus, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /prometheus/⋯/chunks, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /prometheus/⋯/chunks/⋯, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /prometheus/⋯/index, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /prometheus/⋯/meta.json, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /prometheus/⋯/tombstones, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/usr/bin/promtool]}
+    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/bin/promtool, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/local/share/mime/globs2, processes: [/usr/bin/promtool]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/mime/globs2, processes: [/usr/bin/promtool]}
+  rulePolicies: null
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  syscalls: null
+status: {}

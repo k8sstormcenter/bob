@@ -1,0 +1,280 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
+kind: ContainerProfile
+metadata:
+  annotations:
+    kubescape.io/managed-by: User
+  labels:
+    kubescape.io/workload-container-name: registry
+    sbob/bundle: sim-registry-registry
+    sbob/fragment-class: base
+    sbob/generator: bobctl
+    sbob/generator-ref: 0f73ec1
+    sbob/matcher-version: 759ea1ea57079998
+    sbob/version: "1"
+    signature.kubescape.io/bundle: sim-registry-registry
+    signature.kubescape.io/fragment-class: base
+    signature.kubescape.io/generator: bobctl
+    signature.kubescape.io/generator-ref: 0f73ec1
+    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/version: "1"
+  name: sim-registry-registry-base
+  namespace: sim-registry
+spec:
+  architectures:
+    - amd64
+  capabilities:
+    - CAP_NET_ADMIN
+  egress: null
+  endpoints: null
+  execs:
+    - {args: [/entrypoint.sh, ⋯⋯], path: /bin/busybox}
+    - {argsRegex: '/entrypoint\.sh( [^ ]*)*', path: /bin/busybox}
+    - {args: [/bin/registry, serve, /etc/docker/registry/config.yml], path: /bin/registry}
+    - {argsRegex: /bin/registry serve /etc/docker/registry/config\.yml, path: /bin/registry}
+    - {args: [registry, serve, /etc/docker/registry/config.yml], path: /bin/registry}
+    - {argsRegex: registry serve /etc/docker/registry/config\.yml, path: /bin/registry}
+  identifiedCallStacks: null
+  imageID: docker.io/library/registry@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
+  imageTag: docker.io/library/registry:2.8.3
+  ingress: null
+  opens:
+    - {flags: [MAPPED], path: /bin/registry, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /entrypoint.sh, processes: [/bin/busybox]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/apache/mime.types, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/apache2/mime.types, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/docker/registry/config.yml, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/httpd/conf/mime.types, processes: [/bin/registry]}
+    - {flags: [O_RDONLY], path: /etc/localtime, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/mime.types, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/stat, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/net/core/somaxconn, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/fd, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/limits, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/stat, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/*, processes: [/runc]}
+    - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
+    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/local/share/mime/globs2, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/mime/globs2, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_WRONLY], path: /var/lib/registry/docker/registry/v2/blobs/sha256/*/data, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/registry/docker/registry/v2/repositories, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/app, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_WRONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/app/_layers/sha256/⋯/link, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_WRONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/app/_manifests/revisions/sha256/⋯/link, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/app/_manifests/tags, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_WRONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/app/_manifests/tags/⋯/current/⋯, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_WRONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/app/_manifests/tags/⋯/index/sha256/⋯/link, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/app/_uploads, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/app/_uploads/⋯, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_WRONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/app/_uploads/⋯/data, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/app/_uploads/⋯/hashstates, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/app/_uploads/⋯/hashstates/sha256, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_WRONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/app/_uploads/⋯/hashstates/sha256/⋯, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_WRONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/app/_uploads/⋯/startedat, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/blobs, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_WRONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/blobs/_layers/sha256/⋯/link, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/blobs/_uploads, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/blobs/_uploads/⋯, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_WRONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/blobs/_uploads/⋯/data, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/blobs/_uploads/⋯/hashstates, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/blobs/_uploads/⋯/hashstates/sha256, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_WRONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/blobs/_uploads/⋯/hashstates/sha256/⋯, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_WRONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/blobs/_uploads/⋯/startedat, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/mirror, processes: [/bin/registry]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_WRONLY], path: /var/lib/registry/docker/registry/v2/repositories/sim/mirror/_layers/sha256/⋯/link, processes: [/bin/registry]}
+  rulePolicies:
+    R0002:
+      processAllowed:
+        - runc:[1:INIT]
+        - runc:[1:CHILD]
+        - runc:[2:INIT]
+        - runc:[3:INIT]
+    R0004:
+      processAllowed:
+        - runc:[1:INIT]
+        - runc:[1:CHILD]
+        - runc:[2:INIT]
+        - runc:[3:INIT]
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  subtract:
+    execs:
+      - path: /*/apk
+      - path: /*/apt
+      - path: /*/apt-get
+      - path: /*/aria2c
+      - path: /*/arp
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/ash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/ash
+      - path: /*/auditctl
+      - path: /*/autossh
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/bash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/bash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/busybox
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/busybox
+      - path: /*/capsh
+      - path: /*/chattr
+      - path: /*/chisel
+      - argsRegex: '[^ ]+ (.* )?(0?[4-7][0-7]{3}|[ugoa]*u[ugoa]*[+=][rwxXst]*s[rwxXst]*|[+=][rwxXst]*s[rwxXst]*)( .*)?'
+        path: /*/chmod
+      - path: /*/cloudflared
+      - path: /*/cpuminer
+      - path: /*/curl
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/dash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/dash
+      - path: /*/dbclient
+      - path: /*/depmod
+      - path: /*/dnf
+      - path: /*/doas
+      - path: /*/dpkg
+      - path: /*/dropbear
+      - path: /*/ethminer
+      - path: /*/frpc
+      - path: /*/frps
+      - path: /*/fscan
+      - path: /*/ftpget
+      - path: /*/gost
+      - path: /*/hostname
+      - path: /*/id
+      - path: /*/ifconfig
+      - path: /*/insmod
+      - path: /*/ip6tables
+      - path: /*/iptables
+      - path: /*/kdevtmpfsi
+      - path: /*/kinsing
+      - path: /*/kmod
+      - path: /*/lscpu
+      - path: /*/masscan
+      - path: /*/microdnf
+      - path: /*/minerd
+      - path: /*/modprobe
+      - path: /*/naabu
+      - path: /*/nc
+      - path: /*/nc.openbsd
+      - path: /*/nc.traditional
+      - path: /*/ncat
+      - path: /*/netcat
+      - path: /*/netstat
+      - path: /*/nft
+      - path: /*/ngrok
+      - path: /*/nmap
+      - path: /*/npc
+      - path: /*/nps
+      - path: /*/pip
+      - path: /*/pip3
+      - path: /*/pkexec
+      - path: /*/pnscan
+      - path: /*/printenv
+      - path: /*/proxychains
+      - path: /*/proxychains4
+      - path: /*/rmmod
+      - path: /*/rpm
+      - path: /*/scp
+      - path: /*/setcap
+      - path: /*/setenforce
+      - path: /*/sftp
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/sh
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/sh
+      - path: /*/shred
+      - path: /*/socat
+      - path: /*/ssh
+      - path: /*/ssh-add
+      - path: /*/ssh-agent
+      - path: /*/ssh-keygen
+      - path: /*/ssh-keyscan
+      - path: /*/sshd
+      - path: /*/sshpass
+      - path: /*/su
+      - path: /*/sudo
+      - path: /*/telnet
+      - path: /*/tftp
+      - path: /*/tmate
+      - path: /*/tor
+      - path: /*/uname
+      - path: /*/wget
+      - path: /*/whoami
+      - path: /*/xmr-stak
+      - path: /*/xmrig
+      - path: /*/yum
+      - path: /*/zgrab
+      - path: /*/zgrab2
+      - path: /*/zmap
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/zsh
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/zsh
+      - path: /dev/fd/*
+      - path: /dev/shm/*
+      - path: /proc/*/fd/*
+      - path: /tmp/*
+      - path: /var/tmp/*
+    opens:
+      - flags: null
+        path: /etc/cron.d/*
+      - flags: null
+        path: /etc/cron.daily/*
+      - flags: null
+        path: /etc/cron.hourly/*
+      - flags: null
+        path: /etc/cron.monthly/*
+      - flags: null
+        path: /etc/cron.weekly/*
+      - flags: null
+        path: /etc/crontab
+      - flags: null
+        path: /etc/gshadow
+      - flags: null
+        path: /etc/init.d/*
+      - flags: null
+        path: /etc/ld.so.preload
+      - flags: null
+        path: /etc/profile.d/*
+      - flags: null
+        path: /etc/rc.local
+      - flags: null
+        path: /etc/shadow
+      - flags: null
+        path: /etc/sudoers
+      - flags: null
+        path: /etc/sudoers.d/*
+      - flags: null
+        path: /etc/systemd/system/*
+      - flags: null
+        path: /lib/systemd/system/*
+      - flags: null
+        path: /proc/*/environ
+      - flags: null
+        path: /proc/*/mem
+      - flags: null
+        path: /run/secrets/kubernetes.io/serviceaccount/token
+      - flags: null
+        path: /run/secrets/kubernetes.io/serviceaccount/⋯/token
+      - flags: null
+        path: /usr/lib/systemd/system/*
+      - flags: null
+        path: /var/run/secrets/kubernetes.io/serviceaccount/token
+      - flags: null
+        path: /var/run/secrets/kubernetes.io/serviceaccount/⋯/token
+      - flags: null
+        path: /var/spool/cron/*
+  syscalls: null
+status: {}

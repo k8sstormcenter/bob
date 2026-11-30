@@ -1,0 +1,86 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
+kind: ContainerProfile
+metadata:
+  annotations:
+    kubescape.io/managed-by: User
+  labels:
+    kubescape.io/workload-container-name: geoserver
+    sbob/bundle: sim-geoserver-geoserver
+    sbob/fragment-class: overlay
+    sbob/generator: bobctl
+    sbob/generator-ref: 0f73ec1
+    sbob/matcher-version: 759ea1ea57079998
+    sbob/version: "1"
+    signature.kubescape.io/bundle: sim-geoserver-geoserver
+    signature.kubescape.io/fragment-class: overlay
+    signature.kubescape.io/generator: bobctl
+    signature.kubescape.io/generator-ref: 0f73ec1
+    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/version: "1"
+  name: sim-geoserver-geoserver-overlay-operations
+  namespace: sim-geoserver
+spec:
+  architectures: null
+  capabilities: null
+  egress: null
+  endpoints: null
+  execs:
+    - {args: [/opt/apache-tomcat-9.0.86/bin/version.sh], path: /usr/bin/dash}
+    - {argsRegex: /opt/apache-tomcat-9\.0\.86/bin/version\.sh, path: /usr/bin/dash}
+    - {args: [/usr/bin/gdalinfo, /opt/geoserver_data/data/sf/sfdem.tif], path: /usr/bin/gdalinfo}
+    - {argsRegex: /usr/bin/gdalinfo /opt/geoserver_data/data/sf/sfdem\.tif, path: /usr/bin/gdalinfo}
+    - {args: [/usr/bin/ogrinfo, -ro, -so, /opt/geoserver_data/data/shapefiles/states.shp, states], path: /usr/bin/ogrinfo}
+    - {argsRegex: /usr/bin/ogrinfo -ro -so /opt/geoserver_data/data/shapefiles/states\.shp states, path: /usr/bin/ogrinfo}
+    - {args: [/usr/bin/java, -version], path: /usr/lib/jvm/java-11-openjdk-amd64/bin/java}
+    - {argsRegex: /usr/bin/java -version, path: /usr/lib/jvm/java-11-openjdk-amd64/bin/java}
+  identifiedCallStacks: null
+  imageID: ""
+  imageTag: ""
+  ingress: null
+  opens:
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/gai.conf, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/host.conf, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/localtime, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/protocols, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/services, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /lib/*, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/tls/*, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/x86_64-linux-gnu/*, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/x86_64/*, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/geoserver_data/data/sf, processes: [/usr/bin/gdalinfo]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/sf/sfdem.tif, processes: [/usr/bin/gdalinfo]}
+    - {flags: [O_RDONLY], path: /opt/geoserver_data/data/shapefiles/states.CPG, processes: [/usr/bin/ogrinfo]}
+    - {flags: [O_RDONLY], path: /opt/geoserver_data/data/shapefiles/states.cpg, processes: [/usr/bin/ogrinfo]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/shapefiles/states.dbf, processes: [/usr/bin/ogrinfo]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/shapefiles/states.prj, processes: [/usr/bin/ogrinfo]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/shapefiles/states.shp, processes: [/usr/bin/ogrinfo]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_WRONLY], path: /opt/geoserver_data/data/shapefiles/states.shx, processes: [/usr/bin/ogrinfo]}
+    - {flags: [O_RDONLY], path: /proc/⋯/status, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_RDONLY], path: /root/.gdal/gdalrc, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_RDONLY], path: /root/.local/share/proj/proj.db, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_RDONLY], path: /root/.local/share/proj/proj.ini, processes: [/usr/bin/gdalinfo]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /sys/devices/*, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /sys/devices/*, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_RDONLY], path: /usr/etc/gdal/gdalrc, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [MAPPED, O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/lib/*, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_CLOEXEC, O_NOFOLLOW, O_RDONLY], path: /usr/share/proj/proj.db, processes: [/usr/bin/gdalinfo, /usr/bin/ogrinfo]}
+    - {flags: [O_RDONLY], path: /usr/share/proj/proj.ini, processes: [/usr/bin/gdalinfo]}
+  rulePolicies: null
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  syscalls: null
+status: {}

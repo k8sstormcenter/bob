@@ -9,8 +9,11 @@ metadata:
     kubescape.io/managed-by: User
   labels:
     kubescape.io/workload-container-name: tomcat
+    sbob/generator: bobctl
+    sbob/generator-ref: 0f73ec1
+    sbob/matcher-version: 759ea1ea57079998
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 5f5dea6
+    signature.kubescape.io/generator-ref: 0f73ec1
     signature.kubescape.io/matcher-version: 759ea1ea57079998
   name: sim-tomcat-tomcat
   namespace: sim-tomcat
@@ -68,29 +71,22 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/gnucp]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/gnucp, /usr/lib/cargo/bin/coreutils/dirname, /usr/lib/cargo/bin/coreutils/env, /usr/lib/cargo/bin/coreutils/uname]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/lib/cargo/bin/coreutils/dirname, /usr/lib/cargo/bin/coreutils/env, /usr/lib/cargo/bin/coreutils/uname]}
-    - {flags: [MAPPED, O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /opt/java/openjdk/*, processes: [/opt/java/openjdk/bin/java, /usr/bin/bash, /usr/bin/dash, /usr/bin/gnucp, /usr/bin/gnurm, /usr/lib/cargo/bin/coreutils/dirname, /usr/lib/cargo/bin/coreutils/env, /usr/lib/cargo/bin/coreutils/uname]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /opt/java/openjdk/*, processes: [/opt/java/openjdk/bin/java, /usr/bin/bash, /usr/bin/dash, /usr/bin/gnucp, /usr/bin/gnurm, /usr/lib/cargo/bin/coreutils/dirname, /usr/lib/cargo/bin/coreutils/env, /usr/lib/cargo/bin/coreutils/uname]}
     - {flags: [O_RDONLY], path: /proc/cgroups, processes: [/opt/java/openjdk/bin/java]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/cpuinfo, processes: [/opt/java/openjdk/bin/java]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/filesystems, processes: [/usr/bin/gnucp, /usr/lib/cargo/bin/coreutils/dirname, /usr/lib/cargo/bin/coreutils/env, /usr/lib/cargo/bin/coreutils/uname]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/meminfo, processes: [/opt/java/openjdk/bin/java]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/stat, processes: [/opt/java/openjdk/bin/java]}
     - {flags: [O_RDONLY], path: /proc/sys/crypto/fips_enabled, processes: [/opt/java/openjdk/bin/java]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/vm/overcommit_memory, processes: [/opt/java/openjdk/bin/java]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/cgroup, processes: [/opt/java/openjdk/bin/java]}
-    - {flags: [O_CLOEXEC, O_RDWR], path: /proc/⋯/coredump_filter, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_RDONLY], path: /proc/⋯/cgroup, processes: [/opt/java/openjdk/bin/java]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/maps, processes: [/usr/lib/cargo/bin/coreutils/dirname, /usr/lib/cargo/bin/coreutils/env, /usr/lib/cargo/bin/coreutils/uname]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/mountinfo, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_RDONLY], path: /proc/⋯/mountinfo, processes: [/opt/java/openjdk/bin/java]}
     - {flags: [O_RDONLY], path: /proc/⋯/net/*, processes: [/opt/java/openjdk/bin/java]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/*, processes: [/runc]}
     - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/devices/*, processes: [/opt/java/openjdk/bin/java]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/opt/java/openjdk/bin/java]}
-    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /sys/kernel/mm/hugepages, processes: [/opt/java/openjdk/bin/java]}
-    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/enabled, processes: [/opt/java/openjdk/bin/java]}
-    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/opt/java/openjdk/bin/java]}
-    - {flags: [MAPPED, O_CLOEXEC, O_CREAT, O_DIRECTORY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_RDWR], path: /tmp/*, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [MAPPED], path: /tmp/hsperfdata_root/⋯, processes: [/opt/java/openjdk/bin/java]}
     - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/*, processes: [/opt/java/openjdk/bin/java, /usr/bin/bash, /usr/bin/dash, /usr/bin/gnucp, /usr/bin/gnurm, /usr/lib/cargo/bin/coreutils/dirname, /usr/lib/cargo/bin/coreutils/env, /usr/lib/cargo/bin/coreutils/uname]}
-    - {flags: [O_RDONLY], path: /usr/local/tomcat, processes: [/opt/java/openjdk/bin/java]}
     - {flags: [MAPPED, O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/local/tomcat/*, processes: [/opt/java/openjdk/bin/java]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/local/tomcat/*, processes: [/opt/java/openjdk/bin/java, /usr/bin/bash, /usr/bin/dash, /usr/bin/gnucp, /usr/bin/gnurm, /usr/lib/cargo/bin/coreutils/dirname, /usr/lib/cargo/bin/coreutils/env, /usr/lib/cargo/bin/coreutils/uname]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/local/tomcat/*, processes: [/opt/java/openjdk/bin/java, /usr/bin/gnucp]}
