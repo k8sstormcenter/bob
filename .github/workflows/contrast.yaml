@@ -192,6 +192,7 @@ jobs:
       PKG_REF: ${{ needs.plan.outputs.pkg_ref }}
       BOBCTL_TAG: ${{ needs.plan.outputs.bobctl_tag }}
       CHART_VER: ${{ needs.plan.outputs.chart_ver }}
+      PLANNED: ${{ needs.plan.outputs.apps }}
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -228,6 +229,13 @@ jobs:
               app, _, why = line.strip().partition("|")
               if app and not app.startswith("#") and app not in r["apps"]:
                   print("| %s | | | | parked: %s | | | | | | |" % (app, why))
+          import os
+          planned = [x for job in json.loads(os.environ.get("PLANNED") or "[]") for x in job.split("+")]
+          missing = [x for x in planned if x not in r["apps"]]
+          for app in missing:
+              print("| %s | | | | not measured: its job gave no result | | | | | | |" % app)
+          print()
+          print("%d applications planned, %d measured, %d passed, %d not measured" % (len(planned), len([x for x in planned if x in r["apps"]]), len([x for x in planned if (r["apps"].get(x) or {}).get("gate", {}).get("pass")]), len(missing)))
           PY
 
       - name: Upload the record
