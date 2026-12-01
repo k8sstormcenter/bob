@@ -12,13 +12,13 @@ metadata:
     sbob/bundle: sim-cnpg-postgres
     sbob/fragment-class: base
     sbob/generator: bobctl
-    sbob/generator-ref: 886ade0
+    sbob/generator-ref: bb6564a
     sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
     signature.kubescape.io/bundle: sim-cnpg-postgres
     signature.kubescape.io/fragment-class: base
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 886ade0
+    signature.kubescape.io/generator-ref: bb6564a
     signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
   name: sim-cnpg-postgres-base
@@ -36,7 +36,6 @@ spec:
     - {argsRegex: /controller/manager instance run --status-port-tls --log-level=info, path: /controller/manager}
     - {args: [/controller/manager, wal-archive, --log-destination, /controller/log/postgres.json, pg_wal/⋯], path: /controller/manager}
     - {argsRegex: '/controller/manager wal-archive --log-destination /controller/log/postgres\.json pg_wal/[^/ ]*', path: /controller/manager}
-    - {path: /usr/bin/dash}
     - {args: [/bin/sh, -c, --, /controller/manager wal-archive --log-destination /controller/log/postgres.json pg_wal/000000010000000000000002], path: /usr/bin/dash}
     - {args: [/bin/sh, -c, --, /controller/manager wal-archive --log-destination /controller/log/postgres.json pg_wal/000000010000000000000003], path: /usr/bin/dash}
     - {argsRegex: '/bin/sh -c -- /controller/manager\x20wal-archive\x20--log-destination\x20/controller/log/postgres\.json\x20pg_wal/[0-9A-Fa-f-]+', path: /usr/bin/dash}
@@ -115,7 +114,7 @@ spec:
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/share/zoneinfo, processes: [/usr/lib/postgresql/18/bin/postgres]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/share/zoneinfo/*, processes: [/controller/manager, /usr/bin/dash, /usr/bin/perl, /usr/lib/postgresql/18/bin/pg_controldata, /usr/lib/postgresql/18/bin/pg_ctl, /usr/lib/postgresql/18/bin/pg_isready, /usr/lib/postgresql/18/bin/postgres]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/postgresql/.pgpass, processes: [/controller/manager, /usr/lib/postgresql/18/bin/pg_isready]}
-    - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_RDONLY, O_RDWR, O_WRONLY], path: /var/lib/postgresql/data/*, processes: [/controller/manager]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_RDWR], path: /var/lib/postgresql/data/*, processes: [/controller/manager]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/postgresql/data/*, processes: [/controller/manager, /usr/lib/postgresql/18/bin/pg_ctl, /usr/lib/postgresql/18/bin/postgres]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /var/lib/postgresql/data/*, processes: [/controller/manager, /usr/lib/postgresql/18/bin/postgres]}
     - {flags: [O_RDONLY, O_RDWR], path: /var/lib/postgresql/data/*, processes: [/usr/lib/postgresql/18/bin/pg_controldata, /usr/lib/postgresql/18/bin/postgres]}

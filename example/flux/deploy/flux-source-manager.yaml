@@ -9,9 +9,12 @@ metadata:
     kubescape.io/managed-by: User
   labels:
     kubescape.io/workload-container-name: manager
+    sbob/generator: bobctl
+    sbob/generator-ref: bb6564a
+    sbob/matcher-version: b8bd756992d2e456
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 5ad01a5
-    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/generator-ref: bb6564a
+    signature.kubescape.io/matcher-version: b8bd756992d2e456
   name: flux-source-manager
   namespace: flux-system
 spec:
@@ -62,10 +65,8 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/cgroup, processes: [/usr/local/bin/source-controller]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/cpuset, processes: [/usr/local/bin/source-controller]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/mountinfo, processes: [/usr/local/bin/source-controller]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/*, processes: [/runc]}
-    - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /run/secrets/kubernetes.io/serviceaccount/⋯/ca.crt, processes: [/usr/local/bin/source-controller]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /run/secrets/kubernetes.io/serviceaccount/⋯/namespace, processes: [/usr/local/bin/source-controller]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /run/secrets/kubernetes.io/serviceaccount/..⋯/ca.crt, processes: [/usr/local/bin/source-controller]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /run/secrets/kubernetes.io/serviceaccount/..⋯/namespace, processes: [/usr/local/bin/source-controller]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /run/secrets/kubernetes.io/serviceaccount/⋯/token, processes: [/usr/local/bin/source-controller]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/class/⋯/*, processes: [/usr/local/bin/source-controller]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/usr/local/bin/source-controller]}

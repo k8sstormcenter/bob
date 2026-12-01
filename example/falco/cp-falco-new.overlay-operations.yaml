@@ -1,0 +1,152 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
+kind: ContainerProfile
+metadata:
+  annotations:
+    kubescape.io/managed-by: User
+  labels:
+    kubescape.io/workload-container-name: falco
+    sbob/bundle: sim-falco-new-falco
+    sbob/fragment-class: overlay
+    sbob/generator: bobctl
+    sbob/generator-ref: bb6564a
+    sbob/matcher-version: b8bd756992d2e456
+    sbob/version: "1"
+    signature.kubescape.io/bundle: sim-falco-new-falco
+    signature.kubescape.io/fragment-class: overlay
+    signature.kubescape.io/generator: bobctl
+    signature.kubescape.io/generator-ref: bb6564a
+    signature.kubescape.io/matcher-version: b8bd756992d2e456
+    signature.kubescape.io/version: "1"
+  name: sim-falco-new-falco-overlay-operations
+  namespace: sim-falco-new
+spec:
+  architectures: null
+  capabilities: null
+  egress: null
+  endpoints: null
+  execs:
+    - {args: [/usr/bin/sh, -c, falco --list | wc -l], path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, falco --list-events | wc -l], path: /usr/bin/dash}
+    - {argsRegex: '/usr/bin/sh -c falco\x20--[A-Za-z0-9][A-Za-z0-9._-]*\x20\|\x20wc\x20-l', path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, falco --support > /dev/null], path: /usr/bin/dash}
+    - {argsRegex: /usr/bin/sh -c falco\x20--support\x20>\x20/dev/null, path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, falco --validate /etc/falco/falco_rules.yaml --validate /etc/falco/rules.d/custom.yaml], path: /usr/bin/dash}
+    - {argsRegex: /usr/bin/sh -c falco\x20--validate\x20/etc/falco/falco_rules\.yaml\x20--validate\x20/etc/falco/rules\.d/custom\.yaml, path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, falco -L > /dev/null], path: /usr/bin/dash}
+    - {argsRegex: /usr/bin/sh -c falco\x20-L\x20>\x20/dev/null, path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, kill -1 1], path: /usr/bin/dash}
+    - {argsRegex: /usr/bin/sh -c kill\x20-1\x201, path: /usr/bin/dash}
+    - {args: [/usr/bin/du, -sh, /etc/falco], path: /usr/bin/du}
+    - {argsRegex: /usr/bin/du -sh /etc/falco, path: /usr/bin/du}
+    - {args: [/usr/bin/falco, ⋯⋯], path: /usr/bin/falco}
+    - {argsRegex: '/usr/bin/falco( [^ ]*)*', path: /usr/bin/falco}
+    - {args: [/usr/bin/ls, -la, /etc/falco, /etc/falco/rules.d], path: /usr/bin/ls}
+    - {argsRegex: /usr/bin/ls -la /etc/falco /etc/falco/rules\.d, path: /usr/bin/ls}
+    - {args: [/usr/bin/wc, -l], path: /usr/bin/wc}
+    - {argsRegex: /usr/bin/wc -l, path: /usr/bin/wc}
+  identifiedCallStacks: null
+  imageID: ""
+  imageTag: ""
+  ingress: null
+  opens:
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /dev/null, processes: [/usr/bin/dash]}
+    - {flags: [O_RDONLY], path: /dev/urandom, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /etc/falco, processes: [/usr/bin/du, /usr/bin/ls]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /etc/falco/config.d, processes: [/usr/bin/du, /usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /etc/falco/falco.yaml, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /etc/falco/falco_rules.yaml, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /etc/falco/rules.d, processes: [/usr/bin/du, /usr/bin/falco, /usr/bin/ls]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /etc/falco/rules.d/..⋯, processes: [/usr/bin/du]}
+    - {flags: [O_RDONLY], path: /etc/falco/rules.d/..⋯/custom.yaml, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/gai.conf, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/host.conf, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/localtime, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/protocols, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/services, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_RDONLY], path: /home/runner/work/falco/falco/build/openssl-prefix/src/openssl/target/ssl/openssl.cnf, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/etc/group, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/etc/passwd, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /host/proc, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/cgroup, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/cmdline, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/comm, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/environ, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /host/proc/⋯/fd, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/fdinfo/⋯, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/fs/file-nr, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/loginuid, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/mountinfo, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /host/proc/⋯/mounts, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/net/netlink, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/net/raw, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/net/raw6, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/net/tcp, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/net/tcp6, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/net/udp, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/net/udp6, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/net/unix, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/stat, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/status, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /host/proc/⋯/task, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/task/⋯/cgroup, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/task/⋯/cmdline, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/task/⋯/comm, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/task/⋯/environ, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/task/⋯/loginuid, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/task/⋯/stat, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/task/⋯/status, processes: [/usr/bin/falco]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/ls]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/glibc-hwcaps/⋯/libtbbmalloc.so.2, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/libtbbmalloc.so.2, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/libtcm.so.1, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/tls/*, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/x86_64-linux-gnu/*, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/x86_64/*, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/filesystems, processes: [/usr/bin/ls]}
+    - {flags: [O_RDONLY], path: /proc/sys/kernel/bpf_stats_enabled, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/vm/overcommit_memory, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /proc/version, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/version_signature, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/cgroup, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /proc/⋯/cmdline, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /proc/⋯/fd, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/mountinfo, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /proc/⋯/smaps_rollup, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /proc/⋯/stat, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /proc/⋯/status, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/devices/*, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/kernel/btf/vmlinux, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/kernel/debug/tracing/events/syscalls/sys_enter_connect/id, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/kernel/debug/tracing/events/syscalls/sys_enter_creat/id, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/kernel/debug/tracing/events/syscalls/sys_enter_open/id, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/kernel/debug/tracing/events/syscalls/sys_enter_openat/id, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/kernel/debug/tracing/events/syscalls/sys_enter_openat2/id, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/enabled, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/usr/bin/falco]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/bin/falco, processes: [/usr/bin/falco]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/*, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/tls/*, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/*, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64/*, processes: [/usr/bin/falco]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/share/falco/plugins/*, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/zoneinfo/*, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+  rulePolicies: null
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  syscalls: null
+status: {}

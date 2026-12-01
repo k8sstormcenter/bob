@@ -1,0 +1,52 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
+kind: ContainerProfile
+metadata:
+  annotations:
+    kubescape.io/managed-by: User
+  labels:
+    kubescape.io/workload-container-name: falco
+    sbob/bundle: sim-falco-new-falco
+    sbob/fragment-class: runtime
+    sbob/generator: bobctl
+    sbob/generator-ref: bb6564a
+    sbob/matcher-version: b8bd756992d2e456
+    sbob/version: "1"
+    signature.kubescape.io/bundle: sim-falco-new-falco
+    signature.kubescape.io/fragment-class: runtime
+    signature.kubescape.io/generator: bobctl
+    signature.kubescape.io/generator-ref: bb6564a
+    signature.kubescape.io/matcher-version: b8bd756992d2e456
+    signature.kubescape.io/version: "1"
+  name: sim-falco-new-falco-runtime-exec
+  namespace: sim-falco-new
+spec:
+  architectures: null
+  capabilities:
+    - CAP_SETGID
+    - CAP_SETUID
+  egress: null
+  endpoints: null
+  execs: null
+  identifiedCallStacks: null
+  imageID: ""
+  imageTag: ""
+  ingress: null
+  opens:
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/filesystems}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/kernel/cap_last_cap}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/setgroups}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /runc}
+    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size}
+  rulePolicies: null
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  syscalls: null
+status: {}
