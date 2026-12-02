@@ -64,9 +64,31 @@ jobs:
         working-directory: pkg
         run: go test ./... -count=1
 
+  harness:
+    name: Harness of the pkg revision
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo and private submodules
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          submodules: 'recursive'
+          token: ${{ secrets.ENTLEIN_PAT}}
+
+      - name: harness and shipped-suites are green for the pkg revision
+        env:
+          GH_TOKEN: ${{ secrets.ENTLEIN_PAT }}
+        run: |
+          sha=$(git -C pkg rev-parse HEAD)
+          repo=$(git config -f .gitmodules submodule.pkg.url | sed -E 's#.*github\.com[:/]##; s#\.git$##')
+          for wf in harness shipped-suites; do
+            c=$(gh api "repos/$repo/actions/workflows/$wf.yaml/runs?head_sha=$sha&status=completed&per_page=20" -q '[.workflow_runs[]|.conclusion] | if any(.=="success") then "success" else (.[0] // "none") end')
+            echo "$wf at $sha: $c"
+            [ "$c" = success ] || { echo "::error::$wf is not green for the pkg revision $sha"; exit 1; }
+          done
+
   build:
     name: Build (${{ matrix.goos }}/${{ matrix.goarch }})
-    needs: test
+    needs: [test, harness]
     runs-on: ubuntu-latest
     strategy:
       matrix:
