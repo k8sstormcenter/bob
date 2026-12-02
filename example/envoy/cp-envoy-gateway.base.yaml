@@ -12,13 +12,13 @@ metadata:
     sbob/bundle: sim-envoy-gateway-envoy
     sbob/fragment-class: base
     sbob/generator: bobctl
-    sbob/generator-ref: b5cf98b
+    sbob/generator-ref: 63bc30a
     sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
     signature.kubescape.io/bundle: sim-envoy-gateway-envoy
     signature.kubescape.io/fragment-class: base
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: b5cf98b
+    signature.kubescape.io/generator-ref: 63bc30a
     signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
   name: sim-envoy-gateway-envoy-base
@@ -45,6 +45,7 @@ spec:
     - {flags: [O_RDONLY], path: /certs/..⋯/tls.key, processes: [/usr/local/bin/envoy]}
     - {flags: [O_APPEND, O_CREAT, O_WRONLY], path: /dev/null, processes: [/usr/local/bin/envoy]}
     - {flags: [MAPPED, O_CLOEXEC, O_CREAT, O_EXCL, O_NOFOLLOW, O_RDWR], path: /dev/shm/envoy_shared_memory_0, processes: [/usr/local/bin/envoy]}
+    - {flags: [O_APPEND, O_CREAT, O_WRONLY], path: /dev/stdout, processes: [/usr/local/bin/envoy]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/gai.conf, processes: [/usr/local/bin/envoy]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/usr/local/bin/envoy]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/host.conf, processes: [/usr/local/bin/envoy]}

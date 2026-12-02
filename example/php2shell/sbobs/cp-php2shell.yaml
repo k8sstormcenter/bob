@@ -9,9 +9,12 @@ metadata:
     kubescape.io/managed-by: User
   labels:
     kubescape.io/workload-container-name: php2shell
+    sbob/generator: bobctl
+    sbob/generator-ref: bdb6f97
+    sbob/matcher-version: b8bd756992d2e456
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: da7de90
-    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/generator-ref: bdb6f97
+    signature.kubescape.io/matcher-version: b8bd756992d2e456
   name: php2shell-php2shell
   namespace: php2shell
 spec:
@@ -47,7 +50,7 @@ spec:
     - {args: [apache2, ⋯⋯], path: /usr/sbin/apache2}
     - {argsRegex: 'apache2( [^ ]*)*', path: /usr/sbin/apache2}
   identifiedCallStacks: null
-  imageID: sha256:0de96efe14cc97ef8bac869c156e93987b546afae74e3058b7d46a75512a8d5d
+  imageID: sha256:e0983d71eda1f9f1a8be8b335b94c4abd7c2cfa98097e2831ec8f6bb43dfa427
   imageTag: docker.io/library/php2shell-vulnerable:demo
   ingress:
     - {dns: "", dnsNames: null, entity: host, identifier: 'entity:host', ipAddress: "", namespaceSelector: null, podSelector: null, ports: [{name: TCP-80, port: 80, protocol: TCP}], type: internal}
@@ -118,11 +121,9 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/filesystems, processes: [/usr/bin/mkdir]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/kernel/ngroups_max, processes: [/usr/sbin/apache2]}
     - {flags: [O_RDONLY], path: /proc/⋯/maps, processes: [/usr/sbin/apache2]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/*, processes: [/runc]}
     - {flags: [O_CREAT, O_EXCL, O_RDWR], path: /run/apache2/⋯, processes: [/usr/sbin/apache2]}
-    - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /tmp, processes: [/usr/sbin/apache2]}
-    - {flags: [O_CREAT, O_EXCL, O_NOFOLLOW, O_RDONLY, O_RDWR], path: /tmp/⋯, processes: [/usr/sbin/apache2]}
+    - {flags: [O_CREAT, O_EXCL, O_NOFOLLOW, O_RDONLY, O_RDWR], path: /tmp/*, processes: [/usr/sbin/apache2]}
     - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/*, processes: [/usr/bin/bash, /usr/bin/dash, /usr/bin/dirname, /usr/bin/mkdir, /usr/bin/rm, /usr/sbin/apache2]}
     - {flags: [O_RDONLY], path: /usr/local/bin/apache2-foreground, processes: [/usr/bin/bash]}
     - {flags: [O_RDONLY], path: /usr/local/bin/docker-php-entrypoint, processes: [/usr/bin/dash]}
