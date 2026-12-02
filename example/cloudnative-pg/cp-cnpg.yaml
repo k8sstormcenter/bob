@@ -10,10 +10,10 @@ metadata:
   labels:
     kubescape.io/workload-container-name: postgres
     sbob/generator: bobctl
-    sbob/generator-ref: 63bc30a
+    sbob/generator-ref: bdb6f97
     sbob/matcher-version: b8bd756992d2e456
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 63bc30a
+    signature.kubescape.io/generator-ref: bdb6f97
     signature.kubescape.io/matcher-version: b8bd756992d2e456
   name: sim-cnpg-postgres
   namespace: sim-cnpg
@@ -57,6 +57,7 @@ spec:
   ingress:
     - {dns: "", dnsNames: null, entity: host, identifier: 'entity:host', ipAddress: "", namespaceSelector: null, podSelector: null, ports: [{name: TCP-8000, port: 8000, protocol: TCP}], type: internal}
     - {dns: "", dnsNames: null, identifier: 'pods:app=traffic', ipAddress: "", namespaceSelector: null, podSelector: {matchLabels: {app: traffic}}, ports: [{name: TCP-5432, port: 5432, protocol: TCP}], type: internal}
+    - {dns: "", dnsNames: null, identifier: 'pods:metadata.name=cnpg-system/name=cloudnative-pg', ipAddress: "", namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: cnpg-system}}, podSelector: {matchLabels: {app.kubernetes.io/name: cloudnative-pg}}, ports: [{name: TCP-8000, port: 8000, protocol: TCP}], type: internal}
   opens:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /controller/certificates, processes: [/controller/manager]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /controller/certificates/client-ca.crt, processes: [/controller/manager, /usr/lib/postgresql/18/bin/postgres]}

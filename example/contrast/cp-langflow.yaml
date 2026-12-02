@@ -10,10 +10,10 @@ metadata:
   labels:
     kubescape.io/workload-container-name: langflow-ide
     sbob/generator: bobctl
-    sbob/generator-ref: 63bc30a
+    sbob/generator-ref: bdb6f97
     sbob/matcher-version: b8bd756992d2e456
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 63bc30a
+    signature.kubescape.io/generator-ref: bdb6f97
     signature.kubescape.io/matcher-version: b8bd756992d2e456
   name: sim-langflow-langflow-ide
   namespace: sim-langflow
@@ -23,6 +23,7 @@ spec:
   capabilities: null
   egress:
     - {dns: "", dnsNames: null, identifier: 'address:127.0.0.1', ipAddress: 127.0.0.1, namespaceSelector: null, podSelector: null, ports: [{name: TCP-7860, port: 7860, protocol: TCP}], type: external}
+    - {dns: "", dnsNames: null, identifier: 'address:151.101.0.223', ipAddress: 151.101.0.223, namespaceSelector: null, podSelector: null, ports: [{name: TCP-443, port: 443, protocol: TCP}], type: external}
     - {dns: pypi.org., dnsNames: [pypi.org.], identifier: 'dns:pypi.org', ipAddress: "", namespaceSelector: null, podSelector: null, ports: [{name: TCP-443, port: 443, protocol: TCP}], type: external}
     - {dns: "", dnsNames: [kube-dns., kube-dns.cluster.local., kube-dns.kube-system.svc.cluster.local., kube-dns.svc.cluster.local.], identifier: 'service:kube-system/kube-dns', ipAddress: "", namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}, podSelector: {matchLabels: {k8s-app: kube-dns}}, ports: [{name: UDP-53, port: 53, protocol: UDP}], serviceRefName: kube-dns, serviceRefNamespace: kube-system, type: internal}
   endpoints: null
@@ -74,9 +75,11 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/bash]}
     - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/bash, /usr/local/bin/python3.12]}
     - {flags: [O_RDONLY], path: /opt/pyca/cryptography/openssl/openssl.cnf, processes: [/usr/local/bin/python3.12]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /proc, processes: [/usr/local/bin/python3.12]}
     - {flags: [O_RDONLY], path: /proc/cpuinfo, processes: [/usr/local/bin/python3.12]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/stat, processes: [/usr/local/bin/python3.12]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/vm/overcommit_memory, processes: [/usr/local/bin/python3.12]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/cmdline, processes: [/usr/local/bin/python3.12]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /proc/⋯/fd, processes: [/usr/local/bin/python3.12]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/limits, processes: [/usr/local/bin/python3.12]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/maps, processes: [/usr/local/bin/python3.12]}
