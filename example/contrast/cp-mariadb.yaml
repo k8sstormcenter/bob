@@ -10,10 +10,10 @@ metadata:
   labels:
     kubescape.io/workload-container-name: mariadb
     sbob/generator: bobctl
-    sbob/generator-ref: f857200
+    sbob/generator-ref: 63bc30a
     sbob/matcher-version: b8bd756992d2e456
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: f857200
+    signature.kubescape.io/generator-ref: 63bc30a
     signature.kubescape.io/matcher-version: b8bd756992d2e456
   name: sim-mariadb-mariadb
   namespace: sim-mariadb
@@ -105,7 +105,7 @@ spec:
     - {args: [mariadbd, ⋯⋯], path: /usr/sbin/mariadbd}
     - {argsRegex: 'mariadbd( [^ ]*)*', path: /usr/sbin/mariadbd}
   identifiedCallStacks: null
-  imageID: docker.io/library/mariadb@sha256:3142de550b6cd60c30636e2b260eb2f923fe10a5675e88dc86a8ea09eacda8c5
+  imageID: docker.io/library/mariadb@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476
   imageTag: docker.io/library/mariadb:11.4
   ingress:
     - {dns: "", dnsNames: null, identifier: 'pods:app=traffic', ipAddress: "", namespaceSelector: null, podSelector: {matchLabels: {app: traffic}}, ports: [{name: TCP-3306, port: 3306, protocol: TCP}], type: internal}
@@ -145,8 +145,6 @@ spec:
     - {flags: [O_RDONLY], path: /proc/sys/crypto/fips_enabled, processes: [/usr/bin/mariadb, /usr/bin/mariadb-admin, /usr/bin/mariadb-backup, /usr/bin/mariadb-check, /usr/bin/mariadb-dump, /usr/bin/mariadb-import, /usr/bin/mariadb-show, /usr/sbin/mariadbd]}
     - {flags: [O_RDONLY], path: /proc/⋯/cgroup, processes: [/usr/bin/bash, /usr/sbin/mariadbd]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/maps, processes: [/usr/bin/gawk, /usr/sbin/mariadbd]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/*, processes: [/runc]}
-    - {flags: [O_CLOEXEC, O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
     - {flags: [O_CLOEXEC, O_CREAT, O_TRUNC, O_WRONLY], path: /run/mysqld/mysqld.pid, processes: [/usr/sbin/mariadbd]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /sys/block, processes: [/usr/bin/mariadb-backup, /usr/sbin/mariadbd]}
     - {flags: [O_RDONLY], path: /sys/dev/block/⋯/physical_block_size, processes: [/usr/bin/mariadb-backup]}
@@ -174,9 +172,10 @@ spec:
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/lib/mysql, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/find, /usr/bin/ls, /usr/bin/mariadb-backup, /usr/sbin/mariadbd]}
     - {flags: [O_RDONLY], path: /var/lib/mysql/*, processes: [/usr/bin/bash]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/lib/mysql/*, processes: [/usr/bin/du, /usr/bin/find, /usr/bin/mariadb-backup, /usr/sbin/mariadbd]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/mysql/*, processes: [/usr/bin/mariadb, /usr/bin/mariadb-binlog]}
-    - {flags: [O_APPEND, O_CLOEXEC, O_CREAT, O_DIRECT, O_DIRECTORY, O_EXCL, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /var/lib/mysql/*, processes: [/usr/bin/mariadb-backup, /usr/sbin/mariadbd]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/mysql/*, processes: [/usr/bin/mariadb]}
+    - {flags: [O_APPEND, O_CLOEXEC, O_CREAT, O_DIRECT, O_DIRECTORY, O_EXCL, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /var/lib/mysql/*, processes: [/usr/bin/mariadb-backup]}
     - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_WRONLY], path: /var/lib/mysql/*, processes: [/usr/bin/mariadb-binlog, /usr/sbin/mariadbd]}
+    - {flags: [O_APPEND, O_CLOEXEC, O_CREAT, O_DIRECT, O_DIRECTORY, O_EXCL, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /var/lib/mysql/*, processes: [/usr/sbin/mariadbd]}
   rulePolicies:
     R0002:
       processAllowed:
@@ -480,6 +479,5 @@ spec:
         path: /var/run/secrets/kubernetes.io/serviceaccount/⋯/token
       - flags: null
         path: /var/spool/cron/*
-  syscalls:
-    - unshare
+  syscalls: null
 status: {}

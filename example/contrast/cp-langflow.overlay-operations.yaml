@@ -8,32 +8,33 @@ metadata:
   annotations:
     kubescape.io/managed-by: User
   labels:
-    kubescape.io/workload-container-name: bootstrap-controller
-    sbob/bundle: sim-cnpg-bootstrap-controller
-    sbob/fragment-class: admission
+    kubescape.io/workload-container-name: langflow-ide
+    sbob/bundle: sim-langflow-langflow-ide
+    sbob/fragment-class: overlay
     sbob/generator: bobctl
-    sbob/generator-ref: b5cf98b
+    sbob/generator-ref: 63bc30a
     sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
-    signature.kubescape.io/bundle: sim-cnpg-bootstrap-controller
-    signature.kubescape.io/fragment-class: admission
+    signature.kubescape.io/bundle: sim-langflow-langflow-ide
+    signature.kubescape.io/fragment-class: overlay
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: b5cf98b
+    signature.kubescape.io/generator-ref: 63bc30a
     signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
-  name: sim-cnpg-bootstrap-controller-admission
-  namespace: sim-cnpg
+  name: sim-langflow-langflow-ide-overlay-operations
+  namespace: sim-langflow
 spec:
   architectures: null
   capabilities: null
   egress: null
   endpoints: null
-  execs: null
+  execs:
+    - {args: [/app/.venv/bin/python, --version], path: /usr/local/bin/python3.12}
+    - {argsRegex: /app/\.venv/bin/python --version, path: /usr/local/bin/python3.12}
   identifiedCallStacks: null
   imageID: ""
   imageTag: ""
-  ingress:
-    - {dns: "", dnsNames: null, identifier: 'address:127.0.0.1', ipAddress: 127.0.0.1, namespaceSelector: null, podSelector: null, ports: [{name: TCP-8010, port: 8010, protocol: TCP}], type: external}
+  ingress: null
   opens: null
   rulePolicies: null
   seccompProfile:

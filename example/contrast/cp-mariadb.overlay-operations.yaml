@@ -12,13 +12,13 @@ metadata:
     sbob/bundle: sim-mariadb-mariadb
     sbob/fragment-class: overlay
     sbob/generator: bobctl
-    sbob/generator-ref: b5cf98b
+    sbob/generator-ref: 63bc30a
     sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
     signature.kubescape.io/bundle: sim-mariadb-mariadb
     signature.kubescape.io/fragment-class: overlay
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: b5cf98b
+    signature.kubescape.io/generator-ref: 63bc30a
     signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
   name: sim-mariadb-mariadb-overlay-operations
@@ -127,6 +127,7 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/mariadb/charsets/Index.xml, processes: [/usr/bin/mariadb-backup, /usr/bin/mariadb-check, /usr/bin/mariadb-dump]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/zoneinfo/*, processes: [/usr/bin/du, /usr/bin/mariadb-admin, /usr/bin/mariadb-backup, /usr/bin/mariadb-check, /usr/bin/mariadb-dump, /usr/bin/mariadb-import, /usr/bin/mariadb-show, /usr/bin/my_print_defaults, /usr/bin/rm, /usr/bin/tail]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/lib/mysql, processes: [/usr/bin/du, /usr/bin/mariadb-backup]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/lib/mysql/*, processes: [/usr/bin/du, /usr/bin/mariadb-backup]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/lib/mysql/*, processes: [/usr/bin/du, /usr/bin/mariadb-backup]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/lib/mysql/*, processes: [/usr/bin/du, /usr/bin/mariadb-backup]}
     - {flags: [O_APPEND, O_CLOEXEC, O_CREAT, O_DIRECT, O_DIRECTORY, O_EXCL, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /var/lib/mysql/*, processes: [/usr/bin/mariadb-backup]}
