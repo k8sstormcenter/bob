@@ -10,11 +10,11 @@ metadata:
   labels:
     kubescape.io/workload-container-name: nginx
     sbob/generator: bobctl
-    sbob/generator-ref: 895ba97
-    sbob/matcher-version: 759ea1ea57079998
+    sbob/generator-ref: bdb6f97
+    sbob/matcher-version: b8bd756992d2e456
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 895ba97
-    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/generator-ref: bdb6f97
+    signature.kubescape.io/matcher-version: b8bd756992d2e456
   name: sim-nginx-nginx
   namespace: sim-nginx
 spec:
@@ -212,8 +212,6 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/kernel/ngroups_max, processes: [/usr/sbin/nginx]}
     - {flags: [O_RDONLY], path: /proc/⋯/maps, processes: [/usr/bin/grep]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/mountinfo, processes: [/usr/bin/df]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/*, processes: [/runc]}
-    - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
     - {flags: [O_CREAT, O_RDONLY, O_RDWR, O_TRUNC], path: /run/nginx.pid, processes: [/usr/bin/cat, /usr/sbin/nginx]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/devices/*, processes: [/usr/sbin/nginx]}
     - {flags: [MAPPED], path: /usr/bin/dash, processes: [/usr/bin/dash]}

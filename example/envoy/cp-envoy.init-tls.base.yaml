@@ -1,0 +1,80 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
+kind: ContainerProfile
+metadata:
+  annotations:
+    kubescape.io/managed-by: User
+  labels:
+    kubescape.io/workload-container-name: tls
+    sbob/bundle: sim-envoy-tls
+    sbob/fragment-class: base
+    sbob/generator: bobctl
+    sbob/generator-ref: bdb6f97
+    sbob/matcher-version: b8bd756992d2e456
+    sbob/version: "1"
+    signature.kubescape.io/bundle: sim-envoy-tls
+    signature.kubescape.io/fragment-class: base
+    signature.kubescape.io/generator: bobctl
+    signature.kubescape.io/generator-ref: bdb6f97
+    signature.kubescape.io/matcher-version: b8bd756992d2e456
+    signature.kubescape.io/version: "1"
+  name: sim-envoy-tls-base
+  namespace: sim-envoy
+spec:
+  architectures:
+    - amd64
+  capabilities:
+    - CAP_CHOWN
+  egress: null
+  endpoints: null
+  execs:
+    - {args: [/usr/bin/chown, '101:101', /etc/envoy-tls/tls.key, /etc/envoy-tls/tls.crt], path: /usr/bin/chown}
+    - {argsRegex: '/usr/bin/chown 101:101 /etc/envoy-tls/tls\.key /etc/envoy-tls/tls\.crt', path: /usr/bin/chown}
+    - {argsRegex: '/usr/bin/sh -c openssl\x20req\x20-x509\x20-newkey\x20rsa:2048\x20-nodes\x20-days\x20365\x20-subj\x20/CN=envoy\.sim-envoy\.svc\x20-addext\x20subjectAltName=DNS:envoy,DNS:envoy\.sim-envoy\.svc\x20-keyout\x20/etc/envoy-tls/tls\.key\x20-out\x20/etc/envoy-tls/tls\.crt\x202>/dev/null\x20&&\x20chown\x20101:101\x20/etc/envoy-tls/tls\.key\x20/etc/[^ ]*', path: /usr/bin/dash}
+    - {args: [/usr/bin/openssl, req, -x509, -newkey, 'rsa:2048', -nodes, -days, ⋯, -subj, /CN=envoy.sim-envoy.svc, -addext, 'subjectAltName=DNS:envoy,DNS:envoy.sim-envoy.svc', -keyout, /etc/envoy-tls/tls.key, -out, /etc/envoy-tls/tls.crt], path: /usr/bin/openssl}
+    - {argsRegex: '/usr/bin/openssl req -x509 -newkey rsa:2048 -nodes -days [^ ]* -subj /CN=envoy\.sim-envoy\.svc -addext subjectAltName=DNS:envoy,DNS:envoy\.sim-envoy\.svc -keyout /etc/envoy-tls/tls\.key -out /etc/envoy-tls/tls\.crt', path: /usr/bin/openssl}
+  identifiedCallStacks: null
+  imageID: docker.io/library/nginx@sha256:146adea4768b83c607d0bdfa4188464e3da6e0a3ad4475db1d1d8f64f27c29cc
+  imageTag: docker.io/library/nginx:1.28.3
+  ingress: null
+  opens:
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /dev/null, processes: [/usr/bin/dash]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /etc/envoy-tls/tls.crt, processes: [/usr/bin/openssl]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /etc/envoy-tls/tls.key, processes: [/usr/bin/openssl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/gai.conf, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/openssl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/openssl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/host.conf, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/openssl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/openssl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/openssl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/localtime, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/openssl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/openssl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/openssl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/protocols, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/openssl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/openssl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/services, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/openssl]}
+    - {flags: [O_RDONLY], path: /etc/ssl/openssl.cnf, processes: [/usr/bin/openssl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/openssl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/openssl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/*, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/openssl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/zoneinfo/*, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/openssl]}
+  rulePolicies:
+    R0002:
+      processAllowed:
+        - runc:[1:INIT]
+        - runc:[1:CHILD]
+        - runc:[2:INIT]
+        - runc:[3:INIT]
+    R0004:
+      processAllowed:
+        - runc:[1:INIT]
+        - runc:[1:CHILD]
+        - runc:[2:INIT]
+        - runc:[3:INIT]
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  syscalls: null
+status: {}

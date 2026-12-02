@@ -12,14 +12,14 @@ metadata:
     sbob/bundle: sim-nginx-content
     sbob/fragment-class: base
     sbob/generator: bobctl
-    sbob/generator-ref: 0f73ec1
-    sbob/matcher-version: 759ea1ea57079998
+    sbob/generator-ref: bdb6f97
+    sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
     signature.kubescape.io/bundle: sim-nginx-content
     signature.kubescape.io/fragment-class: base
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 0f73ec1
-    signature.kubescape.io/matcher-version: 759ea1ea57079998
+    signature.kubescape.io/generator-ref: bdb6f97
+    signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
   name: sim-nginx-content-base
   namespace: sim-nginx
@@ -86,8 +86,6 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/openssl]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/tar]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/filesystems, processes: [/usr/bin/mkdir, /usr/bin/tar]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/*, processes: [/runc]}
-    - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/*, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/gzip, /usr/bin/head, /usr/bin/mawk, /usr/bin/mkdir, /usr/bin/openssl, /usr/bin/seq, /usr/bin/tar]}
     - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /usr/share/*, processes: [/usr/bin/dash]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html, processes: [/usr/bin/tar]}
@@ -102,7 +100,7 @@ spec:
     - {flags: [O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html/files, processes: [/usr/bin/mkdir]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /usr/share/nginx/html/upload, processes: [/usr/bin/chown]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/zoneinfo/*, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/gzip, /usr/bin/head, /usr/bin/mawk, /usr/bin/mkdir, /usr/bin/openssl, /usr/bin/seq, /usr/bin/tar]}
-    - {flags: [O_RDONLY], path: /work/⋯/content.sh, processes: [/usr/bin/dash]}
+    - {flags: [O_RDONLY], path: /work/..⋯/content.sh, processes: [/usr/bin/dash]}
   rulePolicies:
     R0002:
       processAllowed:

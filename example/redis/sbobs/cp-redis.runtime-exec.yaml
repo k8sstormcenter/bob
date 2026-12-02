@@ -8,21 +8,21 @@ metadata:
   annotations:
     kubescape.io/managed-by: User
   labels:
-    kubescape.io/workload-container-name: bootstrap-controller
-    sbob/bundle: sim-cnpg-bootstrap-controller
-    sbob/fragment-class: admission
+    kubescape.io/workload-container-name: redis
+    sbob/bundle: sim-redis-redis
+    sbob/fragment-class: runtime
     sbob/generator: bobctl
     sbob/generator-ref: bdb6f97
     sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
-    signature.kubescape.io/bundle: sim-cnpg-bootstrap-controller
-    signature.kubescape.io/fragment-class: admission
+    signature.kubescape.io/bundle: sim-redis-redis
+    signature.kubescape.io/fragment-class: runtime
     signature.kubescape.io/generator: bobctl
     signature.kubescape.io/generator-ref: bdb6f97
     signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
-  name: sim-cnpg-bootstrap-controller-admission
-  namespace: sim-cnpg
+  name: sim-redis-redis-runtime-exec
+  namespace: sim-redis
 spec:
   architectures: null
   capabilities: null
@@ -32,9 +32,9 @@ spec:
   identifiedCallStacks: null
   imageID: ""
   imageTag: ""
-  ingress:
-    - {dns: "", dnsNames: null, identifier: 'address:127.0.0.1', ipAddress: 127.0.0.1, namespaceSelector: null, podSelector: null, ports: [{name: TCP-8010, port: 8010, protocol: TCP}], type: external}
-  opens: null
+  ingress: null
+  opens:
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache}
   rulePolicies: null
   seccompProfile:
     spec:

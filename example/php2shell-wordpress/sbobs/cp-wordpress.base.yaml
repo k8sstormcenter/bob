@@ -149,7 +149,7 @@ spec:
     - {args: [/var/www/html/wp-content/ewww/optipng, -v], path: /var/www/html/wp-content/ewww/optipng}
     - {argsRegex: /var/www/html/wp-content/ewww/optipng -v, path: /var/www/html/wp-content/ewww/optipng}
   identifiedCallStacks: null
-  imageID: sha256:ef02d64138d3f134930b029cebd9e8b48af2dcc01ecc871fe864c3a359fda857
+  imageID: sha256:9d34e1f7a279ead3d67e480fbb1ae60745c36f733817a1ec74976670ccfcbb14
   imageTag: docker.io/library/php2shell-wordpress:demo
   ingress: null
   opens:
@@ -284,16 +284,25 @@ spec:
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /var/www/html, processes: [/usr/bin/find, /usr/sbin/apache2]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/www/html/*, processes: [/usr/bin/df, /usr/bin/du, /usr/bin/find, /usr/bin/tar, /usr/sbin/apache2]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/www/html/*, processes: [/usr/bin/du, /usr/bin/find, /usr/bin/tar, /usr/sbin/apache2]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/www/html/*, processes: [/usr/bin/tar, /usr/sbin/apache2]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /var/www/html/*, processes: [/usr/bin/zip]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /var/www/html/*, processes: [/usr/sbin/apache2]}
     - {flags: [O_RDONLY], path: /var/www/html/*, processes: [/usr/sbin/apache2, /var/www/html/wp-content/ewww/jpegtran]}
     - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/html/wp-admin/⋯, processes: [/usr/sbin/apache2]}
-    - {flags: [O_APPEND, O_CLOEXEC, O_CREAT, O_DIRECTORY, O_NONBLOCK, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/*, processes: [/usr/sbin/apache2]}
+    - {flags: [O_APPEND, O_CLOEXEC, O_CREAT, O_DIRECTORY, O_NONBLOCK, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/backup-migration-BPVEmINpwh/*, processes: [/usr/sbin/apache2]}
+    - {flags: [O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/ewww/.wp_ewwwio_attachment_update_process_lock, processes: [/usr/sbin/apache2]}
+    - {flags: [O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/ewww/.wp_ewwwio_image_optimize_process_lock, processes: [/usr/sbin/apache2]}
+    - {flags: [O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/ewww/.wp_ewwwio_media_optimize_process_lock, processes: [/usr/sbin/apache2]}
+    - {flags: [O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/ewww/gifsicle, processes: [/usr/sbin/apache2]}
+    - {flags: [O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/ewww/jpegtran, processes: [/usr/sbin/apache2]}
+    - {flags: [O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/ewww/optipng, processes: [/usr/sbin/apache2]}
+    - {flags: [O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/ewww/pngquant, processes: [/usr/sbin/apache2]}
     - {flags: [O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/updraft/binziptest/subdir1/subdir2/test.html, processes: [/usr/bin/zip, /usr/sbin/apache2]}
     - {flags: [O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/updraft/binziptest/subdir1/subdir2/test2.html, processes: [/usr/bin/zip, /usr/sbin/apache2]}
     - {flags: [O_CREAT, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/updraft/binziptest/test.zip, processes: [/usr/bin/zip, /usr/sbin/apache2]}
     - {flags: [O_CLOEXEC, O_CREAT, O_DIRECTORY, O_EXCL, O_NONBLOCK, O_RDONLY, O_RDWR], path: /var/www/html/wp-content/updraft/binziptest/⋯, processes: [/usr/bin/zip]}
     - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/updraft/⋯, processes: [/usr/bin/mariadb-dump, /usr/sbin/apache2]}
+    - {flags: [O_APPEND, O_CLOEXEC, O_CREAT, O_DIRECTORY, O_NONBLOCK, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/updraft/⋯, processes: [/usr/sbin/apache2]}
     - {flags: [O_CLOEXEC, O_CREAT, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_RDWR, O_TRUNC], path: /var/www/html/wp-content/uploads/*, processes: [/usr/bin/cwebp, /usr/bin/jpegoptim, /usr/bin/magick-im7.q16, /usr/bin/perl, /usr/bin/tar, /usr/sbin/apache2]}
     - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_RDWR, O_TRUNC], path: /var/www/html/wp-content/uploads/*, processes: [/usr/bin/cwebp, /usr/bin/jpegoptim, /usr/bin/magick-im7.q16, /usr/bin/perl, /usr/sbin/apache2]}
     - {flags: [O_CLOEXEC, O_CREAT, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/uploads/*, processes: [/usr/bin/cwebp, /usr/bin/magick-im7.q16, /usr/bin/optipng, /usr/bin/tar, /usr/sbin/apache2]}
