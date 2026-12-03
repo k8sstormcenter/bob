@@ -116,7 +116,9 @@ func stagedCmd(base, report string) int {
 		if ref == "" {
 			ref = "(none)"
 		}
-		refs[ref] = append(refs[ref], path)
+		if !(head.hostPart() && head.generatorRef() == "") {
+			refs[ref] = append(refs[ref], path)
+		}
 		if n := unnamedOpens(head); n > 0 {
 			unnamed = append(unnamed, fmt.Sprintf("%s: %d opens name no process", path, n))
 		}
