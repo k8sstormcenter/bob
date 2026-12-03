@@ -7,18 +7,21 @@ kind: ContainerProfile
 metadata:
   annotations:
     kubescape.io/managed-by: User
+    sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026","kernelRelease":"6.8.0-1073-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
+    sbob/spec-version: 0.3.2
   labels:
     kubescape.io/workload-container-name: langflow-ide
     sbob/bundle: sim-langflow-langflow-ide
     sbob/fragment-class: admission
     sbob/generator: bobctl
-    sbob/generator-ref: 4c3684c
+    sbob/generator-ref: adb8b0b
+    sbob/host-fingerprint: 9ea8f18094697a48f01eb50e94d31a08
     sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
     signature.kubescape.io/bundle: sim-langflow-langflow-ide
     signature.kubescape.io/fragment-class: admission
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 4c3684c
+    signature.kubescape.io/generator-ref: adb8b0b
     signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
   name: sim-langflow-langflow-ide-admission
@@ -28,6 +31,7 @@ spec:
   capabilities: null
   egress:
     - {dns: "", dnsNames: null, identifier: 'address:127.0.0.1', ipAddress: 127.0.0.1, namespaceSelector: null, podSelector: null, ports: [{name: TCP-7860, port: 7860, protocol: TCP}], type: external}
+    - {dns: "", dnsNames: null, identifier: 'address:151.101.128.223', ipAddress: 151.101.128.223, namespaceSelector: null, podSelector: null, ports: [{name: TCP-443, port: 443, protocol: TCP}], type: external}
     - {dns: pypi.org., dnsNames: [pypi.org.], identifier: 'dns:pypi.org', ipAddress: "", namespaceSelector: null, podSelector: null, ports: [{name: TCP-443, port: 443, protocol: TCP}], type: external}
     - {dns: "", dnsNames: [kube-dns., kube-dns.cluster.local., kube-dns.kube-system.svc.cluster.local., kube-dns.svc.cluster.local.], identifier: 'service:kube-system/kube-dns', ipAddress: "", namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}, podSelector: {matchLabels: {k8s-app: kube-dns}}, ports: [{name: UDP-53, port: 53, protocol: UDP}], serviceRefName: kube-dns, serviceRefNamespace: kube-system, type: internal}
   endpoints: null

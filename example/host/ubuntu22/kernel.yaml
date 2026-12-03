@@ -1,0 +1,93 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
+kind: ContainerProfile
+metadata:
+  annotations:
+    kubescape.io/managed-by: User
+    sbob/host-fingerprint-parts: '{"arch":"amd64","kernelBuild":"#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026","kernelRelease":"6.8.0-1073-azure"}'
+    sbob/spec-version: 0.3.2
+  labels:
+    kubescape.io/host-fragment: base
+    kubescape.io/sbom-type: node
+    kubescape.io/workload-container-name: host-kernel
+    sbob/host-fingerprint: 3bf8563829676b47ac7aff250f562422
+  name: node-kernel
+spec:
+  architectures:
+    - amd64
+  capabilities:
+    - CAP_AUDIT_WRITE
+    - CAP_DAC_READ_SEARCH
+    - CAP_KILL
+    - CAP_NET_ADMIN
+    - CAP_SYS_ADMIN
+    - CAP_SYS_PTRACE
+    - CAP_SYS_RESOURCE
+  egress: null
+  endpoints: null
+  execs: null
+  identifiedCallStacks: null
+  imageID: ""
+  imageTag: ""
+  ingress: null
+  opens:
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /dev/disk/by-id, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_NOCTTY, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /dev/null, processes: [/usr/bin/bash, /usr/bin/gawk, /usr/lib/systemd/systemd, /var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [MAPPED], path: /dev/shm/mono.⋯, processes: [/usr/bin/mono-sgen]}
+    - {flags: [O_NONBLOCK, O_RDWR], path: /dev/tty, processes: [/usr/bin/bash]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/diskstats, processes: [/usr/lib/sysstat/sadc, /var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/filesystems, processes: [/usr/bin/cp, /usr/bin/mkdir, /usr/bin/sed]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/loadavg, processes: [/usr/lib/sysstat/sadc, /var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/meminfo, processes: [/usr/lib/sysstat/sadc, /var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_RDONLY], path: /proc/net/ip6_tables_names, processes: [/usr/sbin/xtables-nft-multi]}
+    - {flags: [O_RDONLY], path: /proc/net/rpc/nfs, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_RDONLY], path: /proc/net/rpc/nfsd, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/pressure/cpu, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/pressure/io, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/pressure/memory, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/stat, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_RDONLY], path: /proc/sys/fs/dentry-state, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_RDONLY], path: /proc/sys/fs/file-nr, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_RDONLY], path: /proc/sys/fs/inode-state, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/kernel/pid_max, processes: [/usr/lib/systemd/systemd, /var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_RDONLY], path: /proc/sys/kernel/pty/nr, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/kernel/threads-max, processes: [/usr/lib/systemd/systemd, /var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_RDONLY], path: /proc/tty/driver/serial, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/uptime, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/vmstat, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/attr/*, processes: [/usr/lib/systemd/systemd-journald]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/cgroup, processes: [/usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_RDONLY], path: /proc/⋯/cmdline, processes: [/usr/lib/systemd/systemd-journald]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/comm, processes: [/usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /proc/⋯/fd, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/limits, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/loginuid, processes: [/usr/lib/systemd/systemd-journald]}
+    - {flags: [O_RDONLY], path: /proc/⋯/maps, processes: [/usr/bin/gawk, /usr/bin/grep]}
+    - {flags: [O_RDONLY], path: /proc/⋯/net/*, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/net/*, processes: [/usr/lib/sysstat/sadc, /var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_RDONLY], path: /proc/⋯/net/*, processes: [/usr/sbin/xtables-nft-multi]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_WRONLY], path: /proc/⋯/oom_score_adj, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Worker]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/sessionid, processes: [/usr/lib/systemd/systemd-journald]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/stat, processes: [/usr/lib/systemd/systemd, /var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_RDONLY], path: /proc/⋯/status, processes: [/usr/lib/systemd/systemd-journald]}
+    - {flags: [O_RDWR], path: /proc/⋯/task/*, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /sys/block, processes: [/usr/bin/python3.10]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /sys/class/fc_host, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /sys/class/hwmon, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /sys/class/i2c-adapter, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/devices/*, processes: [/usr/bin/python3.10]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /sys/devices/*, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_DIRECTORY, O_NOCTTY, O_NONBLOCK, O_RDONLY, O_TRUNC, O_WRONLY], path: /sys/fs/cgroup/*, processes: [/usr/lib/systemd/systemd]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/usr/lib/systemd/systemd, /var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+  rulePolicies: null
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  syscalls:
+    - bpf
+status: {}
