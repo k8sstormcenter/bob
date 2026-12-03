@@ -82,3 +82,10 @@ func TestUnnamedOpensAndGeneratorRef(t *testing.T) {
 		t.Fatalf("ref %q", r)
 	}
 }
+
+func TestMergeRefsCountsOneCommitWrittenTwoWaysOnce(t *testing.T) {
+	got := mergeRefs(map[string][]string{"adb8b0b": {"a", "b"}, "adb8b0bdc019b3ce82f9e95652da9b109fb54cbd": {"c"}, "(none)": {"d"}, "4c3684c": {"e"}, "adb": {"f"}})
+	if len(got) != 4 || len(got["adb8b0bdc019b3ce82f9e95652da9b109fb54cbd"]) != 3 || len(got["4c3684c"]) != 1 || len(got["adb"]) != 1 || len(got["(none)"]) != 1 {
+		t.Fatalf("merged %v", got)
+	}
+}
