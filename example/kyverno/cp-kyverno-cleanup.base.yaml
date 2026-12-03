@@ -12,13 +12,13 @@ metadata:
     sbob/bundle: sim-kyverno-cleanup-controller
     sbob/fragment-class: base
     sbob/generator: bobctl
-    sbob/generator-ref: 886ade0
+    sbob/generator-ref: 4c3684c
     sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
     signature.kubescape.io/bundle: sim-kyverno-cleanup-controller
     signature.kubescape.io/fragment-class: base
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 886ade0
+    signature.kubescape.io/generator-ref: 4c3684c
     signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
   name: sim-kyverno-cleanup-controller-base
@@ -57,18 +57,6 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /var/run/secrets/kubernetes.io/serviceaccount/..⋯/ca.crt, processes: [/ko-app/cleanup-controller]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /var/run/secrets/kubernetes.io/serviceaccount/⋯/token, processes: [/ko-app/cleanup-controller]}
   rulePolicies:
-    R0002:
-      processAllowed:
-        - runc:[1:INIT]
-        - runc:[1:CHILD]
-        - runc:[2:INIT]
-        - runc:[3:INIT]
-    R0004:
-      processAllowed:
-        - runc:[1:INIT]
-        - runc:[1:CHILD]
-        - runc:[2:INIT]
-        - runc:[3:INIT]
     R0006:
       processAllowed:
         - cleanup-control

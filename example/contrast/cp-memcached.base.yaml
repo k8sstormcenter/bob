@@ -12,13 +12,13 @@ metadata:
     sbob/bundle: sim-memcached-memcached
     sbob/fragment-class: base
     sbob/generator: bobctl
-    sbob/generator-ref: 0f1d6e6
+    sbob/generator-ref: 4c3684c
     sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
     signature.kubescape.io/bundle: sim-memcached-memcached
     signature.kubescape.io/fragment-class: base
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 0f1d6e6
+    signature.kubescape.io/generator-ref: 4c3684c
     signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
   name: sim-memcached-memcached-base
@@ -26,10 +26,16 @@ metadata:
 spec:
   architectures:
     - amd64
-  capabilities: null
+  capabilities:
+    - CAP_SETGID
+    - CAP_SETUID
   egress: null
   endpoints: null
   execs:
+    - {args: [/usr/local/bin/docker-entrypoint.sh, ⋯⋯], path: /bin/busybox}
+    - {argsRegex: '/usr/local/bin/docker-entrypoint\.sh( [^ ]*)*', path: /bin/busybox}
+    - {args: [/usr/local/bin/memcached, ⋯⋯], path: /usr/local/bin/memcached}
+    - {argsRegex: '/usr/local/bin/memcached( [^ ]*)*', path: /usr/local/bin/memcached}
     - {args: [memcached, ⋯⋯], path: /usr/local/bin/memcached}
     - {argsRegex: 'memcached( [^ ]*)*', path: /usr/local/bin/memcached}
   identifiedCallStacks: null
@@ -37,36 +43,30 @@ spec:
   imageTag: docker.io/library/memcached:1.6.32-alpine
   ingress: null
   opens:
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/gai.conf, processes: [/usr/local/bin/memcached]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/usr/local/bin/memcached]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/host.conf, processes: [/usr/local/bin/memcached]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/usr/local/bin/memcached]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache, processes: [/usr/local/bin/memcached]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/localtime, processes: [/usr/local/bin/memcached]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/usr/local/bin/memcached]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/usr/local/bin/memcached]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/protocols, processes: [/usr/local/bin/memcached]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/usr/local/bin/memcached]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/services, processes: [/usr/local/bin/memcached]}
-    - {flags: [MAPPED], path: /lib/*, processes: [/usr/local/bin/memcached]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/gai.conf, processes: [/bin/busybox, /usr/local/bin/memcached]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/bin/busybox, /usr/local/bin/memcached]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/host.conf, processes: [/bin/busybox, /usr/local/bin/memcached]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/bin/busybox, /usr/local/bin/memcached]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /etc/ld-musl-x86_64.path, processes: [/usr/local/bin/memcached]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache, processes: [/bin/busybox, /usr/local/bin/memcached]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/localtime, processes: [/bin/busybox, /usr/local/bin/memcached]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/bin/busybox, /usr/local/bin/memcached]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/bin/busybox, /usr/local/bin/memcached]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/protocols, processes: [/bin/busybox, /usr/local/bin/memcached]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/bin/busybox, /usr/local/bin/memcached]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/services, processes: [/bin/busybox, /usr/local/bin/memcached]}
+    - {flags: [MAPPED, O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /lib/*, processes: [/usr/local/bin/memcached]}
     - {flags: [MAPPED], path: /lib/ld-musl-x86_64.so.1, processes: [/usr/local/bin/memcached]}
-    - {flags: [MAPPED], path: /lib/libcrypto.so.3, processes: [/usr/local/bin/memcached]}
-    - {flags: [MAPPED], path: /lib/libssl.so.3, processes: [/usr/local/bin/memcached]}
-    - {flags: [MAPPED], path: /usr/lib/*, processes: [/usr/local/bin/memcached]}
+    - {flags: [MAPPED, O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /lib/libcrypto.so.3, processes: [/usr/local/bin/memcached]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /lib/libevent-2.1.so.7, processes: [/usr/local/bin/memcached]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /lib/libsasl2.so.3, processes: [/usr/local/bin/memcached]}
+    - {flags: [MAPPED, O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /lib/libssl.so.3, processes: [/usr/local/bin/memcached]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_WRONLY], path: /proc/⋯/task/*, processes: [/usr/local/bin/memcached]}
+    - {flags: [MAPPED, O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /usr/lib/*, processes: [/bin/busybox, /usr/local/bin/memcached]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /usr/local/bin/docker-entrypoint.sh, processes: [/bin/busybox]}
     - {flags: [MAPPED], path: /usr/local/bin/memcached, processes: [/usr/local/bin/memcached]}
-  rulePolicies:
-    R0002:
-      processAllowed:
-        - runc:[1:INIT]
-        - runc:[1:CHILD]
-        - runc:[2:INIT]
-        - runc:[3:INIT]
-    R0004:
-      processAllowed:
-        - runc:[1:INIT]
-        - runc:[1:CHILD]
-        - runc:[2:INIT]
-        - runc:[3:INIT]
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /usr/local/lib/*, processes: [/bin/busybox, /usr/local/bin/memcached]}
+  rulePolicies: {}
   seccompProfile:
     spec:
       defaultAction: ""
