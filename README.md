@@ -157,7 +157,7 @@ The simulation of common CVE types and the three numbers run in this repository'
 
 | Path | What |
 |---|---|
-| `example/argo/`, `example/cert-manager/`, `example/cloudnative-pg/`, `example/distribution/`, `example/envoy/`, `example/falco/`, `example/flux/`, `example/keycloak/`, `example/kyverno/`, `example/opentelemetry/`, `example/prometheus/`, `example/strimzi/`, `example/zot/` | SBoBs the `Contrast` workflow produced, one directory per CNCF project |
+| `example/argo/`, `example/cert-manager/`, `example/cloudnative-pg/`, `example/distribution/`, `example/envoy/`, `example/flux/`, `example/keycloak/`, `example/kyverno/`, `example/opentelemetry/`, `example/prometheus/`, `example/zot/` | SBoBs the `Contrast` workflow produced, one directory per CNCF project |
 | `example/contrast/` | SBoBs the `Contrast` workflow produced for all other software, one file per application |
 | `example/host/` | the node itself: kernel and runtime fragments of a GitHub hosted runner, one directory per runner image |
 | `example/nats/` | a walkthrough for an application nobody prepared: from an empty cluster to a bound SBoB for NATS, with the public bobctl only |
