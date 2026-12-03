@@ -78,7 +78,7 @@ def exec_covered(old, new):
     for p, a, r in new:
         if p != path:
             continue
-        if rx and r == rx or args and a == args:
+        if (a, r) == (args, rx) or not a and not r:
             return True
         if args and r and regex_admits(r, args):
             return True
