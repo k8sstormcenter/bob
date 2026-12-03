@@ -1,0 +1,148 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
+kind: ContainerProfile
+metadata:
+  annotations:
+    kubescape.io/managed-by: User
+    sbob/host-fingerprint-parts: '{"arch":"amd64","cni":"bridge","cniVersion":"0.4.0","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
+    sbob/spec-version: 0.3.2
+  labels:
+    kubescape.io/host-fragment: base
+    kubescape.io/sbom-type: node
+    kubescape.io/workload-container-name: host-runtime
+    sbob/host-fingerprint: d86603aa838584f13b6e133152833023
+  name: node-runtime
+spec:
+  architectures:
+    - amd64
+  capabilities: null
+  egress: null
+  endpoints: null
+  execs:
+    - {argsRegex: /usr/bin/containerd, path: /usr/bin/containerd}
+    - {args: [/usr/bin/containerd], path: /usr/bin/containerd}
+    - {argsRegex: '/usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd\.sock', path: /usr/bin/dockerd}
+    - {args: [/usr/bin/dockerd, -H, 'fd://', --containerd=/run/containerd/containerd.sock], path: /usr/bin/dockerd}
+    - {argsRegex: '/usr/sbin/iptables -w -t security -C OUTPUT -d [^ ]* -p tcp --destination-port [^ ]* -j ACCEPT', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -t nat -C FLANNEL-POSTRTG ! -s 10\.42\.0\.0/[^/ ]* -d 10\.42\.0\.0/[^/ ]* -m comment --comment flanneld\x20masq -j MASQUERADE --random-fully --wait', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -w -t security -C OUTPUT -d [^ ]* -p tcp -m owner --uid-owner [^ ]* -j ACCEPT', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -t nat -C FLANNEL-POSTRTG -s 10\.42\.0\.0/[^/ ]* -d 10\.42\.0\.0/[^/ ]* -m comment --comment flanneld\x20masq -j RETURN --wait', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/ip6tables -w [^ ]* -W [^ ]* -S KUBE-KUBELET-CANARY -t mangle', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -t nat -C FLANNEL-POSTRTG ! -s 10\.42\.0\.0/[^/ ]* -d 10\.42\.0\.0/[^/ ]* -m comment --comment flanneld\x20masq -j RETURN --wait', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: /usr/sbin/iptables -w -t security -L -nxv, path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -w [^ ]* -W [^ ]* -S KUBE-KUBELET-CANARY -t mangle', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables-restore -w [^ ]* -W [^ ]* --noflush --counters', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -t nat -C FLANNEL-POSTRTG -s 10\.42\.0\.0/[^/ ]* ! -d 224\.0\.0\.0/[^/ ]* -m comment --comment flanneld\x20masq -j MASQUERADE --random-fully --wait', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -t filter -S FLANNEL-FWD [^ ]* --wait', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -w -t security -C OUTPUT -d [^ ]* -p tcp -m conntrack --ctstate INVALID,NEW -j DROP', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -t nat -S FLANNEL-POSTRTG [^ ]* --wait', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: /usr/sbin/iptables -t nat -C POSTROUTING -m comment --comment flanneld\x20masq -j FLANNEL-POSTRTG --wait, path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: /usr/sbin/iptables-save -t nat, path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -t filter -C FLANNEL-FWD -d 10\.42\.0\.0/[^/ ]* -m comment --comment flanneld\x20forward -j ACCEPT --wait', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -w [^ ]* -W [^ ]* -S KUBE-PROXY-CANARY -t mangle', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/ip6tables -w [^ ]* -W [^ ]* -S KUBE-PROXY-CANARY -t mangle', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: /usr/sbin/iptables -t nat -C FLANNEL-POSTRTG -m mark --mark 0x4000/0x4000 -m comment --comment flanneld\x20masq -j RETURN --wait, path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: /usr/sbin/iptables -t filter -C FORWARD -m comment --comment flanneld\x20forward -j FLANNEL-FWD --wait, path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -t filter -C FLANNEL-FWD -s 10\.42\.0\.0/[^/ ]* -m comment --comment flanneld\x20forward -j ACCEPT --wait', path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/ip6tables, -w, ⋯, -W, ⋯, -S, KUBE-KUBELET-CANARY, -t, mangle], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/ip6tables, -w, ⋯, -W, ⋯, -S, KUBE-PROXY-CANARY, -t, mangle], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/iptables, -t, filter, -C, FLANNEL-FWD, -d, 10.42.0.0/⋯, -m, comment, --comment, flanneld forward, -j, ACCEPT, --wait], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/iptables, -t, filter, -C, FLANNEL-FWD, -s, 10.42.0.0/⋯, -m, comment, --comment, flanneld forward, -j, ACCEPT, --wait], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/iptables, -t, filter, -C, FORWARD, -m, comment, --comment, flanneld forward, -j, FLANNEL-FWD, --wait], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/iptables, -t, filter, -S, FLANNEL-FWD, ⋯, --wait], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/iptables, -t, nat, -C, FLANNEL-POSTRTG, '!', -s, 10.42.0.0/⋯, -d, 10.42.0.0/⋯, -m, comment, --comment, flanneld masq, -j, MASQUERADE, --random-fully, --wait], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/iptables, -t, nat, -C, FLANNEL-POSTRTG, '!', -s, 10.42.0.0/⋯, -d, 10.42.0.0/⋯, -m, comment, --comment, flanneld masq, -j, RETURN, --wait], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/iptables, -t, nat, -C, FLANNEL-POSTRTG, -m, mark, --mark, 0x4000/0x4000, -m, comment, --comment, flanneld masq, -j, RETURN, --wait], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/iptables, -t, nat, -C, FLANNEL-POSTRTG, -s, 10.42.0.0/⋯, '!', -d, 224.0.0.0/⋯, -m, comment, --comment, flanneld masq, -j, MASQUERADE, --random-fully, --wait], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/iptables, -t, nat, -C, FLANNEL-POSTRTG, -s, 10.42.0.0/⋯, -d, 10.42.0.0/⋯, -m, comment, --comment, flanneld masq, -j, RETURN, --wait], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/iptables, -t, nat, -C, POSTROUTING, -m, comment, --comment, flanneld masq, -j, FLANNEL-POSTRTG, --wait], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/iptables, -t, nat, -S, FLANNEL-POSTRTG, ⋯, --wait], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/iptables, -w, -t, security, -C, OUTPUT, -d, ⋯, -p, tcp, --destination-port, ⋯, -j, ACCEPT], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/iptables, -w, -t, security, -C, OUTPUT, -d, ⋯, -p, tcp, -m, conntrack, --ctstate, 'INVALID,NEW', -j, DROP], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/iptables, -w, -t, security, -C, OUTPUT, -d, ⋯, -p, tcp, -m, owner, --uid-owner, ⋯, -j, ACCEPT], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/iptables, -w, -t, security, -L, -nxv], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/iptables, -w, ⋯, -W, ⋯, -S, KUBE-KUBELET-CANARY, -t, mangle], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/iptables, -w, ⋯, -W, ⋯, -S, KUBE-PROXY-CANARY, -t, mangle], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/iptables-restore, -w, ⋯, -W, ⋯, --noflush, --counters], path: /usr/sbin/xtables-nft-multi}
+    - {args: [/usr/sbin/iptables-save, -t, nat], path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/var/lib/rancher/k3s/data/[^/ ]*/bin/containerd-shim-runc-v2 -namespace k8s\.io -id [^ ]* -address /run/k3s/containerd/containerd\.sock', path: /var/lib/rancher/k3s/data/⋯/bin/containerd-shim-runc-v2}
+    - {args: [/var/lib/rancher/k3s/data/⋯/bin/containerd-shim-runc-v2, -namespace, k8s.io, -id, ⋯, -address, /run/k3s/containerd/containerd.sock], path: /var/lib/rancher/k3s/data/⋯/bin/containerd-shim-runc-v2}
+    - {argsRegex: /usr/local/bin/k3s\x20server, path: /var/lib/rancher/k3s/data/⋯/bin/k3s}
+    - {args: [/usr/local/bin/k3s server], path: /var/lib/rancher/k3s/data/⋯/bin/k3s}
+  identifiedCallStacks: null
+  imageID: ""
+  imageTag: ""
+  ingress: null
+  opens:
+    - {flags: [MAPPED], path: /run/containerd/io.containerd.mount-manager.v1.bolt/mounts.db, processes: [/usr/bin/containerd]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_RDWR], path: /run/systemd/transient/kubepods-besteffort.slice.d/.#50-CPUWeight.confERPOqZ, processes: [/usr/lib/systemd/systemd]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_RDWR], path: /run/systemd/transient/kubepods-besteffort.slice.d/.#50-CPUWeight.confz78svq, processes: [/usr/lib/systemd/systemd]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_RDWR], path: /run/systemd/transient/kubepods-burstable.slice.d/.#50-CPUWeight.confLVLPF3, processes: [/usr/lib/systemd/systemd]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_RDWR], path: /run/systemd/transient/kubepods-burstable.slice.d/.#50-CPUWeight.confSG80mP, processes: [/usr/lib/systemd/systemd]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_NOCTTY, O_TRUNC, O_WRONLY], path: /sys/fs/cgroup/*, processes: [/usr/lib/systemd/systemd]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_RDONLY, O_WRONLY], path: /sys/fs/cgroup/*, processes: [/usr/lib/systemd/systemd, /var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/var/lib/rancher/k3s/data/⋯/bin/containerd-shim-runc-v2]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/var/lib/rancher/k3s/data/⋯/bin/containerd-shim-runc-v2, /var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [MAPPED], path: /var/lib/containerd/*, processes: [/usr/bin/containerd]}
+    - {flags: [MAPPED], path: /var/lib/docker/*, processes: [/usr/bin/dockerd]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /var/lib/kubelet/pods, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/kubelet/pods/⋯/volumes/kubernetes.io~configmap/*, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/kubelet/pods/⋯/volumes/kubernetes.io~empty-dir/*, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/kubelet/pods/⋯/volumes/kubernetes.io~projected/kube-api-access-⋯, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/kubelet/pods/⋯/volumes/kubernetes.io~projected/kube-api-access-⋯/..⋯, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/kubelet/pods/⋯/volumes/kubernetes.io~projected/kube-api-access-⋯/..⋯/ca.crt, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/kubelet/pods/⋯/volumes/kubernetes.io~projected/kube-api-access-⋯/..⋯/namespace, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/kubelet/pods/⋯/volumes/kubernetes.io~secret/ca-certificates, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/kubelet/pods/⋯/volumes/kubernetes.io~secret/ca-certificates/..⋯, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/kubelet/pods/⋯/volumes/kubernetes.io~secret/ca-certificates/..⋯/ca.crt, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/kubelet/pods/⋯/volumes/kubernetes.io~secret/ca-certificates/..⋯/tls.crt, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/kubelet/pods/⋯/volumes/kubernetes.io~secret/ca-certificates/..⋯/tls.key, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/kubelet/pods/⋯/volumes/kubernetes.io~secret/cloud-secret, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/kubelet/pods/⋯/volumes/kubernetes.io~secret/cloud-secret/..⋯, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/kubelet/pods/⋯/volumes/kubernetes.io~secret/cloud-secret/..⋯/accessKey, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/kubelet/pods/⋯/volumes/kubernetes.io~secret/cloud-secret/..⋯/account, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/kubelet/pods/⋯/volumes/kubernetes.io~secret/direct-jwt, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/kubelet/pods/⋯/volumes/kubernetes.io~secret/direct-jwt/..⋯, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/kubelet/pods/⋯/volumes/kubernetes.io~secret/direct-jwt/..⋯/public.pem, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.grpc.v1.introspection/*, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/chart, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/config, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/data, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/dev, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/etc, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/etc/*, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/home, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/home/*, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/host, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/proc, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/profiles, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/run, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/run/secrets, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/run/secrets/kubernetes.io, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/run/secrets/kubernetes.io/serviceaccount, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/sys, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/usr, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/usr/*, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/var, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/var/run, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/var/run/secrets, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/var/run/secrets/kubernetes.io, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/⋯/fs/var/run/secrets/kubernetes.io/serviceaccount, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/pod-manifests, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [MAPPED], path: /var/lib/rancher/k3s/data/*, processes: [/var/lib/rancher/k3s/data/⋯/bin/containerd-shim-runc-v2]}
+    - {flags: [MAPPED], path: /var/lib/rancher/k3s/data/*, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [MAPPED], path: /var/lib/rancher/k3s/server/db/state.db-shm, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/server/manifests, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/server/manifests/metrics-server, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /var/log/pods/*, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+  rulePolicies: null
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  syscalls: null
+status: {}
