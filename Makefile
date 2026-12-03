@@ -68,7 +68,7 @@ tetragon:
 	-$(HELM) upgrade --install tetragon cilium/tetragon -n bob --create-namespace --values honeycluster/honeystack/tetragon/values.yaml
 	-kubectl wait --for=condition=Ready pod -l app.kubernetes.io/name=tetragon -n bob --timeout=5m 
 
-# ── Unified deploy targets (used by scripts/deprecated/local-ci.sh) ─────────────────────
+# ── Unified deploy targets ─────────────────────
 # Usage: make deploy-<app>
 # Each target handles its own deploy method (manifest, helm, operator) and waits
 # for readiness. Adding a new app = adding a new deploy-<app> target here.
