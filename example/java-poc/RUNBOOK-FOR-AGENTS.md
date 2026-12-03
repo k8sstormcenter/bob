@@ -104,9 +104,7 @@ the freshly-restarted JVM's JIT threads will trigger transient
 completes.
 
 This pattern is captured as dimension **D4** in
-[`docs/portability-spec.md`](../../docs/portability-spec.md) and will
-be baked into `scripts/lib/chain-apply-sbobs.sh` once the chain-pipeline
-refactor (PR #132) wires it up programmatically.
+[`docs/portability-spec.md`](../../docs/portability-spec.md).
 
 Sanity check — every pod Ready:
 
