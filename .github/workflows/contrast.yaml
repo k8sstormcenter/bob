@@ -277,25 +277,27 @@ jobs:
       - name: Place them under example/ and open a pull request
         working-directory: main
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.ENTLEIN_PAT }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITLE: "example: SBoBs from Contrast run ${{ github.run_number }}"
         run: |
           set -euo pipefail
           BR=ci/example-sbobs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git fetch -q origin "$BR" 2>/dev/null; then
-            git checkout -q -B "$BR" FETCH_HEAD
-            git merge -q --no-edit origin/main || { git merge --abort; git checkout -q -B "$BR-${{ github.run_number }}" origin/main; BR="$BR-${{ github.run_number }}"; }
-          else
-            git checkout -q -B "$BR" origin/main
-          fi
+          git checkout -q -B "$BR" origin/main
           ../src/scripts/place-example-sbobs.sh ../dl ../src/.github/contrast/examples.txt /tmp/placed.md
           { echo "### Gate: which SBoBs of this run go to the examples"; echo; cat /tmp/placed.md; echo; } >> "$GITHUB_STEP_SUMMARY"
           git add -A example
           if git diff --cached --quiet; then echo "No example file changes: the SBoBs that passed are already in example/." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
-          git commit -q -m "example: SBoBs from Contrast run ${{ github.run_number }}"
-          git push -q origin "HEAD:$BR"
+          if ! python3 ../src/scripts/check-example-sbobs.py origin/main /tmp/check.md; then
+            cat /tmp/check.md >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::the example files of this run are narrower than main, lost an entry, name no process on an open or carry more than one generator ref; no pull request"
+            exit 1
+          fi
+          cat /tmp/check.md >> "$GITHUB_STEP_SUMMARY"
+          git commit -q -m "$TITLE"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "HEAD:$BR"
           {
             echo "The SBoBs under example/ as the Contrast workflow produced them in $RUN_URL."
             echo
@@ -308,7 +310,7 @@ jobs:
             echo '```'
           } > /tmp/body.md
           if [ -z "$(gh pr list --head "$BR" --state open --json number --jq '.[].number')" ]; then
-            gh pr create --base main --head "$BR" --title "example: SBoBs from the Contrast workflow" --body-file /tmp/body.md || echo "::warning::the branch $BR is pushed, but the pull request could not be opened"
+            gh pr create --base main --head "$BR" --title "$TITLE" --body-file /tmp/body.md || echo "::warning::the branch $BR is pushed, but the pull request could not be opened"
           else
-            gh pr comment "$BR" --body-file /tmp/body.md || true
+            gh pr edit "$BR" --title "$TITLE" --body-file /tmp/body.md || echo "::warning::the branch $BR is pushed, but the pull request could not be updated"
           fi
