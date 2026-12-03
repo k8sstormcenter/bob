@@ -34,8 +34,8 @@ for key in $(echo "$all" | jq -r '"\(.runnerImage)/\(.part)"' | sort -u); do
     echo "| $image | $part | none | | ${why:-none} |" >> "$REPORT"
     continue
   fi
-  label=$(echo "$pick" | jq -r .label)
-  same=$(echo "$rows" | jq -r --arg l "$label" 'select(.label == $l) | .job' | wc -l)
+  label=$(echo "$pick" | jq -r .fingerprintLabel)
+  same=$(echo "$rows" | jq -r --arg l "$label" 'select(.fingerprintLabel == $l) | .job' | wc -l)
   total=$(echo "$rows" | wc -l)
   dest="example/host/$image/$part.yaml"
   mkdir -p "$(dirname "$dest")"

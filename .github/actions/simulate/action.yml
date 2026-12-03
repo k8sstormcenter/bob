@@ -144,9 +144,9 @@ runs:
           cred=pass; "$RUNNER_TEMP/examplecheck" text "$f" > /dev/null 2>&1 || cred=fail
           label=$(grep -m1 -E '^    sbob/host-fingerprint: ' "$f" | sed 's/.*: *//; s/"//g')
           parts=$(grep -c -E '^    sbob/host-fingerprint-parts: ' "$f" || true)
-          jq -n --arg part "$part" --arg file "$(basename "$f")" --arg image "${ImageOS:-unknown}" --argjson left "${left:-0}" --arg cred "$cred" --arg label "$label" --argjson parts "${parts:-0}" \
-            '{part: $part, file: $file, runnerImage: $image, toolsLeft: $left, credentials: $cred, fingerprint: ($label != "" and $parts > 0), label: $label}'
-        done | jq -s . > artifacts/host-examples.json
+          jq -n --arg part "$part" --arg file "$(basename "$f")" --arg image "${ImageOS:-unknown}" --argjson left "${left:-0}" --arg cred "$cred" --arg fp "$label" --argjson parts "${parts:-0}" \
+            '{part: $part, file: $file, runnerImage: $image, toolsLeft: $left, credentials: $cred, fingerprint: ($fp != "" and $parts > 0), fingerprintLabel: $fp}' || true
+        done | jq -s . > artifacts/host-examples.json || echo '[]' > artifacts/host-examples.json
         echo "$ok" > /tmp/contrast-ok
 
     - name: Upload the SBoB
