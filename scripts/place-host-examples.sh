@@ -28,7 +28,7 @@ done)
 for key in $(echo "$all" | jq -r '"\(.runnerImage)/\(.part)"' | sort -u); do
   image=${key%/*} part=${key#*/}
   rows=$(echo "$all" | jq -c --arg i "$image" --arg p "$part" 'select(.runnerImage == $i and .part == $p)')
-  pick=$(echo "$rows" | jq -c 'select(.toolsLeft == 0 and .credentials == "pass" and .fingerprint)' | head -1)
+  pick=$(echo "$rows" | jq -c -s 'map(select(.toolsLeft == 0 and .credentials == "pass" and .fingerprint)) | .[0] // empty')
   why=$(echo "$rows" | jq -r 'select(.toolsLeft != 0 or .credentials != "pass" or (.fingerprint | not)) | [if .toolsLeft != 0 then "tools \(.toolsLeft)" else empty end, if .credentials != "pass" then "credential" else empty end, if .fingerprint then empty else "no fingerprint" end] | join("+")' | sort | uniq -c | awk '{c=$1; $1=""; printf "%s%d %s", (n++ ? "; " : ""), c, substr($0, 2)}')
   if [ -z "$pick" ]; then
     echo "| $image | $part | none | | ${why:-none} |" >> "$REPORT"
