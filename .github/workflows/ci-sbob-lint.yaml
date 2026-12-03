@@ -47,6 +47,10 @@ jobs:
           go-version-file: go.mod
           cache: false
 
+      - name: Tests of the example check
+        if: github.event_name == 'pull_request'
+        run: GOWORK=off go test ./scripts/examplecheck
+
       - name: No token or secret in an example SBoB the pull request changes
         if: github.event_name == 'pull_request'
         env:

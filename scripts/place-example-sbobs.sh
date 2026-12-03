@@ -58,6 +58,16 @@ while IFS= read -r f; do
     held=$((held + 1))
     continue
   fi
+  if [ -n "${EXAMPLECHECK:-}" ]; then
+    files=("$f")
+    for g in "$(dirname "$f")/$app"-fragment-*.yaml; do [ -f "$g" ] && files+=("$g"); done
+    n=$("$EXAMPLECHECK" secrets "${files[@]}" 2>/dev/null | wc -l || true)
+    if [ "$n" -gt 0 ]; then
+      echo "| $app | held back | $dest left as it is | carries $n tokens or secrets; no value is shown |" >> "$REPORT"
+      held=$((held + 1))
+      continue
+    fi
+  fi
   if [ -f "$dest" ] && cmp -s <(content "$dest") <(content "$f"); then
     echo "| $app | pass | $dest left as it is | the run's SBoB says the same as the example; only the generator version differs |" >> "$REPORT"
     same=$((same + 1))

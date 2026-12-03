@@ -253,7 +253,6 @@ jobs:
     continue-on-error: true
     permissions:
       contents: write
-      pull-requests: write
     steps:
       - name: Checkout this revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -287,9 +286,8 @@ jobs:
       - name: Place them under example/ and open a pull request
         working-directory: main
         env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           TITLE: "example: SBoBs from Contrast run ${{ github.run_number }}"
+          EXAMPLECHECK: ${{ runner.temp }}/examplecheck
         run: |
           set -euo pipefail
           BR=ci/example-sbobs
@@ -308,19 +306,4 @@ jobs:
           cat /tmp/check.md >> "$GITHUB_STEP_SUMMARY"
           git commit -q -m "$TITLE"
           git push -q --force origin "HEAD:$BR"
-          {
-            echo "The SBoBs under example/ as the Contrast workflow produced them in $RUN_URL."
-            echo
-            echo "Nothing here is edited by hand: each file is the artifact of that run with the licence header in front. An SBoB is placed only when its gate passed in that run: valid profile, usual traffic ran, sensor up, no alert from the allow list under usual traffic, none caused by a subtract entry, no simulated step missed."
-            echo
-            cat /tmp/placed.md
-            echo
-            echo '```'
-            git diff --stat HEAD~1 | tail -40
-            echo '```'
-          } > /tmp/body.md
-          if [ -z "$(gh pr list --head "$BR" --state open --json number --jq '.[].number')" ]; then
-            gh pr create --base main --head "$BR" --title "$TITLE" --body-file /tmp/body.md || echo "::warning::the branch $BR is pushed, but the pull request could not be opened"
-          else
-            gh pr edit "$BR" --title "$TITLE" --body-file /tmp/body.md || echo "::warning::the branch $BR is pushed, but the pull request could not be updated"
-          fi
+          echo "The branch $BR carries this run's example files; the pull request is opened by hand." >> "$GITHUB_STEP_SUMMARY"
