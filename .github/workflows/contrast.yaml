@@ -83,10 +83,10 @@ jobs:
             {"name": "redis-vulnerable", "context": "example/redis", "dockerfile": "example/redis/Dockerfile.redis-vulnerable", "platforms": "linux/amd64,linux/arm64"}
             {"name": "chain-frontend", "context": "example/chain/frontend", "dockerfile": "", "platforms": "linux/amd64,linux/arm64"}
             {"name": "chain-backend", "context": "example/chain/backend", "dockerfile": "", "platforms": "linux/amd64,linux/arm64"}
-            {"name": "java-poc-backend-vulnerable", "context": "example/java-poc/backend", "dockerfile": "example/java-poc/backend/Dockerfile.vulnerable", "platforms": "linux/amd64"}
-            {"name": "java-poc-backend-contained", "context": "example/java-poc/backend", "dockerfile": "example/java-poc/backend/Dockerfile.contained", "platforms": "linux/amd64"}
-            {"name": "java-poc-backend-patched", "context": "example/java-poc/backend", "dockerfile": "example/java-poc/backend/Dockerfile.patched", "platforms": "linux/amd64"}
-            {"name": "java-poc-pathogen", "context": "example/java-poc/pathogen", "dockerfile": "", "platforms": "linux/amd64"}
+            {"name": "java-poc-backend-vulnerable", "context": "example/deprecated/java-poc/backend", "dockerfile": "example/deprecated/java-poc/backend/Dockerfile.vulnerable", "platforms": "linux/amd64"}
+            {"name": "java-poc-backend-contained", "context": "example/deprecated/java-poc/backend", "dockerfile": "example/deprecated/java-poc/backend/Dockerfile.contained", "platforms": "linux/amd64"}
+            {"name": "java-poc-backend-patched", "context": "example/deprecated/java-poc/backend", "dockerfile": "example/deprecated/java-poc/backend/Dockerfile.patched", "platforms": "linux/amd64"}
+            {"name": "java-poc-pathogen", "context": "example/deprecated/java-poc/pathogen", "dockerfile": "", "platforms": "linux/amd64"}
         run: |
           set -euo pipefail
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
