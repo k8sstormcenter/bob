@@ -4,7 +4,7 @@
 # Licensed under the Apache License, Version 2.0; see LICENSE.
 # All trademarks are expressly reserved.
 #
-# Places the quiet-read host kernel and packages fragments of a Contrast run under example/host/<runner image>/.
+# Places the quiet-read host kernel, packages and runtime fragments of a Contrast run under example/host/<runner image>/.
 # Per runner image and part, the file of the first job (by application name) whose host-examples.json says: no tool of the
 # job left in it, the credential check passed, and both fingerprint keys present. Nothing is merged across jobs.
 # usage: place-host-examples.sh <directory with the downloaded contrast-* artifacts> [report file]
