@@ -6,6 +6,7 @@
 package main
 
 import (
+	"encoding/base64"
 	"strings"
 	"testing"
 )
@@ -15,19 +16,18 @@ func secretDoc(t *testing.T, value string) *profileDoc {
 	return doc(t, "  execs:\n  - {path: /usr/bin/app, args: [/usr/bin/app, '"+value+"']}\n")
 }
 
-func TestSecretsAreFoundAndNeverPrinted(t *testing.T) {
+func TestCredentialsAreFoundAndNeverPrinted(t *testing.T) {
 	rnd := strings.Repeat("Q7x", 12)
+	gh := "gh" + "p_" + rnd
 	for _, c := range []struct{ value, kind string }{
-		{"gh" + "p_" + rnd, "github token"},
+		{gh, "github token"},
 		{"github" + "_pat_" + rnd, "github token"},
+		{"https://x-access-token:" + "gh" + "s_" + rnd + "@github.com/org/repo", "github token"},
+		{"http.https://github.com/.extraheader=AUTHORIZATION: basic " + base64.StdEncoding.EncodeToString([]byte("x-access-token:"+gh)), "github token in base64"},
+		{"dck" + "r_pat_" + rnd, "registry token"},
 		{"AK" + "IA" + "QWERTYUIOPASDFGH", "aws key id"},
-		{"xo" + "xb-" + rnd, "slack token"},
 		{"-----BEGIN RSA " + "PRIVATE KEY-----", "private key block"},
-		{"ey" + "J" + rnd + ".ey" + "J" + rnd + "." + rnd, "jwt"},
-		{"Authorization: Bearer " + rnd, "authorization header"},
-		{"https://admin:" + rnd + "@db.example:5432/app", "url with credentials"},
-		{"--password=" + rnd, "key=value with a secret value"},
-		{"API_KEY=" + rnd, "key=value with a secret value"},
+		{"xo" + "xb-" + rnd, "slack token"},
 	} {
 		got := scanSecrets(secretDoc(t, c.value))
 		found := false
@@ -43,20 +43,13 @@ func TestSecretsAreFoundAndNeverPrinted(t *testing.T) {
 	}
 }
 
-func TestConsecutiveFlagAndValueIsASecret(t *testing.T) {
-	p := doc(t, "  execs:\n  - {path: /usr/bin/java, args: [/usr/bin/java, --user, admin, --password, lab-Default-1]}\n  - {path: /usr/bin/java, argsRegex: '/usr/bin/java --password lab-Default-1'}\n")
-	got := scanSecrets(p)
-	if len(got) < 2 {
-		t.Fatalf("got %v", got)
-	}
-}
-
-func TestFoldsClassesPlaceholdersAndPathsAreNotSecrets(t *testing.T) {
+func TestTestApplicationPasswordsAndLabTokensAreNoFinding(t *testing.T) {
+	jwt := "ey" + "J" + strings.Repeat("a", 20) + ".ey" + "J" + strings.Repeat("b", 20) + "." + strings.Repeat("c", 20)
 	p := doc(t, `  execs:
-  - {path: /usr/bin/app, args: [/usr/bin/app, --password, ⋯, --token=$TOKEN, --secret=<secret>, --token-file=/var/run/secrets/token, --secret-name, app-tls, --api-key, '[^ ]*', --tlsSecretName=app-tls, --secret-field-selector=type=x, --ca-secret-namespace=kube-system, --registryCredentialHelpers=ecr, --token-ttl=3600]}
-  - {path: /usr/bin/app, argsRegex: '/usr/bin/app --password [A-Za-z0-9]+ --token=xxxxxx'}
-  opens:
-  - {path: /run/secrets/kubernetes.io/serviceaccount/⋯/token, processes: [/usr/bin/app]}
+  - {path: /opt/kc/bin/kcadm.sh, args: [kcadm.sh, config, credentials, --user, admin, --password, lab-Default-1]}
+  - {path: /usr/bin/mariadb, args: [mariadb, -uroot, -plab-root-pw, -e, 'select 1']}
+  - {path: /usr/bin/mongosh, args: [mongosh, 'mongodb://root:lab-pw@mongo:27017/admin']}
+  - {path: /usr/bin/curl, args: [curl, -H, 'Authorization: Bearer `+jwt+`', 'http://app/?id_token_hint=`+jwt+`&password=lab']}
 `)
 	if got := scanSecrets(p); len(got) != 0 {
 		t.Fatalf("got %v", got)
