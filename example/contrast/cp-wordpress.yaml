@@ -10,10 +10,10 @@ metadata:
   labels:
     kubescape.io/workload-container-name: wordpress
     sbob/generator: bobctl
-    sbob/generator-ref: 0f1d6e6
+    sbob/generator-ref: 4c3684c
     sbob/matcher-version: b8bd756992d2e456
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 0f1d6e6
+    signature.kubescape.io/generator-ref: 4c3684c
     signature.kubescape.io/matcher-version: b8bd756992d2e456
   name: sim-wordpress-wordpress
   namespace: sim-wordpress
@@ -78,8 +78,8 @@ spec:
     - {argsRegex: /usr/bin/find /var/www/html/wp-content/uploads -type f, path: /usr/bin/find}
     - {args: [/usr/bin/gs, --version], path: /usr/bin/gs}
     - {argsRegex: /usr/bin/gs --version, path: /usr/bin/gs}
-    - {args: [/usr/bin/gs, -sstdout=%stderr, -dQUIET, -dSAFER, -dBATCH, -dNOPAUSE, -dNOPROMPT, ⋯, -dAlignToPixels=0, -dGridFitTT=2, -sDEVICE=pngalpha, -dTextAlphaBits=4, -dGraphicsAlphaBits=4, ⋯, -dPrinted=false, -dUseCropBox, -dFirstPage=1, -dLastPage=1, ⋯, -f/tmp/⋯], path: /usr/bin/gs}
-    - {argsRegex: '/usr/bin/gs -sstdout=%stderr -dQUIET -dSAFER -dBATCH -dNOPAUSE -dNOPROMPT [^ ]* -dAlignToPixels=0 -dGridFitTT=2 -sDEVICE=pngalpha -dTextAlphaBits=4 -dGraphicsAlphaBits=4 [^ ]* -dPrinted=false -dUseCropBox -dFirstPage=1 -dLastPage=1 [^ ]* -f/tmp/[^/ ]*', path: /usr/bin/gs}
+    - {args: [/usr/bin/gs, -sstdout=%stderr, -dQUIET, -dSAFER, -dBATCH, -dNOPAUSE, -dNOPROMPT, ⋯, -dAlignToPixels=0, -dGridFitTT=2, -sDEVICE=pngalpha, -dTextAlphaBits=4, -dGraphicsAlphaBits=4, ⋯, -dPrinted=false, -dUseCropBox, -dFirstPage=1, -dLastPage=1, -sOutputFile=/tmp/⋯, -f/tmp/⋯], path: /usr/bin/gs}
+    - {argsRegex: '/usr/bin/gs -sstdout=%stderr -dQUIET -dSAFER -dBATCH -dNOPAUSE -dNOPROMPT [^ ]* -dAlignToPixels=0 -dGridFitTT=2 -sDEVICE=pngalpha -dTextAlphaBits=4 -dGraphicsAlphaBits=4 [^ ]* -dPrinted=false -dUseCropBox -dFirstPage=1 -dLastPage=1 -sOutputFile=/tmp/[^/ ]* -f/tmp/[^/ ]*', path: /usr/bin/gs}
     - {args: [/usr/bin/gzip], path: /usr/bin/gzip}
     - {argsRegex: /usr/bin/gzip, path: /usr/bin/gzip}
     - {args: [/usr/bin/head, -c1m, /dev/urandom], path: /usr/bin/head}
@@ -214,8 +214,8 @@ spec:
     - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_RDONLY, O_RDWR], path: /run/apache2/⋯, processes: [/usr/sbin/apache2]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/devices/*, processes: [/usr/local/bin/php]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /sys/devices/*, processes: [/usr/sbin/apache2]}
-    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /tmp/*, processes: [/usr/bin/gs, /usr/sbin/apache2]}
     - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /tmp/*, processes: [/usr/sbin/apache2]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /tmp/⋯, processes: [/usr/bin/gs, /usr/sbin/apache2]}
     - {flags: [MAPPED, O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/lib/*, processes: [/usr/bin/bash, /usr/bin/chown, /usr/bin/cut, /usr/bin/dash, /usr/bin/df, /usr/bin/dirname, /usr/bin/du, /usr/bin/env, /usr/bin/find, /usr/bin/gs, /usr/bin/gzip, /usr/bin/head, /usr/bin/id, /usr/bin/ls, /usr/bin/mawk, /usr/bin/mkdir, /usr/bin/rm, /usr/bin/sha1sum, /usr/bin/stat, /usr/bin/tar, /usr/bin/wc, /usr/local/bin/php, /usr/sbin/apache2]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/glibc-hwcaps/*, processes: [/usr/local/bin/php, /usr/sbin/apache2]}
     - {flags: [O_RDONLY], path: /usr/local/bin/apache2-foreground, processes: [/usr/bin/bash]}
@@ -551,7 +551,7 @@ spec:
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/www/html/wp-content/uploads, processes: [/usr/bin/chown, /usr/bin/du, /usr/bin/find, /usr/bin/tar]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/www/html/wp-content/uploads/*, processes: [/usr/bin/chown, /usr/bin/du, /usr/bin/find, /usr/bin/tar, /usr/sbin/apache2]}
     - {flags: [O_CLOEXEC, O_CREAT, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/uploads/*, processes: [/usr/bin/gs, /usr/bin/tar, /usr/sbin/apache2]}
-    - {flags: [O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/uploads/*, processes: [/usr/bin/gs, /usr/sbin/apache2]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/www/html/wp-content/uploads/*, processes: [/usr/bin/tar]}
     - {flags: [O_CLOEXEC, O_CREAT, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/uploads/*, processes: [/usr/bin/tar, /usr/sbin/apache2]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/www/html/wp-content/uploads/⋯, processes: [/usr/bin/chown, /usr/bin/du, /usr/bin/find, /usr/bin/tar]}
     - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_NOCTTY, O_NONBLOCK, O_RDONLY, O_WRONLY], path: /var/www/html/wp-cron.php, processes: [/usr/bin/tar, /usr/local/bin/php, /usr/sbin/apache2]}

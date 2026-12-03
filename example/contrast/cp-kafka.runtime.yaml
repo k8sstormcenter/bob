@@ -12,13 +12,13 @@ metadata:
     sbob/bundle: sim-kafka-kafka
     sbob/fragment-class: runtime
     sbob/generator: bobctl
-    sbob/generator-ref: bdb6f97
+    sbob/generator-ref: 4c3684c
     sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
     signature.kubescape.io/bundle: sim-kafka-kafka
     signature.kubescape.io/fragment-class: runtime
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: bdb6f97
+    signature.kubescape.io/generator-ref: 4c3684c
     signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
   name: sim-kafka-kafka-runtime
@@ -36,8 +36,8 @@ spec:
   imageTag: ""
   ingress: null
   opens:
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/⋯/fd}
-    - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/⋯/fd, processes: [/runc]}
+    - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
   rulePolicies: null
   seccompProfile:
     spec:

@@ -12,13 +12,13 @@ metadata:
     sbob/bundle: sim-redis-redis
     sbob/fragment-class: base
     sbob/generator: bobctl
-    sbob/generator-ref: 0f1d6e6
+    sbob/generator-ref: 4c3684c
     sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
     signature.kubescape.io/bundle: sim-redis-redis
     signature.kubescape.io/fragment-class: base
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 0f1d6e6
+    signature.kubescape.io/generator-ref: 4c3684c
     signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
   name: sim-redis-redis-base
@@ -91,19 +91,7 @@ spec:
     - {flags: [O_RDONLY], path: /usr/local/bin/docker-entrypoint.sh, processes: [/usr/bin/dash]}
     - {flags: [MAPPED], path: /usr/local/bin/redis-server, processes: [/usr/local/bin/redis-server]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/zoneinfo/*, processes: [/usr/bin/dash, /usr/bin/find, /usr/bin/id, /usr/bin/setpriv, /usr/local/bin/redis-cli, /usr/local/bin/redis-server]}
-  rulePolicies:
-    R0002:
-      processAllowed:
-        - runc:[1:INIT]
-        - runc:[1:CHILD]
-        - runc:[2:INIT]
-        - runc:[3:INIT]
-    R0004:
-      processAllowed:
-        - runc:[1:INIT]
-        - runc:[1:CHILD]
-        - runc:[2:INIT]
-        - runc:[3:INIT]
+  rulePolicies: {}
   seccompProfile:
     spec:
       defaultAction: ""
