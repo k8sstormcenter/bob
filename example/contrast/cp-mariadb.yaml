@@ -10,10 +10,10 @@ metadata:
   labels:
     kubescape.io/workload-container-name: mariadb
     sbob/generator: bobctl
-    sbob/generator-ref: bdb6f97
+    sbob/generator-ref: 0f1d6e6
     sbob/matcher-version: b8bd756992d2e456
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: bdb6f97
+    signature.kubescape.io/generator-ref: 0f1d6e6
     signature.kubescape.io/matcher-version: b8bd756992d2e456
   name: sim-mariadb-mariadb
   namespace: sim-mariadb
@@ -173,9 +173,8 @@ spec:
     - {flags: [O_RDONLY], path: /var/lib/mysql/*, processes: [/usr/bin/bash]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/lib/mysql/*, processes: [/usr/bin/du, /usr/bin/find, /usr/bin/mariadb-backup, /usr/sbin/mariadbd]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/mysql/*, processes: [/usr/bin/mariadb]}
-    - {flags: [O_APPEND, O_CLOEXEC, O_CREAT, O_DIRECT, O_DIRECTORY, O_EXCL, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /var/lib/mysql/*, processes: [/usr/bin/mariadb-backup]}
+    - {flags: [O_APPEND, O_CLOEXEC, O_CREAT, O_DIRECT, O_DIRECTORY, O_EXCL, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /var/lib/mysql/*, processes: [/usr/bin/mariadb-backup, /usr/sbin/mariadbd]}
     - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_WRONLY], path: /var/lib/mysql/*, processes: [/usr/bin/mariadb-binlog, /usr/sbin/mariadbd]}
-    - {flags: [O_APPEND, O_CLOEXEC, O_CREAT, O_DIRECT, O_DIRECTORY, O_EXCL, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /var/lib/mysql/*, processes: [/usr/sbin/mariadbd]}
   rulePolicies:
     R0002:
       processAllowed:
