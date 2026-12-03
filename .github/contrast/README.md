@@ -52,7 +52,7 @@ The job `Example SBoBs` downloads the SBoBs of the run, places those that passed
 - **SBoB lint** (required): every profile under `example/` and `kubescape/` must pass `bobctl validate` of the current release. It takes under a minute.
 - The Contrast workflow does not run on pull requests. On main it runs only when `.github/contrast/pins.env` changes, that is when the package revision, the bobctl build, the chart or the list of applications changes. A change to the workflow or its actions alone does not start it; start it by hand for that. Its gate decides what reaches `example/`.
 
-The earlier tune matrix (`CI - bobctl tune`) is retired. Its suites and manifests are under `example/deprecated/`, its local runner under `scripts/deprecated/`.
+The earlier tune matrix (`CI - bobctl tune`) is retired. Its suites and manifests are under `example/deprecated/`.
 
 ## Adding an application
 
