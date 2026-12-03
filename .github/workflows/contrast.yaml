@@ -277,7 +277,7 @@ jobs:
       - name: Place them under example/ and open a pull request
         working-directory: main
         env:
-          GH_TOKEN: ${{ secrets.ENTLEIN_PAT }}
+          GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           TITLE: "example: SBoBs from Contrast run ${{ github.run_number }}"
         run: |
@@ -297,7 +297,7 @@ jobs:
           fi
           cat /tmp/check.md >> "$GITHUB_STEP_SUMMARY"
           git commit -q -m "$TITLE"
-          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "HEAD:$BR"
+          git push -q --force origin "HEAD:$BR"
           {
             echo "The SBoBs under example/ as the Contrast workflow produced them in $RUN_URL."
             echo
