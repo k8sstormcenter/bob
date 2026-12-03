@@ -12,13 +12,13 @@ metadata:
     sbob/bundle: sim-adminer-adminer
     sbob/fragment-class: base
     sbob/generator: bobctl
-    sbob/generator-ref: 886ade0
+    sbob/generator-ref: 4c3684c
     sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
     signature.kubescape.io/bundle: sim-adminer-adminer
     signature.kubescape.io/fragment-class: base
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 886ade0
+    signature.kubescape.io/generator-ref: 4c3684c
     signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
   name: sim-adminer-adminer-base
@@ -105,19 +105,7 @@ spec:
     - {flags: [O_CREAT, O_NOFOLLOW, O_RDWR], path: /var/lib/php/sessions/⋯, processes: [/usr/bin/php7.4]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /var/www/html/*, processes: [/usr/bin/php7.4]}
     - {flags: [O_CREAT, O_NOCTTY, O_NONBLOCK, O_WRONLY], path: /var/www/html/.adminer-init, processes: [/bin/touch]}
-  rulePolicies:
-    R0002:
-      processAllowed:
-        - runc:[1:INIT]
-        - runc:[1:CHILD]
-        - runc:[2:INIT]
-        - runc:[3:INIT]
-    R0004:
-      processAllowed:
-        - runc:[1:INIT]
-        - runc:[1:CHILD]
-        - runc:[2:INIT]
-        - runc:[3:INIT]
+  rulePolicies: {}
   seccompProfile:
     spec:
       defaultAction: ""

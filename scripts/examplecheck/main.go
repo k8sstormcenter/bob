@@ -120,7 +120,7 @@ func stagedCmd(base, report string) int {
 		if n := unnamedOpens(head); n > 0 {
 			unnamed = append(unnamed, fmt.Sprintf("%s: %d opens name no process", path, n))
 		}
-		if head.hostPart() {
+		if head.hostPart() && !strings.HasPrefix(path, "example/host/") {
 			hosts = append(hosts, path)
 		}
 		for _, s := range scanSecrets(head) {
@@ -156,7 +156,7 @@ func stagedCmd(base, report string) int {
 	fmt.Fprintf(&b, "%d changed files; generator refs: %s\n\n", n, strings.Join(rs, ", "))
 	section(&b, "Tokens or secrets (field only)", secrets)
 	section(&b, "Opens that name no process", unnamed)
-	section(&b, "Host or kernel parts under example/", hosts)
+	section(&b, "Host or kernel parts outside example/host/", hosts)
 	section(&b, "Entries of main that no new entry covers (listed, not a stop)", narrower)
 	section(&b, "Deleted example files (listed, not a stop)", deleted)
 	if err := os.WriteFile(report, []byte(b.String()), 0o644); err != nil {
