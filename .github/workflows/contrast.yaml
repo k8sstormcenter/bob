@@ -317,6 +317,12 @@ jobs:
           pattern: sbob-*
           path: dl
 
+      - name: Download the host parts of this run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: contrast-*
+          path: dl-host
+
       - name: Place them under example/ and open a pull request
         working-directory: main
         env:
@@ -330,6 +336,8 @@ jobs:
           git checkout -q -B "$BR" origin/main
           ../src/scripts/place-example-sbobs.sh ../dl ../src/.github/contrast/examples.txt /tmp/placed.md
           { echo "### Gate: which SBoBs of this run go to the examples"; echo; cat /tmp/placed.md; echo; } >> "$GITHUB_STEP_SUMMARY"
+          ../src/scripts/place-host-examples.sh ../dl-host /tmp/hosts.md
+          { echo "### Host kernel and packages of the quiet read, per runner image"; echo; cat /tmp/hosts.md; echo; } >> "$GITHUB_STEP_SUMMARY"
           git add -A example
           if git diff --cached --quiet; then echo "No example file changes: the SBoBs that passed are already in example/." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           if ! "$RUNNER_TEMP/examplecheck" staged origin/main /tmp/check.md; then
