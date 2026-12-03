@@ -39,3 +39,24 @@ jobs:
 
       - name: bobctl validate every ContainerProfile
         run: scripts/lint-sbobs.sh
+
+      - name: Set up Go
+        if: github.event_name == 'pull_request'
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Tests of the example check
+        if: github.event_name == 'pull_request'
+        run: GOWORK=off go test ./scripts/examplecheck
+
+      - name: No token or secret in an example SBoB the pull request changes
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch -q --depth=1 origin "$BASE_SHA"
+          git diff --name-only --diff-filter=AM "$BASE_SHA" HEAD -- 'example/*.yaml' > "$RUNNER_TEMP/changed.txt"
+          [ -s "$RUNNER_TEMP/changed.txt" ] || { echo "no example SBoB changed"; exit 0; }
+          GOWORK=off go run ./scripts/examplecheck secrets $(cat "$RUNNER_TEMP/changed.txt")

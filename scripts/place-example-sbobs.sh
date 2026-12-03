@@ -33,9 +33,9 @@ place_fragments() {
     { header; cat "$g"; } > "$fdest"
     fragments=$((fragments + 1))
   done
-  for g in "$stem".base.yaml "$stem".operations.yaml "$stem".admission.yaml "$stem".overlay-*.yaml "$stem".init-*.yaml; do
+  for g in "$stem".base.yaml "$stem".operations.yaml "$stem".admission.yaml "$stem".overlay-*.yaml "$stem".init-*.yaml "$stem".runtime.yaml "$stem".runtime-exec.yaml; do
     [ -f "$g" ] || continue
-    case "$keep" in *" $g "*) ;; *) rm -f "$g" ;; esac
+    case "$keep" in *" $g "*) ;; *) rm -f "$g"; echo "| $app | pass | $g removed | the run no longer writes this fragment |" >> "$REPORT" ;; esac
   done
 }
 {
@@ -57,6 +57,16 @@ while IFS= read -r f; do
     echo "| $app | held back | $dest left as it is | ${why//|/ } |" >> "$REPORT"
     held=$((held + 1))
     continue
+  fi
+  if [ -n "${EXAMPLECHECK:-}" ]; then
+    files=("$f")
+    for g in "$(dirname "$f")/$app"-fragment-*.yaml; do [ -f "$g" ] && files+=("$g"); done
+    n=$("$EXAMPLECHECK" secrets "${files[@]}" 2>/dev/null | wc -l || true)
+    if [ "$n" -gt 0 ]; then
+      echo "| $app | held back | $dest left as it is | carries $n tokens or secrets; no value is shown |" >> "$REPORT"
+      held=$((held + 1))
+      continue
+    fi
   fi
   if [ -f "$dest" ] && cmp -s <(content "$dest") <(content "$f"); then
     echo "| $app | pass | $dest left as it is | the run's SBoB says the same as the example; only the generator version differs |" >> "$REPORT"

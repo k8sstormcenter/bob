@@ -253,7 +253,6 @@ jobs:
     continue-on-error: true
     permissions:
       contents: write
-      pull-requests: write
     steps:
       - name: Checkout this revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -268,6 +267,16 @@ jobs:
           path: main
           fetch-depth: 0
 
+      - name: Set up Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: src/go.mod
+          cache: false
+
+      - name: Build the example check
+        working-directory: src
+        run: GOWORK=off go build -o "$RUNNER_TEMP/examplecheck" ./scripts/examplecheck
+
       - name: Download the SBoBs of this run
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -277,38 +286,24 @@ jobs:
       - name: Place them under example/ and open a pull request
         working-directory: main
         env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITLE: "example: SBoBs from Contrast run ${{ github.run_number }}"
+          EXAMPLECHECK: ${{ runner.temp }}/examplecheck
         run: |
           set -euo pipefail
           BR=ci/example-sbobs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git fetch -q origin "$BR" 2>/dev/null; then
-            git checkout -q -B "$BR" FETCH_HEAD
-            git merge -q --no-edit origin/main || { git merge --abort; git checkout -q -B "$BR-${{ github.run_number }}" origin/main; BR="$BR-${{ github.run_number }}"; }
-          else
-            git checkout -q -B "$BR" origin/main
-          fi
+          git checkout -q -B "$BR" origin/main
           ../src/scripts/place-example-sbobs.sh ../dl ../src/.github/contrast/examples.txt /tmp/placed.md
           { echo "### Gate: which SBoBs of this run go to the examples"; echo; cat /tmp/placed.md; echo; } >> "$GITHUB_STEP_SUMMARY"
           git add -A example
           if git diff --cached --quiet; then echo "No example file changes: the SBoBs that passed are already in example/." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
-          git commit -q -m "example: SBoBs from Contrast run ${{ github.run_number }}"
-          git push -q origin "HEAD:$BR"
-          {
-            echo "The SBoBs under example/ as the Contrast workflow produced them in $RUN_URL."
-            echo
-            echo "Nothing here is edited by hand: each file is the artifact of that run with the licence header in front. An SBoB is placed only when its gate passed in that run: valid profile, usual traffic ran, sensor up, no alert from the allow list under usual traffic, none caused by a subtract entry, no simulated step missed."
-            echo
-            cat /tmp/placed.md
-            echo
-            echo '```'
-            git diff --stat HEAD~1 | tail -40
-            echo '```'
-          } > /tmp/body.md
-          if [ -z "$(gh pr list --head "$BR" --state open --json number --jq '.[].number')" ]; then
-            gh pr create --base main --head "$BR" --title "example: SBoBs from the Contrast workflow" --body-file /tmp/body.md || echo "::warning::the branch $BR is pushed, but the pull request could not be opened"
-          else
-            gh pr comment "$BR" --body-file /tmp/body.md || true
+          if ! "$RUNNER_TEMP/examplecheck" staged origin/main /tmp/check.md; then
+            cat /tmp/check.md >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::the example files of this run carry a token or secret, more than one generator ref, an open naming no process or a host part; nothing pushed"
+            exit 1
           fi
+          cat /tmp/check.md >> "$GITHUB_STEP_SUMMARY"
+          git commit -q -m "$TITLE"
+          git push -q --force origin "HEAD:$BR"
+          echo "The branch $BR carries this run's example files; the pull request is opened by hand." >> "$GITHUB_STEP_SUMMARY"
