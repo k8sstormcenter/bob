@@ -8,7 +8,7 @@
 # A file is the run's artifact with the licence header in front; nothing else is changed.
 # An example is not replaced when the run's SBoB says the same and only the generator version differs.
 # The fragments of a placed SBoB go beside it: <example file without .yaml>.<fragment>.yaml (base, overlay-<name>, admission,
-# and the same for each init container as init-<container>.<fragment>). They are unsigned: sign them with your own keys.
+# and the same for each init container as init-<container>.<fragment>). They carry the signature the run made with the published demo keys, which authenticate nothing: sign them with your own keys.
 # A fragment file the run no longer produces is removed.
 # usage: place-example-sbobs.sh <directory with the downloaded sbob-* artifacts> [mapping file] [report file]
 set -euo pipefail
