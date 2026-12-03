@@ -93,7 +93,7 @@ flowchart LR
 Blue is yours, white is bobctl, green is the result.
 
 - **You bring the usual traffic.** Only you know what normal looks like: a client that reads, writes, logs in, runs the backup.
-- **bobctl finds the ecosystem** (native code, JVM, Node.js, Go, PHP) and writes the SBoB: a broad allow list, and a subtract list of what stays denied.
+- **bobctl finds the ecosystem** (native code, JVM, Node.js, Go, PHP, Python) and writes the SBoB: a broad allow list, and a subtract list of what stays denied.
 - **bobctl simulates the common CVE types of that ecosystem**: a shell started by the server, a download tool, a credential file read. Stand-ins only; nothing is exploited.
 - **D, N, P**: steps not detected, alerts under your usual traffic, additional alerts on different infrastructure
 
@@ -113,29 +113,55 @@ One file per container still works. But `nobody knows everything`: the vendor kn
 | `base` | what the software needs anywhere: its programs, the files they open | the vendor |
 | `overlay` | what you run inside the container on top: a backup, a dump | you, operating it |
 | `admission` | who it talks to in `this` cluster | your platform |
-| `runtime` | what runc does to set the container up, before your program even starts | learned per cluster, examples coming |
+| `runtime` | what runc does to set the container up, before your program even starts. Every entry says who did it: `/runc` | learned per cluster |
+| `runtime` (the `-exec` file) | what runc adds when somebody gets `in`: a `kubectl exec`, an exec probe | learned per cluster |
 
 - One bundle per container, named `<label>-<container>`. The agent glues together every fragment carrying that name.
-- In `example/` the pieces sit right next to the whole: `cp-redis.yaml` = `cp-redis.base.yaml` + `cp-redis.overlay-operations.yaml` + `cp-redis.admission.yaml`. Init containers get their own.
+- In `example/` the pieces sit right next to the whole: `cp-redis.yaml` = `cp-redis.base.yaml` + `cp-redis.overlay-operations.yaml` + `cp-redis.admission.yaml` + `cp-redis.runtime.yaml` + `cp-redis.runtime-exec.yaml`. Init containers get their own.
 - `bobctl bundle sbob.yaml --name <label>-<container> -d fragments/` cuts an SBoB into pieces for you.
-- ⚠️ The examples are `unsigned`. The agent only takes a fragment that is signed by a key it trusts for that kind of fragment, and a bundle that doesn't verify means deny-all. Bring your own keys. Signing ships with the agent release on the roadmap above.
+- 🔏 The example fragments are `signed`, with the demo keys that sit in this repo (`example/deprecated/redis/distros/signed-bundles/keys/`). The kubescape-operator chart `1.41.0-duckling245` trusts exactly those keys, so the examples bind out of the box. ⚠️ Everybody has those keys: they prove `nothing`. For anything real, bring your own keys and your own trust policy. The agent only takes a fragment that is signed by a key it trusts for that kind of fragment, and a bundle that doesn't verify means deny-all.
 
 ## Also new
 
 - **Tighter paths.** `/etc/envoy/..⋯` now means the dated ConfigMap directory and nothing else. Before, we had to allow any name in there, which is exactly where an attacker would drop a file. Needs bobctl v0.1.32 or newer and the kubescape-operator chart `1.41.0-duckling231` or newer.
-- **runc is not your app.** What the container runtime does to start a container, or to get you in with `kubectl exec`, no longer pollutes the application's profile. It gets its own.
-- **Coming: know what it was learned on.** A node's profile already comes in parts: kernel, packages, container runtime, and your own. Next, each part will say in plain text where it comes from: kernel release and build, the OS and its package database, the runtime and CNI with their versions. Readable by a human, no decoder ring, with a short hash of the same fields next to it for machines. `Specified, not shipped yet`: no agent writes it today.
+- **runc is not your app.** What the container runtime does to start a container, or to get you in with `kubectl exec`, no longer pollutes the application's profile. It gets its own two fragments, and every entry names the process that did it. That replaces the old `anything called runc may do anything` exception. The agent only takes them when its trust policy lists the `runtime` class.
+- **Know what it was learned on.** 🔎 Every learned profile now says in plain text where it comes from: `sbob/host-fingerprint-parts: {"arch":"amd64","cgroupVersion":"v2","kernelRelease":"6.8.0-1073-azure","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2",…}`. Readable by a human, no decoder ring, with a short hash of the same fields next to it for machines (`sbob/host-fingerprint`). `bobctl fingerprint sbob.yaml` prints both. Needs the kubescape-operator chart `1.41.0-duckling243` or newer.
+- **Your node gets an SBoB too.** A node's profile comes in parts: `node-kernel`, `node-packages`, `node-runtime`, and your own. What a GitHub hosted runner looks like sits in `example/host/`: its `kernel` and its `runtime` part. ⚠️ A host profile binds only in the namespace of the bob-deamon installation: label the node `sbob/user-defined-profile=<binding>` and apply its fragments with `-n <agent namespace>`.
+- **It says which spec it speaks.** Every SBoB and every fragment carries `sbob/spec-version`.
 - **Same SBoB, different cluster.** Every SBoB gets bound a second time on a fresh cluster with a different CNI and different addresses. If it only alerts there, it wasn't portable: that's the P in D · N · P.
 - **No half-learned profiles.** If the sensor wasn't watching from the container's first breath, `--require-complete` says no.
 - **PostgreSQL sits this round out.** Its learned profile is too fat for storage right now, so it's parked in `.github/contrast/parked.txt` with that reason until storage can take it. The run shows it as parked, with no pass and no fail.
 
+## Installing bob-daemon 🐝
+
+`bob-daemon` is the agent that watches your containers, `bob-keeper` stores what it learned. Both images are public: no registry login, no pull secret.
+
+```bash
+git clone https://github.com/k8sstormcenter/bob && cd bob
+make bob-daemon KUBESCAPE_CHART_VER=1.41.0-duckling245
+```
+
+Or with plain helm:
+
+```bash
+helm upgrade --install kubescape \
+  https://github.com/k8sstormcenter/helm-charts/releases/download/kubescape-operator-1.41.0-duckling245/kubescape-operator-1.41.0-duckling245.tgz \
+  -n honey --create-namespace \
+  --values https://raw.githubusercontent.com/k8sstormcenter/bob/main/kubescape/values.yaml \
+  --set nodeAgent.image.repository=docker.io/billofbehavior/bob-daemon \
+  --set storage.image.repository=docker.io/billofbehavior/bob-keeper
+```
+
+- The chart is still called `kubescape-operator`. The names change with the next chart.
+- The namespace you install into (`honey` above) is the one host profiles bind in.
+
 ## Using bobctl
 
 ```bash
-curl -fsSL -o bobctl https://github.com/k8sstormcenter/bob/releases/download/v0.1.33/bobctl-linux-amd64
+curl -fsSL -o bobctl https://github.com/k8sstormcenter/bob/releases/download/v0.1.34/bobctl-linux-amd64
 chmod +x bobctl && sudo mv bobctl /usr/local/bin/
 ```
-Release binaries are cosign-signed (`bobctl-linux-amd64.sigstore.json`). Versions are currently being published in rapid succession, verbs and functionality are changing.
+Release binaries are cosign-signed (`bobctl-linux-amd64.sigstore.json`). `v0.1.34` is the LTS line: the verbs in the table below stay compatible within it, except `replay` and `simulate`, which are still `experimental`. `bobctl --help` says which is which.
 
 | You want to | Run |
 |---|---|
@@ -154,7 +180,8 @@ The simulation of common CVE types and the three numbers run in this repository'
 
 | Path | What |
 |---|---|
-| `example/argo/`, `example/cert-manager/`, `example/cloudnative-pg/`, `example/distribution/`, `example/envoy/`, `example/falco/`, `example/flux/`, `example/keycloak/`, `example/opentelemetry/`, `example/strimzi/`, `example/zot/` | SBoBs the `Contrast` workflow produced, one directory per CNCF project |
+| `example/argo/`, `example/cert-manager/`, `example/cloudnative-pg/`, `example/distribution/`, `example/envoy/`, `example/flux/`, `example/keycloak/`, `example/kyverno/`, `example/opentelemetry/`, `example/prometheus/`, `example/zot/` | SBoBs the `Contrast` workflow produced, one directory per CNCF project |
 | `example/contrast/` | SBoBs the `Contrast` workflow produced for all other software, one file per application |
+| `example/host/` | the node itself: kernel and runtime fragments of a GitHub hosted runner, one directory per runner image |
 | `example/nats/` | a walkthrough for an application nobody prepared: from an empty cluster to a bound SBoB for NATS, with the public bobctl only |
 | `example/php2shell/`, `example/php2shell-wordpress/` | the two applications that are also tested with a real exploit as shown at [KubeConNA](https://www.youtube.com/watch?v=FMKW3oa5g5g) |
