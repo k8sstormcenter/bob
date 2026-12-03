@@ -33,9 +33,9 @@ place_fragments() {
     { header; cat "$g"; } > "$fdest"
     fragments=$((fragments + 1))
   done
-  for g in "$stem".base.yaml "$stem".operations.yaml "$stem".admission.yaml "$stem".overlay-*.yaml "$stem".init-*.yaml; do
+  for g in "$stem".base.yaml "$stem".operations.yaml "$stem".admission.yaml "$stem".overlay-*.yaml "$stem".init-*.yaml "$stem".runtime.yaml "$stem".runtime-exec.yaml; do
     [ -f "$g" ] || continue
-    case "$keep" in *" $g "*) ;; *) rm -f "$g" ;; esac
+    case "$keep" in *" $g "*) ;; *) rm -f "$g"; echo "| $app | pass | $g removed | the run no longer writes this fragment |" >> "$REPORT" ;; esac
   done
 }
 {

@@ -268,6 +268,16 @@ jobs:
           path: main
           fetch-depth: 0
 
+      - name: Set up Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: src/go.mod
+          cache: false
+
+      - name: Build the example check
+        working-directory: src
+        run: GOWORK=off go build -o "$RUNNER_TEMP/examplecheck" ./scripts/examplecheck
+
       - name: Download the SBoBs of this run
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -290,9 +300,9 @@ jobs:
           { echo "### Gate: which SBoBs of this run go to the examples"; echo; cat /tmp/placed.md; echo; } >> "$GITHUB_STEP_SUMMARY"
           git add -A example
           if git diff --cached --quiet; then echo "No example file changes: the SBoBs that passed are already in example/." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
-          if ! python3 ../src/scripts/check-example-sbobs.py origin/main /tmp/check.md; then
+          if ! "$RUNNER_TEMP/examplecheck" staged origin/main /tmp/check.md; then
             cat /tmp/check.md >> "$GITHUB_STEP_SUMMARY"
-            echo "::error::the example files of this run are narrower than main, lost an entry, name no process on an open or carry more than one generator ref; no pull request"
+            echo "::error::the example files of this run carry a token or secret, more than one generator ref, an open naming no process or a host part; nothing pushed"
             exit 1
           fi
           cat /tmp/check.md >> "$GITHUB_STEP_SUMMARY"
