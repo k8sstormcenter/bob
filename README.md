@@ -132,6 +132,29 @@ One file per container still works. But `nobody knows everything`: the vendor kn
 - **No half-learned profiles.** If the sensor wasn't watching from the container's first breath, `--require-complete` says no.
 - **PostgreSQL sits this round out.** Its learned profile is too fat for storage right now, so it's parked in `.github/contrast/parked.txt` with that reason until storage can take it. The run shows it as parked, with no pass and no fail.
 
+## Installing bob-daemon 🐝
+
+`bob-daemon` is the agent that watches your containers, `bob-keeper` stores what it learned. Both images are public: no registry login, no pull secret.
+
+```bash
+git clone https://github.com/k8sstormcenter/bob && cd bob
+make bob-daemon KUBESCAPE_CHART_VER=1.41.0-duckling245
+```
+
+Or with plain helm:
+
+```bash
+helm upgrade --install kubescape \
+  https://github.com/k8sstormcenter/helm-charts/releases/download/kubescape-operator-1.41.0-duckling245/kubescape-operator-1.41.0-duckling245.tgz \
+  -n honey --create-namespace \
+  --values https://raw.githubusercontent.com/k8sstormcenter/bob/main/kubescape/values.yaml \
+  --set nodeAgent.image.repository=docker.io/billofbehavior/bob-daemon \
+  --set storage.image.repository=docker.io/billofbehavior/bob-keeper
+```
+
+- The chart is still called `kubescape-operator`. The names change with the next chart.
+- The namespace you install into (`honey` above) is the one host profiles bind in.
+
 ## Using bobctl
 
 ```bash
