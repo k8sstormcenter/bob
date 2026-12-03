@@ -6,10 +6,12 @@
 package main
 
 import (
+	"bytes"
 	"encoding/base64"
 	"fmt"
 	"regexp"
 	"sort"
+	"strings"
 )
 
 type secretFinding struct {
@@ -104,4 +106,21 @@ func dedupe(in []secretFinding) []secretFinding {
 		}
 	}
 	return out
+}
+
+func scanText(data []byte) []secretFinding {
+	head := data
+	if len(head) > 4096 {
+		head = head[:4096]
+	}
+	if bytes.IndexByte(head, 0) >= 0 {
+		return nil
+	}
+	var out []secretFinding
+	for i, line := range strings.Split(string(data), "\n") {
+		for _, k := range credentialKinds(line) {
+			out = append(out, secretFinding{fmt.Sprintf("line %d", i+1), k})
+		}
+	}
+	return dedupe(out)
 }
