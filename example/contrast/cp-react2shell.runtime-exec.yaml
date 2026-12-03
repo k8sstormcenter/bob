@@ -12,13 +12,13 @@ metadata:
     sbob/bundle: sim-react2shell-next
     sbob/fragment-class: runtime
     sbob/generator: bobctl
-    sbob/generator-ref: b5cf98b
+    sbob/generator-ref: 0f1d6e6
     sbob/matcher-version: b8bd756992d2e456
     sbob/version: "1"
     signature.kubescape.io/bundle: sim-react2shell-next
     signature.kubescape.io/fragment-class: runtime
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: b5cf98b
+    signature.kubescape.io/generator-ref: 0f1d6e6
     signature.kubescape.io/matcher-version: b8bd756992d2e456
     signature.kubescape.io/version: "1"
   name: sim-react2shell-next-runtime-exec
@@ -38,14 +38,14 @@ spec:
   imageTag: ""
   ingress: null
   opens:
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/filesystems}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/kernel/cap_last_cap}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/setgroups}
-    - {flags: [O_CLOEXEC, O_WRONLY], path: /proc/⋯/task/⋯/attr/apparmor/exec}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /runc}
-    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/runc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/runc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/filesystems, processes: [/runc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/kernel/cap_last_cap, processes: [/runc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/setgroups, processes: [/runc]}
+    - {flags: [O_CLOEXEC, O_WRONLY], path: /proc/⋯/task/⋯/attr/apparmor/exec, processes: [/runc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /runc, processes: [/runc]}
+    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/runc]}
   rulePolicies: null
   seccompProfile:
     spec:
