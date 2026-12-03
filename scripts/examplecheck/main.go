@@ -116,7 +116,9 @@ func stagedCmd(base, report string) int {
 		if ref == "" {
 			ref = "(none)"
 		}
-		refs[ref] = append(refs[ref], path)
+		if !(head.hostPart() && head.generatorRef() == "") {
+			refs[ref] = append(refs[ref], path)
+		}
 		if n := unnamedOpens(head); n > 0 {
 			unnamed = append(unnamed, fmt.Sprintf("%s: %d opens name no process", path, n))
 		}
@@ -139,6 +141,7 @@ func stagedCmd(base, report string) int {
 			}
 		}
 	}
+	refs = mergeRefs(refs)
 	stop := len(refs) > 1 || len(unnamed) > 0 || len(hosts) > 0 || len(secrets) > 0
 	var b strings.Builder
 	verdict := "passed"
@@ -182,4 +185,31 @@ func section(b *strings.Builder, title string, items []string) {
 		fmt.Fprintf(b, "- `%s`\n", it)
 	}
 	b.WriteString("\n")
+}
+
+// mergeRefs folds a short commit ref into the longer spelling of the same commit, so that one build written both ways counts once.
+func mergeRefs(refs map[string][]string) map[string][]string {
+	keys := make([]string, 0, len(refs))
+	for k := range refs {
+		keys = append(keys, k)
+	}
+	sort.Slice(keys, func(i, j int) bool {
+		return len(keys[i]) > len(keys[j]) || (len(keys[i]) == len(keys[j]) && keys[i] < keys[j])
+	})
+	out := map[string][]string{}
+	var kept []string
+	for _, k := range keys {
+		into := k
+		for _, long := range kept {
+			if len(k) >= 7 && len(k) < len(long) && strings.HasPrefix(long, k) {
+				into = long
+				break
+			}
+		}
+		if into == k {
+			kept = append(kept, k)
+		}
+		out[into] = append(out[into], refs[k]...)
+	}
+	return out
 }
