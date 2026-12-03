@@ -137,7 +137,7 @@ runs:
             rm -f "$f"
           fi
         done
-        for part in kernel packages; do
+        for part in kernel packages runtime; do
           f=artifacts/host-node-$part.yaml
           [ -f "$f" ] || continue
           left=$(grep -c -E '(/|^ *- )(kubectl|helm|git|flux|bobctl|sign-object)([],} ]|$)' "$f" || true)
