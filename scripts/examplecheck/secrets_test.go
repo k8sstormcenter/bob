@@ -62,3 +62,29 @@ func TestFoldsClassesPlaceholdersAndPathsAreNotSecrets(t *testing.T) {
 		t.Fatalf("got %v", got)
 	}
 }
+
+func TestTextNamesKindsAndLinesWithoutValues(t *testing.T) {
+	rnd := strings.Repeat("Q7x", 12)
+	text := "ok line\n" +
+		"  - {path: /opt/kc/bin/kcadm.sh, args: [kcadm.sh, config, credentials, --user, admin, --password, " + rnd + "]}\n" +
+		"GET /realms/shop/protocol/openid-connect/logout?id_token_hint=ey" + "J" + rnd + ".ey" + "J" + rnd + "." + rnd + "\n" +
+		"plain --password=⋯ stays quiet\n"
+	got := scanText([]byte(text))
+	lines := map[string]bool{}
+	jwt := false
+	for _, f := range got {
+		lines[f.Field] = true
+		jwt = jwt || f.Field == "line 3" && f.Kind == "jwt"
+	}
+	if len(lines) != 2 || !lines["line 2"] || !lines["line 3"] || !jwt {
+		t.Fatalf("got %v", got)
+	}
+	for _, f := range got {
+		if strings.Contains(f.Field+f.Kind, rnd) {
+			t.Fatal("a finding carries the value")
+		}
+	}
+	if scanText([]byte("bin\x00ary "+rnd)) != nil {
+		t.Fatal("binary content is not text")
+	}
+}

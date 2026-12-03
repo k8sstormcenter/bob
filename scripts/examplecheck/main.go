@@ -20,6 +20,8 @@ func main() {
 	switch os.Args[1] {
 	case "secrets":
 		os.Exit(secretsCmd(os.Args[2:]))
+	case "text":
+		os.Exit(textCmd(os.Args[2:]))
 	case "staged":
 		if len(os.Args) != 4 {
 			usage()
@@ -30,7 +32,7 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: examplecheck secrets FILE... | examplecheck staged BASE REPORT")
+	fmt.Fprintln(os.Stderr, "usage: examplecheck secrets FILE... | examplecheck text FILE... | examplecheck staged BASE REPORT")
 	os.Exit(2)
 }
 
@@ -60,6 +62,25 @@ func secretsCmd(files []string) int {
 	}
 	if hits > 0 {
 		fmt.Fprintf(os.Stderr, "%d tokens or secrets in published SBoBs\n", hits)
+		return 1
+	}
+	return 0
+}
+
+func textCmd(files []string) int {
+	hits := 0
+	for _, f := range files {
+		b, err := os.ReadFile(f)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "%s: %v\n", f, err)
+			return 2
+		}
+		for _, s := range scanText(b) {
+			fmt.Printf("%s: %s: %s\n", f, s.Field, s.Kind)
+			hits++
+		}
+	}
+	if hits > 0 {
 		return 1
 	}
 	return 0

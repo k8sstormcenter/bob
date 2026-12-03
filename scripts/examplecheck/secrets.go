@@ -6,6 +6,7 @@
 package main
 
 import (
+	"bytes"
 	"fmt"
 	"regexp"
 	"sort"
@@ -127,4 +128,29 @@ func dedupe(in []secretFinding) []secretFinding {
 		}
 	}
 	return out
+}
+
+var textToken = regexp.MustCompile(`[^\s'"\[\],{}]+`)
+
+func scanText(data []byte) []secretFinding {
+	head := data
+	if len(head) > 4096 {
+		head = head[:4096]
+	}
+	if bytes.IndexByte(head, 0) >= 0 {
+		return nil
+	}
+	var out []secretFinding
+	for i, line := range strings.Split(string(data), "\n") {
+		field := fmt.Sprintf("line %d", i+1)
+		for _, sp := range secretPatterns {
+			if sp.re.MatchString(line) {
+				out = append(out, secretFinding{field, sp.kind})
+			}
+		}
+		if keyValueHits(textToken.FindAllString(strings.ReplaceAll(line, `\x20`, " "), -1)) > 0 {
+			out = append(out, secretFinding{field, "key and secret value"})
+		}
+	}
+	return dedupe(out)
 }
