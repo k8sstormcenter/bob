@@ -150,6 +150,15 @@ jobs:
           submodules: recursive
           token: ${{ secrets.ENTLEIN_PAT }}
 
+      - name: Set up Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Build the secret check
+        run: GOWORK=off go build -o "$RUNNER_TEMP/examplecheck" ./scripts/examplecheck
+
       - name: Generalize
         uses: ./.github/actions/generalize
         with:
@@ -173,6 +182,17 @@ jobs:
           app: ${{ matrix.app }}
           chart-ver: ${{ needs.plan.outputs.chart_ver }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Withhold files that carry a token or secret
+        if: always()
+        run: |
+          [ -d artifacts ] || exit 0
+          for f in $(find artifacts -type f | sort); do
+            if ! "$RUNNER_TEMP/examplecheck" text "$f" > /tmp/hits 2>/dev/null; then
+              echo "- withheld from the artifact: $(basename "$f") ($(cut -d: -f3- /tmp/hits | sort -u | paste -sd, -))" >> "$GITHUB_STEP_SUMMARY"
+              rm -f "$f"
+            fi
+          done
 
       - name: Upload
         if: always()
@@ -237,6 +257,20 @@ jobs:
           print()
           print("%d applications planned, %d measured, %d passed, %d not measured" % (len(planned), len([x for x in planned if x in r["apps"]]), len([x for x in planned if (r["apps"].get(x) or {}).get("gate", {}).get("pass")]), len(missing)))
           PY
+
+      - name: Set up Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Withhold the record if it carries a token or secret
+        run: |
+          [ -f run.json ] || exit 0
+          if ! GOWORK=off go run ./scripts/examplecheck text run.json > /tmp/hits 2>/dev/null; then
+            echo "- run.json withheld ($(cut -d: -f3- /tmp/hits | sort -u | paste -sd, -))" >> "$GITHUB_STEP_SUMMARY"
+            rm -f run.json
+          fi
 
       - name: Upload the record
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
