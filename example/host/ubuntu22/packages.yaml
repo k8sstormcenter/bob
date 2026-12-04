@@ -23,38 +23,20 @@ spec:
   endpoints: null
   execs:
     - {argsRegex: '/usr/bin/bash --noprofile --norc -e -o pipefail /home/runner/work/_temp/[A-Za-z0-9][A-Za-z0-9._-]*', path: /usr/bin/bash}
-    - {argsRegex: '/usr/lib/sysstat/debian-sa1 [^ ]* [^ ]*', path: /usr/bin/dash}
-    - {argsRegex: /bin/sh -c command\x20-v\x20debian-sa1\x20>\x20/dev/null\x20&&\x20debian-sa1\x201\x201, path: /usr/bin/dash}
-    - {args: [/bin/sh, -c, command -v debian-sa1 > /dev/null && debian-sa1 1 1], path: /usr/bin/dash}
-    - {args: [/usr/lib/sysstat/debian-sa1, ⋯, ⋯], path: /usr/bin/dash}
+    - {argsRegex: '/usr/lib/sysstat/sa1 [^ ]* [^ ]*', path: /usr/bin/dash}
+    - {args: [/usr/lib/sysstat/sa1, ⋯, ⋯], path: /usr/bin/dash}
     - {argsRegex: '@dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only', path: /usr/bin/dbus-daemon}
     - {args: ['@dbus-daemon', --system, '--address=systemd:', --nofork, --nopidfile, --systemd-activation, --syslog-only], path: /usr/bin/dbus-daemon}
-    - {argsRegex: "/usr/bin/dpkg-query -f \\$\\{Version\\}\\x20\\$\\{Provides\\}\n -W lsb-core lsb-cxx lsb-graphics lsb-desktop lsb-languages lsb-multimedia lsb-printing lsb-security", path: /usr/bin/dpkg-query}
-    - {args: [/usr/bin/dpkg-query, -f, "${Version} ${Provides}\n", -W, lsb-core, lsb-cxx, lsb-graphics, lsb-desktop, lsb-languages, lsb-multimedia, lsb-printing, lsb-security], path: /usr/bin/dpkg-query}
-    - {argsRegex: /usr/bin/findmnt -t cgroup2 --noheadings, path: /usr/bin/findmnt}
-    - {args: [/usr/bin/findmnt, -t, cgroup2, --noheadings], path: /usr/bin/findmnt}
-    - {argsRegex: '/usr/bin/ls -alF [^ ]*', path: /usr/bin/ls}
-    - {args: [/usr/bin/ls, -alF, ⋯], path: /usr/bin/ls}
     - {argsRegex: '/usr/bin/mono /usr/lib/mono/4\.5/xsp4\.exe --port [^ ]* --address 0\.0\.0\.0 --appconfigdir /etc/xsp4 --nonstop', path: /usr/bin/mono-sgen}
     - {args: [/usr/bin/mono, /usr/lib/mono/4.5/xsp4.exe, --port, ⋯, --address, 0.0.0.0, --appconfigdir, /etc/xsp4, --nonstop], path: /usr/bin/mono-sgen}
-    - {argsRegex: /usr/bin/lsb_release -a, path: /usr/bin/python3.10}
-    - {argsRegex: /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers, path: /usr/bin/python3.10}
-    - {argsRegex: /usr/bin/python3 -u bin/WALinuxAgent-2\.16\.0\.2-py3\.12\.egg -collect-logs, path: /usr/bin/python3.10}
-    - {argsRegex: /usr/lib/update-notifier/package-data-downloader, path: /usr/bin/python3.10}
     - {argsRegex: /usr/bin/python3 -u /usr/sbin/waagent -daemon, path: /usr/bin/python3.10}
-    - {args: [/usr/bin/lsb_release, -a], path: /usr/bin/python3.10}
+    - {argsRegex: /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers, path: /usr/bin/python3.10}
     - {args: [/usr/bin/python3, -u, /usr/sbin/waagent, -daemon], path: /usr/bin/python3.10}
-    - {args: [/usr/bin/python3, -u, bin/WALinuxAgent-2.16.0.2-py3.12.egg, -collect-logs], path: /usr/bin/python3.10}
     - {args: [/usr/bin/python3, /usr/bin/networkd-dispatcher, --run-startup-triggers], path: /usr/bin/python3.10}
-    - {args: [/usr/lib/update-notifier/package-data-downloader], path: /usr/bin/python3.10}
-    - {argsRegex: /usr/bin/stat -f --format=%T /sys/fs/cgroup, path: /usr/bin/stat}
-    - {args: [/usr/bin/stat, -f, --format=%T, /sys/fs/cgroup], path: /usr/bin/stat}
-    - {argsRegex: /usr/bin/systemd-run --unit=collect-logs\.scope --slice=azure-walinuxagent-logcollector\.slice --scope --property=CPUQuota=5% --property=MemoryHigh=170M /usr/bin/python3 -u bin/WALinuxAgent-2\.16\.0\.2-py3\.12\.egg -collect-logs, path: /usr/bin/systemd-run}
-    - {args: [/usr/bin/systemd-run, --unit=collect-logs.scope, --slice=azure-walinuxagent-logcollector.slice, --scope, --property=CPUQuota=5%, --property=MemoryHigh=170M, /usr/bin/python3, -u, bin/WALinuxAgent-2.16.0.2-py3.12.egg, -collect-logs], path: /usr/bin/systemd-run}
-    - {argsRegex: /usr/bin/uname -rs, path: /usr/bin/uname}
-    - {args: [/usr/bin/uname, -rs], path: /usr/bin/uname}
     - {argsRegex: /usr/lib/snapd/snapd, path: /usr/lib/snapd/snapd}
     - {args: [/usr/lib/snapd/snapd], path: /usr/lib/snapd/snapd}
+    - {argsRegex: '/usr/lib/sysstat/sadc -F -L -S DISK [^ ]* [^ ]* /var/log/sysstat', path: /usr/lib/sysstat/sadc}
+    - {args: [/usr/lib/sysstat/sadc, -F, -L, -S, DISK, ⋯, ⋯, /var/log/sysstat], path: /usr/lib/sysstat/sadc}
     - {argsRegex: /sbin/init, path: /usr/lib/systemd/systemd}
     - {args: [/sbin/init], path: /usr/lib/systemd/systemd}
     - {argsRegex: /lib/systemd/systemd-journald, path: /usr/lib/systemd/systemd-journald}
@@ -80,32 +62,14 @@ spec:
   imageTag: ""
   ingress: null
   opens:
-    - {flags: [O_RDONLY], path: /etc/default/locale, processes: [/usr/sbin/cron]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ec2_version, processes: [/usr/bin/python3.10]}
-    - {flags: [O_RDONLY], path: /etc/environment, processes: [/usr/sbin/cron]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/gai.conf, processes: [/usr/sbin/xtables-nft-multi]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/usr/bin/ls, /usr/sbin/cron]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache, processes: [/usr/bin/bash, /usr/bin/dash, /usr/bin/dpkg-query, /usr/bin/findmnt, /usr/bin/ls, /usr/bin/python3.10, /usr/bin/stat, /usr/bin/uname, /usr/sbin/cron, /usr/sbin/xtables-nft-multi]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/locale.alias, processes: [/usr/bin/bash, /usr/bin/findmnt, /usr/bin/ls, /usr/bin/python3.10, /usr/bin/stat, /usr/bin/uname]}
-    - {flags: [O_RDONLY], path: /etc/login.defs, processes: [/usr/sbin/cron]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/lsb-release, processes: [/usr/bin/python3.10]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/usr/bin/ls, /usr/bin/python3.10, /usr/sbin/xtables-nft-multi]}
-    - {flags: [O_RDONLY], path: /etc/pam.d/common-account, processes: [/usr/sbin/cron]}
-    - {flags: [O_RDONLY], path: /etc/pam.d/common-auth, processes: [/usr/sbin/cron]}
-    - {flags: [O_RDONLY], path: /etc/pam.d/common-password, processes: [/usr/sbin/cron]}
-    - {flags: [O_RDONLY], path: /etc/pam.d/common-session, processes: [/usr/sbin/cron]}
-    - {flags: [O_RDONLY], path: /etc/pam.d/common-session-noninteractive, processes: [/usr/sbin/cron]}
-    - {flags: [O_RDONLY], path: /etc/pam.d/cron, processes: [/usr/sbin/cron]}
-    - {flags: [O_RDONLY], path: /etc/pam.d/other, processes: [/usr/sbin/cron]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/usr/bin/ls, /usr/bin/python3.10, /usr/sbin/cron]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache, processes: [/usr/bin/bash, /usr/bin/dash, /usr/bin/grep, /usr/lib/sysstat/sadc, /usr/sbin/xtables-nft-multi]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/locale.alias, processes: [/usr/bin/bash, /usr/bin/grep, /usr/lib/sysstat/sadc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/usr/sbin/xtables-nft-multi]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/protocols, processes: [/usr/sbin/xtables-nft-multi]}
-    - {flags: [O_RDONLY], path: /etc/security/capability.conf, processes: [/usr/sbin/cron]}
-    - {flags: [O_RDONLY], path: /etc/security/limits.conf, processes: [/usr/sbin/cron]}
-    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /etc/security/limits.d, processes: [/usr/sbin/cron]}
-    - {flags: [O_RDONLY], path: /etc/security/pam_env.conf, processes: [/usr/sbin/cron]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/shadow, processes: [/usr/sbin/cron]}
-    - {flags: [O_RDONLY], path: /etc/ssl/openssl.cnf, processes: [/usr/bin/python3.10]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/waagent.conf, processes: [/usr/bin/python3.10]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /etc/sensors.d, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_RDONLY], path: /etc/sensors3.conf, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [O_RDONLY], path: /etc/sysstat/sysstat, processes: [/usr/bin/dash]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/glibc-hwcaps/⋯/libnss_db.so.2, processes: [/usr/sbin/xtables-nft-multi]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/libnss_db-2.35.so, processes: [/usr/sbin/xtables-nft-multi]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/libnss_db.so.2, processes: [/usr/sbin/xtables-nft-multi]}
@@ -117,24 +81,16 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/x86_64/x86_64/libnss_db.so.2, processes: [/usr/sbin/xtables-nft-multi]}
     - {flags: [O_CLOEXEC, O_NONBLOCK, O_RDWR], path: /run/log/journal/⋯/system.journal, processes: [/usr/lib/systemd/systemd-journald]}
     - {flags: [MAPPED], path: /run/systemd/journal/kernel-seqnum, processes: [/usr/lib/systemd/systemd-journald]}
-    - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_RDWR], path: '/run/systemd/journal/streams/.#8:41267qOfEz8', processes: [/usr/lib/systemd/systemd-journald]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_RDWR], path: /run/systemd/journal/streams/⋯, processes: [/usr/lib/systemd/systemd-journald]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /run/systemd/resolve/resolv.conf, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: '/run/systemd/units/log-extra-fields:cron.service', processes: [/usr/lib/systemd/systemd-journald]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: '/run/systemd/units/log-extra-fields:fstrim.service', processes: [/usr/lib/systemd/systemd-journald]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: '/run/systemd/units/log-extra-fields:init.scope', processes: [/usr/lib/systemd/systemd-journald]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: '/run/systemd/units/log-extra-fields:k3s.service', processes: [/usr/lib/systemd/systemd-journald]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: '/run/systemd/units/log-extra-fields:snapd.service', processes: [/usr/lib/systemd/systemd-journald]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: '/run/systemd/units/log-extra-fields:walinuxagent.service', processes: [/usr/lib/systemd/systemd-journald]}
-    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/bin, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Worker, /usr/bin/python3.10]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/bin, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Worker]}
     - {flags: [MAPPED], path: /usr/bin/bash, processes: [/usr/bin/bash]}
     - {flags: [MAPPED], path: /usr/bin/containerd, processes: [/usr/bin/containerd]}
     - {flags: [MAPPED], path: /usr/bin/dbus-daemon, processes: [/usr/bin/dbus-daemon]}
     - {flags: [MAPPED], path: /usr/bin/dockerd, processes: [/usr/bin/dockerd]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/bin/lsb_release, processes: [/usr/bin/python3.10]}
     - {flags: [MAPPED], path: /usr/bin/mono-sgen, processes: [/usr/bin/mono-sgen]}
-    - {flags: [O_RDONLY], path: /usr/bin/pybuilddir.txt, processes: [/usr/bin/python3.10]}
     - {flags: [MAPPED], path: /usr/bin/python3.10, processes: [/usr/bin/python3.10]}
-    - {flags: [O_RDONLY], path: /usr/bin/pyvenv.cfg, processes: [/usr/bin/python3.10]}
     - {flags: [MAPPED], path: /usr/bin/sudo, processes: [/usr/bin/sudo]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/glibc-hwcaps/⋯/libnss_db.so.2, processes: [/usr/sbin/xtables-nft-multi]}
     - {flags: [MAPPED], path: /usr/lib/libc-client.so.2007e.0, processes: [/usr/sbin/php-fpm8.1]}
@@ -145,50 +101,56 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/libnss_db-2.35.so, processes: [/usr/sbin/xtables-nft-multi]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/libnss_db.so.2, processes: [/usr/sbin/xtables-nft-multi]}
     - {flags: [MAPPED], path: /usr/lib/libqdbm.so.14.14.0, processes: [/usr/sbin/php-fpm8.1]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/locale/*, processes: [/usr/bin/bash, /usr/bin/findmnt, /usr/bin/ls, /usr/bin/mono-sgen, /usr/bin/stat, /usr/bin/sudo, /usr/bin/uname, /usr/sbin/agetty, /usr/sbin/cron]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/locale/*, processes: [/usr/bin/bash, /usr/bin/findmnt, /usr/bin/ls, /usr/bin/stat, /usr/bin/uname]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/locale/C.UTF-8/LC_CTYPE, processes: [/usr/bin/bash, /usr/bin/findmnt, /usr/bin/ls, /usr/bin/python3.10, /usr/bin/stat, /usr/bin/uname]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/locale/C.utf8/LC_CTYPE, processes: [/usr/bin/bash, /usr/bin/findmnt, /usr/bin/ls, /usr/bin/mono-sgen, /usr/bin/python3.10, /usr/bin/stat, /usr/bin/sudo, /usr/bin/uname, /usr/sbin/agetty, /usr/sbin/cron, /usr/sbin/php-fpm8.1]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/locale/locale-archive, processes: [/usr/bin/bash, /usr/bin/findmnt, /usr/bin/ls, /usr/bin/mono-sgen, /usr/bin/python3.10, /usr/bin/stat, /usr/bin/sudo, /usr/bin/uname, /usr/sbin/agetty, /usr/sbin/cron, /usr/sbin/php-fpm8.1]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/locale/*, processes: [/usr/bin/bash, /usr/bin/grep]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/locale/*, processes: [/usr/bin/bash, /usr/bin/grep, /usr/bin/mono-sgen, /usr/bin/sudo, /usr/sbin/agetty, /usr/sbin/cron]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/locale/C.UTF-8/LC_CTYPE, processes: [/usr/bin/bash, /usr/bin/grep, /usr/lib/sysstat/sadc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/locale/C.UTF-8/LC_MESSAGES, processes: [/usr/bin/bash, /usr/bin/grep, /usr/lib/sysstat/sadc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/locale/C.UTF-8/LC_NUMERIC, processes: [/usr/bin/bash, /usr/bin/grep, /usr/lib/sysstat/sadc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/locale/C.UTF-8/LC_TIME, processes: [/usr/bin/bash, /usr/bin/grep, /usr/lib/sysstat/sadc]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/locale/C.utf8/LC_CTYPE, processes: [/usr/bin/bash, /usr/bin/grep, /usr/bin/mono-sgen, /usr/bin/python3.10, /usr/bin/sudo, /usr/lib/sysstat/sadc, /usr/sbin/agetty, /usr/sbin/cron, /usr/sbin/php-fpm8.1]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/locale/C.utf8/LC_MESSAGES, processes: [/usr/bin/bash, /usr/bin/grep, /usr/lib/sysstat/sadc]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/locale/C.utf8/LC_MESSAGES/SYS_LC_MESSAGES, processes: [/usr/bin/bash, /usr/bin/grep, /usr/bin/mono-sgen, /usr/bin/sudo, /usr/lib/sysstat/sadc, /usr/sbin/agetty, /usr/sbin/cron]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/locale/C.utf8/LC_NUMERIC, processes: [/usr/bin/bash, /usr/bin/grep, /usr/bin/mono-sgen, /usr/bin/sudo, /usr/lib/sysstat/sadc, /usr/sbin/agetty, /usr/sbin/cron]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/locale/C.utf8/LC_TIME, processes: [/usr/bin/bash, /usr/bin/grep, /usr/bin/mono-sgen, /usr/bin/sudo, /usr/lib/sysstat/sadc, /usr/sbin/agetty, /usr/sbin/cron]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/locale/locale-archive, processes: [/usr/bin/bash, /usr/bin/grep, /usr/bin/mono-sgen, /usr/bin/python3.10, /usr/bin/sudo, /usr/lib/sysstat/sadc, /usr/sbin/agetty, /usr/sbin/cron, /usr/sbin/php-fpm8.1]}
     - {flags: [MAPPED], path: /usr/lib/mono/*, processes: [/usr/bin/mono-sgen]}
     - {flags: [MAPPED], path: /usr/lib/multipath/libchecktur.so, processes: [/usr/sbin/multipathd]}
     - {flags: [MAPPED], path: /usr/lib/multipath/libprioconst.so, processes: [/usr/sbin/multipathd]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/os-release, processes: [/usr/bin/python3.10, /var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/os-release, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
     - {flags: [MAPPED], path: /usr/lib/php/*, processes: [/usr/sbin/php-fpm8.1]}
-    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/lib/python3.10, processes: [/usr/bin/python3.10]}
-    - {flags: [MAPPED, O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/lib/python3.10/*, processes: [/usr/bin/python3.10]}
-    - {flags: [MAPPED, O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/lib/python3/*, processes: [/usr/bin/python3.10]}
+    - {flags: [MAPPED], path: /usr/lib/python3.10/*, processes: [/usr/bin/python3.10]}
+    - {flags: [MAPPED], path: /usr/lib/python3/*, processes: [/usr/bin/python3.10]}
     - {flags: [MAPPED], path: /usr/lib/snapd/snapd, processes: [/usr/lib/snapd/snapd]}
-    - {flags: [O_RDONLY], path: /usr/lib/sysstat/debian-sa1, processes: [/usr/bin/dash]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/sysstat/sa1, processes: [/usr/bin/dash, /usr/lib/systemd/systemd]}
     - {flags: [MAPPED], path: /usr/lib/systemd/libsystemd-shared-249.so, processes: [/usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald]}
     - {flags: [MAPPED], path: /usr/lib/systemd/systemd, processes: [/usr/lib/systemd/systemd]}
     - {flags: [MAPPED], path: /usr/lib/systemd/systemd-journald, processes: [/usr/lib/systemd/systemd-journald]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/tls/libnss_db.so.2, processes: [/usr/sbin/xtables-nft-multi]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/tls/x86_64/libnss_db.so.2, processes: [/usr/sbin/xtables-nft-multi]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/tls/x86_64/x86_64/libnss_db.so.2, processes: [/usr/sbin/xtables-nft-multi]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/*, processes: [/usr/bin/sudo, /usr/sbin/cron]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/*, processes: [/usr/bin/sudo]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/*, processes: [/usr/sbin/php-fpm8.1]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/*, processes: [/usr/sbin/xtables-nft-multi]}
-    - {flags: [MAPPED, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache, processes: [/usr/bin/bash, /usr/bin/findmnt, /usr/bin/ls, /usr/bin/mono-sgen, /usr/bin/python3.10, /usr/bin/stat, /usr/bin/sudo, /usr/bin/uname, /usr/sbin/agetty, /usr/sbin/cron, /usr/sbin/php-fpm8.1]}
+    - {flags: [MAPPED, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache, processes: [/usr/bin/bash, /usr/bin/grep, /usr/bin/mono-sgen, /usr/bin/python3.10, /usr/bin/sudo, /usr/lib/sysstat/sadc, /usr/sbin/agetty, /usr/sbin/cron, /usr/sbin/php-fpm8.1]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/girepository-1.0/GLib-2.0.typelib, processes: [/usr/bin/python3.10]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker, /usr/bin/bash, /usr/bin/containerd, /usr/bin/dbus-daemon, /usr/bin/dockerd, /usr/bin/mono-sgen, /usr/bin/python3.10, /usr/bin/sudo, /usr/lib/snapd/snapd, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/lib/⋯/hv_kvp_daemon, /usr/sbin/agetty, /usr/sbin/cron, /usr/sbin/multipathd, /usr/sbin/php-fpm8.1, /usr/sbin/rsyslogd, /usr/sbin/sshd]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libacl.so.1.1.2301, processes: [/usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/sbin/php-fpm8.1]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libaio.so.1.0.1, processes: [/usr/sbin/multipathd]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libapparmor.so.1.8.2, processes: [/usr/bin/dbus-daemon, /usr/lib/systemd/systemd, /usr/sbin/php-fpm8.1]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libaudit.so.1.0.0, processes: [/usr/bin/dbus-daemon, /usr/bin/sudo, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/sbin/cron, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libblkid.so.1.1.0, processes: [/usr/bin/findmnt, /usr/bin/python3.10, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libblkid.so.1.1.0, processes: [/usr/bin/python3.10, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4, processes: [/usr/bin/python3.10, /usr/sbin/php-fpm8.1]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libc.so.6, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker, /usr/bin/bash, /usr/bin/containerd, /usr/bin/dash, /usr/bin/dbus-daemon, /usr/bin/dockerd, /usr/bin/dpkg-query, /usr/bin/findmnt, /usr/bin/ls, /usr/bin/mono-sgen, /usr/bin/python3.10, /usr/bin/stat, /usr/bin/sudo, /usr/bin/uname, /usr/lib/snapd/snapd, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/lib/⋯/hv_kvp_daemon, /usr/sbin/agetty, /usr/sbin/cron, /usr/sbin/multipathd, /usr/sbin/php-fpm8.1, /usr/sbin/rsyslogd, /usr/sbin/sshd, /usr/sbin/xtables-nft-multi]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libc.so.6, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker, /usr/bin/bash, /usr/bin/containerd, /usr/bin/dash, /usr/bin/dbus-daemon, /usr/bin/dockerd, /usr/bin/grep, /usr/bin/mono-sgen, /usr/bin/python3.10, /usr/bin/sudo, /usr/lib/snapd/snapd, /usr/lib/sysstat/sadc, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/lib/⋯/hv_kvp_daemon, /usr/sbin/agetty, /usr/sbin/cron, /usr/sbin/multipathd, /usr/sbin/php-fpm8.1, /usr/sbin/rsyslogd, /usr/sbin/sshd, /usr/sbin/xtables-nft-multi]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libcap-ng.so.0.0.0, processes: [/usr/bin/dbus-daemon, /usr/bin/sudo, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/sbin/cron, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libcap.so.2.44, processes: [/usr/bin/dbus-daemon, /usr/bin/dockerd, /usr/bin/python3.10, /usr/bin/sudo, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/sbin/cron, /usr/sbin/multipathd, /usr/sbin/php-fpm8.1, /usr/sbin/rsyslogd, /usr/sbin/sshd]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libcom_err.so.2.1, processes: [/usr/bin/mono-sgen, /usr/bin/sudo, /usr/sbin/cron, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0, processes: [/usr/bin/python3.10, /usr/bin/sudo, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/sbin/cron, /usr/sbin/sshd]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libcrypto.so.3, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker, /usr/bin/python3.10, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libcap.so.2.44, processes: [/usr/bin/dbus-daemon, /usr/bin/dockerd, /usr/bin/python3.10, /usr/bin/sudo, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/sbin/multipathd, /usr/sbin/php-fpm8.1, /usr/sbin/rsyslogd, /usr/sbin/sshd]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libcom_err.so.2.1, processes: [/usr/bin/mono-sgen, /usr/bin/sudo, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0, processes: [/usr/bin/python3.10, /usr/bin/sudo, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/sbin/sshd]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libcrypto.so.3, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker, /usr/bin/python3.10, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libdbus-1.so.3.19.13, processes: [/usr/bin/dbus-daemon, /usr/bin/python3.10]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libdevmapper.so.1.02.1, processes: [/usr/sbin/multipathd]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libdl.so.2, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker, /usr/bin/mono-sgen]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libestr.so.0.0.0, processes: [/usr/sbin/rsyslogd]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libexpat.so.1.8.7, processes: [/usr/bin/dbus-daemon, /usr/bin/python3.10, /usr/sbin/php-fpm8.1]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libexpat.so.1.8.7, processes: [/usr/bin/dbus-daemon, /usr/bin/python3.10, /usr/sbin/php-fpm8.1]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libfastjson.so.4.3.0, processes: [/usr/sbin/rsyslogd]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libffi.so.8.1.0, processes: [/usr/bin/python3.10, /usr/sbin/php-fpm8.1]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libgcc_s.so.1, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker, /usr/bin/mono-sgen, /usr/sbin/multipathd, /usr/sbin/php-fpm8.1]}
@@ -199,53 +161,51 @@ spec:
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0.7200.4, processes: [/usr/bin/python3.10, /usr/sbin/php-fpm8.1]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0.7200.4, processes: [/usr/bin/python3.10]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libgpg-error.so.0.32.1, processes: [/usr/bin/dbus-daemon, /usr/bin/dockerd, /usr/bin/python3.10, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/sbin/multipathd, /usr/sbin/php-fpm8.1, /usr/sbin/rsyslogd, /usr/sbin/sshd]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2.2, processes: [/usr/bin/mono-sgen, /usr/bin/sudo, /usr/sbin/cron, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2.2, processes: [/usr/bin/mono-sgen, /usr/bin/sudo, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libicudata.so.70.1, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker, /usr/sbin/php-fpm8.1]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libicui18n.so.70.1, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker, /usr/sbin/php-fpm8.1]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libicuuc.so.70.1, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker, /usr/sbin/php-fpm8.1]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libip4tc.so.2.0.0, processes: [/usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libk5crypto.so.3.1, processes: [/usr/bin/mono-sgen, /usr/bin/sudo, /usr/sbin/cron, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libkeyutils.so.1.9, processes: [/usr/bin/mono-sgen, /usr/bin/sudo, /usr/sbin/cron, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libk5crypto.so.3.1, processes: [/usr/bin/mono-sgen, /usr/bin/sudo, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libkeyutils.so.1.9, processes: [/usr/bin/mono-sgen, /usr/bin/sudo, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libkmod.so.2.3.7, processes: [/usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libkrb5.so.3.3, processes: [/usr/bin/mono-sgen, /usr/bin/sudo, /usr/sbin/cron, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libkrb5support.so.0.1, processes: [/usr/bin/mono-sgen, /usr/bin/sudo, /usr/sbin/cron, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libkrb5.so.3.3, processes: [/usr/bin/mono-sgen, /usr/bin/sudo, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libkrb5support.so.0.1, processes: [/usr/bin/mono-sgen, /usr/bin/sudo, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/liblz4.so.1.9.3, processes: [/usr/bin/dbus-daemon, /usr/bin/dockerd, /usr/bin/python3.10, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/sbin/multipathd, /usr/sbin/php-fpm8.1, /usr/sbin/rsyslogd, /usr/sbin/sshd]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/liblzma.so.5.2.5, processes: [/usr/bin/dbus-daemon, /usr/bin/dockerd, /usr/bin/python3.10, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/sbin/multipathd, /usr/sbin/php-fpm8.1, /usr/sbin/rsyslogd, /usr/sbin/sshd]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libm.so.6, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker, /usr/bin/mono-sgen, /usr/bin/python3.10, /usr/sbin/multipathd, /usr/sbin/php-fpm8.1, /usr/sbin/rsyslogd]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libmount.so.1.1.0, processes: [/usr/bin/findmnt, /usr/bin/python3.10, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libnsl.so.2.0.1, processes: [/usr/bin/sudo, /usr/sbin/cron, /usr/sbin/sshd]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libnss_systemd.so.2, processes: [/usr/bin/dbus-daemon, /usr/bin/dockerd, /usr/bin/sudo, /usr/sbin/cron, /usr/sbin/rsyslogd]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libm.so.6, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker, /usr/bin/mono-sgen, /usr/bin/python3.10, /usr/lib/sysstat/sadc, /usr/sbin/multipathd, /usr/sbin/php-fpm8.1, /usr/sbin/rsyslogd]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libmount.so.1.1.0, processes: [/usr/bin/python3.10, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libnsl.so.2.0.1, processes: [/usr/bin/sudo, /usr/sbin/sshd]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libnss_systemd.so.2, processes: [/usr/bin/dbus-daemon, /usr/bin/dockerd, /usr/bin/sudo, /usr/sbin/rsyslogd]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libpam.so.0.85.1, processes: [/usr/bin/sudo, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/sbin/cron, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
-    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libpcre.so.3.13.3, processes: [/usr/bin/python3.10, /usr/sbin/php-fpm8.1]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.10.4, processes: [/usr/bin/dbus-daemon, /usr/bin/findmnt, /usr/bin/ls, /usr/bin/python3.10, /usr/bin/stat, /usr/bin/sudo, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/sbin/cron, /usr/sbin/multipathd, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libpcre.so.3.13.3, processes: [/usr/bin/grep, /usr/bin/python3.10, /usr/sbin/php-fpm8.1]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.10.4, processes: [/usr/bin/dbus-daemon, /usr/bin/python3.10, /usr/bin/sudo, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/sbin/cron, /usr/sbin/multipathd, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libpthread.so.0, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker, /usr/bin/mono-sgen, /usr/sbin/php-fpm8.1]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libreadline.so.8.1, processes: [/usr/sbin/multipathd]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libresolv.so.2, processes: [/usr/bin/mono-sgen, /usr/bin/sudo, /usr/sbin/cron, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libresolv.so.2, processes: [/usr/bin/mono-sgen, /usr/bin/sudo, /usr/sbin/php-fpm8.1, /usr/sbin/sshd]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/librt.so.1, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker, /usr/bin/mono-sgen]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libseccomp.so.2.5.3, processes: [/usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libselinux.so.1, processes: [/usr/bin/dbus-daemon, /usr/bin/findmnt, /usr/bin/ls, /usr/bin/python3.10, /usr/bin/stat, /usr/bin/sudo, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/sbin/cron, /usr/sbin/multipathd, /usr/sbin/sshd]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libsmartcols.so.1.1.0, processes: [/usr/bin/findmnt]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libssl.so.3, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker, /usr/bin/python3.10, /usr/sbin/php-fpm8.1]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libselinux.so.1, processes: [/usr/bin/dbus-daemon, /usr/bin/python3.10, /usr/bin/sudo, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/sbin/cron, /usr/sbin/multipathd, /usr/sbin/sshd]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libsensors.so.5.0.0, processes: [/usr/lib/sysstat/sadc]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libssl.so.3, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker, /usr/bin/python3.10, /usr/sbin/php-fpm8.1]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker, /usr/bin/mono-sgen, /usr/sbin/php-fpm8.1]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libsystemd.so.0.32.0, processes: [/usr/bin/dbus-daemon, /usr/bin/dockerd, /usr/bin/python3.10, /usr/sbin/multipathd, /usr/sbin/php-fpm8.1, /usr/sbin/rsyslogd, /usr/sbin/sshd]}
     - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libtinfo.so.6.3, processes: [/usr/bin/bash, /usr/sbin/multipathd, /usr/sbin/php-fpm8.1]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libtirpc.so.3.0.0, processes: [/usr/bin/sudo, /usr/sbin/cron, /usr/sbin/sshd]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libudev.so.1.7.2, processes: [/usr/bin/findmnt, /usr/sbin/multipathd]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libtirpc.so.3.0.0, processes: [/usr/bin/sudo, /usr/sbin/sshd]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libudev.so.1.7.2, processes: [/usr/sbin/multipathd]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/liburcu.so.8.0.0, processes: [/usr/sbin/multipathd]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libuuid.so.1.3.0, processes: [/usr/bin/python3.10, /usr/sbin/php-fpm8.1, /usr/sbin/rsyslogd]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libuuid.so.1.3.0, processes: [/usr/bin/python3.10, /usr/sbin/php-fpm8.1, /usr/sbin/rsyslogd]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libwrap.so.0.7.6, processes: [/usr/sbin/sshd]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libz.so.1.2.11, processes: [/usr/bin/mono-sgen, /usr/bin/python3.10, /usr/bin/sudo, /usr/sbin/php-fpm8.1, /usr/sbin/rsyslogd, /usr/sbin/sshd]}
+    - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libz.so.1.2.11, processes: [/usr/bin/mono-sgen, /usr/bin/python3.10, /usr/bin/sudo, /usr/sbin/php-fpm8.1, /usr/sbin/rsyslogd, /usr/sbin/sshd]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/libzstd.so.1.4.8, processes: [/usr/bin/dbus-daemon, /usr/bin/dockerd, /usr/bin/python3.10, /usr/lib/systemd/systemd, /usr/lib/systemd/systemd-journald, /usr/sbin/multipathd, /usr/sbin/php-fpm8.1, /usr/sbin/rsyslogd, /usr/sbin/sshd]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/rsyslog/imklog.so, processes: [/usr/sbin/rsyslogd]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/rsyslog/imuxsock.so, processes: [/usr/sbin/rsyslogd]}
     - {flags: [MAPPED], path: /usr/lib/x86_64-linux-gnu/rsyslog/lmnet.so, processes: [/usr/sbin/rsyslogd]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/security/pam_loginuid.so, processes: [/usr/sbin/cron]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64/libnss_db.so.2, processes: [/usr/sbin/xtables-nft-multi]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64/x86_64/libnss_db.so.2, processes: [/usr/sbin/xtables-nft-multi]}
     - {flags: [MAPPED], path: /usr/lib/⋯/hv_kvp_daemon, processes: [/usr/lib/⋯/hv_kvp_daemon]}
     - {flags: [MAPPED], path: /usr/libexec/sudo/libsudo_util.so.0.0.0, processes: [/usr/bin/sudo]}
     - {flags: [MAPPED], path: /usr/libexec/sudo/sudoers.so, processes: [/usr/bin/sudo]}
-    - {flags: [O_RDONLY], path: /usr/pyvenv.cfg, processes: [/usr/bin/python3.10]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/sbin, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Worker]}
     - {flags: [MAPPED], path: /usr/sbin/agetty, processes: [/usr/sbin/agetty]}
     - {flags: [MAPPED], path: /usr/sbin/cron, processes: [/usr/sbin/cron]}
@@ -253,18 +213,16 @@ spec:
     - {flags: [MAPPED], path: /usr/sbin/rsyslogd, processes: [/usr/sbin/rsyslogd]}
     - {flags: [MAPPED], path: /usr/sbin/sshd, processes: [/usr/sbin/sshd]}
     - {flags: [MAPPED], path: /usr/sbin/⋯, processes: [/usr/sbin/php-fpm8.1]}
-    - {flags: [O_RDONLY], path: /usr/share/*, processes: [/usr/bin/ls]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/distro-info/debian.csv, processes: [/usr/bin/python3.10]}
+    - {flags: [O_RDONLY], path: /usr/share/locale-langpack/C.UTF-8/LC_MESSAGES/grep.mo, processes: [/usr/bin/grep]}
+    - {flags: [O_RDONLY], path: /usr/share/locale-langpack/C.utf8/LC_MESSAGES/grep.mo, processes: [/usr/bin/grep]}
+    - {flags: [O_RDONLY], path: /usr/share/locale-langpack/C/LC_MESSAGES/grep.mo, processes: [/usr/bin/grep]}
+    - {flags: [O_RDONLY], path: /usr/share/locale/C.UTF-8/LC_MESSAGES/grep.mo, processes: [/usr/bin/grep]}
+    - {flags: [O_RDONLY], path: /usr/share/locale/C.utf8/LC_MESSAGES/grep.mo, processes: [/usr/bin/grep]}
+    - {flags: [O_RDONLY], path: /usr/share/locale/C/LC_MESSAGES/grep.mo, processes: [/usr/bin/grep]}
     - {flags: [MAPPED], path: /usr/share/zoneinfo-icu/⋯/le/timezoneTypes.res, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker]}
     - {flags: [MAPPED], path: /usr/share/zoneinfo-icu/⋯/le/windowsZones.res, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker]}
     - {flags: [MAPPED], path: /usr/share/zoneinfo-icu/⋯/le/zoneinfo64.res, processes: [/home/runner/actions-runner/cached/⋯/bin/Runner.Listener, /home/runner/actions-runner/cached/⋯/bin/Runner.Worker]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/zoneinfo/Etc/UTC, processes: [/usr/bin/ls, /usr/bin/python3.10, /usr/sbin/xtables-nft-multi]}
-    - {flags: [O_RDONLY], path: /var/lib/dpkg/arch, processes: [/usr/bin/dpkg-query]}
-    - {flags: [O_RDONLY], path: /var/lib/dpkg/status, processes: [/usr/bin/dpkg-query]}
-    - {flags: [O_RDONLY], path: /var/lib/dpkg/triggers/File, processes: [/usr/bin/dpkg-query]}
-    - {flags: [O_RDONLY], path: /var/lib/dpkg/triggers/Unincorp, processes: [/usr/bin/dpkg-query]}
-    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /var/lib/dpkg/updates, processes: [/usr/bin/dpkg-query]}
-    - {flags: [O_CLOEXEC, O_NOFOLLOW, O_RDONLY], path: /var/lib/systemd/timers/stamp-fstrim.timer, processes: [/usr/lib/systemd/systemd]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/zoneinfo/Etc/UTC, processes: [/usr/lib/sysstat/sadc, /usr/sbin/xtables-nft-multi]}
     - {flags: [MAPPED, O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /var/log/journal/*, processes: [/usr/lib/systemd/systemd-journald]}
   rulePolicies: null
   seccompProfile:

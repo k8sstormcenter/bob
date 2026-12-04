@@ -26,27 +26,23 @@ spec:
     - {args: [/usr/bin/containerd], path: /usr/bin/containerd}
     - {argsRegex: '/usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd\.sock', path: /usr/bin/dockerd}
     - {args: [/usr/bin/dockerd, -H, 'fd://', --containerd=/run/containerd/containerd.sock], path: /usr/bin/dockerd}
-    - {argsRegex: '/usr/sbin/iptables -t nat -S FLANNEL-POSTRTG [^ ]* --wait', path: /usr/sbin/xtables-nft-multi}
-    - {argsRegex: '/usr/sbin/iptables -w -t security -C OUTPUT -d [^ ]* -p tcp -m conntrack --ctstate INVALID,NEW -j DROP', path: /usr/sbin/xtables-nft-multi}
-    - {argsRegex: '/usr/sbin/iptables -t nat -C FLANNEL-POSTRTG ! -s 10\.42\.0\.0/[^/ ]* -d 10\.42\.0\.0/[^/ ]* -m comment --comment flanneld\x20masq -j MASQUERADE --random-fully --wait', path: /usr/sbin/xtables-nft-multi}
-    - {argsRegex: '/usr/sbin/ip6tables -w [^ ]* -W [^ ]* -S KUBE-PROXY-CANARY -t mangle', path: /usr/sbin/xtables-nft-multi}
-    - {argsRegex: /usr/sbin/iptables -w -t security -L -nxv, path: /usr/sbin/xtables-nft-multi}
-    - {argsRegex: '/usr/sbin/iptables -t filter -C FLANNEL-FWD -d 10\.42\.0\.0/[^/ ]* -m comment --comment flanneld\x20forward -j ACCEPT --wait', path: /usr/sbin/xtables-nft-multi}
-    - {argsRegex: '/usr/sbin/iptables -t filter -C FLANNEL-FWD -s 10\.42\.0\.0/[^/ ]* -m comment --comment flanneld\x20forward -j ACCEPT --wait', path: /usr/sbin/xtables-nft-multi}
-    - {argsRegex: '/usr/sbin/iptables -w [^ ]* -W [^ ]* -S KUBE-KUBELET-CANARY -t mangle', path: /usr/sbin/xtables-nft-multi}
-    - {argsRegex: /usr/sbin/iptables-save -t nat, path: /usr/sbin/xtables-nft-multi}
-    - {argsRegex: '/usr/sbin/iptables -w [^ ]* -W [^ ]* -S KUBE-PROXY-CANARY -t mangle', path: /usr/sbin/xtables-nft-multi}
-    - {argsRegex: '/usr/sbin/iptables -t nat -C FLANNEL-POSTRTG -s 10\.42\.0\.0/[^/ ]* ! -d 224\.0\.0\.0/[^/ ]* -m comment --comment flanneld\x20masq -j MASQUERADE --random-fully --wait', path: /usr/sbin/xtables-nft-multi}
-    - {argsRegex: '/usr/sbin/iptables-restore -w [^ ]* -W [^ ]* --noflush --counters', path: /usr/sbin/xtables-nft-multi}
-    - {argsRegex: '/usr/sbin/iptables -t nat -C FLANNEL-POSTRTG ! -s 10\.42\.0\.0/[^/ ]* -d 10\.42\.0\.0/[^/ ]* -m comment --comment flanneld\x20masq -j RETURN --wait', path: /usr/sbin/xtables-nft-multi}
-    - {argsRegex: '/usr/sbin/ip6tables -w [^ ]* -W [^ ]* -S KUBE-KUBELET-CANARY -t mangle', path: /usr/sbin/xtables-nft-multi}
-    - {argsRegex: /usr/sbin/iptables -t filter -C FORWARD -m comment --comment flanneld\x20forward -j FLANNEL-FWD --wait, path: /usr/sbin/xtables-nft-multi}
     - {argsRegex: /usr/sbin/iptables -t nat -C POSTROUTING -m comment --comment flanneld\x20masq -j FLANNEL-POSTRTG --wait, path: /usr/sbin/xtables-nft-multi}
-    - {argsRegex: '/usr/sbin/iptables -w -t security -C OUTPUT -d [^ ]* -p tcp -m owner --uid-owner [^ ]* -j ACCEPT', path: /usr/sbin/xtables-nft-multi}
-    - {argsRegex: '/usr/sbin/iptables -w -t security -C OUTPUT -d [^ ]* -p tcp --destination-port [^ ]* -j ACCEPT', path: /usr/sbin/xtables-nft-multi}
-    - {argsRegex: /usr/sbin/iptables -t nat -C FLANNEL-POSTRTG -m mark --mark 0x4000/0x4000 -m comment --comment flanneld\x20masq -j RETURN --wait, path: /usr/sbin/xtables-nft-multi}
-    - {argsRegex: '/usr/sbin/iptables -t nat -C FLANNEL-POSTRTG -s 10\.42\.0\.0/[^/ ]* -d 10\.42\.0\.0/[^/ ]* -m comment --comment flanneld\x20masq -j RETURN --wait', path: /usr/sbin/xtables-nft-multi}
     - {argsRegex: '/usr/sbin/iptables -t filter -S FLANNEL-FWD [^ ]* --wait', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables-restore -w [^ ]* -W [^ ]* --noflush --counters', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: /usr/sbin/iptables-save -t nat, path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: /usr/sbin/iptables -t nat -C FLANNEL-POSTRTG -m mark --mark 0x4000/0x4000 -m comment --comment flanneld\x20masq -j RETURN --wait, path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -t filter -C FLANNEL-FWD -d 10\.42\.0\.0/[^/ ]* -m comment --comment flanneld\x20forward -j ACCEPT --wait', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/ip6tables -w [^ ]* -W [^ ]* -S KUBE-KUBELET-CANARY -t mangle', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/ip6tables -w [^ ]* -W [^ ]* -S KUBE-PROXY-CANARY -t mangle', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -t nat -C FLANNEL-POSTRTG -s 10\.42\.0\.0/[^/ ]* ! -d 224\.0\.0\.0/[^/ ]* -m comment --comment flanneld\x20masq -j MASQUERADE --random-fully --wait', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: /usr/sbin/iptables -t filter -C FORWARD -m comment --comment flanneld\x20forward -j FLANNEL-FWD --wait, path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -w [^ ]* -W [^ ]* -S KUBE-KUBELET-CANARY -t mangle', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -t filter -C FLANNEL-FWD -s 10\.42\.0\.0/[^/ ]* -m comment --comment flanneld\x20forward -j ACCEPT --wait', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -t nat -C FLANNEL-POSTRTG ! -s 10\.42\.0\.0/[^/ ]* -d 10\.42\.0\.0/[^/ ]* -m comment --comment flanneld\x20masq -j MASQUERADE --random-fully --wait', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -t nat -C FLANNEL-POSTRTG ! -s 10\.42\.0\.0/[^/ ]* -d 10\.42\.0\.0/[^/ ]* -m comment --comment flanneld\x20masq -j RETURN --wait', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -t nat -C FLANNEL-POSTRTG -s 10\.42\.0\.0/[^/ ]* -d 10\.42\.0\.0/[^/ ]* -m comment --comment flanneld\x20masq -j RETURN --wait', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -t nat -S FLANNEL-POSTRTG [^ ]* --wait', path: /usr/sbin/xtables-nft-multi}
+    - {argsRegex: '/usr/sbin/iptables -w [^ ]* -W [^ ]* -S KUBE-PROXY-CANARY -t mangle', path: /usr/sbin/xtables-nft-multi}
     - {args: [/usr/sbin/ip6tables, -w, ⋯, -W, ⋯, -S, KUBE-KUBELET-CANARY, -t, mangle], path: /usr/sbin/xtables-nft-multi}
     - {args: [/usr/sbin/ip6tables, -w, ⋯, -W, ⋯, -S, KUBE-PROXY-CANARY, -t, mangle], path: /usr/sbin/xtables-nft-multi}
     - {args: [/usr/sbin/iptables, -t, filter, -C, FLANNEL-FWD, -d, 10.42.0.0/⋯, -m, comment, --comment, flanneld forward, -j, ACCEPT, --wait], path: /usr/sbin/xtables-nft-multi}
@@ -60,10 +56,6 @@ spec:
     - {args: [/usr/sbin/iptables, -t, nat, -C, FLANNEL-POSTRTG, -s, 10.42.0.0/⋯, -d, 10.42.0.0/⋯, -m, comment, --comment, flanneld masq, -j, RETURN, --wait], path: /usr/sbin/xtables-nft-multi}
     - {args: [/usr/sbin/iptables, -t, nat, -C, POSTROUTING, -m, comment, --comment, flanneld masq, -j, FLANNEL-POSTRTG, --wait], path: /usr/sbin/xtables-nft-multi}
     - {args: [/usr/sbin/iptables, -t, nat, -S, FLANNEL-POSTRTG, ⋯, --wait], path: /usr/sbin/xtables-nft-multi}
-    - {args: [/usr/sbin/iptables, -w, -t, security, -C, OUTPUT, -d, ⋯, -p, tcp, --destination-port, ⋯, -j, ACCEPT], path: /usr/sbin/xtables-nft-multi}
-    - {args: [/usr/sbin/iptables, -w, -t, security, -C, OUTPUT, -d, ⋯, -p, tcp, -m, conntrack, --ctstate, 'INVALID,NEW', -j, DROP], path: /usr/sbin/xtables-nft-multi}
-    - {args: [/usr/sbin/iptables, -w, -t, security, -C, OUTPUT, -d, ⋯, -p, tcp, -m, owner, --uid-owner, ⋯, -j, ACCEPT], path: /usr/sbin/xtables-nft-multi}
-    - {args: [/usr/sbin/iptables, -w, -t, security, -L, -nxv], path: /usr/sbin/xtables-nft-multi}
     - {args: [/usr/sbin/iptables, -w, ⋯, -W, ⋯, -S, KUBE-KUBELET-CANARY, -t, mangle], path: /usr/sbin/xtables-nft-multi}
     - {args: [/usr/sbin/iptables, -w, ⋯, -W, ⋯, -S, KUBE-PROXY-CANARY, -t, mangle], path: /usr/sbin/xtables-nft-multi}
     - {args: [/usr/sbin/iptables-restore, -w, ⋯, -W, ⋯, --noflush, --counters], path: /usr/sbin/xtables-nft-multi}
@@ -78,7 +70,8 @@ spec:
   ingress: null
   opens:
     - {flags: [MAPPED], path: /run/containerd/io.containerd.mount-manager.v1.bolt/mounts.db, processes: [/usr/bin/containerd]}
-    - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_RDWR], path: /run/systemd/transient/kubepods-besteffort.slice.d/⋯, processes: [/usr/lib/systemd/systemd]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_RDWR], path: /run/systemd/transient/kubepods-besteffort.slice.d/.#50-CPUWeight.conf479Icg, processes: [/usr/lib/systemd/systemd]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_RDWR], path: /run/systemd/transient/kubepods-besteffort.slice.d/.#50-CPUWeight.confBqrgok, processes: [/usr/lib/systemd/systemd]}
     - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_RDWR], path: /run/systemd/transient/kubepods-burstable.slice.d/⋯, processes: [/usr/lib/systemd/systemd]}
     - {flags: [O_CLOEXEC, O_CREAT, O_NOCTTY, O_TRUNC, O_WRONLY], path: /sys/fs/cgroup/*, processes: [/usr/lib/systemd/systemd]}
     - {flags: [O_CLOEXEC, O_NOCTTY, O_RDONLY, O_WRONLY], path: /sys/fs/cgroup/*, processes: [/usr/lib/systemd/systemd, /var/lib/rancher/k3s/data/⋯/bin/k3s]}
@@ -134,6 +127,7 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/agent/pod-manifests, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
     - {flags: [MAPPED], path: /var/lib/rancher/k3s/data/*, processes: [/var/lib/rancher/k3s/data/⋯/bin/containerd-shim-runc-v2]}
     - {flags: [MAPPED], path: /var/lib/rancher/k3s/data/*, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /var/lib/rancher/k3s/server/db, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
     - {flags: [MAPPED], path: /var/lib/rancher/k3s/server/db/state.db-shm, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
     - {flags: [O_CLOEXEC, O_CREAT, O_LARGEFILE, O_NOFOLLOW, O_RDWR], path: /var/lib/rancher/k3s/server/db/state.db-wal, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/rancher/k3s/server/manifests, processes: [/var/lib/rancher/k3s/data/⋯/bin/k3s]}

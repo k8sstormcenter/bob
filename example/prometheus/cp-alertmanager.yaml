@@ -45,8 +45,6 @@ spec:
     - {argsRegex: /bin/amtool --version, path: /bin/amtool}
     - {args: [/bin/amtool, check-config, /etc/alertmanager/config_out/alertmanager.env.yaml], path: /bin/amtool}
     - {argsRegex: /bin/amtool check-config /etc/alertmanager/config_out/alertmanager\.env\.yaml, path: /bin/amtool}
-    - {args: [runc, init], path: /runc}
-    - {argsRegex: runc init, path: /runc}
   identifiedCallStacks: null
   imageID: quay.io/prometheus/alertmanager@sha256:03d4e362b9948eee910802ddac55f9175b320862a2de1fdef5206c3213875a09
   imageTag: quay.io/prometheus/alertmanager:v0.35.1
@@ -57,7 +55,7 @@ spec:
     - {dns: "", dnsNames: null, identifier: 'pods:instance=prometheus-kube-prometheus-prometheus,managed-by=prometheus-operator,name=prometheus,name=prometheus-kube-prometheus-prometheus,prometheus=prometheus-kube-prometheus-prometheus,shard=0', ipAddress: "", namespaceSelector: null, podSelector: {matchLabels: {app.kubernetes.io/instance: prometheus-kube-prometheus-prometheus, app.kubernetes.io/managed-by: prometheus-operator, app.kubernetes.io/name: prometheus, operator.prometheus.io/name: prometheus-kube-prometheus-prometheus, operator.prometheus.io/shard: "0", prometheus: prometheus-kube-prometheus-prometheus}}, ports: [{name: TCP-8080, port: 8080, protocol: TCP}, {name: TCP-9093, port: 9093, protocol: TCP}], type: internal}
   opens:
     - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_RDWR, O_TRUNC], path: /alertmanager/⋯, processes: [/bin/alertmanager]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /bin/alertmanager, processes: [/bin/alertmanager, /runc]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /bin/alertmanager, processes: [/bin/alertmanager]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /bin/amtool, processes: [/bin/amtool]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/alertmanager/config, processes: [/bin/alertmanager, /bin/amtool]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/alertmanager/config_out/alertmanager.env.yaml, processes: [/bin/alertmanager, /bin/amtool]}

@@ -1,0 +1,458 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
+kind: ContainerProfile
+metadata:
+  annotations:
+    kubescape.io/managed-by: User
+    sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026","kernelRelease":"6.8.0-1073-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
+    sbob/spec-version: 0.3.2
+    signature.kubescape.io/certificate: "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJXakNDQVFHZ0F3SUJBZ0lRTFBjb2pPakJ2NTVpTGNmWGFXZEFmekFLQmdncWhrak9QUVFEQWpBVU1SSXcKRUFZRFZRUURFd2xzYjJOaGJDMXJaWGt3SGhjTk1qWXhNakEwTVRReU5qSTVXaGNOTWpjeE1qQTBNVFF5TmpJNQpXakFVTVJJd0VBWURWUVFERXdsc2IyTmhiQzFyWlhrd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DCkFBUVdkZUU3MmxlQWp3NllNakh4dmxRb0VYRWtFZXl5QU94b3I0c2l1VWtuSzkvcjJYTTlDOFZDLzJiR0x5eG4KUDRpZ1R6dStIL3VSaVBvazE2anl4aHI0b3pVd016QU9CZ05WSFE4QkFmOEVCQU1DQjRBd0V3WURWUjBsQkF3dwpDZ1lJS3dZQkJRVUhBd013REFZRFZSMFRBUUgvQkFJd0FEQUtCZ2dxaGtqT1BRUURBZ05IQURCRUFpQmRXd3hICjlocjdndkx4NzNMa0NHeDllRm1DcUhCOFhsT25pNk82SFU5NTNRSWdMKzl1bGkxdmRsNGo2MEN2dFRmeXJkdkQKcjJYVDBVN2JXS1c4SVROZGtERT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
+    signature.kubescape.io/content: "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"
+    signature.kubescape.io/identity: "local-key"
+    signature.kubescape.io/issuer: "local"
+    signature.kubescape.io/signature: "MEYCIQCPeRsubei8vFAprokuZCkSD0BXgPjouASTsIEQvf3kZQIhAN+S+rku/H+ysnh2TjvFmMEyjYkNSnDWmhP5gXFtX8WS"
+    signature.kubescape.io/timestamp: "1796394389"
+  labels:
+    kubescape.io/workload-container-name: kafka
+    sbob/bundle: sim-kafka-kafka
+    sbob/fragment-class: base
+    sbob/generator: bobctl
+    sbob/generator-ref: d524902
+    sbob/host-fingerprint: 9ea8f18094697a48f01eb50e94d31a08
+    sbob/matcher-version: b8bd756992d2e456
+    sbob/version: "1"
+    signature.kubescape.io/bundle: sim-kafka-kafka
+    signature.kubescape.io/fragment-class: base
+    signature.kubescape.io/generator: bobctl
+    signature.kubescape.io/generator-ref: d524902
+    signature.kubescape.io/matcher-version: b8bd756992d2e456
+    signature.kubescape.io/version: "1"
+  name: sim-kafka-kafka-base
+  namespace: sim-kafka
+spec:
+  architectures:
+    - amd64
+  capabilities:
+    - CAP_SETGID
+    - CAP_SETUID
+    - CAP_SYS_RESOURCE
+  egress: null
+  endpoints: null
+  execs:
+    - {args: [/bin/bash, /etc/kafka/docker/run], path: /bin/bash}
+    - {argsRegex: /bin/bash /etc/kafka/docker/run, path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-dump-log.sh, --cluster-metadata-decoder, --files, /var/lib/kafka/data/__cluster_metadata-0/⋯], path: /bin/bash}
+    - {argsRegex: '/opt/kafka/bin/kafka-dump-log\.sh --cluster-metadata-decoder --files /var/lib/kafka/data/__cluster_metadata-0/[^/ ]*', path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-dump-log.sh, --files, /var/lib/kafka/data/orders-0/⋯], path: /bin/bash}
+    - {argsRegex: '/opt/kafka/bin/kafka-dump-log\.sh --files /var/lib/kafka/data/orders-0/[^/ ]*', path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-run-class.sh, -name, kafkaServer, -loggc, kafka.Kafka, /opt/kafka/config/server.properties], path: /bin/bash}
+    - {argsRegex: /opt/kafka/bin/kafka-run-class\.sh -name kafkaServer -loggc kafka\.Kafka /opt/kafka/config/server\.properties, path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-run-class.sh, org.apache.kafka.tools.TopicCommand, --bootstrap-server, 'localhost:9092', --describe, --under-replicated-partitions], path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-run-class.sh, org.apache.kafka.tools.consumer.group.ConsumerGroupCommand, --bootstrap-server, 'localhost:9092', --describe, --all-groups], path: /bin/bash}
+    - {argsRegex: '/opt/kafka/bin/kafka-run-class\.sh [A-Za-z0-9][A-Za-z0-9._-]* --bootstrap-server localhost:9092 --describe --[A-Za-z0-9][A-Za-z0-9._-]*', path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-run-class.sh, kafka.admin.ConfigCommand, --bootstrap-server, 'localhost:9092', --entity-type, brokers, --entity-name, ⋯, --describe, --all], path: /bin/bash}
+    - {argsRegex: '/opt/kafka/bin/kafka-run-class\.sh kafka\.admin\.ConfigCommand --bootstrap-server localhost:9092 --entity-type brokers --entity-name [^ ]* --describe --all', path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-run-class.sh, kafka.admin.ConfigCommand, --bootstrap-server, 'localhost:9092', --entity-type, topics, --entity-name, orders, --describe], path: /bin/bash}
+    - {argsRegex: '/opt/kafka/bin/kafka-run-class\.sh kafka\.admin\.ConfigCommand --bootstrap-server localhost:9092 --entity-type topics --entity-name orders --describe', path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-run-class.sh, kafka.docker.KafkaDockerWrapper, setup, --default-configs-dir, /etc/kafka/docker, --mounted-configs-dir, /mnt/shared/config, --final-configs-dir, /opt/kafka/config], path: /bin/bash}
+    - {argsRegex: /opt/kafka/bin/kafka-run-class\.sh kafka\.docker\.KafkaDockerWrapper setup --default-configs-dir /etc/kafka/docker --mounted-configs-dir /mnt/shared/config --final-configs-dir /opt/kafka/config, path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-run-class.sh, kafka.tools.DumpLogSegments, --cluster-metadata-decoder, --files, /var/lib/kafka/data/__cluster_metadata-0/⋯], path: /bin/bash}
+    - {argsRegex: '/opt/kafka/bin/kafka-run-class\.sh kafka\.tools\.DumpLogSegments --cluster-metadata-decoder --files /var/lib/kafka/data/__cluster_metadata-0/[^/ ]*', path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-run-class.sh, kafka.tools.DumpLogSegments, --files, /var/lib/kafka/data/orders-0/⋯], path: /bin/bash}
+    - {argsRegex: '/opt/kafka/bin/kafka-run-class\.sh kafka\.tools\.DumpLogSegments --files /var/lib/kafka/data/orders-0/[^/ ]*', path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-run-class.sh, kafka.tools.StorageTool, info, -c, /opt/kafka/config/server.properties], path: /bin/bash}
+    - {argsRegex: /opt/kafka/bin/kafka-run-class\.sh kafka\.tools\.StorageTool info -c /opt/kafka/config/server\.properties, path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-run-class.sh, org.apache.kafka.tools.BrokerApiVersionsCommand, --bootstrap-server, 'localhost:9092'], path: /bin/bash}
+    - {argsRegex: '/opt/kafka/bin/kafka-run-class\.sh org\.apache\.kafka\.tools\.BrokerApiVersionsCommand --bootstrap-server localhost:9092', path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-run-class.sh, org.apache.kafka.tools.ClusterTool, cluster-id, --bootstrap-server, 'localhost:9092'], path: /bin/bash}
+    - {argsRegex: '/opt/kafka/bin/kafka-run-class\.sh org\.apache\.kafka\.tools\.ClusterTool cluster-id --bootstrap-server localhost:9092', path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-run-class.sh, org.apache.kafka.tools.FeatureCommand, --bootstrap-server, 'localhost:9092', describe], path: /bin/bash}
+    - {argsRegex: '/opt/kafka/bin/kafka-run-class\.sh org\.apache\.kafka\.tools\.FeatureCommand --bootstrap-server localhost:9092 describe', path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-run-class.sh, org.apache.kafka.tools.GetOffsetShell, --bootstrap-server, 'localhost:9092', --topic, orders], path: /bin/bash}
+    - {argsRegex: '/opt/kafka/bin/kafka-run-class\.sh org\.apache\.kafka\.tools\.GetOffsetShell --bootstrap-server localhost:9092 --topic orders', path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-run-class.sh, org.apache.kafka.tools.LogDirsCommand, --bootstrap-server, 'localhost:9092', --describe], path: /bin/bash}
+    - {argsRegex: '/opt/kafka/bin/kafka-run-class\.sh org\.apache\.kafka\.tools\.LogDirsCommand --bootstrap-server localhost:9092 --describe', path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-run-class.sh, org.apache.kafka.tools.MetadataQuorumCommand, --bootstrap-server, 'localhost:9092', describe, --replication], path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-run-class.sh, org.apache.kafka.tools.MetadataQuorumCommand, --bootstrap-server, 'localhost:9092', describe, --status], path: /bin/bash}
+    - {argsRegex: '/opt/kafka/bin/kafka-run-class\.sh org\.apache\.kafka\.tools\.MetadataQuorumCommand --bootstrap-server localhost:9092 describe --[A-Za-z0-9][A-Za-z0-9._-]*', path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-run-class.sh, org.apache.kafka.tools.TopicCommand, --bootstrap-server, 'localhost:9092', --describe, --topic, orders], path: /bin/bash}
+    - {argsRegex: '/opt/kafka/bin/kafka-run-class\.sh org\.apache\.kafka\.tools\.TopicCommand --bootstrap-server localhost:9092 --describe --topic orders', path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-run-class.sh, org.apache.kafka.tools.TopicCommand, --version], path: /bin/bash}
+    - {argsRegex: /opt/kafka/bin/kafka-run-class\.sh org\.apache\.kafka\.tools\.TopicCommand --version, path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-run-class.sh, ⋯, --bootstrap-server, 'localhost:9092', --list], path: /bin/bash}
+    - {argsRegex: '/opt/kafka/bin/kafka-run-class\.sh [^ ]* --bootstrap-server localhost:9092 --list', path: /bin/bash}
+    - {args: [/opt/kafka/bin/kafka-server-start.sh, /opt/kafka/config/server.properties], path: /bin/bash}
+    - {argsRegex: /opt/kafka/bin/kafka-server-start\.sh /opt/kafka/config/server\.properties, path: /bin/bash}
+    - {args: [/bin/grep, -E, (-(test|test-sources|src|scaladoc|javadoc)\.jar|jar.asc|connect-file.*\.jar)$], path: /bin/busybox}
+    - {argsRegex: /bin/grep -E \(-\(test\|test-sources\|src\|scaladoc\|javadoc\)\\\.jar\|jar\.asc\|connect-file\.\*\\\.jar\)\$, path: /bin/busybox}
+    - {args: [/bin/grep, -E, 'log4j\.[^[:space:]]+(\.properties|\.xml)$'], path: /bin/busybox}
+    - {argsRegex: '/bin/grep -E log4j\\\.\[\^\[:space:\]\]\+\(\\\.properties\|\\\.xml\)\$', path: /bin/busybox}
+    - {args: [/bin/gzip, -f], path: /bin/busybox}
+    - {argsRegex: /bin/gzip -f, path: /bin/busybox}
+    - {args: [/bin/hostname, -i], path: /bin/busybox}
+    - {argsRegex: /bin/hostname -i, path: /bin/busybox}
+    - {args: [/bin/sed, -E, -n, 's/.* version "([0-9]*).*$/\1/p'], path: /bin/busybox}
+    - {argsRegex: '/bin/sed -E -n s/\.\*\x20version\x20"\(\[0-9\]\*\)\.\*\$/\\1/p', path: /bin/busybox}
+    - {argsRegex: '/bin/sh -c export\x20KAFKA_JMX_OPTS=''-Dcom\.sun\.management\.jmxremote\x20-Dcom\.sun\.management\.jmxremote\.host=127\.0\.0\.1\x20-Dcom\.sun\.management\.jmxremote\.port=9999\x20-Dcom\.sun\.management\.jmxremote\.rmi\.port=9999\x20-Dcom\.sun\.management\.jmxremote\.authenticate=false\x20-Dcom\.sun\.managemen[^ ]*', path: /bin/busybox}
+    - {args: [/bin/sh, /__cacert_entrypoint.sh, ⋯⋯], path: /bin/busybox}
+    - {argsRegex: '/bin/sh /__cacert_entrypoint\.sh( [^ ]*)*', path: /bin/busybox}
+    - {args: [/bin/ls, /var/lib/kafka/data/__cluster_metadata-0/⋯], path: /bin/coreutils}
+    - {argsRegex: '/bin/ls /var/lib/kafka/data/__cluster_metadata-0/[^/ ]*', path: /bin/coreutils}
+    - {args: [/bin/ls, /var/lib/kafka/data/orders-0/⋯, ⋯⋯], path: /bin/coreutils}
+    - {argsRegex: '/bin/ls /var/lib/kafka/data/orders-0/[^/ ]*( [^ ]*)*', path: /bin/coreutils}
+    - {args: [/bin/mkdir, -p, /opt/kafka/bin/../logs], path: /bin/coreutils}
+    - {argsRegex: /bin/mkdir -p /opt/kafka/bin/\.\./logs, path: /bin/coreutils}
+    - {args: [/bin/uname, -a], path: /bin/coreutils}
+    - {argsRegex: /bin/uname -a, path: /bin/coreutils}
+    - {args: [/usr/bin/cut, '-d ', -f1], path: /bin/coreutils}
+    - {argsRegex: /usr/bin/cut -d\x20 -f1, path: /bin/coreutils}
+    - {args: [/usr/bin/cut, -f, 1-2, -d, .], path: /bin/coreutils}
+    - {argsRegex: /usr/bin/cut -f 1-2 -d \., path: /bin/coreutils}
+    - {args: [/usr/bin/dirname, ⋯], path: /bin/coreutils}
+    - {argsRegex: '/usr/bin/dirname [^ ]*', path: /bin/coreutils}
+    - {args: [/usr/bin/du, -s, /var/lib/kafka/data/⋯, ⋯⋯], path: /bin/coreutils}
+    - {argsRegex: '/usr/bin/du -s /var/lib/kafka/data/[^/ ]*( [^ ]*)*', path: /bin/coreutils}
+    - {args: [/usr/bin/id], path: /bin/coreutils}
+    - {argsRegex: /usr/bin/id, path: /bin/coreutils}
+    - {argsRegex: '/opt/java/openjdk/bin/java -Xmx384m -Xms384m -XX:SharedArchiveFile=/opt/kafka/kafka\.jsa -Xlog:gc\*:file=/opt/kafka/bin/\.\./logs/kafkaServer-gc\.log:time,tags:filecount=10,filesize=100M -Dcom\.sun\.management\.jmxremote -Dcom\.sun\.management\.jmxremote\.host=127\.0\.0\.1 -Dcom\.sun\.management\.jmxremote\.port=9999 -Dcom\.sun\.management\.jmxremote\.rmi\.port=9999 -Dcom\.sun\.management\.jmxremote\.authenticate=false -Dcom\.sun\.management\.jmxremote\.ssl=false -Djava\.rmi\.server\.hostname=127\.0\.0\.1 -Dkafka\.logs\.dir=/opt/kafka/bin/\.\./logs -Dlog4j2\.configurationFile=/opt/kafka/bin/\.\./config/log4j2\.yaml -cp /opt/kafka/bin/\.\./libs/HdrHistogram-2\.2\.2\.jar:/opt/kafka/bin/\.\./libs/activation-1\.1\.1\.jar:/opt/kafka/bin/\.\./libs/aopalliance-repackaged-3\.0\.6\.jar:/opt/kafka/bin/\.\./libs/argparse4j-0\.7\.0\.jar:/opt/kafka/bin/\.\./libs/caffeine-3\.2\.0\.jar:/opt/kafka/bin/\.\./libs/[^ ]* kafka\.Kafka /opt/kafka/config/server\.properties', path: /opt/java/openjdk/bin/java}
+    - {argsRegex: '/opt/java/openjdk/bin/java -Xmx384m -Xms384m -XX:SharedArchiveFile=/opt/kafka/storage\.jsa -Dcom\.sun\.management\.jmxremote -Dcom\.sun\.management\.jmxremote\.host=127\.0\.0\.1 -Dcom\.sun\.management\.jmxremote\.port=9999 -Dcom\.sun\.management\.jmxremote\.rmi\.port=9999 -Dcom\.sun\.management\.jmxremote\.authenticate=false -Dcom\.sun\.management\.jmxremote\.ssl=false -Djava\.rmi\.server\.hostname=127\.0\.0\.1 -Dkafka\.logs\.dir=/opt/kafka/bin/\.\./logs -Dlog4j2\.configurationFile=/opt/kafka/bin/\.\./config/tools-log4j2\.yaml -cp /opt/kafka/bin/\.\./libs/HdrHistogram-2\.2\.2\.jar:/opt/kafka/bin/\.\./libs/activation-1\.1\.1\.jar:/opt/kafka/bin/\.\./libs/aopalliance-repackaged-3\.0\.6\.jar:/opt/kafka/bin/\.\./libs/argparse4j-0\.7\.0\.jar:/opt/kafka/bin/\.\./libs/caffeine-3\.2\.0\.jar:/opt/kafka/bin/\.\./libs/[^ ]* kafka\.docker\.KafkaDockerWrapper setup --default-configs-dir /etc/kafka/docker --mounted-configs-dir', path: /opt/java/openjdk/bin/java}
+    - {argsRegex: '/opt/java/openjdk/bin/java -Xmx384m -Xms384m -server -XX:\+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:\+ExplicitGCInvokesConcurrent -XX:MaxInlineLevel=15 -Djava\.awt\.headless=true -Dcom\.sun\.management\.jmxremote=true -Dcom\.sun\.management\.jmxremote\.authenticate=false -Dcom\.sun\.management\.jmxremote\.ssl=false -Dkafka\.logs\.dir=/opt/kafka/bin/\.\./logs -Dlog4j2\.configurationFile=/opt/kafka/bin/\.\./config/tools-log4j2\.yaml -cp /opt/kafka/bin/\.\./libs/HdrHistogram-2\.2\.2\.jar:/opt/kafka/bin/\.\./libs/activation-1\.1\.1\.jar:/opt/kafka/bin/\.\./libs/aopalliance-repackaged-3\.0\.6\.jar:/opt/kafka/bin/\.\./libs/argparse4j-0\.7\.0\.jar:/opt/kafka/bin/\.\./libs/caffeine-3\.2\.0\.jar:/opt/kafka/bin/\.\./libs/[^ ]* kafka\.admin\.ConfigCommand --bootstrap-server localhost:9092', path: /opt/java/openjdk/bin/java}
+    - {argsRegex: '/opt/java/openjdk/bin/java -Xmx384m -Xms384m -server -XX:\+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:\+ExplicitGCInvokesConcurrent -XX:MaxInlineLevel=15 -Djava\.awt\.headless=true -Dcom\.sun\.management\.jmxremote=true -Dcom\.sun\.management\.jmxremote\.authenticate=false -Dcom\.sun\.management\.jmxremote\.ssl=false -Dkafka\.logs\.dir=/opt/kafka/bin/\.\./logs -Dlog4j2\.configurationFile=/opt/kafka/bin/\.\./config/tools-log4j2\.yaml -cp /opt/kafka/bin/\.\./libs/HdrHistogram-2\.2\.2\.jar:/opt/kafka/bin/\.\./libs/activation-1\.1\.1\.jar:/opt/kafka/bin/\.\./libs/aopalliance-repackaged-3\.0\.6\.jar:/opt/kafka/bin/\.\./libs/argparse4j-0\.7\.0\.jar:/opt/kafka/bin/\.\./libs/caffeine-3\.2\.0\.jar:/opt/kafka/bin/\.\./libs/[^ ]* kafka\.tools\.DumpLogSegments --cluster-metadata-decoder --files', path: /opt/java/openjdk/bin/java}
+    - {argsRegex: '/opt/java/openjdk/bin/java -Xmx384m -Xms384m -server -XX:\+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:\+ExplicitGCInvokesConcurrent -XX:MaxInlineLevel=15 -Djava\.awt\.headless=true -Dcom\.sun\.management\.jmxremote=true -Dcom\.sun\.management\.jmxremote\.authenticate=false -Dcom\.sun\.management\.jmxremote\.ssl=false -Dkafka\.logs\.dir=/opt/kafka/bin/\.\./logs -Dlog4j2\.configurationFile=/opt/kafka/bin/\.\./config/tools-log4j2\.yaml -cp /opt/kafka/bin/\.\./libs/HdrHistogram-2\.2\.2\.jar:/opt/kafka/bin/\.\./libs/activation-1\.1\.1\.jar:/opt/kafka/bin/\.\./libs/aopalliance-repackaged-3\.0\.6\.jar:/opt/kafka/bin/\.\./libs/argparse4j-0\.7\.0\.jar:/opt/kafka/bin/\.\./libs/caffeine-3\.2\.0\.jar:/opt/kafka/bin/\.\./libs/[^ ]* kafka\.tools\.DumpLogSegments --files /var/lib/kafka/data/orders-0/[0-9A-Fa-f-]+\.log', path: /opt/java/openjdk/bin/java}
+    - {argsRegex: '/opt/java/openjdk/bin/java -Xmx384m -Xms384m -server -XX:\+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:\+ExplicitGCInvokesConcurrent -XX:MaxInlineLevel=15 -Djava\.awt\.headless=true -Dcom\.sun\.management\.jmxremote=true -Dcom\.sun\.management\.jmxremote\.authenticate=false -Dcom\.sun\.management\.jmxremote\.ssl=false -Dkafka\.logs\.dir=/opt/kafka/bin/\.\./logs -Dlog4j2\.configurationFile=/opt/kafka/bin/\.\./config/tools-log4j2\.yaml -cp /opt/kafka/bin/\.\./libs/HdrHistogram-2\.2\.2\.jar:/opt/kafka/bin/\.\./libs/activation-1\.1\.1\.jar:/opt/kafka/bin/\.\./libs/aopalliance-repackaged-3\.0\.6\.jar:/opt/kafka/bin/\.\./libs/argparse4j-0\.7\.0\.jar:/opt/kafka/bin/\.\./libs/caffeine-3\.2\.0\.jar:/opt/kafka/bin/\.\./libs/[^ ]* kafka\.tools\.StorageTool info -c', path: /opt/java/openjdk/bin/java}
+    - {argsRegex: '/opt/java/openjdk/bin/java -Xmx384m -Xms384m -server -XX:\+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:\+ExplicitGCInvokesConcurrent -XX:MaxInlineLevel=15 -Djava\.awt\.headless=true -Dcom\.sun\.management\.jmxremote=true -Dcom\.sun\.management\.jmxremote\.authenticate=false -Dcom\.sun\.management\.jmxremote\.ssl=false -Dkafka\.logs\.dir=/opt/kafka/bin/\.\./logs -Dlog4j2\.configurationFile=/opt/kafka/bin/\.\./config/tools-log4j2\.yaml -cp /opt/kafka/bin/\.\./libs/HdrHistogram-2\.2\.2\.jar:/opt/kafka/bin/\.\./libs/activation-1\.1\.1\.jar:/opt/kafka/bin/\.\./libs/aopalliance-repackaged-3\.0\.6\.jar:/opt/kafka/bin/\.\./libs/argparse4j-0\.7\.0\.jar:/opt/kafka/bin/\.\./libs/caffeine-3\.2\.0\.jar:/opt/kafka/bin/\.\./libs/[^ ]* org\.apache\.kafka\.tools\.BrokerApiVersionsCommand --bootstrap-server localhost:9092', path: /opt/java/openjdk/bin/java}
+    - {argsRegex: '/opt/java/openjdk/bin/java -Xmx384m -Xms384m -server -XX:\+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:\+ExplicitGCInvokesConcurrent -XX:MaxInlineLevel=15 -Djava\.awt\.headless=true -Dcom\.sun\.management\.jmxremote=true -Dcom\.sun\.management\.jmxremote\.authenticate=false -Dcom\.sun\.management\.jmxremote\.ssl=false -Dkafka\.logs\.dir=/opt/kafka/bin/\.\./logs -Dlog4j2\.configurationFile=/opt/kafka/bin/\.\./config/tools-log4j2\.yaml -cp /opt/kafka/bin/\.\./libs/HdrHistogram-2\.2\.2\.jar:/opt/kafka/bin/\.\./libs/activation-1\.1\.1\.jar:/opt/kafka/bin/\.\./libs/aopalliance-repackaged-3\.0\.6\.jar:/opt/kafka/bin/\.\./libs/argparse4j-0\.7\.0\.jar:/opt/kafka/bin/\.\./libs/caffeine-3\.2\.0\.jar:/opt/kafka/bin/\.\./libs/[^ ]* org\.apache\.kafka\.tools\.ClusterTool cluster-id --bootstrap-server', path: /opt/java/openjdk/bin/java}
+    - {argsRegex: '/opt/java/openjdk/bin/java -Xmx384m -Xms384m -server -XX:\+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:\+ExplicitGCInvokesConcurrent -XX:MaxInlineLevel=15 -Djava\.awt\.headless=true -Dcom\.sun\.management\.jmxremote=true -Dcom\.sun\.management\.jmxremote\.authenticate=false -Dcom\.sun\.management\.jmxremote\.ssl=false -Dkafka\.logs\.dir=/opt/kafka/bin/\.\./logs -Dlog4j2\.configurationFile=/opt/kafka/bin/\.\./config/tools-log4j2\.yaml -cp /opt/kafka/bin/\.\./libs/HdrHistogram-2\.2\.2\.jar:/opt/kafka/bin/\.\./libs/activation-1\.1\.1\.jar:/opt/kafka/bin/\.\./libs/aopalliance-repackaged-3\.0\.6\.jar:/opt/kafka/bin/\.\./libs/argparse4j-0\.7\.0\.jar:/opt/kafka/bin/\.\./libs/caffeine-3\.2\.0\.jar:/opt/kafka/bin/\.\./libs/[^ ]* org\.apache\.kafka\.tools\.FeatureCommand --bootstrap-server localhost:9092', path: /opt/java/openjdk/bin/java}
+    - {argsRegex: '/opt/java/openjdk/bin/java -Xmx384m -Xms384m -server -XX:\+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:\+ExplicitGCInvokesConcurrent -XX:MaxInlineLevel=15 -Djava\.awt\.headless=true -Dcom\.sun\.management\.jmxremote=true -Dcom\.sun\.management\.jmxremote\.authenticate=false -Dcom\.sun\.management\.jmxremote\.ssl=false -Dkafka\.logs\.dir=/opt/kafka/bin/\.\./logs -Dlog4j2\.configurationFile=/opt/kafka/bin/\.\./config/tools-log4j2\.yaml -cp /opt/kafka/bin/\.\./libs/HdrHistogram-2\.2\.2\.jar:/opt/kafka/bin/\.\./libs/activation-1\.1\.1\.jar:/opt/kafka/bin/\.\./libs/aopalliance-repackaged-3\.0\.6\.jar:/opt/kafka/bin/\.\./libs/argparse4j-0\.7\.0\.jar:/opt/kafka/bin/\.\./libs/caffeine-3\.2\.0\.jar:/opt/kafka/bin/\.\./libs/[^ ]* org\.apache\.kafka\.tools\.GetOffsetShell --bootstrap-server localhost:9092', path: /opt/java/openjdk/bin/java}
+    - {argsRegex: '/opt/java/openjdk/bin/java -Xmx384m -Xms384m -server -XX:\+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:\+ExplicitGCInvokesConcurrent -XX:MaxInlineLevel=15 -Djava\.awt\.headless=true -Dcom\.sun\.management\.jmxremote=true -Dcom\.sun\.management\.jmxremote\.authenticate=false -Dcom\.sun\.management\.jmxremote\.ssl=false -Dkafka\.logs\.dir=/opt/kafka/bin/\.\./logs -Dlog4j2\.configurationFile=/opt/kafka/bin/\.\./config/tools-log4j2\.yaml -cp /opt/kafka/bin/\.\./libs/HdrHistogram-2\.2\.2\.jar:/opt/kafka/bin/\.\./libs/activation-1\.1\.1\.jar:/opt/kafka/bin/\.\./libs/aopalliance-repackaged-3\.0\.6\.jar:/opt/kafka/bin/\.\./libs/argparse4j-0\.7\.0\.jar:/opt/kafka/bin/\.\./libs/caffeine-3\.2\.0\.jar:/opt/kafka/bin/\.\./libs/[^ ]* org\.apache\.kafka\.tools\.LogDirsCommand --bootstrap-server localhost:9092', path: /opt/java/openjdk/bin/java}
+    - {argsRegex: '/opt/java/openjdk/bin/java -Xmx384m -Xms384m -server -XX:\+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:\+ExplicitGCInvokesConcurrent -XX:MaxInlineLevel=15 -Djava\.awt\.headless=true -Dcom\.sun\.management\.jmxremote=true -Dcom\.sun\.management\.jmxremote\.authenticate=false -Dcom\.sun\.management\.jmxremote\.ssl=false -Dkafka\.logs\.dir=/opt/kafka/bin/\.\./logs -Dlog4j2\.configurationFile=/opt/kafka/bin/\.\./config/tools-log4j2\.yaml -cp /opt/kafka/bin/\.\./libs/HdrHistogram-2\.2\.2\.jar:/opt/kafka/bin/\.\./libs/activation-1\.1\.1\.jar:/opt/kafka/bin/\.\./libs/aopalliance-repackaged-3\.0\.6\.jar:/opt/kafka/bin/\.\./libs/argparse4j-0\.7\.0\.jar:/opt/kafka/bin/\.\./libs/caffeine-3\.2\.0\.jar:/opt/kafka/bin/\.\./libs/[^ ]* org\.apache\.kafka\.tools\.MetadataQuorumCommand --bootstrap-server localhost:9092', path: /opt/java/openjdk/bin/java}
+    - {argsRegex: '/opt/java/openjdk/bin/java -Xmx384m -Xms384m -server -XX:\+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:\+ExplicitGCInvokesConcurrent -XX:MaxInlineLevel=15 -Djava\.awt\.headless=true -Dcom\.sun\.management\.jmxremote=true -Dcom\.sun\.management\.jmxremote\.authenticate=false -Dcom\.sun\.management\.jmxremote\.ssl=false -Dkafka\.logs\.dir=/opt/kafka/bin/\.\./logs -Dlog4j2\.configurationFile=/opt/kafka/bin/\.\./config/tools-log4j2\.yaml -cp /opt/kafka/bin/\.\./libs/HdrHistogram-2\.2\.2\.jar:/opt/kafka/bin/\.\./libs/activation-1\.1\.1\.jar:/opt/kafka/bin/\.\./libs/aopalliance-repackaged-3\.0\.6\.jar:/opt/kafka/bin/\.\./libs/argparse4j-0\.7\.0\.jar:/opt/kafka/bin/\.\./libs/caffeine-3\.2\.0\.jar:/opt/kafka/bin/\.\./libs/[^ ]* org\.apache\.kafka\.tools\.TopicCommand --bootstrap-server localhost:9092', path: /opt/java/openjdk/bin/java}
+    - {argsRegex: '/opt/java/openjdk/bin/java -Xmx384m -Xms384m -server -XX:\+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:\+ExplicitGCInvokesConcurrent -XX:MaxInlineLevel=15 -Djava\.awt\.headless=true -Dcom\.sun\.management\.jmxremote=true -Dcom\.sun\.management\.jmxremote\.authenticate=false -Dcom\.sun\.management\.jmxremote\.ssl=false -Dkafka\.logs\.dir=/opt/kafka/bin/\.\./logs -Dlog4j2\.configurationFile=/opt/kafka/bin/\.\./config/tools-log4j2\.yaml -cp /opt/kafka/bin/\.\./libs/HdrHistogram-2\.2\.2\.jar:/opt/kafka/bin/\.\./libs/activation-1\.1\.1\.jar:/opt/kafka/bin/\.\./libs/aopalliance-repackaged-3\.0\.6\.jar:/opt/kafka/bin/\.\./libs/argparse4j-0\.7\.0\.jar:/opt/kafka/bin/\.\./libs/caffeine-3\.2\.0\.jar:/opt/kafka/bin/\.\./libs/[^ ]* org\.apache\.kafka\.tools\.TopicCommand --version', path: /opt/java/openjdk/bin/java}
+    - {argsRegex: '/opt/java/openjdk/bin/java -Xmx384m -Xms384m -server -XX:\+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:\+ExplicitGCInvokesConcurrent -XX:MaxInlineLevel=15 -Djava\.awt\.headless=true -Dcom\.sun\.management\.jmxremote=true -Dcom\.sun\.management\.jmxremote\.authenticate=false -Dcom\.sun\.management\.jmxremote\.ssl=false -Dkafka\.logs\.dir=/opt/kafka/bin/\.\./logs -Dlog4j2\.configurationFile=/opt/kafka/bin/\.\./config/tools-log4j2\.yaml -cp /opt/kafka/bin/\.\./libs/HdrHistogram-2\.2\.2\.jar:/opt/kafka/bin/\.\./libs/activation-1\.1\.1\.jar:/opt/kafka/bin/\.\./libs/aopalliance-repackaged-3\.0\.6\.jar:/opt/kafka/bin/\.\./libs/argparse4j-0\.7\.0\.jar:/opt/kafka/bin/\.\./libs/caffeine-3\.2\.0\.jar:/opt/kafka/bin/\.\./libs/[^ ]* org\.apache\.kafka\.tools\.consumer\.group\.ConsumerGroupCommand --bootstrap-server localhost:9092', path: /opt/java/openjdk/bin/java}
+    - {args: [/opt/java/openjdk/bin/java, -version], path: /opt/java/openjdk/bin/java}
+    - {argsRegex: /opt/java/openjdk/bin/java -version, path: /opt/java/openjdk/bin/java}
+    - {args: [/__cacert_entrypoint.sh, ⋯⋯], path: /usr/bin/env}
+    - {argsRegex: '/__cacert_entrypoint\.sh( [^ ]*)*', path: /usr/bin/env}
+    - {args: [/etc/kafka/docker/run], path: /usr/bin/env}
+    - {argsRegex: /etc/kafka/docker/run, path: /usr/bin/env}
+  identifiedCallStacks: null
+  imageID: docker.io/apache/kafka@sha256:5cc2a2fd93fa2687b44015eee04fb2c3edd9e526bd64bf8bec5ff1e268772e0e
+  imageTag: docker.io/apache/kafka:4.1.2
+  ingress: null
+  opens:
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_LARGEFILE, O_RDONLY], path: /, processes: [/bin/bash, /opt/java/openjdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /__cacert_entrypoint.sh, processes: [/bin/busybox]}
+    - {flags: [O_CREAT, O_LARGEFILE, O_TRUNC, O_WRONLY], path: /dev/null, processes: [/bin/bash, /bin/busybox]}
+    - {flags: [O_LARGEFILE, O_RDONLY], path: /dev/random, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_LARGEFILE, O_NONBLOCK, O_RDWR], path: /dev/tty, processes: [/bin/bash]}
+    - {flags: [O_LARGEFILE, O_RDONLY], path: /dev/urandom, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/gai.conf, processes: [/bin/bash, /bin/busybox, /bin/coreutils, /opt/java/openjdk/bin/java, /usr/bin/env]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /etc/group, processes: [/bin/bash, /bin/busybox, /bin/coreutils, /opt/java/openjdk/bin/java, /usr/bin/env]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/host.conf, processes: [/bin/bash, /bin/busybox, /bin/coreutils, /opt/java/openjdk/bin/java, /usr/bin/env]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /etc/hosts, processes: [/bin/bash, /bin/busybox, /bin/coreutils, /opt/java/openjdk/bin/java, /usr/bin/env]}
+    - {flags: [O_LARGEFILE, O_RDONLY], path: /etc/kafka/docker/bash-config, processes: [/bin/bash]}
+    - {flags: [O_LARGEFILE, O_RDONLY], path: /etc/kafka/docker/configure, processes: [/bin/bash]}
+    - {flags: [O_LARGEFILE, O_RDONLY], path: /etc/kafka/docker/configureDefaults, processes: [/bin/bash]}
+    - {flags: [O_LARGEFILE, O_RDONLY], path: /etc/kafka/docker/launch, processes: [/bin/bash]}
+    - {flags: [O_LARGEFILE, O_RDONLY], path: /etc/kafka/docker/log4j2.yaml, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_LARGEFILE, O_RDONLY], path: /etc/kafka/docker/run, processes: [/bin/bash]}
+    - {flags: [O_LARGEFILE, O_RDONLY], path: /etc/kafka/docker/tools-log4j2.yaml, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /etc/ld-musl-x86_64.path, processes: [/bin/bash, /bin/coreutils, /opt/java/openjdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache, processes: [/bin/bash, /bin/busybox, /bin/coreutils, /opt/java/openjdk/bin/java, /usr/bin/env]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_NONBLOCK, O_RDONLY], path: /etc/localtime, processes: [/bin/bash, /bin/busybox, /bin/coreutils, /opt/java/openjdk/bin/java, /usr/bin/env]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/bin/bash, /bin/busybox, /bin/coreutils, /opt/java/openjdk/bin/java, /usr/bin/env]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /etc/passwd, processes: [/bin/bash, /bin/busybox, /bin/coreutils, /opt/java/openjdk/bin/java, /usr/bin/env]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/protocols, processes: [/bin/bash, /bin/busybox, /bin/coreutils, /opt/java/openjdk/bin/java, /usr/bin/env]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /etc/resolv.conf, processes: [/bin/bash, /bin/busybox, /bin/coreutils, /opt/java/openjdk/bin/java, /usr/bin/env]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/services, processes: [/bin/bash, /bin/busybox, /bin/coreutils, /opt/java/openjdk/bin/java, /usr/bin/env]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /lib/*, processes: [/bin/bash]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /lib/*, processes: [/bin/coreutils]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /lib/ld-linux-x86-64.so.2, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [MAPPED], path: /lib/ld-musl-x86_64.so.1, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /lib/libacl.so.1, processes: [/bin/coreutils]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /lib/libattr.so.1, processes: [/bin/coreutils]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /lib/libcrypto.so.3, processes: [/bin/coreutils]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /lib/libncursesw.so.6, processes: [/bin/bash]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /lib/libreadline.so.8, processes: [/bin/bash]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /lib/libutmps.so.0.1, processes: [/bin/coreutils]}
+    - {flags: [MAPPED, O_CLOEXEC, O_DIRECTORY, O_LARGEFILE, O_RDONLY], path: /opt/java/*, processes: [/bin/bash, /bin/busybox, /bin/coreutils, /opt/java/openjdk/bin/java, /usr/bin/env]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_LARGEFILE, O_RDONLY], path: /opt/kafka/*, processes: [/bin/bash]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_LARGEFILE, O_RDONLY], path: /opt/kafka/*, processes: [/bin/busybox]}
+    - {flags: [MAPPED, O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /opt/kafka/*, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_LARGEFILE, O_RDONLY, O_TRUNC, O_WRONLY], path: /opt/kafka/config/log4j2.yaml, processes: [/bin/busybox, /opt/java/openjdk/bin/java]}
+    - {flags: [O_LARGEFILE, O_RDONLY, O_TRUNC, O_WRONLY], path: /opt/kafka/config/server.properties, processes: [/bin/busybox, /opt/java/openjdk/bin/java]}
+    - {flags: [O_CREAT, O_EXCL, O_LARGEFILE, O_RDONLY, O_TRUNC, O_WRONLY], path: /opt/kafka/config/tools-log4j2.yaml, processes: [/bin/busybox, /opt/java/openjdk/bin/java]}
+    - {flags: [O_APPEND, O_CREAT, O_EXCL, O_LARGEFILE, O_RDWR, O_WRONLY], path: /opt/kafka/logs/controller.log, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_APPEND, O_CREAT, O_EXCL, O_LARGEFILE, O_RDWR, O_WRONLY], path: /opt/kafka/logs/kafka-authorizer.log, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_APPEND, O_CREAT, O_EXCL, O_LARGEFILE, O_RDWR, O_WRONLY], path: /opt/kafka/logs/kafka-request.log, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_APPEND, O_CLOEXEC, O_CREAT, O_LARGEFILE, O_WRONLY], path: /opt/kafka/logs/kafkaServer-gc.log, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_APPEND, O_CREAT, O_EXCL, O_LARGEFILE, O_RDWR, O_WRONLY], path: /opt/kafka/logs/log-cleaner.log, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_APPEND, O_CREAT, O_EXCL, O_LARGEFILE, O_RDONLY, O_RDWR, O_WRONLY], path: /opt/kafka/logs/server.log, processes: [/bin/coreutils, /opt/java/openjdk/bin/java]}
+    - {flags: [O_APPEND, O_CREAT, O_EXCL, O_LARGEFILE, O_RDWR, O_WRONLY], path: /opt/kafka/logs/state-change.log, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_LARGEFILE, O_RDONLY], path: /proc/cgroups, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /proc/cpuinfo, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /proc/meminfo, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /proc/stat, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /proc/⋯/cgroup, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDWR], path: /proc/⋯/coredump_filter, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_LARGEFILE, O_RDONLY], path: /proc/⋯/io, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /proc/⋯/mountinfo, processes: [/bin/coreutils, /opt/java/openjdk/bin/java]}
+    - {flags: [O_LARGEFILE, O_RDONLY], path: /proc/⋯/mounts, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_LARGEFILE, O_RDONLY], path: /proc/⋯/net/*, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /sys/devices/*, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_LARGEFILE, O_RDONLY], path: /sys/kernel/mm/hugepages, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_LARGEFILE, O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/enabled, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_LARGEFILE, O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_LARGEFILE, O_RDONLY], path: /tmp, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [MAPPED, O_CLOEXEC, O_CREAT, O_DIRECTORY, O_EXCL, O_LARGEFILE, O_NOFOLLOW, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /tmp/*, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_CREAT, O_LARGEFILE, O_TRUNC, O_WRONLY], path: /tmp/kafka-config-backup.tgz, processes: [/bin/busybox]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /usr/lib/*, processes: [/bin/bash, /bin/busybox, /bin/coreutils, /opt/java/openjdk/bin/java, /usr/bin/env]}
+    - {flags: [O_CLOEXEC, O_LARGEFILE, O_RDONLY], path: /usr/local/lib/*, processes: [/bin/bash, /bin/busybox, /bin/coreutils, /opt/java/openjdk/bin/java, /usr/bin/env]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_LARGEFILE, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/lib/kafka/data, processes: [/bin/busybox, /bin/coreutils, /opt/java/openjdk/bin/java]}
+    - {flags: [MAPPED, O_CLOEXEC, O_CREAT, O_DIRECTORY, O_EXCL, O_LARGEFILE, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /var/lib/kafka/data/*, processes: [/opt/java/openjdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_LARGEFILE, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/lib/kafka/data/__cluster_metadata-0, processes: [/bin/busybox, /bin/coreutils, /opt/java/openjdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_LARGEFILE, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/lib/kafka/data/orders-0, processes: [/bin/busybox, /bin/coreutils, /opt/java/openjdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_LARGEFILE, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/lib/kafka/data/⋯, processes: [/bin/coreutils]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_LARGEFILE, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/lib/kafka/data/⋯, processes: [/bin/coreutils, /opt/java/openjdk/bin/java]}
+  rulePolicies: {}
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  subtract:
+    execs:
+      - path: /*/apk
+      - path: /*/apt
+      - path: /*/apt-get
+      - path: /*/aria2c
+      - path: /*/arp
+      - path: /*/ash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/ash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/ash
+      - path: /*/auditctl
+      - path: /*/autossh
+      - argsRegex: '[^ ]+( .*)? (-d|-D|--decode)( .*)?'
+        path: /*/base64
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/bash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/bash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/busybox
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/busybox
+      - path: /*/capsh
+      - path: /*/chattr
+      - path: /*/chisel
+      - argsRegex: '[^ ]+ (.* )?(0?[4-7][0-7]{3}|[ugoa]*u[ugoa]*[+=][rwxXst]*s[rwxXst]*|[+=][rwxXst]*s[rwxXst]*)( .*)?'
+        path: /*/chmod
+      - path: /*/cloudflared
+      - path: /*/cpuminer
+      - path: /*/curl
+      - path: /*/dash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/dash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/dash
+      - path: /*/dbclient
+      - path: /*/depmod
+      - path: /*/dnf
+      - path: /*/doas
+      - path: /*/dpkg
+      - path: /*/dropbear
+      - path: /*/ethminer
+      - path: /*/frpc
+      - path: /*/frps
+      - path: /*/fscan
+      - path: /*/ftpget
+      - path: /*/gost
+      - path: /*/ifconfig
+      - path: /*/insmod
+      - path: /*/ip6tables
+      - path: /*/iptables
+      - path: /*/kdevtmpfsi
+      - path: /*/kinsing
+      - path: /*/kmod
+      - path: /*/lscpu
+      - path: /*/masscan
+      - path: /*/microdnf
+      - path: /*/minerd
+      - path: /*/modprobe
+      - path: /*/naabu
+      - path: /*/nc
+      - path: /*/nc.openbsd
+      - path: /*/nc.traditional
+      - path: /*/ncat
+      - path: /*/netcat
+      - path: /*/netstat
+      - path: /*/nft
+      - path: /*/ngrok
+      - path: /*/nmap
+      - argsRegex: '[^ ]+( -[A-Za-z-]+)* (-e|-p|--eval|--print) .*'
+        path: /*/node
+      - path: /*/npc
+      - path: /*/nps
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
+        path: /*/perl
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -r .*'
+        path: /*/php
+      - path: /*/pip
+      - path: /*/pip3
+      - path: /*/pkexec
+      - path: /*/pnscan
+      - path: /*/printenv
+      - path: /*/proxychains
+      - path: /*/proxychains4
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
+        path: /*/python
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
+        path: /*/python3
+      - path: /*/rmmod
+      - path: /*/rpm
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
+        path: /*/ruby
+      - path: /*/scp
+      - path: /*/setcap
+      - path: /*/setenforce
+      - path: /*/sftp
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/sh
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/sh
+      - path: /*/shred
+      - path: /*/socat
+      - path: /*/ssh
+      - path: /*/ssh-add
+      - path: /*/ssh-agent
+      - path: /*/ssh-keygen
+      - path: /*/ssh-keyscan
+      - path: /*/sshd
+      - path: /*/sshpass
+      - path: /*/su
+      - path: /*/sudo
+      - path: /*/telnet
+      - path: /*/tftp
+      - path: /*/tmate
+      - path: /*/tor
+      - path: /*/wget
+      - path: /*/whoami
+      - path: /*/xmr-stak
+      - path: /*/xmrig
+      - path: /*/yum
+      - path: /*/zgrab
+      - path: /*/zgrab2
+      - path: /*/zmap
+      - path: /*/zsh
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/zsh
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/zsh
+      - path: /dev/fd/*
+      - path: /dev/shm/*
+      - path: /proc/*/fd/*
+      - path: /tmp/*
+      - path: /var/tmp/*
+    opens:
+      - flags: null
+        path: /*/.aws/*
+      - flags: null
+        path: /*/.bash_history
+      - flags: null
+        path: /*/.bash_profile
+      - flags: null
+        path: /*/.bashrc
+      - flags: null
+        path: /*/.config/autostart/*
+      - flags: null
+        path: /*/.config/gcloud/*
+      - flags: null
+        path: /*/.config/systemd/user/*
+      - flags: null
+        path: /*/.docker/config.json
+      - flags: null
+        path: /*/.env
+      - flags: null
+        path: /*/.git-credentials
+      - flags: null
+        path: /*/.htpasswd
+      - flags: null
+        path: /*/.kube/*
+      - flags: null
+        path: /*/.my.cnf
+      - flags: null
+        path: /*/.mysql_history
+      - flags: null
+        path: /*/.netrc
+      - flags: null
+        path: /*/.npmrc
+      - flags: null
+        path: /*/.pgpass
+      - flags: null
+        path: /*/.profile
+      - flags: null
+        path: /*/.psql_history
+      - flags: null
+        path: /*/.rediscli_history
+      - flags: null
+        path: /*/.ssh/*
+      - flags: null
+        path: /*/env.php
+      - flags: null
+        path: /*/terraform.tfstate
+      - flags: null
+        path: /*/wp-config.php
+      - flags: null
+        path: /etc/cron.d/*
+      - flags: null
+        path: /etc/cron.daily/*
+      - flags: null
+        path: /etc/cron.hourly/*
+      - flags: null
+        path: /etc/cron.monthly/*
+      - flags: null
+        path: /etc/cron.weekly/*
+      - flags: null
+        path: /etc/crontab
+      - flags: null
+        path: /etc/gshadow
+      - flags: null
+        path: /etc/init.d/*
+      - flags: null
+        path: /etc/ld.so.preload
+      - flags: null
+        path: /etc/profile.d/*
+      - flags: null
+        path: /etc/rc.local
+      - flags: null
+        path: /etc/shadow
+      - flags: null
+        path: /etc/sudoers
+      - flags: null
+        path: /etc/sudoers.d/*
+      - flags: null
+        path: /etc/systemd/system/*
+      - flags: null
+        path: /lib/systemd/system/*
+      - flags: null
+        path: /proc/*/environ
+      - flags: null
+        path: /proc/*/mem
+      - flags: null
+        path: /run/secrets/kubernetes.io/serviceaccount/token
+      - flags: null
+        path: /run/secrets/kubernetes.io/serviceaccount/⋯/token
+      - flags: null
+        path: /usr/lib/systemd/system/*
+      - flags: null
+        path: /var/run/secrets/kubernetes.io/serviceaccount/token
+      - flags: null
+        path: /var/run/secrets/kubernetes.io/serviceaccount/⋯/token
+      - flags: null
+        path: /var/spool/cron/*
+  syscalls: null
+status: {}
