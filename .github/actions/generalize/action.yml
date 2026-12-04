@@ -35,10 +35,6 @@ inputs:
     required: true
   entlein-pat:
     required: true
-  dockerhub-username:
-    required: true
-  dockerhub-pat:
-    required: true
 
 runs:
   using: composite
@@ -87,8 +83,6 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
-        echo "${{ inputs.dockerhub-pat }}" | docker login docker.io -u "${{ inputs.dockerhub-username }}" --password-stdin
-        echo "${{ inputs.entlein-pat }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
         for try in 1 2 3; do make kubescape KUBESCAPE_CHART_VER=${{ inputs.chart-ver }} KS_LEARN_PERIOD=8m && break; [ $try = 3 ] && exit 1; echo "agent install failed, try $try: again in 30 s"; sleep 30; done
         mkdir -p out
         if [ -n "${{ inputs.enable-rules }}" ]; then
@@ -97,6 +91,9 @@ runs:
         fi
         kubectl -n honey rollout status ds/node-agent --timeout=600s
         kubectl -n honey rollout status deploy/storage --timeout=300s
+        kubectl -n honey get ds/node-agent deploy/storage -o jsonpath='{range .items[*]}{.metadata.name}{" "}{.spec.template.spec.containers[0].image}{" pullSecrets="}{.spec.template.spec.imagePullSecrets[*].name}{"\n"}{end}' | tee /tmp/agent-images.txt
+        [ "$(grep -c -E ' docker\.io/billofbehavior/bob-(daemon|keeper)[:@][^ ]* pullSecrets=$' /tmp/agent-images.txt)" = 2 ] || { echo "::error::the agent and storage must run the public images without a pull secret"; exit 1; }
+        echo "${{ inputs.entlein-pat }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
         for i in $(seq 1 120); do
           APOD=$(kubectl -n honey get pods -l app=node-agent --field-selector=status.phase=Running -o jsonpath='{.items[0].metadata.name}' 2>/dev/null || true)
           L=$(kubectl -n honey logs "$APOD" 2>/dev/null || true)

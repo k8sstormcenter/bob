@@ -169,8 +169,6 @@ jobs:
           chart-ver: ${{ needs.plan.outputs.chart_ver }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           entlein-pat: ${{ secrets.ENTLEIN_PAT }}
-          dockerhub-username: ${{ secrets.DOCKERHUB_USERNAME }}
-          dockerhub-pat: ${{ secrets.DOCKERHUB_PAT }}
 
       - name: Real exploit run
         if: hashFiles(format('.github/contrast/{0}.real.sh', matrix.app)) != ''
