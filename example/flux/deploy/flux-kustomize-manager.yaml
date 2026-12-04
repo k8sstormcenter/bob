@@ -12,11 +12,11 @@ metadata:
   labels:
     kubescape.io/workload-container-name: manager
     sbob/generator: bobctl
-    sbob/generator-ref: 334d0a7
+    sbob/generator-ref: d524902
     sbob/host-fingerprint: 9ea8f18094697a48f01eb50e94d31a08
     sbob/matcher-version: b8bd756992d2e456
     signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 334d0a7
+    signature.kubescape.io/generator-ref: d524902
     signature.kubescape.io/matcher-version: b8bd756992d2e456
   name: flux-kustomize-manager
   namespace: flux-system
@@ -54,6 +54,7 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/usr/local/bin/kustomize-controller]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/usr/local/bin/kustomize-controller]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/sops/audit.yaml, processes: [/usr/local/bin/kustomize-controller]}
+    - {flags: [MAPPED], path: /lib/ld-musl-x86_64.so.1, processes: [/sbin/tini]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/stat, processes: [/usr/local/bin/kustomize-controller]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/cgroup, processes: [/usr/local/bin/kustomize-controller]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/limits, processes: [/usr/local/bin/kustomize-controller]}
@@ -63,6 +64,7 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /run/secrets/kubernetes.io/serviceaccount/..⋯/ca.crt, processes: [/usr/local/bin/kustomize-controller]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /run/secrets/kubernetes.io/serviceaccount/..⋯/namespace, processes: [/usr/local/bin/kustomize-controller]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /run/secrets/kubernetes.io/serviceaccount/⋯/token, processes: [/usr/local/bin/kustomize-controller]}
+    - {flags: [MAPPED], path: /sbin/tini, processes: [/sbin/tini]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/usr/local/bin/kustomize-controller]}
     - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/usr/local/bin/kustomize-controller]}
     - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /tmp, processes: [/usr/local/bin/kustomize-controller]}

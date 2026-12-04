@@ -1,0 +1,449 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
+kind: ContainerProfile
+metadata:
+  annotations:
+    kubescape.io/managed-by: User
+    sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026","kernelRelease":"6.8.0-1073-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
+    sbob/spec-version: 0.3.2
+    signature.kubescape.io/certificate: "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJXekNDQVFHZ0F3SUJBZ0lRZENxdmNNbTZBbXE0eUk4alFSQzRLREFLQmdncWhrak9QUVFEQWpBVU1SSXcKRUFZRFZRUURFd2xzYjJOaGJDMXJaWGt3SGhjTk1qWXhNakEwTVRJME5UUXdXaGNOTWpjeE1qQTBNVEkwTlRRdwpXakFVTVJJd0VBWURWUVFERXdsc2IyTmhiQzFyWlhrd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DCkFBUVdkZUU3MmxlQWp3NllNakh4dmxRb0VYRWtFZXl5QU94b3I0c2l1VWtuSzkvcjJYTTlDOFZDLzJiR0x5eG4KUDRpZ1R6dStIL3VSaVBvazE2anl4aHI0b3pVd016QU9CZ05WSFE4QkFmOEVCQU1DQjRBd0V3WURWUjBsQkF3dwpDZ1lJS3dZQkJRVUhBd013REFZRFZSMFRBUUgvQkFJd0FEQUtCZ2dxaGtqT1BRUURBZ05JQURCRkFpQmVLNjZYClNQSUZwWWRGN1Z6TzZjZTZ6NWZUdldhSlpXdllxZlNrMWVqWlZnSWhBSzZFTGZxS2t2Lzc0U0lrL2sxWjdjaXIKV042d3dnLzRpNkZYbTJ0cDBLQXEKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
+    signature.kubescape.io/content: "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"
+    signature.kubescape.io/identity: "local-key"
+    signature.kubescape.io/issuer: "local"
+    signature.kubescape.io/signature: "MEUCIQDsXGeYNBEucDc4RA8aPfktb4bE/TSplXhTViBs7MxZIAIgOg+jBXGAw/OOxD0o9vXfllglUuikXqvKHljRYEKL0r4="
+    signature.kubescape.io/timestamp: "1796388340"
+  labels:
+    kubescape.io/workload-container-name: falco
+    sbob/bundle: sim-falco-new-falco
+    sbob/fragment-class: base
+    sbob/generator: bobctl
+    sbob/generator-ref: d524902
+    sbob/host-fingerprint: 9ea8f18094697a48f01eb50e94d31a08
+    sbob/matcher-version: b8bd756992d2e456
+    sbob/version: "1"
+    signature.kubescape.io/bundle: sim-falco-new-falco
+    signature.kubescape.io/fragment-class: base
+    signature.kubescape.io/generator: bobctl
+    signature.kubescape.io/generator-ref: d524902
+    signature.kubescape.io/matcher-version: b8bd756992d2e456
+    signature.kubescape.io/version: "1"
+  name: sim-falco-new-falco-base
+  namespace: sim-falco-new
+spec:
+  architectures:
+    - amd64
+  capabilities:
+    - CAP_BPF
+    - CAP_DAC_OVERRIDE
+    - CAP_DAC_READ_SEARCH
+    - CAP_PERFMON
+    - CAP_SETGID
+    - CAP_SETUID
+    - CAP_SYSLOG
+    - CAP_SYS_ADMIN
+    - CAP_SYS_PTRACE
+    - CAP_SYS_RESOURCE
+  egress: null
+  endpoints: null
+  execs:
+    - {args: [/usr/bin/sh, -c, falco --list | wc -l], path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, falco --list-events | wc -l], path: /usr/bin/dash}
+    - {argsRegex: '/usr/bin/sh -c falco\x20--[A-Za-z0-9][A-Za-z0-9._-]*\x20\|\x20wc\x20-l', path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, falco --support > /dev/null], path: /usr/bin/dash}
+    - {argsRegex: /usr/bin/sh -c falco\x20--support\x20>\x20/dev/null, path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, falco --validate /etc/falco/falco_rules.yaml --validate /etc/falco/rules.d/custom.yaml], path: /usr/bin/dash}
+    - {argsRegex: /usr/bin/sh -c falco\x20--validate\x20/etc/falco/falco_rules\.yaml\x20--validate\x20/etc/falco/rules\.d/custom\.yaml, path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, falco -L > /dev/null], path: /usr/bin/dash}
+    - {argsRegex: /usr/bin/sh -c falco\x20-L\x20>\x20/dev/null, path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, -c, kill -1 1], path: /usr/bin/dash}
+    - {argsRegex: /usr/bin/sh -c kill\x20-1\x201, path: /usr/bin/dash}
+    - {args: [/usr/bin/du, -sh, /etc/falco], path: /usr/bin/du}
+    - {argsRegex: /usr/bin/du -sh /etc/falco, path: /usr/bin/du}
+    - {args: [/usr/bin/falco, ⋯⋯], path: /usr/bin/falco}
+    - {argsRegex: '/usr/bin/falco( [^ ]*)*', path: /usr/bin/falco}
+    - {args: [/usr/bin/ls, -la, /etc/falco, /etc/falco/rules.d], path: /usr/bin/ls}
+    - {argsRegex: /usr/bin/ls -la /etc/falco /etc/falco/rules\.d, path: /usr/bin/ls}
+    - {args: [/usr/bin/wc, -l], path: /usr/bin/wc}
+    - {argsRegex: /usr/bin/wc -l, path: /usr/bin/wc}
+  identifiedCallStacks: null
+  imageID: docker.io/falcosecurity/falco@sha256:c21fc08035d67a0ea98b2c211f20fcef7fa8a764073e7415d4ac3039531eba86
+  imageTag: docker.io/falcosecurity/falco:0.45.2-debian
+  ingress: null
+  opens:
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /dev/null, processes: [/usr/bin/dash]}
+    - {flags: [O_RDONLY], path: /dev/urandom, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /etc/falco, processes: [/usr/bin/du, /usr/bin/ls]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /etc/falco/config.d, processes: [/usr/bin/du, /usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /etc/falco/falco.yaml, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /etc/falco/falco_rules.yaml, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /etc/falco/rules.d, processes: [/usr/bin/du, /usr/bin/falco, /usr/bin/ls]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /etc/falco/rules.d/..⋯, processes: [/usr/bin/du]}
+    - {flags: [O_RDONLY], path: /etc/falco/rules.d/..⋯/custom.yaml, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/gai.conf, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/host.conf, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/localtime, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/protocols, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/services, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_RDONLY], path: /home/runner/work/falco/falco/build/openssl-prefix/src/openssl/target/ssl/openssl.cnf, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/etc/group, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/etc/passwd, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /host/proc, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/cgroup, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/cmdline, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/comm, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/environ, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /host/proc/⋯/fd, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/fdinfo/⋯, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/fs/file-nr, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/loginuid, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/mountinfo, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /host/proc/⋯/mounts, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/net/netlink, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/net/raw, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/net/raw6, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/net/tcp, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/net/tcp6, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/net/udp, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/net/udp6, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/net/unix, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/stat, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/status, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /host/proc/⋯/task, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/task/⋯/cgroup, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/task/⋯/cmdline, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/task/⋯/comm, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/task/⋯/environ, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/task/⋯/loginuid, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/task/⋯/stat, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /host/proc/⋯/task/⋯/status, processes: [/usr/bin/falco]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/ls]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/glibc-hwcaps/⋯/libtbbmalloc.so.2, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/libtbbmalloc.so.2, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/libtcm.so.1, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/tls/*, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/x86_64-linux-gnu/*, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/x86_64/*, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/filesystems, processes: [/usr/bin/ls]}
+    - {flags: [O_RDONLY], path: /proc/sys/kernel/bpf_stats_enabled, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/vm/overcommit_memory, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /proc/version, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/version_signature, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/cgroup, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /proc/⋯/cmdline, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /proc/⋯/fd, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/maps, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/mountinfo, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /proc/⋯/smaps_rollup, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /proc/⋯/stat, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /proc/⋯/status, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/devices/*, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/kernel/btf/vmlinux, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/kernel/debug/tracing/events/syscalls/sys_enter_connect/id, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/kernel/debug/tracing/events/syscalls/sys_enter_creat/id, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/kernel/debug/tracing/events/syscalls/sys_enter_open/id, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/kernel/debug/tracing/events/syscalls/sys_enter_openat/id, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/kernel/debug/tracing/events/syscalls/sys_enter_openat2/id, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/enabled, processes: [/usr/bin/falco]}
+    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/usr/bin/falco]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/bin/falco, processes: [/usr/bin/falco]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/*, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/tls/*, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/*, processes: [/usr/bin/falco]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64/*, processes: [/usr/bin/falco]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/share/falco/plugins/*, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/zoneinfo/*, processes: [/usr/bin/dash, /usr/bin/du, /usr/bin/falco, /usr/bin/ls, /usr/bin/wc]}
+  rulePolicies: {}
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  subtract:
+    execs:
+      - path: /*/apk
+      - path: /*/apt
+      - path: /*/apt-get
+      - path: /*/aria2c
+      - path: /*/arp
+      - path: /*/ash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/ash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/ash
+      - path: /*/auditctl
+      - path: /*/autossh
+      - argsRegex: '[^ ]+( .*)? (-d|-D|--decode)( .*)?'
+        path: /*/base64
+      - path: /*/bash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/bash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/bash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/busybox
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/busybox
+      - path: /*/capsh
+      - path: /*/chattr
+      - path: /*/chisel
+      - argsRegex: '[^ ]+ (.* )?(0?[4-7][0-7]{3}|[ugoa]*u[ugoa]*[+=][rwxXst]*s[rwxXst]*|[+=][rwxXst]*s[rwxXst]*)( .*)?'
+        path: /*/chmod
+      - path: /*/chroot
+      - path: /*/cloudflared
+      - path: /*/cpuminer
+      - path: /*/crictl
+      - path: /*/ctr
+      - path: /*/curl
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/dash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/dash
+      - path: /*/dbclient
+      - path: /*/depmod
+      - path: /*/dnf
+      - path: /*/doas
+      - path: /*/docker
+      - path: /*/dpkg
+      - path: /*/dropbear
+      - path: /*/ethminer
+      - path: /*/frpc
+      - path: /*/frps
+      - path: /*/fscan
+      - path: /*/ftpget
+      - path: /*/gost
+      - path: /*/hostname
+      - path: /*/id
+      - path: /*/ifconfig
+      - path: /*/insmod
+      - path: /*/ip6tables
+      - path: /*/iptables
+      - path: /*/kdevtmpfsi
+      - path: /*/kinsing
+      - path: /*/kmod
+      - path: /*/kubectl
+      - path: /*/lscpu
+      - path: /*/masscan
+      - path: /*/microdnf
+      - path: /*/minerd
+      - path: /*/modprobe
+      - path: /*/naabu
+      - path: /*/nc
+      - path: /*/nc.openbsd
+      - path: /*/nc.traditional
+      - path: /*/ncat
+      - path: /*/netcat
+      - path: /*/netstat
+      - path: /*/nft
+      - path: /*/ngrok
+      - path: /*/nmap
+      - argsRegex: '[^ ]+( -[A-Za-z-]+)* (-e|-p|--eval|--print) .*'
+        path: /*/node
+      - path: /*/npc
+      - path: /*/nps
+      - path: /*/nsenter
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
+        path: /*/perl
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -r .*'
+        path: /*/php
+      - path: /*/pip
+      - path: /*/pip3
+      - path: /*/pkexec
+      - path: /*/pnscan
+      - path: /*/printenv
+      - path: /*/proxychains
+      - path: /*/proxychains4
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
+        path: /*/python
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
+        path: /*/python3
+      - path: /*/rmmod
+      - path: /*/rpm
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
+        path: /*/ruby
+      - path: /*/runc
+      - path: /*/scp
+      - path: /*/setcap
+      - path: /*/setenforce
+      - path: /*/sftp
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/sh
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/sh
+      - path: /*/shred
+      - path: /*/socat
+      - path: /*/ssh
+      - path: /*/ssh-add
+      - path: /*/ssh-agent
+      - path: /*/ssh-keygen
+      - path: /*/ssh-keyscan
+      - path: /*/sshd
+      - path: /*/sshpass
+      - path: /*/su
+      - path: /*/sudo
+      - path: /*/telnet
+      - path: /*/tftp
+      - path: /*/tmate
+      - path: /*/tor
+      - path: /*/uname
+      - path: /*/unshare
+      - path: /*/wget
+      - path: /*/whoami
+      - path: /*/xmr-stak
+      - path: /*/xmrig
+      - path: /*/yum
+      - path: /*/zgrab
+      - path: /*/zgrab2
+      - path: /*/zmap
+      - path: /*/zsh
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/zsh
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/zsh
+      - path: /dev/fd/*
+      - path: /dev/shm/*
+      - path: /proc/*/fd/*
+      - path: /tmp/*
+      - path: /var/tmp/*
+    opens:
+      - flags: null
+        path: /*/.aws/*
+      - flags: null
+        path: /*/.bash_history
+      - flags: null
+        path: /*/.bash_profile
+      - flags: null
+        path: /*/.bashrc
+      - flags: null
+        path: /*/.config/autostart/*
+      - flags: null
+        path: /*/.config/gcloud/*
+      - flags: null
+        path: /*/.config/systemd/user/*
+      - flags: null
+        path: /*/.docker/config.json
+      - flags: null
+        path: /*/.env
+      - flags: null
+        path: /*/.git-credentials
+      - flags: null
+        path: /*/.htpasswd
+      - flags: null
+        path: /*/.kube/*
+      - flags: null
+        path: /*/.my.cnf
+      - flags: null
+        path: /*/.mysql_history
+      - flags: null
+        path: /*/.netrc
+      - flags: null
+        path: /*/.npmrc
+      - flags: null
+        path: /*/.pgpass
+      - flags: null
+        path: /*/.profile
+      - flags: null
+        path: /*/.psql_history
+      - flags: null
+        path: /*/.rediscli_history
+      - flags: null
+        path: /*/.ssh/*
+      - flags: null
+        path: /*/containerd.sock
+      - flags: null
+        path: /*/crio.sock
+      - flags: null
+        path: /*/docker.sock
+      - flags: null
+        path: /*/env.php
+      - flags: null
+        path: /*/k3s/agent/k3scontroller.kubeconfig
+      - flags: null
+        path: /*/k3s/agent/kubelet.kubeconfig
+      - flags: null
+        path: /*/k3s/agent/kubeproxy.kubeconfig
+      - flags: null
+        path: /*/k3s/server/cred/*
+      - flags: null
+        path: /*/k3s/server/node-token
+      - flags: null
+        path: /*/k3s/server/tls/*
+      - flags: null
+        path: /*/k3s/server/token
+      - flags: null
+        path: /*/kubelet/kubeconfig
+      - flags: null
+        path: /*/kubelet/pki/*
+      - flags: null
+        path: /*/kubernetes/admin.conf
+      - flags: null
+        path: /*/kubernetes/kubelet.conf
+      - flags: null
+        path: /*/kubernetes/pki/*
+      - flags: null
+        path: /*/terraform.tfstate
+      - flags: null
+        path: /*/wp-config.php
+      - flags: null
+        path: /etc/cron.d/*
+      - flags: null
+        path: /etc/cron.daily/*
+      - flags: null
+        path: /etc/cron.hourly/*
+      - flags: null
+        path: /etc/cron.monthly/*
+      - flags: null
+        path: /etc/cron.weekly/*
+      - flags: null
+        path: /etc/crontab
+      - flags: null
+        path: /etc/gshadow
+      - flags: null
+        path: /etc/init.d/*
+      - flags: null
+        path: /etc/ld.so.preload
+      - flags: null
+        path: /etc/profile.d/*
+      - flags: null
+        path: /etc/rc.local
+      - flags: null
+        path: /etc/shadow
+      - flags: null
+        path: /etc/sudoers
+      - flags: null
+        path: /etc/sudoers.d/*
+      - flags: null
+        path: /etc/systemd/system/*
+      - flags: null
+        path: /lib/systemd/system/*
+      - flags: null
+        path: /proc/*/environ
+      - flags: null
+        path: /proc/*/mem
+      - flags: null
+        path: /proc/*/root/*
+      - flags: null
+        path: /run/secrets/kubernetes.io/serviceaccount/token
+      - flags: null
+        path: /run/secrets/kubernetes.io/serviceaccount/⋯/token
+      - flags: null
+        path: /usr/lib/systemd/system/*
+      - flags: null
+        path: /var/run/secrets/kubernetes.io/serviceaccount/token
+      - flags: null
+        path: /var/run/secrets/kubernetes.io/serviceaccount/⋯/token
+      - flags: null
+        path: /var/spool/cron/*
+  syscalls:
+    - bpf
+status: {}
