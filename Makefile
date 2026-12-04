@@ -14,6 +14,12 @@ KUBESCAPE_CHART_LATEST_API ?= https://api.github.com/repos/k8sstormcenter/helm-c
 KUBESCAPE_CHART_VER ?= $(eval KUBESCAPE_CHART_VER := $(shell curl -fsSL $(if $(GH_TOKEN),-H "Authorization: Bearer $(GH_TOKEN)") $(KUBESCAPE_CHART_LATEST_API) | sed -n 's/.*"tag_name": *"kubescape-operator-\([^"]*\)".*/\1/p'))$(if $(KUBESCAPE_CHART_VER),$(KUBESCAPE_CHART_VER),$(error could not resolve the promoted kubescape chart from $(KUBESCAPE_CHART_LATEST_API); set KUBESCAPE_CHART_VER))
 KUBESCAPE_CHART_URL ?= https://github.com/k8sstormcenter/helm-charts/releases/download/kubescape-operator-$(KUBESCAPE_CHART_VER)/kubescape-operator-$(KUBESCAPE_CHART_VER).tgz
 KUBESCAPE_NODEAGENT_REPO ?= ghcr.io/k8sstormcenter/node-agent
+# The agent and storage images under their public names: the same digests the chart pins, no pull secret needed.
+BOB_DAEMON_IMAGE ?= docker.io/billofbehavior/bob-daemon
+BOB_KEEPER_IMAGE ?= docker.io/billofbehavior/bob-keeper
+KS_IMAGE_FLAGS := --set nodeAgent.image.repository=$(BOB_DAEMON_IMAGE) --set storage.image.repository=$(BOB_KEEPER_IMAGE)
+# Only for images kept in a private registry: a docker config file to make the pull secret from.
+KS_PULL_CONFIG ?=
 # The ruleset is the chart's. Tools that need it as a file generate it rather
 # than reading a committed copy that can drift from what the cluster runs.
 KUBESCAPE_RULES ?= kubescape/.rules-from-chart.yaml
@@ -397,23 +403,18 @@ $(KUBESCAPE_RULES):
 	@test -s $@ || { rm -f $@; echo 'ERROR: no Rules object in $(KUBESCAPE_CHART_VER)'; exit 1; }
 	@echo "wrote $@ from $(KUBESCAPE_CHART_VER)"
 
-.PHONY: check-registry-auth
-check-registry-auth:
-	@case '$(KUBESCAPE_NODEAGENT_REPO)' in ghcr.io/k8sstormcenter/*) exit 0;; esac; python3 -c "import json,os,sys;p=os.path.expanduser('~/.docker/config.json');\
-	d=json.load(open(p)) if os.path.exists(p) else {};\
-	a=(d.get('auths') or {});\
-	ok=any(v.get('auth') or v.get('identitytoken') for v in a.values()) or bool(d.get('credsStore')) or bool(d.get('credHelpers'));\
-	sys.exit(0) if ok else sys.exit('ERROR: no docker registry credentials in ~/.docker/config.json.\n'\
-	  '       node-agent runs from the PRIVATE $(KUBESCAPE_NODEAGENT_REPO) repository, so the\n'\
-	  '       duckling-pull secret would be created empty and node-agent would sit in\n'\
-	  '       ImagePullBackOff. Run: docker login')"
+# bob-daemon is the agent of this project; the chart that installs it is still named kubescape-operator.
+# The images are public. A docker login is used when there is one (it avoids pull limits), and is not needed.
+.PHONY: bob-daemon
+bob-daemon: kubescape
 
 .PHONY: kubescape
-kubescape: check-registry-auth
+kubescape:
 	@echo "chart: $(KUBESCAPE_CHART_URL)"
+	@echo "images: $(BOB_DAEMON_IMAGE) (agent), $(BOB_KEEPER_IMAGE) (storage)"
 	kubectl create ns honey --dry-run=client -o yaml | kubectl apply -f -
-	if [ -f $(HOME)/.docker/config.json ]; then kubectl create secret docker-registry duckling-pull -n honey --from-file=.dockerconfigjson=$(HOME)/.docker/config.json --dry-run=client -o yaml | kubectl apply -f -; fi
-	helm upgrade --install kubescape $(KUBESCAPE_CHART_URL) -n honey --create-namespace --values kubescape/values.yaml $(KS_RUNC_FLAGS) $(KS_LEARN_FLAGS) $(KS_POST_RENDER_FLAGS) $(KS_EXTRA)
+	if [ -n "$(KS_PULL_CONFIG)" ]; then kubectl create secret docker-registry duckling-pull -n honey --from-file=.dockerconfigjson=$(KS_PULL_CONFIG) --dry-run=client -o yaml | kubectl apply -f -; fi
+	helm upgrade --install kubescape $(KUBESCAPE_CHART_URL) -n honey --create-namespace --values kubescape/values.yaml $(KS_IMAGE_FLAGS) $(if $(KS_PULL_CONFIG),--set imagePullSecrets=duckling-pull) $(KS_RUNC_FLAGS) $(KS_LEARN_FLAGS) $(KS_POST_RENDER_FLAGS) $(KS_EXTRA)
 	./kubescape/set-signature-verification.sh $(KS_SIGNATURES)
 
 # Wait for node-agent to become Ready by itself. This is a WAIT, never a
