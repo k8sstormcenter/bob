@@ -18,6 +18,8 @@ KUBESCAPE_NODEAGENT_REPO ?= ghcr.io/k8sstormcenter/node-agent
 BOB_DAEMON_IMAGE ?= docker.io/billofbehavior/bob-daemon
 BOB_KEEPER_IMAGE ?= docker.io/billofbehavior/bob-keeper
 KS_IMAGE_FLAGS := --set nodeAgent.image.repository=$(BOB_DAEMON_IMAGE) --set storage.image.repository=$(BOB_KEEPER_IMAGE)
+# Only for images kept in a private registry: a docker config file to make the pull secret from.
+KS_PULL_CONFIG ?=
 # The ruleset is the chart's. Tools that need it as a file generate it rather
 # than reading a committed copy that can drift from what the cluster runs.
 KUBESCAPE_RULES ?= kubescape/.rules-from-chart.yaml
@@ -411,8 +413,8 @@ kubescape:
 	@echo "chart: $(KUBESCAPE_CHART_URL)"
 	@echo "images: $(BOB_DAEMON_IMAGE) (agent), $(BOB_KEEPER_IMAGE) (storage)"
 	kubectl create ns honey --dry-run=client -o yaml | kubectl apply -f -
-	if [ -f $(HOME)/.docker/config.json ]; then kubectl create secret docker-registry duckling-pull -n honey --from-file=.dockerconfigjson=$(HOME)/.docker/config.json --dry-run=client -o yaml | kubectl apply -f -; fi
-	helm upgrade --install kubescape $(KUBESCAPE_CHART_URL) -n honey --create-namespace --values kubescape/values.yaml $(KS_IMAGE_FLAGS) $$([ -f $(HOME)/.docker/config.json ] && echo --set imagePullSecrets=duckling-pull) $(KS_RUNC_FLAGS) $(KS_LEARN_FLAGS) $(KS_POST_RENDER_FLAGS) $(KS_EXTRA)
+	if [ -n "$(KS_PULL_CONFIG)" ]; then kubectl create secret docker-registry duckling-pull -n honey --from-file=.dockerconfigjson=$(KS_PULL_CONFIG) --dry-run=client -o yaml | kubectl apply -f -; fi
+	helm upgrade --install kubescape $(KUBESCAPE_CHART_URL) -n honey --create-namespace --values kubescape/values.yaml $(KS_IMAGE_FLAGS) $(if $(KS_PULL_CONFIG),--set imagePullSecrets=duckling-pull) $(KS_RUNC_FLAGS) $(KS_LEARN_FLAGS) $(KS_POST_RENDER_FLAGS) $(KS_EXTRA)
 	./kubescape/set-signature-verification.sh $(KS_SIGNATURES)
 
 # Wait for node-agent to become Ready by itself. This is a WAIT, never a
