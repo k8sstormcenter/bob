@@ -42,6 +42,7 @@ runs:
         REAL_TO: ${{ inputs.real-to }}
       run: |
         set -uo pipefail
+        echo "$UID" > /proc/self/loginuid 2>/dev/null || true
         [ -n "$REAL_FROM" ] || { [ -f out/real-from ] && REAL_FROM=$(cat out/real-from); }
         [ -n "$REAL_TO" ] || { [ -f out/real-to ] && REAL_TO=$(cat out/real-to); }
         [ -f out/exclude-to ] && export EXCLUDE_TO=$(cat out/exclude-to)
@@ -58,6 +59,7 @@ runs:
         GH_TOKEN: ${{ inputs.github-token }}
       run: |
         set -uo pipefail
+        echo "$UID" > /proc/self/loginuid 2>/dev/null || true
         APP="${{ inputs.app }}"
         if [ -z "$CHART_VER" ]; then echo "no chart version given: Portability is not measured"; exit 0; fi
         ls out/*/sbob.yaml >/dev/null 2>&1 || { echo "no SBoB from the first cluster: Portability is not measured"; exit 0; }
@@ -98,6 +100,7 @@ runs:
       shell: bash
       run: |
         set -uo pipefail
+        echo "$UID" > /proc/self/loginuid 2>/dev/null || true
         APP="${{ inputs.app }}"
         mkdir -p artifacts sbob gif
         [ -x "$RUNNER_TEMP/examplecheck" ] || GOWORK=off go build -o "$RUNNER_TEMP/examplecheck" ./scripts/examplecheck || true
@@ -140,7 +143,7 @@ runs:
         for part in kernel packages runtime; do
           f=artifacts/host-node-$part.yaml
           [ -f "$f" ] || continue
-          left=$(grep -c -E '(/|^ *- )(kubectl|helm|git|flux|bobctl|sign-object)([],} ]|$)' "$f" || true)
+          left=$(grep -c -E -e '(/|^ *- )(kubectl|helm|git|flux|bobctl|sign-object)([],} ]|$)' -e "$GITHUB_WORKSPACE/|pkg/workloads/" "$f" || true)
           cred=pass; "$RUNNER_TEMP/examplecheck" text "$f" > /dev/null 2>&1 || cred=fail
           label=$(grep -m1 -E '^    sbob/host-fingerprint: ' "$f" | sed 's/.*: *//; s/"//g')
           parts=$(grep -c -E '^    sbob/host-fingerprint-parts: ' "$f" || true)
