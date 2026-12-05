@@ -1,0 +1,64 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+
+name: CI - correlate action
+
+# Runs the correlate action with a released bobctl against a stand-in for BOMHort. No cluster, nothing is pushed.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/actions/correlate/**'
+      - '.github/workflows/ci-correlate-action.yaml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: correlate-action-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BOBCTL_VERSION: v0.1.37
+  BOBCTL_SHA256: 6a6ed47129b794bf97cc7e3152134e1860bfc2f5d18bc4fd98daabd831b65a7c
+
+jobs:
+  test:
+    name: action against a stand-in for BOMHort
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Released bobctl
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/bobctl" "https://github.com/k8sstormcenter/bob/releases/download/$BOBCTL_VERSION/bobctl-linux-amd64"
+          echo "$BOBCTL_SHA256  $RUNNER_TEMP/bobctl" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/bobctl"
+
+      - name: The script against a stand-in for BOMHort
+        run: BOBCTL="$RUNNER_TEMP/bobctl" KEEP="$RUNNER_TEMP/fixtures" .github/actions/correlate/test/run.sh
+
+      - name: The action, files only
+        id: action
+        uses: ./.github/actions/correlate
+        with:
+          learned: ${{ runner.temp }}/fixtures/learned
+          sbom: ${{ runner.temp }}/fixtures/sbom.json
+          vulns: |
+            ${{ runner.temp }}/fixtures/vi.json
+            ${{ runner.temp }}/fixtures/vs.json
+          bobctl: ${{ runner.temp }}/bobctl
+          out-dir: ${{ runner.temp }}/action-out
+
+      - name: The action's outputs
+        env:
+          RESULT: ${{ steps.action.outputs.result }}
+          SUMMARY: ${{ steps.action.outputs.summary }}
+          UPLOADED: ${{ steps.action.outputs.uploaded }}
+        run: test -s "$RESULT" && test -s "$SUMMARY" && test "$UPLOADED" = false
