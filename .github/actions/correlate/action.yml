@@ -1,0 +1,94 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+
+name: Correlate runtime use with vulnerabilities
+description: Joins one container's learned profile with the SBOM and the findings of its image, and hands the result to BOMHort as OpenVEX. Needs no cluster; makes no SBOM.
+
+inputs:
+  learned:
+    description: Directory with the learned profiles of one container, before generalize
+    required: true
+  sbom:
+    description: SPDX JSON of the image with per-package file lists. Optional with bomhort-url, which then supplies it
+    required: false
+  vulns:
+    description: Vulnerability lists, one path per line. The Grype list of the image and the one of the SBOM, together
+    required: false
+  vex:
+    description: OpenVEX document
+    required: false
+  before:
+    description: Learned profiles taken before a simulate run, one path per line
+    required: false
+  after:
+    description: Learned profiles taken after a simulate run, one path per line
+    required: false
+  bomhort-url:
+    description: BOMHort instance. Its SBOM and findings for the image digest of the learned profile are used
+    required: false
+  bomhort-token:
+    description: Service token or API key of BOMHort
+    required: false
+  bomhort-auth:
+    description: bearer for a service token, api-key for an API key
+    required: false
+    default: bearer
+  bomhort-sbom-id:
+    description: SBOM id in BOMHort. Default is the newest SBOM BOMHort holds for the image digest
+    required: false
+  bomhort-upload:
+    description: Upload the OpenVEX document to BOMHort, scoped to the SBOM
+    required: false
+    default: "true"
+  bobctl:
+    description: Path of a released bobctl
+    required: false
+    default: bobctl
+  out-dir:
+    description: Directory for the result files
+    required: false
+  job-summary:
+    description: Add the lists, with package names and vulnerability ids, to the job summary
+    required: false
+    default: "false"
+
+outputs:
+  result:
+    description: The correlation as JSON (schema bobctl.correlate/v1alpha1)
+    value: ${{ steps.run.outputs.result }}
+  summary:
+    description: The lists as markdown
+    value: ${{ steps.run.outputs.summary }}
+  openvex:
+    description: The OpenVEX document, empty when there was nothing to state
+    value: ${{ steps.run.outputs.openvex }}
+  uploaded:
+    description: Whether BOMHort accepted the OpenVEX document
+    value: ${{ steps.run.outputs.uploaded }}
+  sbom-id:
+    description: The SBOM id used in BOMHort
+    value: ${{ steps.run.outputs.sbom-id }}
+
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      env:
+        LEARNED: ${{ inputs.learned }}
+        SBOM: ${{ inputs.sbom }}
+        VULNS: ${{ inputs.vulns }}
+        VEX: ${{ inputs.vex }}
+        BEFORE: ${{ inputs.before }}
+        AFTER: ${{ inputs.after }}
+        BOMHORT_URL: ${{ inputs.bomhort-url }}
+        BOMHORT_TOKEN: ${{ inputs.bomhort-token }}
+        BOMHORT_AUTH: ${{ inputs.bomhort-auth }}
+        BOMHORT_SBOM_ID: ${{ inputs.bomhort-sbom-id }}
+        BOMHORT_UPLOAD: ${{ inputs.bomhort-upload }}
+        BOBCTL: ${{ inputs.bobctl }}
+        OUT_DIR: ${{ inputs.out-dir }}
+        JOB_SUMMARY: ${{ inputs.job-summary }}
+      run: '"$GITHUB_ACTION_PATH/correlate.sh"'
