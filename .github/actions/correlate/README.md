@@ -6,8 +6,7 @@ executed or mapped by the application.
 
 It makes no SBOM and matches no vulnerabilities. Both come from BOMHort or from files.
 
-It needs a `bobctl` whose `correlate` has `--openvex` and `--summary`: a release after `v0.1.36`. Put it on the
-`PATH` or name it with `bobctl:`.
+It needs `bobctl` `v0.1.37` or later. Put it on the `PATH` or name it with `bobctl:`.
 
 ## With BOMHort
 
