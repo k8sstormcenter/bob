@@ -8,7 +8,7 @@ on:
         default: ''
       apps:
         description: space-separated applications of that run
-        default: nginx2root geoserver
+        default: nginx2root redis
   pull_request:
     paths:
       - '.github/workflows/correlate.yaml'
@@ -42,7 +42,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_ID: ${{ github.event.inputs.run_id }}
-          APPS: ${{ github.event.inputs.apps || 'nginx2root geoserver' }}
+          APPS: ${{ github.event.inputs.apps || 'nginx2root redis' }}
         run: |
           set -euo pipefail
           run=${RUN_ID:-$(gh run list --repo "$GITHUB_REPOSITORY" --workflow contrast.yaml --branch main --status success --limit 1 --json databaseId -q '.[0].databaseId')}
@@ -60,11 +60,6 @@ jobs:
       fail-fast: false
       matrix:
         app: ${{ fromJSON(needs.plan.outputs.apps) }}
-    services:
-      registry:
-        image: registry@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
-        ports:
-          - 5000:5000
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -110,10 +105,8 @@ jobs:
           cp "$learned" "$work/learned/"
           img=$(yq '.spec.imageID' "$learned")
           echo "$APP: $img" >> "$GITHUB_STEP_SUMMARY"
-          mirror=127.0.0.1:5000/image@${img##*@}
-          skopeo copy --all --preserve-digests --retry-times 5 --dest-tls-verify=false "docker://$img" docker://127.0.0.1:5000/image:scan
-          waybill sbom scan --image "$mirror" --image-src remote --insecure-registry 127.0.0.1:5000 --image-platform linux/amd64 --format spdx-2.3-json --output "$work/sbom.spdx.json"
-          GRYPE_REGISTRY_INSECURE_USE_HTTP=true grype "registry:$mirror" --platform linux/amd64 -o json --file "$work/grype-image.json" -q
+          waybill sbom scan --image "$img" --image-platform linux/amd64 --format spdx-2.3-json --output "$work/sbom.spdx.json"
+          grype "registry:$img" --platform linux/amd64 -o json --file "$work/grype-image.json" -q
           grype "sbom:$work/sbom.spdx.json" -o json --file "$work/grype-sbom.json" -q
 
       - name: Correlate
