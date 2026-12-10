@@ -1,0 +1,138 @@
+name: Correlate
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Contrast run whose learned profiles are used (empty = the newest successful run on main)
+        default: ''
+      apps:
+        description: space-separated applications of that run
+        default: nginx2root geoserver
+  pull_request:
+    paths:
+      - '.github/workflows/correlate.yaml'
+      - '.github/actions/correlate/**'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: correlate-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BOBCTL_VERSION: v0.1.37
+  BOBCTL_SHA256: 6a6ed47129b794bf97cc7e3152134e1860bfc2f5d18bc4fd98daabd831b65a7c
+  WAYBILL_VERSION: v0.18.0
+  WAYBILL_SHA256: 615cc045f2a393a64f3013f2eab3e4c7225c6ac55327ad372c8c7225fa7afeaa
+  GRYPE_VERSION: v0.122.1
+  GRYPE_SHA256: f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538
+
+jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-24.04
+    outputs:
+      run_id: ${{ steps.plan.outputs.run_id }}
+      apps: ${{ steps.plan.outputs.apps }}
+    steps:
+      - id: plan
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.event.inputs.run_id }}
+          APPS: ${{ github.event.inputs.apps || 'nginx2root geoserver' }}
+        run: |
+          set -euo pipefail
+          run=${RUN_ID:-$(gh run list --repo "$GITHUB_REPOSITORY" --workflow contrast.yaml --branch main --status success --limit 1 --json databaseId -q '.[0].databaseId')}
+          [ -n "$run" ] || { echo "no successful Contrast run on main" >&2; exit 1; }
+          echo "run_id=$run" >> "$GITHUB_OUTPUT"
+          echo "apps=$(jq -nc --arg a "$APPS" '$a | split(" ") | map(select(length > 0))')" >> "$GITHUB_OUTPUT"
+          echo "Contrast run [$run](https://github.com/$GITHUB_REPOSITORY/actions/runs/$run): $APPS" >> "$GITHUB_STEP_SUMMARY"
+
+  correlate:
+    name: ${{ matrix.app }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.plan.outputs.apps) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Learned profile of the Contrast run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: contrast-${{ matrix.app }}
+          path: ${{ runner.temp }}/contrast
+          run-id: ${{ needs.plan.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Released bobctl, Waybill and Grype
+        run: |
+          set -euo pipefail
+          bin=$RUNNER_TEMP/bin
+          mkdir -p "$bin"
+          curl -fsSL -o "$bin/bobctl" "https://github.com/k8sstormcenter/bob/releases/download/$BOBCTL_VERSION/bobctl-linux-amd64"
+          echo "$BOBCTL_SHA256  $bin/bobctl" | sha256sum -c -
+          w=waybill-$WAYBILL_VERSION-x86_64-unknown-linux-gnu
+          curl -fsSL -o "$RUNNER_TEMP/$w.tar.gz" "https://github.com/kusari-oss/waybill/releases/download/$WAYBILL_VERSION/$w.tar.gz"
+          echo "$WAYBILL_SHA256  $RUNNER_TEMP/$w.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$w.tar.gz" -C "$RUNNER_TEMP"
+          mv "$RUNNER_TEMP/$w/waybill" "$bin/waybill"
+          g=grype_${GRYPE_VERSION#v}_linux_amd64.tar.gz
+          curl -fsSL -o "$RUNNER_TEMP/$g" "https://github.com/anchore/grype/releases/download/$GRYPE_VERSION/$g"
+          echo "$GRYPE_SHA256  $RUNNER_TEMP/$g" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$g" -C "$bin" grype
+          chmod +x "$bin/bobctl" "$bin/waybill" "$bin/grype"
+          echo "$bin" >> "$GITHUB_PATH"
+
+      - name: SBOM and findings of the image
+        env:
+          APP: ${{ matrix.app }}
+        run: |
+          set -euo pipefail
+          learned=$RUNNER_TEMP/contrast/$APP-learned-in0.yaml
+          [ -s "$learned" ] || { echo "the Contrast run kept no learned profile of $APP" >&2; exit 1; }
+          work=$RUNNER_TEMP/work
+          mkdir -p "$work/learned"
+          cp "$learned" "$work/learned/"
+          img=$(yq '.spec.imageID' "$learned")
+          echo "$APP: $img" >> "$GITHUB_STEP_SUMMARY"
+          waybill sbom scan --image "$img" --image-platform linux/amd64 --format spdx-2.3-json --output "$work/sbom.spdx.json"
+          grype "registry:$img" --platform linux/amd64 -o json --file "$work/grype-image.json" -q
+          grype "sbom:$work/sbom.spdx.json" -o json --file "$work/grype-sbom.json" -q
+
+      - name: Correlate
+        id: correlate
+        uses: ./.github/actions/correlate
+        with:
+          learned: ${{ runner.temp }}/work/learned
+          sbom: ${{ runner.temp }}/work/sbom.spdx.json
+          vulns: |
+            ${{ runner.temp }}/work/grype-image.json
+            ${{ runner.temp }}/work/grype-sbom.json
+          out-dir: ${{ runner.temp }}/correlate
+          job-summary: "true"
+
+      - name: The action's outputs
+        env:
+          RESULT: ${{ steps.correlate.outputs.result }}
+          SUMMARY: ${{ steps.correlate.outputs.summary }}
+        run: test -s "$RESULT" && test -s "$SUMMARY" && jq -e '.schema == "bobctl.correlate/v1alpha1"' "$RESULT"
+
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: correlate-${{ matrix.app }}
+          path: |
+            ${{ runner.temp }}/correlate/
+            ${{ runner.temp }}/work/
+          if-no-files-found: warn
