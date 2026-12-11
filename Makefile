@@ -11,8 +11,9 @@ GO ?= go
 GO_VERSION ?= 1.24
 # Chart = the promoted "latest" helm-charts release unless KUBESCAPE_CHART_VER is set.
 KUBESCAPE_CHART_LATEST_API ?= https://api.github.com/repos/k8sstormcenter/helm-charts/releases/latest
-KUBESCAPE_CHART_VER ?= $(eval KUBESCAPE_CHART_VER := $(shell curl -fsSL $(if $(GH_TOKEN),-H "Authorization: Bearer $(GH_TOKEN)") $(KUBESCAPE_CHART_LATEST_API) | sed -n 's/.*"tag_name": *"kubescape-operator-\([^"]*\)".*/\1/p'))$(if $(KUBESCAPE_CHART_VER),$(KUBESCAPE_CHART_VER),$(error could not resolve the promoted kubescape chart from $(KUBESCAPE_CHART_LATEST_API); set KUBESCAPE_CHART_VER))
-KUBESCAPE_CHART_URL ?= https://github.com/k8sstormcenter/helm-charts/releases/download/kubescape-operator-$(KUBESCAPE_CHART_VER)/kubescape-operator-$(KUBESCAPE_CHART_VER).tgz
+KUBESCAPE_CHART_VER ?= $(eval KUBESCAPE_CHART_VER := $(shell curl -fsSL $(if $(GH_TOKEN),-H "Authorization: Bearer $(GH_TOKEN)") $(KUBESCAPE_CHART_LATEST_API) | sed -n 's/.*"tag_name": *"\(kubescape-operator\|bob-daemon\)-\([^"]*\)".*/\2/p'))$(if $(KUBESCAPE_CHART_VER),$(KUBESCAPE_CHART_VER),$(error could not resolve the promoted kubescape chart from $(KUBESCAPE_CHART_LATEST_API); set KUBESCAPE_CHART_VER))
+KUBESCAPE_CHART_NAME ?= $(eval KUBESCAPE_CHART_NAME := $(shell for n in bob-daemon kubescape-operator; do curl -fsLI -o /dev/null "https://github.com/k8sstormcenter/helm-charts/releases/download/$$n-$(KUBESCAPE_CHART_VER)/$$n-$(KUBESCAPE_CHART_VER).tgz" && { echo $$n; break; }; done))$(if $(KUBESCAPE_CHART_NAME),$(KUBESCAPE_CHART_NAME),$(error no chart release $(KUBESCAPE_CHART_VER) under bob-daemon or kubescape-operator))
+KUBESCAPE_CHART_URL ?= https://github.com/k8sstormcenter/helm-charts/releases/download/$(KUBESCAPE_CHART_NAME)-$(KUBESCAPE_CHART_VER)/$(KUBESCAPE_CHART_NAME)-$(KUBESCAPE_CHART_VER).tgz
 KUBESCAPE_NODEAGENT_REPO ?= ghcr.io/k8sstormcenter/node-agent
 # The agent and storage images under their public names: the same digests the chart pins, no pull secret needed.
 BOB_DAEMON_IMAGE ?= docker.io/billofbehavior/bob-daemon
@@ -403,7 +404,6 @@ $(KUBESCAPE_RULES):
 	@test -s $@ || { rm -f $@; echo 'ERROR: no Rules object in $(KUBESCAPE_CHART_VER)'; exit 1; }
 	@echo "wrote $@ from $(KUBESCAPE_CHART_VER)"
 
-# bob-daemon is the agent of this project; the chart that installs it is still named kubescape-operator.
 # The images are public. A docker login is used when there is one (it avoids pull limits), and is not needed.
 .PHONY: bob-daemon
 bob-daemon: kubescape

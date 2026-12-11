@@ -25,7 +25,7 @@ permissions:
 env:
   # Build pkg/ exactly as its go.mod pins storage; the root go.work points at a ../storage checkout.
   GOWORK: 'off'
-  GOPRIVATE: github.com/k8sstormcenter/storage
+  GOPRIVATE: github.com/k8sstormcenter/bob-keeper
 
 jobs:
   lint:
@@ -44,7 +44,7 @@ jobs:
         env:
           STORAGE_TOKEN: ${{ secrets.ENTLEIN_PAT }}
         run: |
-          git config --global url."https://x-access-token:${STORAGE_TOKEN}@github.com/k8sstormcenter/storage".insteadOf "https://github.com/k8sstormcenter/storage"
+          git config --global url."https://x-access-token:${STORAGE_TOKEN}@github.com/k8sstormcenter/bob-keeper".insteadOf "https://github.com/k8sstormcenter/bob-keeper"
 
       - name: Set up Go
         uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
@@ -75,7 +75,7 @@ jobs:
         env:
           STORAGE_TOKEN: ${{ secrets.ENTLEIN_PAT }}
         run: |
-          git config --global url."https://x-access-token:${STORAGE_TOKEN}@github.com/k8sstormcenter/storage".insteadOf "https://github.com/k8sstormcenter/storage"
+          git config --global url."https://x-access-token:${STORAGE_TOKEN}@github.com/k8sstormcenter/bob-keeper".insteadOf "https://github.com/k8sstormcenter/bob-keeper"
 
       - name: Set up Go
         uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
