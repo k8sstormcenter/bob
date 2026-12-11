@@ -12,8 +12,9 @@
 
 # Chart = the promoted "latest" helm-charts release unless KUBESCAPE_CHART_VER is set.
 KUBESCAPE_CHART_LATEST_API ?= https://api.github.com/repos/k8sstormcenter/helm-charts/releases/latest
-KUBESCAPE_CHART_VER ?= $(eval KUBESCAPE_CHART_VER := $(shell curl -fsSL $(if $(GH_TOKEN),-H "Authorization: Bearer $(GH_TOKEN)") $(KUBESCAPE_CHART_LATEST_API) | sed -n 's/.*"tag_name": *"kubescape-operator-\([^"]*\)".*/\1/p'))$(if $(KUBESCAPE_CHART_VER),$(KUBESCAPE_CHART_VER),$(error could not resolve the promoted kubescape chart from $(KUBESCAPE_CHART_LATEST_API); set KUBESCAPE_CHART_VER))
-KUBESCAPE_CHART_URL ?= https://github.com/k8sstormcenter/helm-charts/releases/download/kubescape-operator-$(KUBESCAPE_CHART_VER)/kubescape-operator-$(KUBESCAPE_CHART_VER).tgz
+KUBESCAPE_CHART_VER ?= $(eval KUBESCAPE_CHART_VER := $(shell curl -fsSL $(if $(GH_TOKEN),-H "Authorization: Bearer $(GH_TOKEN)") $(KUBESCAPE_CHART_LATEST_API) | sed -n 's/.*"tag_name": *"\(kubescape-operator\|bob-daemon\)-\([^"]*\)".*/\2/p'))$(if $(KUBESCAPE_CHART_VER),$(KUBESCAPE_CHART_VER),$(error could not resolve the promoted kubescape chart from $(KUBESCAPE_CHART_LATEST_API); set KUBESCAPE_CHART_VER))
+KUBESCAPE_CHART_NAME ?= $(eval KUBESCAPE_CHART_NAME := $(shell for n in bob-daemon kubescape-operator; do curl -fsLI -o /dev/null "https://github.com/k8sstormcenter/helm-charts/releases/download/$$n-$(KUBESCAPE_CHART_VER)/$$n-$(KUBESCAPE_CHART_VER).tgz" && { echo $$n; break; }; done))$(if $(KUBESCAPE_CHART_NAME),$(KUBESCAPE_CHART_NAME),$(error no chart release $(KUBESCAPE_CHART_VER) under bob-daemon or kubescape-operator))
+KUBESCAPE_CHART_URL ?= https://github.com/k8sstormcenter/helm-charts/releases/download/$(KUBESCAPE_CHART_NAME)-$(KUBESCAPE_CHART_VER)/$(KUBESCAPE_CHART_NAME)-$(KUBESCAPE_CHART_VER).tgz
 # The agent and storage images under their public names: the same digests the chart pins, no pull secret needed.
 BOB_DAEMON_IMAGE ?= docker.io/billofbehavior/bob-daemon
 BOB_KEEPER_IMAGE ?= docker.io/billofbehavior/bob-keeper
@@ -75,7 +76,7 @@ help:
 	@echo "make rules-from-chart    write the chart's ruleset to $(KUBESCAPE_RULES)"
 	@echo "make rule-coverage-gifs  render the rule-coverage cards (APP=<name> for one)"
 
-# bob-daemon is the agent of this project; the chart that installs it is still named kubescape-operator.
+# bob-daemon is the agent of this project. Its chart is released as bob-daemon; older versions as kubescape-operator.
 # The agent is never restarted by a target here: it binds profiles and starts learning at pod start.
 .PHONY: bob-daemon
 bob-daemon:

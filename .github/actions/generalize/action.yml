@@ -20,7 +20,7 @@ inputs:
     description: sha256 of that build
     required: true
   chart-ver:
-    description: kubescape-operator chart version
+    description: bob-daemon chart version
     required: true
   enable-rules:
     description: rule ids switched on in addition to the chart's defaults
@@ -61,7 +61,7 @@ runs:
         . .github/contrast/pins.env
         if [ -n "${SIGN_OBJECT_TAG:-}" ]; then
           (
-            API=https://api.github.com/repos/entlein/node-agent/releases
+            API=https://api.github.com/repos/entlein/bob-daemon/releases
             ASSET=$(curl -fsSL -H "Authorization: Bearer ${{ inputs.entlein-pat }}" "$API/tags/$SIGN_OBJECT_TAG" | jq -r '.assets[] | select(.name=="sign-object-linux-amd64") | .id')
             curl -fsSL -H "Authorization: Bearer ${{ inputs.entlein-pat }}" -H "Accept: application/octet-stream" -o bin/sign-object "$API/assets/$ASSET"
             echo "$SIGN_OBJECT_SHA256  bin/sign-object" | sha256sum -c -
