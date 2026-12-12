@@ -7,9 +7,9 @@ echo "${GH_TOKEN}" | docker login ghcr.io -u "${GITHUB_ACTOR}" --password-stdin
 docker pull -q "$IMG:$TAG"
 docker tag "$IMG:$TAG" php2shell-vulnerable:demo
 docker save php2shell-vulnerable:demo | sudo k3s ctr images import -
-sed -e 's#ghcr.io/k8sstormcenter/php2shell-vulnerable:latest#php2shell-vulnerable:demo#' -e '/kubescape.io\/user-defined-profile/d' \
+sed -e 's#ghcr.io/k8sstormcenter/php2shell-vulnerable:latest#php2shell-vulnerable:demo#' -e '/sbob\/user-defined-profile/d' \
   example/php2shell/php2shell.yaml | kubectl apply -f -
-sed -e '/kubescape.io\/user-defined-profile/d' example/php2shell/loadgen.yaml | kubectl apply -f -
+sed -e '/sbob\/user-defined-profile/d' example/php2shell/loadgen.yaml | kubectl apply -f -
 kubectl label namespace php2shell bobctl.k8sstormcenter.io/simulation=allowed --overwrite
 kubectl -n php2shell rollout status deployment/php2shell --timeout=300s
 kubectl -n php2shell-loadgen rollout status deployment/loadgen --timeout=300s

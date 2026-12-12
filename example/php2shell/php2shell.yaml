@@ -5,7 +5,7 @@
 #
 # php2shell — a believable, genuinely-vulnerable PHP2Shell target
 # (CVE-2026-109618 / CVE-2026-109619). The pod carries user-defined profile +
-# network labels so node-agent enforces a learned baseline from pod start: the
+# network labels so bob-daemon enforces a learned baseline from pod start: the
 # benign app only serves Apache/php-fpm web traffic, so when the exploit drives
 # the PHP worker to spawn /bin/sh|curl|wget the deviation fires the runtime
 # rules. Deploy standalone, or onto the NNF gha-runner cluster as a serviced
@@ -30,8 +30,7 @@ spec:
     metadata:
       labels:
         app: php2shell
-        kubescape.io/user-defined-profile: php2shell
-        kubescape.io/user-defined-network: php2shell
+        sbob/user-defined-profile: php2shell
     spec:
       containers:
       - name: php2shell

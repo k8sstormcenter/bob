@@ -49,7 +49,7 @@ Image: `ghcr.io/k8sstormcenter/php2shell-vulnerable:8.4.26` (+ `:latest`).
 kubectl apply -f php2shell.yaml
 ```
 
-The pod carries `kubescape.io/user-defined-profile: php2shell` so node-agent
+The pod carries `sbob/user-defined-profile: php2shell` so bob-daemon
 enforces from pod start. Learn/bind the baseline the usual way (benign app =
 Apache serving web requests, no child processes), then run the attack live.
 
@@ -62,11 +62,11 @@ kubectl apply -f sbobs/cp-php2shell.yaml  # bind the learned SBoB (enforce mode;
 # exploit the pod directly (port-forward jitter breaks stage-3 grooming — use the pod IP or an in-cluster client):
 POD_IP=$(kubectl -n php2shell get pod -l app=php2shell -o jsonpath='{.items[0].status.podIP}')
 bash ../../pkg/attack/php2shell/private/run-php2shell.sh "http://$POD_IP/index.php" 'id>/tmp/p2s'
-# watch node-agent: R0001 "Unexpected process launched"  apache2 -> sh -> id
+# watch bob-daemon: R0001 "Unexpected process launched"  apache2 -> sh -> id
 ```
 
 Verified end to end: unpatched 8.4.26 target → learned `execs=0` baseline →
-genuine RCE (`uid=33(www-data)`) → node-agent R0001 on the `apache2→sh→id`
+genuine RCE (`uid=33(www-data)`) → bob-daemon R0001 on the `apache2→sh→id`
 lineage. Pause the loadgen during the exploit (it contends for the single
 Apache worker and perturbs the heap grooming).
 
@@ -85,4 +85,4 @@ successful PHP2Shell exploit makes the Apache/`php` worker spawn `/bin/sh`,
 `curl`, or `wget` — the published PHP2Shell IoC — which deviates from the
 baseline and fires the runtime rules. The exploit (sealed, mirrors the other
 chains under `pkg/attack/`) and the expected rule set are withheld here: run it
-blind, watch node-agent, and classify what you see.
+blind, watch bob-daemon, and classify what you see.

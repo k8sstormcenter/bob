@@ -117,7 +117,7 @@ row, perl base32-encodes it and issues one `getent hosts
 <chunk>.1.1.1.1.nip.io` per 30-char chunk. `nip.io` is a public
 wildcard DNS service — every subdomain of `<a.b.c.d>.nip.io`
 resolves to the IP, so each chunk is a guaranteed-resolvable DNS
-query. node-agent's `trace_dns` gadget observes each lookup;
+query. bob-daemon's `trace_dns` gadget observes each lookup;
 R0005 fires per chunk and alertmanager records the encoded label in
 `alert.labels.address` — operators see the leaked bytes in the SIEM.
 
@@ -166,7 +166,7 @@ produces a unique `(rule_id, container_name, event.name)` tuple so
 the count of alerts visible in alertmanager matches the number of
 base32 chunks.
 
-## sbobs (learned by kubescape, exported under `sbobs/`)
+## sbobs (learned by bob-daemon, exported under `sbobs/`)
 
 Each pod ships ONE unified `sbobs/cp-<role>.yaml` ContainerProfile — the process
 view (execs/opens/…) and the inline network shape (ingress/egress) in one object.
@@ -199,8 +199,8 @@ opt-in `--build` dev flow below.
 
 ## Run it
 
-Pre-req: kubescape + alertmanager already installed in the cluster.
-(run `make kubescape && make alertmanager` if not.)
+Pre-req: bob-daemon + alertmanager already installed in the cluster.
+(run `make bob-daemon && make alertmanager` if not.)
 
 ### Default flow (pulls published GHCR images — no docker required)
 

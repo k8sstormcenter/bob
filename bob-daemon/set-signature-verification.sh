@@ -4,25 +4,25 @@
 # Licensed under the Apache License, Version 2.0; see LICENSE.
 # All trademarks are expressly reserved.
 
-# Toggle node-agent ContainerProfile signature verification.
+# Toggle bob-daemon RuntimeProfile signature verification.
 #
-# bobctl emits UNSIGNED user-defined ContainerProfiles (SBoBs). With signature
-# verification ON, node-agent silently refuses to enforce them and falls back to
+# bobctl emits UNSIGNED user-defined RuntimeProfiles (SBoBs). With signature
+# verification ON, bob-daemon silently refuses to enforce them and falls back to
 # learning mode — no detection, no error. This repo's demos rely on applying
 # those SBoBs, so the default is OFF (production should instead `bobctl sign` and
 # turn it ON).
 #
-# The upstream kubescape-operator chart does not template this config key, and
-# --post-renderer is not helm-4 safe, so the value is applied to the node-agent
-# ConfigMap after helm. node-agent reads config only at start, so a single roll
+# The bob-daemon chart does not template this config key, and
+# --post-renderer is not helm-4 safe, so the value is applied to the bob-daemon
+# ConfigMap after helm. bob-daemon reads config only at start, so a single roll
 # is needed to pick it up; the roll is skipped when the value is already correct.
 #
-# Usage: set-signature-verification.sh <on|off>   (env: KS_NAMESPACE, default honey)
+# Usage: set-signature-verification.sh <on|off>   (env: BOB_NAMESPACE, default bob)
 set -euo pipefail
 
 MODE="${1:-off}"
-NS="${KS_NAMESPACE:-honey}"
-CM="${KS_NODE_AGENT_CM:-node-agent}"
+NS="${BOB_NAMESPACE:-bob}"
+CM="${BOB_DAEMON_CM:-bob-daemon}"
 
 case "$MODE" in
   on)  WANT=true ;;
@@ -56,6 +56,6 @@ print(json.dumps({"data": {"config.json": sys.argv[1]}}))
 PY
 )"
 
-echo "set-signature-verification: enableSignatureVerification=$WANT in $NS/$CM ; rolling node-agent to apply"
-kubectl -n "$NS" rollout restart daemonset/node-agent
-kubectl -n "$NS" rollout status daemonset/node-agent --timeout=300s
+echo "set-signature-verification: enableSignatureVerification=$WANT in $NS/$CM ; rolling bob-daemon to apply"
+kubectl -n "$NS" rollout restart daemonset/bob-daemon
+kubectl -n "$NS" rollout status daemonset/bob-daemon --timeout=300s

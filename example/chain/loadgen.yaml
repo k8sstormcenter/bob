@@ -5,22 +5,22 @@
 
 # Benign baseline traffic generator for the chain demo.
 #
-# Lives in its OWN namespace (`chain-loadgen`) so node-agent's
+# Lives in its OWN namespace (`chain-loadgen`) so bob-daemon's
 # `excludeNamespaces` rule skips it entirely — otherwise the curl pods
 # would land in chain-ns ApplicationProfiles and produce R0001 / R0002
 # noise that pollutes the sbobs the demo is trying to ship.
 #
-# Two layers of "kubescape, please ignore":
+# Two layers of "bob-daemon, please ignore":
 #   1. The dedicated namespace is added to
-#      `excludeNamespaces` in bob/kubescape/values.yaml — this is the
-#      code-honored mechanism (node-agent/pkg/config/config.go
+#      `excludeNamespaces` in bob/bob-daemon/values.yaml — this is the
+#      code-honored mechanism (bob-daemon/pkg/config/config.go
 #      SkipNamespace + IgnoreContainer).
-#   2. `kubescape.io/ignore: "true"` label on the namespace and pod —
-#      Armo convention used by kubescape's own components
-#      (storage/clusterrole.yaml etc.). Not honored by node-agent's
+#   2. `sbob/ignore: "true"` label on the namespace and pod —
+#      convention used by the agent's own components
+#      (storage/clusterrole.yaml etc.). Not honored by bob-daemon's
 #      runtime filter today (excludeLabels in the live configmap is
 #      null), but kept as a documented intent marker — if a future
-#      kubescape release wires the label through, this works day-one.
+#      bob-daemon release wires the label through, this works day-one.
 #
 # The Job runs the SAME two curl patterns the previous inline
 # `kubectl run curl-tmp-$RANDOM` calls did, in the same order:
@@ -36,7 +36,7 @@ kind: Namespace
 metadata:
   name: chain-loadgen
   labels:
-    kubescape.io/ignore: "true"
+    sbob/ignore: "true"
     app.kubernetes.io/part-of: chain-demo
 ---
 apiVersion: batch/v1
@@ -46,7 +46,7 @@ metadata:
   namespace: chain-loadgen
   labels:
     app: chain-loadgen
-    kubescape.io/ignore: "true"
+    sbob/ignore: "true"
 spec:
   # ttl: Job + pods clean themselves up 60s after the curl loop exits,
   # so re-running setup against an existing cluster is idempotent
@@ -57,7 +57,7 @@ spec:
     metadata:
       labels:
         app: chain-loadgen
-        kubescape.io/ignore: "true"
+        sbob/ignore: "true"
     spec:
       restartPolicy: Never
       containers:

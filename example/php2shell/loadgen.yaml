@@ -6,14 +6,14 @@
 # Benign baseline traffic for the php2shell target: continuous artifact uploads
 # over the same multipart POST the PHP2Shell exploit abuses, so the malicious
 # request cannot be separated by shape — only by runtime behaviour. Runs in its
-# own namespace labelled kubescape.io/ignore so node-agent does not profile the
+# own namespace labelled sbob/ignore so bob-daemon does not profile the
 # generator itself, only the traffic it drives into php2shell.
 apiVersion: v1
 kind: Namespace
 metadata:
   name: php2shell-loadgen
   labels:
-    kubescape.io/ignore: "true"
+    sbob/ignore: "true"
 ---
 apiVersion: apps/v1
 kind: Deployment

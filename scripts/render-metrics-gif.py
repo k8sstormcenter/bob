@@ -310,7 +310,7 @@ def _classify_neighbor(n: dict) -> str:
     actually carries real, portable policy. This recovers that signal
     straight from best-nn.yaml.
 
-    Precedence dns > ip > selector > port-only mirrors how node-agent
+    Precedence dns > ip > selector > port-only mirrors how bob-daemon
     discriminates a neighbor (a DNS/IP match wins; a selector-only
     cluster-internal rule is the portable fallback).
     """
@@ -330,7 +330,7 @@ def _classify_neighbor(n: dict) -> str:
 def load_best_nn(metrics_path: str) -> dict:
     """Count the tuned profile's egress/ingress neighbors by discriminant type.
 
-    CP migration: the network shape is now INLINE on the ContainerProfile
+    CP migration: the network shape is now INLINE on the RuntimeProfile
     (best-profile.yaml: spec.ingress / spec.egress — a flat spec, no containers[]
     list). Read that first; fall back to the legacy best-nn.yaml
     (NetworkNeighborhood with spec.containers[*].{ingress,egress}) for old runs.

@@ -17,7 +17,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-var refKeys = []string{"sbob/generator-ref", "signature.kubescape.io/generator-ref"}
+var refKeys = []string{"sbob/generator-ref"}
 
 var hostClasses = []string{"kernel", "packages", "session", "custom", "host"}
 
@@ -35,6 +35,7 @@ type openEntry struct {
 
 type profileDoc struct {
 	Kind     string `yaml:"kind"`
+	Subject  string `yaml:"subject"`
 	Metadata struct {
 		Name        string            `yaml:"name"`
 		Annotations map[string]string `yaml:"annotations"`
@@ -60,7 +61,7 @@ func parseProfile(data []byte) (*profileDoc, error) {
 			return nil, err
 		}
 		var p profileDoc
-		if err := node.Decode(&p); err != nil || p.Kind != "ContainerProfile" {
+		if err := node.Decode(&p); err != nil || p.Kind != "RuntimeProfile" {
 			continue
 		}
 		if err := node.Decode(&p.raw); err != nil {

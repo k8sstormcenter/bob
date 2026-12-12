@@ -33,7 +33,7 @@
 #   example/chain/{frontend,backend}/         Go services with Dockerfiles
 #   example/chain/chain-attacks.yaml          AttackSuite (4 stages)
 #   example/chain/chain-functional-tests.yaml benign baseline (5 reqs)
-#   example/chain/sbobs/                      exported ContainerProfile per pod
+#   example/chain/sbobs/                      exported RuntimeProfile per pod
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -42,7 +42,7 @@ cd "$REPO_ROOT"
 
 NS=chain
 LOADGEN_NS=chain-loadgen
-KS_NS=honey
+AGENT_NS=bob
 LEARN_WAIT=180s
 PROPAGATION_WAIT=20
 
@@ -61,10 +61,10 @@ PUBLISHED_TAG="${CHAIN_PUBLISHED_TAG:-latest}"
 while [[ $# -gt 0 ]]; do
   case "$1" in
     # CUSTOMER FLOW (default + --setup-only): apply the pre-shipped
-    # ContainerProfile YAMLs (one per pod) from
+    # RuntimeProfile YAMLs (one per pod) from
     # example/chain/sbobs/ BEFORE the chain pods start. Pods carry a
-    # `kubescape.io/user-defined-profile` label referencing that
-    # ContainerProfile by name — node-agent picks it up directly and
+    # `sbob/user-defined-profile` label referencing that
+    # RuntimeProfile by name — bob-daemon picks it up directly and
     # skips the learning phase entirely. This is the "vendor ships
     # sealed sbobs, customer applies and runs" flow.
     --setup-only)    SETUP_ONLY=true ;;
@@ -93,20 +93,20 @@ while [[ $# -gt 0 ]]; do
     --extended)      EXTENDED=true ;;
     # VENDOR FLOW: skip applying the pre-shipped sbobs, strip the
     # user-defined-profile labels from chain.yaml at deploy time so
-    # node-agent doesn't try to use the supplied ContainerProfile (which
+    # bob-daemon doesn't try to use the supplied RuntimeProfile (which
     # we don't want for a fresh learn anyway), then run benign traffic
-    # while kubescape learns. The vendor regenerates the sbobs by
-    # exporting whatever kubescape sealed and hand-cleaning it
+    # while bob-daemon learns. The vendor regenerates the sbobs by
+    # exporting whatever bob-daemon sealed and hand-cleaning it
     # (annotation strip + version-segment wildcarding) into
     # example/chain/sbobs/ — the tuner will eventually do this
     # auto-cleanup, but today it's a one-off manual edit.
     --learn-sbobs)   LEARN_SBOBS=true ;;
     # --isolate=<pod>: VERIFICATION FLOW — apply only one pod's
-    # sbob (user-supplied ContainerProfile), strip the
+    # sbob (user-supplied RuntimeProfile), strip the
     # user-defined-profile label from the OTHER three pods so they fall
     # back to the normal learn path. Lets us prove each pod's
-    # ContainerProfile is individually well-formed
-    # (node-agent picks it up, the right rules fire on the right pod)
+    # RuntimeProfile is individually well-formed
+    # (bob-daemon picks it up, the right rules fire on the right pod)
     # without coupling the result to the other three sbobs. Run once
     # per pod to cover the matrix.
     --isolate=*)
@@ -131,7 +131,7 @@ need() { command -v "$1" >/dev/null 2>&1 || die "missing tool: $1"; }
 # use sbobs (CUSTOMER FLOW). --learn-sbobs flips every pod to learning
 # (VENDOR FLOW). --isolate restricts sbob use to one pod (VERIFICATION
 # FLOW) — the remaining three learn, which lets us prove the named
-# pod's ContainerProfile is individually well-formed without coupling
+# pod's RuntimeProfile is individually well-formed without coupling
 # the result to the other three sbobs.
 if $LEARN_SBOBS && [[ -n "$ISOLATE" ]]; then
   die "--learn-sbobs and --isolate are mutually exclusive"
@@ -171,7 +171,7 @@ fi
 if ! $ATTACK_ONLY; then
   log "=== Cluster sanity ==="
   kubectl get nodes >/dev/null || die "no cluster"
-  kubectl get ns "$KS_NS" >/dev/null 2>&1 || die "kubescape ns ($KS_NS) missing — run make kubescape and make alertmanager first"
+  kubectl get ns "$AGENT_NS" >/dev/null 2>&1 || die "agent namespace ($AGENT_NS) missing — run make bob-daemon and make alertmanager first"
 
   if $USE_PUBLISHED; then
     # ── Published-image path ───────────────────────────────────────
@@ -251,27 +251,27 @@ if ! $ATTACK_ONLY; then
       -e "s|image: ghcr.io/k8sstormcenter/chain-frontend:latest|image: ${CHAIN_FRONTEND_IMG}|" \
     example/chain/chain.yaml > "$CHAIN_MANIFEST"
 
-  # For LEARN_PODS, strip the kubescape.io/user-defined-profile label from the
-  # rendered manifest so node-agent ignores any leftover or supplied sbob for
+  # For LEARN_PODS, strip the sbob/user-defined-profile label from the
+  # rendered manifest so bob-daemon ignores any leftover or supplied sbob for
   # that pod and falls back to the normal learn path. The label value always
   # equals the pod / deployment name, so we match the exact line. (CP migration:
   # there is no longer a separate user-defined-network label to strip.)
   for p in "${LEARN_PODS[@]}"; do
     sed -i \
-      -e "/kubescape.io\/user-defined-profile: $p$/d" \
+      -e "/bob-daemon.io\/user-defined-profile: $p$/d" \
       "$CHAIN_MANIFEST"
   done
 
-  # CUSTOMER FLOW: apply the user-supplied ContainerProfile (unified SBoB) into
-  # $NS BEFORE the chain pods start so node-agent sees it on first pod start and
-  # skips learning. Each cp-<role>.yaml carries `kubescape.io/managed-by: User`
-  # (required by node-agent's isUserManaged gate + storage GC) and binds by name
-  # to the pod's kubescape.io/user-defined-profile label. The CP unifies the
+  # CUSTOMER FLOW: apply the user-supplied RuntimeProfile (unified SBoB) into
+  # $NS BEFORE the chain pods start so bob-daemon sees it on first pod start and
+  # skips learning. Each cp-<role>.yaml carries `sbob/managed-by: User`
+  # (required by bob-daemon's isUserManaged gate + storage GC) and binds by name
+  # to the pod's sbob/user-defined-profile label. The CP unifies the
   # former AP+NN pair (process view + inline ingress/egress).
   if [[ ${#SBOB_PODS[@]} -gt 0 ]]; then
     kubectl create namespace "$NS" --dry-run=client -o yaml \
       | kubectl apply -f - >/dev/null
-    log "=== Apply user-supplied ContainerProfiles to $NS (${SBOB_PODS[*]}) ==="
+    log "=== Apply user-supplied RuntimeProfiles to $NS (${SBOB_PODS[*]}) ==="
     for p in "${SBOB_PODS[@]}"; do
       kubectl apply -n "$NS" -f "$REPO_ROOT/example/chain/sbobs/cp-$p.yaml" >/dev/null
       log "  applied cp for $p"
@@ -291,15 +291,15 @@ if ! $ATTACK_ONLY; then
 
   log "=== Generate benign baseline traffic for sbob learning ==="
   # Loadgen lives in its OWN namespace ($LOADGEN_NS) which is listed in
-  # bob/kubescape/values.yaml `excludeNamespaces` — node-agent's
+  # bob/bob-daemon/values.yaml `excludeNamespaces` — bob-daemon's
   # SkipNamespace path drops the curl pod entirely, so it never lands
-  # in chain-ns ContainerProfiles and never produces R0001 / R0002
+  # in chain-ns RuntimeProfiles and never produces R0001 / R0002
   # noise. (Previously, inline `kubectl run curl-tmp-…` pods ran inside
-  # the chain ns, which kubescape observed → polluted sbobs.)
+  # the chain ns, which bob-daemon observed → polluted sbobs.)
   # Two benign request patterns, both via frontend:
   #   1. /api/products  — frontend → backend → postgres  (HTTP, pg-wire)
   #   2. /api/cache/eval — frontend → redis EVAL (RESP, atomic counter)
-  # Both populate the relevant ContainerProfile egress edges; without (2)
+  # Both populate the relevant RuntimeProfile egress edges; without (2)
   # the chain attack's first redis call would be an egress violation, which
   # would defeat the demo's premise (the eval endpoint is a FEATURE,
   # not a backdoor — the SCRIPT being untrusted is the vuln).
@@ -313,23 +313,23 @@ if ! $ATTACK_ONLY; then
   fi
   [[ ${#LEARN_PODS[@]} -gt 0 ]] && \
     log "=== Wait for sbob learning to mark profile completed AND non-empty ($LEARN_WAIT) ==="
-  # kubescape creates the AP CR after the pod starts AND sometimes
+  # bob-daemon creates the AP CR after the pod starts AND sometimes
   # seals it with execs=0 if no process activity was observed inside
-  # the learning window (race between pod start and node-agent BPF
+  # the learning window (race between pod start and bob-daemon BPF
   # attach). An empty AP is fail-open — no R0001 will ever fire on
   # such a pod. To keep the demo reliable, we wait for BOTH
-  # `kubescape.io/status: completed` AND at least one exec entry.
+  # `sbob/status: completed` AND at least one exec entry.
   # If the window expires with execs=0 we delete the AP and force a
-  # fresh learn (which restarts the kubescape clock for that pod);
+  # fresh learn (which restarts the bob-daemon clock for that pod);
   # the deletion is cheap because the AP is empty anyway.
   for app in "${LEARN_PODS[@]}"; do
     log "  waiting for $app profile (completed + execs>0)"
     deadline=$(( $(date +%s) + ${LEARN_WAIT%s} ))
     while [[ $(date +%s) -lt $deadline ]]; do
-      info=$(kubectl get containerprofile -n "$NS" -o json 2>/dev/null \
+      info=$(kubectl get runtimeprofiles.profiles.sbob -n "$NS" -o json 2>/dev/null \
         | jq -r --arg app "$app" '
           [.items[] | select(.metadata.name | startswith("replicaset-" + $app))][0]
-          | (.metadata.annotations["kubescape.io/status"] // "missing") + "|" + ((.spec.execs // []) | length | tostring)')
+          | (.metadata.annotations["sbob/status"] // "missing") + "|" + ((.spec.execs // []) | length | tostring)')
       status="${info%%|*}"
       execs="${info##*|}"
       if [[ ( "$status" == "completed" || "$status" == "ready" ) && "$execs" -gt 0 ]]; then
@@ -337,11 +337,11 @@ if ! $ATTACK_ONLY; then
         break
       fi
       # If sealed empty, delete + retry. Topping up benign traffic
-      # is what gives kubescape something to learn.
+      # is what gives bob-daemon something to learn.
       if [[ ( "$status" == "completed" || "$status" == "ready" ) && "$execs" -eq 0 ]]; then
         log "    $app: completed-but-empty, deleting CP to force re-learn"
-        cp_name=$(kubectl get containerprofile -n "$NS" -o json | jq -r --arg app "$app" '[.items[] | select(.metadata.name | startswith("replicaset-" + $app))][0].metadata.name')
-        [[ -n "$cp_name" && "$cp_name" != "null" ]] && kubectl delete containerprofile -n "$NS" "$cp_name" --ignore-not-found >/dev/null 2>&1
+        cp_name=$(kubectl get runtimeprofiles.profiles.sbob -n "$NS" -o json | jq -r --arg app "$app" '[.items[] | select(.metadata.name | startswith("replicaset-" + $app))][0].metadata.name')
+        [[ -n "$cp_name" && "$cp_name" != "null" ]] && kubectl delete runtimeprofiles.profiles.sbob -n "$NS" "$cp_name" --ignore-not-found >/dev/null 2>&1
         # Force fresh learning by restarting the deployment and
         # generating a burst of benign traffic so the new pod has
         # observable activity during its learning window.
@@ -375,7 +375,7 @@ fi
 # ── Attack phase ─────────────────────────────────────────────────────
 log "=== Snapshot alertmanager BEFORE chain attacks ==="
 PRE=$(mktemp /tmp/chain-pre.XXX.json)
-kubectl get --raw "/api/v1/namespaces/$KS_NS/services/alertmanager:9093/proxy/api/v2/alerts?active=true" \
+kubectl get --raw "/api/v1/namespaces/$AGENT_NS/services/alertmanager:9093/proxy/api/v2/alerts?active=true" \
   > "$PRE" 2>/dev/null || echo "[]" > "$PRE"
 PRE_FP=$(jq -r '[.[] | (.labels // {}) | "\(.rule_id // "x")|\(.container_name // "x")|\(.pod_name // "x")|\(.comm // "x")"] | sort | unique | .[]' "$PRE" 2>/dev/null || true)
 log "  pre-attack alerts: $(echo "$PRE_FP" | grep -c . || true) unique fingerprints"
@@ -416,7 +416,7 @@ sleep "$PROPAGATION_WAIT"
 
 log "=== Snapshot alertmanager AFTER ==="
 POST=$(mktemp /tmp/chain-post.XXX.json)
-kubectl get --raw "/api/v1/namespaces/$KS_NS/services/alertmanager:9093/proxy/api/v2/alerts?active=true" \
+kubectl get --raw "/api/v1/namespaces/$AGENT_NS/services/alertmanager:9093/proxy/api/v2/alerts?active=true" \
   > "$POST" 2>/dev/null || echo "[]" > "$POST"
 POST_COUNT=$(jq 'length' "$POST")
 log "  post-attack alerts: $POST_COUNT total"

@@ -6,7 +6,7 @@ All trademarks are expressly reserved.
 -->
 # GitHub runners on ARC: profiles, rules and suite
 
-Everything needed to run self-hosted GitHub Actions runners (ARC, `containerMode: dind`) under kubescape with zero attack-distinguishing alerts on clean builds, and to prove it with the attack suite in `../github-runner-attacks.yaml`.
+Everything needed to run self-hosted GitHub Actions runners (ARC, `containerMode: dind`) under bob-daemon with zero attack-distinguishing alerts on clean builds, and to prove it with the attack suite in `../github-runner-attacks.yaml`.
 
 | path | what | who reads it |
 |---|---|---|
@@ -23,7 +23,7 @@ Everything needed to run self-hosted GitHub Actions runners (ARC, `containerMode
 The runner profiles are the max-fold family: the allow-set is folded as wide as the corpus allows, and `spec.subtract` carries the IoC footprint back out. They need, in this roll order:
 
 1. storage with the `spec.subtract` section (k8sstormcenter/storage #73/#74), e.g. `ghcr.io/k8sstormcenter/storage:rc-rogue-subtract-d9df44a7`; an older storage drops `spec.subtract` on write;
-2. a node-agent that evaluates `match(allow) && !match(subtract)` and the in-token `⋯⋯` span, e.g. `docker.io/entlein/duckling:v0.1.0-subtract-f8d02709` (chart `kubescape-operator 1.41.0-duckling96`); on an older agent the `⋯⋯` node-script tokens match nothing and clean node builds alert;
+2. a bob-daemon that evaluates `match(allow) && !match(subtract)` and the in-token `⋯⋯` span, e.g. `docker.io/entlein/duckling:v0.1.0-subtract-f8d02709` (chart 1.41.0-duckling96); on an older agent the `⋯⋯` node-script tokens match nothing and clean node builds alert;
 3. these profiles.
 
 A subtract exec entry with an argv denies that argv only (R0040); the path stays granted for every other argv. A path-only subtract entry denies the path (R0001).
@@ -42,7 +42,7 @@ harness/compose.sh        # base + overlay + ioc-overlays/*.yaml → deploy/*-ru
 
 ## Binding
 
-Label the runner pod template `kubescape.io/user-defined-profile: nnf-runner-noble`. The agent binds `<label>-<container>`: `nnf-runner-noble-runner` to container `runner`, `nnf-runner-noble-dind` to container `dind`. It does not read the `kubescape.io/profile-fragment` labels on `sbobs/`, so only `deploy/` is bindable. CI (`ci-github-runner-deploy.yaml`) rejects a `deploy/` profile that carries `kubescape.io/status`, a fragment label, a flat base label with no container suffix, a wildcard exec name outside the collapsed shape `{path: DIR/⋯, args: [DIR/⋯, ⋯⋯]}`, or an exclusion comm longer than 15 characters.
+Label the runner pod template `sbob/user-defined-profile: nnf-runner-noble`. The agent binds `<label>-<container>`: `nnf-runner-noble-runner` to container `runner`, `nnf-runner-noble-dind` to container `dind`. It does not read the `sbob/profile-fragment` labels on `sbobs/`, so only `deploy/` is bindable. CI (`ci-github-runner-deploy.yaml`) rejects a `deploy/` profile that carries `sbob/status`, a fragment label, a flat base label with no container suffix, a wildcard exec name outside the collapsed shape `{path: DIR/⋯, args: [DIR/⋯, ⋯⋯]}`, or an exclusion comm longer than 15 characters.
 
 ## Rules
 
@@ -70,7 +70,7 @@ harness/score.sh <dataset>
 - **Clean build:** counts the attack-distinguishing alerts. The target is 0.
 - **Attack build:** counts the suite steps with at least one distinguishing alert.
 
-R0005 and R0011 (DNS and egress) count as floor and are reported separately. Set `FLOOR=` to change that. An R0002 the sensor marks `arguments.unresolvedPath: true` (a failed open with no resolvable path, reported by design since node-agent 2026-10-20) is floor as well: there is nothing to allow for a file that does not exist.
+R0005 and R0011 (DNS and egress) count as floor and are reported separately. Set `FLOOR=` to change that. An R0002 the sensor marks `arguments.unresolvedPath: true` (a failed open with no resolvable path, reported by design since bob-daemon 2026-10-20) is floor as well: there is nothing to allow for a file that does not exist.
 
 ## Demo and confusion matrix
 
@@ -83,7 +83,7 @@ CH_USER=… CH_PASSWORD=… KNOWN=R0040:qemu-check harness/demo.sh
 ```
 
 `harness/matrix.py <dataset>` scores any dataset the same way. A suite step counts as detected when
-node-agent raised a non-floor alert tagged to it, or when dx scored its suspicion malicious from a
+bob-daemon raised a non-floor alert tagged to it, or when dx scored its suspicion malicious from a
 witness source (`verdict=malicious` and `source` in forest/wire/dc_snoop). A clean build counts as a
 false positive on any non-floor alert or any witnessed-malicious KPI verdict. dx scores a suspicion
 progressively for some minutes after the attack, so collect the KPI rows once dx has finished (about
@@ -93,10 +93,10 @@ progressively for some minutes after the attack, so collect the KPI rows once dx
 
 ## Evidence
 
-Storage `d9df44a7`, node-agent `f8d02709`, these profiles (2026-10-28):
+Storage `d9df44a7`, bob-daemon `f8d02709`, these profiles (2026-10-28):
 
-- **NNF**, noble and resolute, two runs each, repeated over three rounds: 0 distinguishing alerts on every clean build; 58–61 of 62 attack steps detected by node-agent alone. The TeamPCP action (`ben-dac`) on both images raises R0040 on the `tpcp.tar.gz` exfil and the `sysmon.py --c2` backdoor, both through `spec.subtract`, and R0001 on the four C2 `getent` lookups.
-- **k3s-2**: the exfil tar goes from silent to R0040; the three must-survive catches (`/tmp/xmrig`, `_work/.rogue/run.sh`, `sysmon.py`) fire; clean R0040 is 0. On the 62-step suite node-agent detects 60 and node-agent ∪ dx all 62 (`matrix.py`).
+- **NNF**, noble and resolute, two runs each, repeated over three rounds: 0 distinguishing alerts on every clean build; 58–61 of 62 attack steps detected by bob-daemon alone. The TeamPCP action (`ben-dac`) on both images raises R0040 on the `tpcp.tar.gz` exfil and the `sysmon.py --c2` backdoor, both through `spec.subtract`, and R0001 on the four C2 `getent` lookups.
+- **k3s-2**: the exfil tar goes from silent to R0040; the three must-survive catches (`/tmp/xmrig`, `_work/.rogue/run.sh`, `sysmon.py`) fire; clean R0040 is 0. On the 62-step suite bob-daemon detects 60 and bob-daemon ∪ dx all 62 (`matrix.py`).
 - **Floor**: about 90 R0011 per clean build, egress to GitHub and Azure addresses that the profile allows by name but R0011 matches by address. Not scored.
 
 ## Limits

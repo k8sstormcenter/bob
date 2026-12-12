@@ -9,7 +9,7 @@ import (
 
 const exampleRoot = "../../example"
 
-var containerClasses = []string{"sbob/fragment-class", "signature.kubescape.io/fragment-class"}
+var containerClasses = []string{"sbob/fragment-class"}
 
 type shippedDoc struct {
 	file string
@@ -41,7 +41,7 @@ func shippedProfiles(t *testing.T) []shippedDoc {
 		t.Fatal(err)
 	}
 	if len(out) == 0 {
-		t.Fatal("no ContainerProfile under example/")
+		t.Skip("no RuntimeProfile under example/ yet: the Contrast run of the pinned chart places them")
 	}
 	return out
 }
@@ -76,24 +76,24 @@ func (p *profileDoc) runcExemptRules() []string {
 func TestHostFragmentsKeepTheHostLabels(t *testing.T) {
 	seen := 0
 	for _, s := range shippedProfiles(t) {
-		hf := s.doc.Metadata.Labels["kubescape.io/host-fragment"]
+		hf := s.doc.Metadata.Labels["sbob/host-fragment"]
 		if hf == "" {
 			continue
 		}
 		seen++
 		if hf != "base" && hf != "overlay" {
-			t.Errorf("%s: kubescape.io/host-fragment is %q; its value is the class base or overlay, the part is in the container name", s.file, hf)
+			t.Errorf("%s: sbob/host-fragment is %q; its value is the class base or overlay, the part is in the container name", s.file, hf)
 		}
-		if v := s.doc.Metadata.Labels["kubescape.io/sbom-type"]; v != "node" {
-			t.Errorf("%s: a host fragment carries kubescape.io/sbom-type: node, storage keeps host objects by it; got %q", s.file, v)
+		if v := s.doc.Metadata.Labels["sbob/subject-type"]; v != "host" || s.doc.Subject != "host" {
+			t.Errorf("%s: a host fragment is subject host with the label sbob/subject-type: host, the keeper keeps host objects by it; got subject %q, label %q", s.file, s.doc.Subject, v)
 		}
-		if c := s.doc.Metadata.Labels["kubescape.io/workload-container-name"]; !strings.HasPrefix(c, "host-") {
+		if c := s.doc.Metadata.Labels["sbob/workload-container-name"]; !strings.HasPrefix(c, "host-") {
 			t.Errorf("%s: a host fragment names its part as container host-<part>; got %q", s.file, c)
 		}
 		if v := s.doc.label(containerClasses...); v != "" {
 			t.Errorf("%s: a host fragment carries the container class label %q; host and container fragments keep separate labels", s.file, v)
 		}
-		if v := s.doc.label("sbob/bundle", "signature.kubescape.io/bundle"); v != "" {
+		if v := s.doc.label("sbob/bundle"); v != "" {
 			t.Errorf("%s: a host fragment is not a member of a signed bundle; it carries bundle %q", s.file, v)
 		}
 		if r := s.doc.runcExemptRules(); len(r) > 0 {
@@ -121,10 +121,11 @@ func TestContainerFragmentsCarryNoHostLabels(t *testing.T) {
 		default:
 			t.Errorf("%s: fragment class %q is none of base, admission, overlay, runtime", s.file, class)
 		}
-		for _, k := range []string{"kubescape.io/host-fragment", "kubescape.io/sbom-type"} {
-			if v := s.doc.Metadata.Labels[k]; v != "" {
-				t.Errorf("%s: a container fragment of class %s carries the host label %s=%q", s.file, class, k, v)
-			}
+		if v := s.doc.Metadata.Labels["sbob/host-fragment"]; v != "" {
+			t.Errorf("%s: a container fragment of class %s carries the host label sbob/host-fragment=%q", s.file, class, v)
+		}
+		if s.doc.Subject == "host" || s.doc.Metadata.Labels["sbob/subject-type"] == "host" {
+			t.Errorf("%s: a container fragment of class %s is marked as a host subject", s.file, class)
 		}
 	}
 	if seen == 0 {

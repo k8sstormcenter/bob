@@ -144,7 +144,7 @@ kind: Provider
 metadata: {name: bob-generic, namespace: $NS}
 spec:
   type: generic
-  address: http://alertmanager.honey.svc.cluster.local:9093/api/v2/alerts
+  address: http://alertmanager.bob.svc.cluster.local:9093/api/v2/alerts
 ---
 apiVersion: notification.toolkit.fluxcd.io/v1beta3
 kind: Alert
