@@ -2,22 +2,20 @@
 # SPDX-License-Identifier: Apache-2.0
 # Licensed under the Apache License, Version 2.0; see LICENSE.
 # All trademarks are expressly reserved.
-apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
-kind: ContainerProfile
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
 metadata:
   annotations:
-    kubescape.io/managed-by: User
     sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026","kernelRelease":"6.8.0-1073-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
-    sbob/spec-version: 0.3.2
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
   labels:
-    kubescape.io/workload-container-name: php2shell
     sbob/generator: bobctl
-    sbob/generator-ref: d524902
+    sbob/generator-ref: 7668b81
     sbob/host-fingerprint: 9ea8f18094697a48f01eb50e94d31a08
     sbob/matcher-version: b8bd756992d2e456
-    signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: d524902
-    signature.kubescape.io/matcher-version: b8bd756992d2e456
+    sbob/subject-type: container
+    sbob/workload-container-name: php2shell
   name: php2shell-php2shell
   namespace: php2shell
 spec:
@@ -53,7 +51,7 @@ spec:
     - {args: [apache2, ⋯⋯], path: /usr/sbin/apache2}
     - {argsRegex: 'apache2( [^ ]*)*', path: /usr/sbin/apache2}
   identifiedCallStacks: null
-  imageID: sha256:32ee196c8252ccea134cd7804944dd49623c2221298832e8225e24a7c981a0eb
+  imageID: sha256:d29eefc366ba98753e8cb30845e7b25396abb1396fb3c5f4d247020ed143726b
   imageTag: docker.io/library/php2shell-vulnerable:demo
   ingress:
     - {dns: "", dnsNames: null, entity: host, identifier: 'entity:host', ipAddress: "", namespaceSelector: null, podSelector: null, ports: [{name: TCP-80, port: 80, protocol: TCP}], type: internal}
@@ -429,3 +427,4 @@ spec:
         path: /var/spool/cron/*
   syscalls: null
 status: {}
+subject: container

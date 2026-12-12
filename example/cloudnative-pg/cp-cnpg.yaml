@@ -2,22 +2,20 @@
 # SPDX-License-Identifier: Apache-2.0
 # Licensed under the Apache License, Version 2.0; see LICENSE.
 # All trademarks are expressly reserved.
-apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
-kind: ContainerProfile
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
 metadata:
   annotations:
-    kubescape.io/managed-by: User
     sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026","kernelRelease":"6.8.0-1073-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
-    sbob/spec-version: 0.3.2
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
   labels:
-    kubescape.io/workload-container-name: postgres
     sbob/generator: bobctl
-    sbob/generator-ref: 334d0a7
+    sbob/generator-ref: 7668b81
     sbob/host-fingerprint: 9ea8f18094697a48f01eb50e94d31a08
     sbob/matcher-version: b8bd756992d2e456
-    signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: 334d0a7
-    signature.kubescape.io/matcher-version: b8bd756992d2e456
+    sbob/subject-type: container
+    sbob/workload-container-name: postgres
   name: sim-cnpg-postgres
   namespace: sim-cnpg
 spec:
@@ -55,11 +53,12 @@ spec:
     - {args: [postgres, -D, /var/lib/postgresql/data/pgdata], path: /usr/lib/postgresql/⋯/bin/postgres}
     - {argsRegex: postgres -D /var/lib/postgresql/data/pgdata, path: /usr/lib/postgresql/⋯/bin/postgres}
   identifiedCallStacks: null
-  imageID: ghcr.io/cloudnative-pg/postgresql@sha256:bd21f0fc02b23e32e05f17102d6facd6c55c5fcde38687b2c1ccbeebd306788f
+  imageID: ghcr.io/cloudnative-pg/postgresql@sha256:12865265f2a0f5bb63c3acd644bc8dc6c3bdf688e7c8a6cf77978d69bfbfca28
   imageTag: ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie
   ingress:
     - {dns: "", dnsNames: null, entity: host, identifier: 'entity:host', ipAddress: "", namespaceSelector: null, podSelector: null, ports: [{name: TCP-8000, port: 8000, protocol: TCP}], type: internal}
     - {dns: "", dnsNames: null, identifier: 'pods:app=traffic', ipAddress: "", namespaceSelector: null, podSelector: {matchLabels: {app: traffic}}, ports: [{name: TCP-5432, port: 5432, protocol: TCP}], type: internal}
+    - {dns: "", dnsNames: null, identifier: 'pods:metadata.name=cnpg-system/name=cloudnative-pg', ipAddress: "", namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: cnpg-system}}, podSelector: {matchLabels: {app.kubernetes.io/name: cloudnative-pg}}, ports: [{name: TCP-8000, port: 8000, protocol: TCP}], type: internal}
   opens:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /controller/certificates, processes: [/controller/manager]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /controller/certificates/client-ca.crt, processes: [/controller/manager, /usr/lib/postgresql/⋯/bin/postgres]}
@@ -416,3 +415,4 @@ spec:
         path: /var/spool/cron/*
   syscalls: null
 status: {}
+subject: container
