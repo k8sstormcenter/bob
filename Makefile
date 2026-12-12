@@ -14,10 +14,8 @@
 BOB_CHART_LATEST_API ?= https://api.github.com/repos/k8sstormcenter/helm-charts/releases/latest
 BOB_CHART_VER ?= $(eval BOB_CHART_VER := $(shell curl -fsSL $(if $(GH_TOKEN),-H "Authorization: Bearer $(GH_TOKEN)") $(BOB_CHART_LATEST_API) | sed -n 's/.*"tag_name": *"bob-daemon-\([^"]*\)".*/\1/p'))$(if $(BOB_CHART_VER),$(BOB_CHART_VER),$(error could not resolve the promoted bob-daemon chart from $(BOB_CHART_LATEST_API); set BOB_CHART_VER))
 BOB_CHART_URL ?= https://github.com/k8sstormcenter/helm-charts/releases/download/bob-daemon-$(BOB_CHART_VER)/bob-daemon-$(BOB_CHART_VER).tgz
-# The agent and storage images under their public names: the same digests the chart pins, no pull secret needed.
-BOB_DAEMON_IMAGE ?= docker.io/billofbehavior/bob-daemon
-BOB_KEEPER_IMAGE ?= docker.io/billofbehavior/bob-keeper
-BOB_IMAGE_FLAGS := --set nodeAgent.image.repository=$(BOB_DAEMON_IMAGE) --set storage.image.repository=$(BOB_KEEPER_IMAGE)
+# The chart's images are private: the pull secret duckling-pull is made from this docker config (docker login first).
+BOB_PULL_CONFIG ?= $(HOME)/.docker/config.json
 # The ruleset is the chart's. Tools that need it as a file generate it rather
 # than reading a committed copy that can drift from what the cluster runs.
 BOB_RULES ?= bob-daemon/.rules-from-chart.yaml
@@ -80,15 +78,16 @@ help:
 .PHONY: bob-daemon
 bob-daemon:
 	@echo "chart: $(BOB_CHART_URL)"
-	@echo "images: $(BOB_DAEMON_IMAGE) (agent), $(BOB_KEEPER_IMAGE) (storage)"
 	kubectl create ns bob --dry-run=client -o yaml | kubectl apply -f -
-	helm upgrade --install bob-daemon $(BOB_CHART_URL) -n bob --create-namespace --values bob-daemon/values.yaml $(BOB_IMAGE_FLAGS) $(BOB_RUNC_FLAGS) $(BOB_LEARN_FLAGS) $(BOB_POST_RENDER_FLAGS) $(BOB_EXTRA)
+	@test -s $(BOB_PULL_CONFIG) || { echo "ERROR: no docker config at $(BOB_PULL_CONFIG): the chart's images are private, run docker login first"; exit 1; }
+	kubectl create secret docker-registry duckling-pull -n bob --from-file=.dockerconfigjson=$(BOB_PULL_CONFIG) --dry-run=client -o yaml | kubectl apply -f -
+	helm upgrade --install bob-daemon $(BOB_CHART_URL) -n bob --create-namespace --values bob-daemon/values.yaml $(BOB_RUNC_FLAGS) $(BOB_LEARN_FLAGS) $(BOB_POST_RENDER_FLAGS) $(BOB_EXTRA)
 	./bob-daemon/set-signature-verification.sh $(BOB_SIGNATURES)
 
 .PHONY: show-config
 show-config:
 	@echo "chart:            $(BOB_CHART_URL)"
-	@echo "images:           $(BOB_DAEMON_IMAGE), $(BOB_KEEPER_IMAGE)"
+	@echo "pull config:      $(BOB_PULL_CONFIG)"
 	@echo "BOB_RUNC:         $(if $(BOB_RUNC),$(BOB_RUNC),(unset: the stock runc paths))"
 	@echo "BOB_RUNC_MNT:     $(if $(BOB_RUNC_MNT),$(BOB_RUNC_MNT),(unset: no extra mount))"
 	@echo "BOB_LEARN_PERIOD: $(if $(BOB_LEARN_PERIOD),$(BOB_LEARN_PERIOD),(unset: chart default 2m))"
