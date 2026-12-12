@@ -58,6 +58,16 @@ Subscribe to the newsletter [https://billofbehavior.com](https://fusioncore.kit.
 ### Format/Spec
 [Specification](https://billofbehavior.com/bob/docs/spec/) for the [Kubescape reference implementation](https://kubescape.io/docs/operator/bill-of-behavior/).
 
+### Credits
+bob-daemon, bob-keeper and bob-operator are forks of [Kubescape](https://kubescape.io)'s node-agent, storage and operator, and the bob-daemon chart started from the Kubescape helm chart. The original work is theirs, and all credit for it goes to the Kubescape project and its maintainers. 🙏
+
+| ours | forked from | on |
+|---|---|---|
+| bob-daemon | [kubescape/node-agent](https://github.com/kubescape/node-agent) | 2026-01-28 |
+| bob-keeper | [kubescape/storage](https://github.com/kubescape/storage) | 2026-01-30 |
+| bob-operator | [kubescape/operator](https://github.com/kubescape/operator) | 2026-11-19 |
+| bob-daemon chart | [kubescape/helm-charts](https://github.com/kubescape/helm-charts) | 2025-09-30 |
+
 
 
 
