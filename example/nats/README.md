@@ -26,7 +26,7 @@ You need bobctl v0.1.30 or newer. Older releases cannot write the subtract list 
 ## 1. Install the agent
 
 ```bash
-make bob-daemon BOB_CHART_VER=1.41.0-duckling255 BOB_LEARN_PERIOD=8m
+make bob-daemon BOB_CHART_VER=1.41.0-duckling256 BOB_LEARN_PERIOD=8m
 kubectl -n bob rollout status ds/bob-daemon --timeout=600s
 kubectl -n bob rollout status deploy/bob-keeper --timeout=300s
 kubectl -n bob get rules.rules.sbob default-rules -o json | python3 scripts/enable-rules.py R0002 | kubectl replace -f -
