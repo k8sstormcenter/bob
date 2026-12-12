@@ -13,6 +13,6 @@ ContainerProfiles for the four Flux controllers (helm, kustomize, notification, 
 | `deploy/flux-<controller>-manager.yaml` | the bound profile for container `manager` of `<controller>-controller` |
 | `deploy/kustomization.yaml` | all four, for Flux |
 
-Bind by labelling each controller's pod template `kubescape.io/user-defined-profile: flux-<controller>`.
+Bind by labelling each controller's pod template `sbob/user-defined-profile: flux-<controller>`.
 
 The profiles name the cluster's API server endpoint and the Git and Helm sources it reconciles, so they are specific to the cluster they were learned on.

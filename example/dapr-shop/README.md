@@ -23,10 +23,10 @@ attack-trigger.yaml   a SEALED in-fabric trigger (apply, don't decode)
    (HA runs the scheduler/placement at 3 replicas each — ~200Mi the demo doesn't need.)
 2. `kubectl apply -f deploy.yaml` then `kubectl apply -f loadgen.yaml`. `loadgen` runs several
    concurrent, jittered "shoppers" + health probes that keep the whole building-block fabric
-   (service-invocation, secret, state, pub/sub) continuously busy; let node-agent **learn the
+   (service-invocation, secret, state, pub/sub) continuously busy; let bob-daemon **learn the
    per-pod baselines** from steady-state traffic until profiles complete.
    (For the cross-node variant, pin `frontend` and `admin` to different nodes.)
-3. `kubectl apply -f attack-trigger.yaml`. Watch node-agent + your detection.
+3. `kubectl apply -f attack-trigger.yaml`. Watch bob-daemon + your detection.
 
 ## This is a blind test
 Only the workload + the sealed trigger are shared. The attack, its hops, and the expected

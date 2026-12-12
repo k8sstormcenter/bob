@@ -71,11 +71,11 @@ The report compares the run against the maintainer's declared intent, not agains
 
 | Assertion | Source |
 |---|---|
-| programs executed, with arguments | Kubescape application profile |
-| files opened for read / write | Kubescape application profile |
-| shared objects loaded (which `.so` files, which versions) | Kubescape application profile |
-| syscalls, Linux capabilities used | Kubescape application profile |
-| network peers, DNS names, ports | Kubescape network neighborhood |
+| programs executed, with arguments | bob-daemon RuntimeProfile |
+| files opened for read / write | bob-daemon RuntimeProfile |
+| shared objects loaded (which `.so` files, which versions) | bob-daemon RuntimeProfile |
+| syscalls, Linux capabilities used | bob-daemon RuntimeProfile |
+| network peers, DNS names, ports | bob-daemon RuntimeProfile (network) |
 | Kubernetes API calls per component (resource, verb, scope, watch, exec) | Pixie protocol tracing of each component's own connection to the API server (HTTP/2 and WebSocket inside TLS) |
 | RBAC granted vs. used | rendered chart + traced API calls |
 | connection is TLS vs. plaintext | handshake classification |
@@ -102,7 +102,7 @@ Each of these can be written as `expect` or `forbid` lines (for example: "no PII
 
 ```
 GitHub-hosted runner
- ├─ k3s, installed natively, with Kubescape runtime observation and Pixie protocol tracing
+ ├─ k3s, installed natively, with bob-daemon runtime observation and Pixie protocol tracing
  ├─ the project installs itself as pods        ← maintainer step
  ├─ the project runs its tests                 ← maintainer step
  └─ report: job summary, JSON, SBoB, exit code
@@ -166,7 +166,7 @@ Reproductions run only in an isolated lab cluster, never on shared CI runners. T
 
 | | Deliverable | Done when |
 |---|---|---|
-| M0 | Argo CD remote e2e on k3s under Kubescape | repo-server profile shows `helm`, `kustomize`, `git` |
+| M0 | Argo CD remote e2e on k3s under bob-daemon | repo-server profile shows `helm`, `kustomize`, `git` |
 | M1 | `CoverageSpec`; `bobctl coverage init` (draft from a run) and `verify` (report) | Argo CD subset report; 10 identical reruns |
 | M2 | GitHub Action; Kubernetes API assertions from traced API traffic; granted vs. used | another project adopts it in under 15 minutes, with under 5 minutes added CI time |
 | M3 | Protocol assertions from Pixie: endpoints inside TLS, WebSockets, PII, JWT scopes, TLS parameters, refusals, instability | Argo CD report lists its endpoints, token scopes and TLS groups per peer |
@@ -181,5 +181,5 @@ Reproductions run only in an isolated lab cluster, never on shared CI runners. T
 
 ## Open questions
 
-- Runner size for k3s + project + Kubescape on a standard 4-vCPU runner.
+- Runner size for k3s + project + bob-daemon on a standard 4-vCPU runner.
 - Where in a project the spec lives (`.sbob/coverage.yaml` proposed).

@@ -9,7 +9,7 @@ set -euo pipefail
 python3 -c '
 import os, sys
 
-MNT = os.environ.get("KS_RUNC_MNT", "").strip()
+MNT = os.environ.get("BOB_RUNC_MNT", "").strip()
 VOL = "ks-runc-fs"
 
 stream = sys.stdin.read()
@@ -19,16 +19,16 @@ if not MNT:
     sys.exit(0)
 
 if not MNT.startswith("/"):
-    sys.exit("post-render: KS_RUNC_MNT must be an absolute path, got %r" % MNT)
+    sys.exit("post-render: BOB_RUNC_MNT must be an absolute path, got %r" % MNT)
 
 try:
     import yaml
 except ImportError:
-    sys.exit("post-render: KS_RUNC_MNT needs PyYAML (pip install pyyaml)")
+    sys.exit("post-render: BOB_RUNC_MNT needs PyYAML (pip install pyyaml)")
 
 def is_node_agent(doc):
     return (isinstance(doc, dict) and doc.get("kind") == "DaemonSet"
-            and doc.get("metadata", {}).get("name") == "node-agent")
+            and doc.get("metadata", {}).get("name") == "bob-daemon")
 
 out, patched = [], 0
 for chunk in stream.split("\n---\n"):
@@ -53,8 +53,8 @@ for chunk in stream.split("\n---\n"):
     patched += 1
 
 if patched != 1:
-    sys.exit("post-render: expected exactly 1 node-agent DaemonSet, patched %d" % patched)
+    sys.exit("post-render: expected exactly 1 bob-daemon DaemonSet, patched %d" % patched)
 
-sys.stderr.write("post-render: mounted %s into node-agent at /host%s\n" % (MNT, MNT))
+sys.stderr.write("post-render: mounted %s into bob-daemon at /host%s\n" % (MNT, MNT))
 sys.stdout.write("\n---\n".join(out))
 '

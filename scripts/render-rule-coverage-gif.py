@@ -12,7 +12,7 @@ firing, with the un-confirmed rules classified honestly rather than left blank.
 
   green  verified  the rule is asserted by an attack AND was observed firing
   amber  probe     exercised but not assertable here (kernel-gated, EPERM,
-                   baseline-suppressed, not emitted by this node-agent build)
+                   baseline-suppressed, not emitted by this bob-daemon build)
   grey   excluded  deliberately out of scope for this app
   red    gap       in the ruleset, nothing in the suite covers it
 
@@ -30,7 +30,7 @@ should match the reason comments in the suite.
 
 Usage:
   render-rule-coverage-gif.py --out redis-killchain.gif \
-      --ruleset kubescape/.rules-from-chart.yaml   # make rules-from-chart \
+      --ruleset bob-daemon/.rules-from-chart.yaml   # make rules-from-chart \
       --suite example/deprecated/redis/distros/attacks/redis-oss.yaml \
       --metrics results/metrics.json \
       --title "redis" \

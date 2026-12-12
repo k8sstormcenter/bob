@@ -6,7 +6,7 @@
 
 """Confusion matrix over a recorded dataset (layout: see README.md), from live alerts and dx KPI rows.
 
-Positives are suite steps run in an attack build. A step is detected when node-agent raised a
+Positives are suite steps run in an attack build. A step is detected when bob-daemon raised a
 non-floor alert tagged to it (collect.py alerts --fire), or when dx scored its suspicion with a
 malicious verdict backed by a witness source — verdict=malicious and source in {forest,wire,dc_snoop}
 (collect.py kpi). Negatives are clean builds. A clean build is a false positive
@@ -131,7 +131,7 @@ def main():
         print(f"   clean builds quiet {tn}/{len(cleans)}", end="")
     print("\n")
     if rows:
-        print("| build | step | node-agent rules | KPI witnessed | detected |")
+        print("| build | step | bob-daemon rules | KPI witnessed | detected |")
         print("|---|---|---|---|---|")
         for r in rows:
             print(f"| {r['build']} | {r['step']} | {' '.join(r['node_agent']) or '-'} | "

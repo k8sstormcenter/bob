@@ -14,11 +14,11 @@
 # profileDependency: 2 == NotRequired — the rule fires with no SBoB, which is
 # exactly the contrast against cp-php2shell.yaml (the SBoB/R0001 arm).
 ---
-apiVersion: kubescape.io/v1
+apiVersion: rules.sbob/v1
 kind: Rules
 metadata:
   name: php2shell-rules
-  namespace: honey
+  namespace: bob
 spec:
   rules:
   - id: R1505
@@ -46,7 +46,7 @@ spec:
         expression: "event.comm in ['sh','bash','dash','ash','zsh'] && event.pcomm in ['apache2','httpd','php','php-fpm','php-cgi','nginx']"
       uniqueId: event.comm + '_' + event.pcomm + '_' + event.exepath
 ---
-apiVersion: kubescape.io/v1
+apiVersion: rules.sbob/v1
 kind: RuntimeRuleAlertBinding
 metadata:
   name: php2shell-webshell-binding

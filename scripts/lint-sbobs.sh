@@ -8,7 +8,7 @@ set -euo pipefail
 
 BOBCTL=${BOBCTL:-bobctl}
 BASELINE=${BASELINE:-.github/sbob-lint-baseline.txt}
-ROOTS=${ROOTS:-example kubescape}
+ROOTS=${ROOTS:-example bob-daemon}
 EXCLUDE=${EXCLUDE:-example/deprecated/}
 
 tmp=$(mktemp -d)
@@ -24,11 +24,11 @@ declare -A seen=()
 
 while IFS= read -r -d '' f; do
   [[ $f == $EXCLUDE* ]] && continue
-  grep -q '^kind: ContainerProfile' "$f" || continue
+  grep -q '^kind: RuntimeProfile' "$f" || continue
   rm -f "$tmp"/doc.*
   awk -v out="$tmp/doc." 'BEGIN{n=0} /^---[[:space:]]*$/{n++; next} {print > (out n)}' "$f"
   for d in $(ls "$tmp"/doc.* | sort -t. -k2 -n); do
-    grep -q '^kind: ContainerProfile' "$d" || continue
+    grep -q '^kind: RuntimeProfile' "$d" || continue
     idx=${d##*.}
     id="$f#$idx"
     checked=$((checked + 1))
@@ -38,7 +38,7 @@ while IFS= read -r -d '' f; do
       fi
       continue
     fi
-    if grep -qE '^    (sbob|signature\.kubescape\.io)/fragment-class: "?(admission|overlay|runtime)' "$d" && grep -qE '^ +- ' <<<"$out" && ! grep -E '^ +- ' <<<"$out" | grep -qvE 'no container has any runtime data|has 0 (execs|opens|syscalls), want >= 1'; then
+    if grep -qE '^    sbob/fragment-class: "?(admission|overlay|runtime)' "$d" && grep -qE '^ +- ' <<<"$out" && ! grep -E '^ +- ' <<<"$out" | grep -qvE 'no container has any runtime data|has 0 (execs|opens|syscalls), want >= 1'; then
       continue
     fi
     failed=$((failed + 1))

@@ -13,7 +13,7 @@ What you do not get: the simulation of common CVE types and the D, N, P numbers.
 ## 0. What you need
 
 - A Kubernetes cluster you may break (k3s, kind, a playground), `kubectl`, `helm`, `make`, `python3`, `jq`.
-- This repository checked out, and `docker login` done for the registry the node agent image comes from (`make kubescape` tells you if it is missing).
+- This repository checked out, and `docker login` done for the registry the bob-daemon image comes from (`make bob-daemon` tells you if it is missing).
 
 ```bash
 git clone https://github.com/k8sstormcenter/bob && cd bob
@@ -26,10 +26,10 @@ You need bobctl v0.1.30 or newer. Older releases cannot write the subtract list 
 ## 1. Install the agent
 
 ```bash
-make kubescape KUBESCAPE_CHART_VER=1.41.0-duckling193 KS_LEARN_PERIOD=8m
-kubectl -n honey rollout status ds/node-agent --timeout=600s
-kubectl -n honey rollout status deploy/storage --timeout=300s
-kubectl -n honey get rules default-rules -o json | python3 scripts/enable-rules.py R0002 | kubectl replace -f -
+make bob-daemon BOB_CHART_VER=1.41.0-duckling255 BOB_LEARN_PERIOD=8m
+kubectl -n bob rollout status ds/bob-daemon --timeout=600s
+kubectl -n bob rollout status deploy/bob-keeper --timeout=300s
+kubectl -n bob get rules.rules.sbob default-rules -o json | python3 scripts/enable-rules.py R0002 | kubectl replace -f -
 ```
 
 The last line switches on the file access rule, which ships switched off.
@@ -61,15 +61,15 @@ done
 Then wait until the learned profile is complete:
 
 ```bash
-until kubectl get containerprofiles -n nats -l kubescape.io/workload-name=nats,kubescape.io/workload-container-name=nats \
-  -o jsonpath='{.items[*].metadata.annotations.kubescape\.io/status}' | grep -q completed; do sleep 20; done
+until kubectl get containerprofiles -n nats -l sbob/workload-name=nats,sbob/workload-container-name=nats \
+  -o jsonpath='{.items[*].metadata.annotations.sbob/status}' | grep -q completed; do sleep 20; done
 ```
 
 ## 4. Turn what was learned into an SBoB
 
 ```bash
 mkdir -p nats-sbob/in
-P=$(kubectl get containerprofiles -n nats -l kubescape.io/workload-name=nats,kubescape.io/workload-container-name=nats -o jsonpath='{.items[0].metadata.name}')
+P=$(kubectl get containerprofiles -n nats -l sbob/workload-name=nats,sbob/workload-container-name=nats -o jsonpath='{.items[0].metadata.name}')
 bobctl get "$P" -n nats -o yaml > nats-sbob/in/learned.yaml
 
 TRAITS=$(bobctl conditions -n nats --pod nats-0 --container nats -o traits)
@@ -92,7 +92,7 @@ On the cluster this was written on, bobctl found `go,shared-pid,open-egress`, le
 
 ```bash
 bobctl apply -f nats-sbob/sbob.yaml -n nats
-helm upgrade nats nats/nats --version 2.15.3 -n nats --reuse-values --set-string 'podTemplate.merge.metadata.labels.kubescape\.io/user-defined-profile=nats'
+helm upgrade nats nats/nats --version 2.15.3 -n nats --reuse-values --set-string 'podTemplate.merge.metadata.labels.sbob/user-defined-profile=nats'
 kubectl -n nats rollout status sts/nats --timeout=180s
 ```
 
@@ -104,7 +104,7 @@ Let the traffic run for five minutes, repeat the operator commands of step 3 onc
 
 ```bash
 UID_NOW=$(kubectl -n nats get pod nats-0 -o jsonpath='{.metadata.uid}')
-kubectl -n honey logs ds/node-agent --since=10m | grep -a '"RuleID"' | sed 's/^[^{]*//' \
+kubectl -n bob logs ds/bob-daemon --since=10m | grep -a '"RuleID"' | sed 's/^[^{]*//' \
   | jq -r --arg u "$UID_NOW" 'select(.RuntimeK8sDetails.podUID==$u and .RuntimeK8sDetails.containerName=="nats") | [.RuleID, .RuntimeProcessDetails.processTree.comm, (.BaseRuntimeMetadata.arguments.message // "")] | @tsv' \
   | sort | uniq -c
 ```

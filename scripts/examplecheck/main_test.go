@@ -12,7 +12,7 @@ import (
 
 func doc(t *testing.T, s string) *profileDoc {
 	t.Helper()
-	p, err := parseProfile([]byte("apiVersion: v1\nkind: ContainerProfile\nmetadata: {name: p, annotations: {sbob/generator-ref: abc1234}}\nspec:\n" + s))
+	p, err := parseProfile([]byte("apiVersion: profiles.sbob/v1beta1\nkind: RuntimeProfile\nmetadata: {name: p, annotations: {sbob/generator-ref: abc1234}}\nspec:\n" + s))
 	if err != nil || p == nil {
 		t.Fatalf("parse: %v", err)
 	}

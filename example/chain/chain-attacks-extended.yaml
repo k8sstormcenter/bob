@@ -29,7 +29,7 @@ metadata:
       DNS labels and queries <chunk>.1.1.1.1.nip.io one per chunk
       (nip.io is a public wildcard resolver — <a.b.c.d>.nip.io
       always resolves to a.b.c.d, so each chunk is a guaranteed-
-      resolvable DNS query that node-agent's trace_dns gadget
+      resolvable DNS query that bob-daemon's trace_dns gadget
       observes). Each query is a separate R0005 event with the
       encoded payload visible in alert metadata. Operators get to
       SEE the leaked bytes in the SIEM rather than just an anomaly
@@ -46,7 +46,7 @@ metadata:
           → R0005 BLIND today (networkEventsStreaming=disable)
           → R0011 BLIND
 
-    Flip kubescape/values.yaml networkEventsStreaming to `enable` and
+    Flip bob-daemon/values.yaml networkEventsStreaming to `enable` and
     R0011 isTriggerAlert to true → both stages become fully detected.
 
 target:
@@ -119,7 +119,7 @@ attacks:
   # Same primitive as s5, but the perl child also splits the extracted
   # row into base32 labels (DNS label limit: 63 chars, RFC 1035) and
   # issues one `getent hosts <chunk>.1.1.1.1.nip.io` per chunk.
-  # Each getent triggers a DNS lookup that node-agent's trace_dns
+  # Each getent triggers a DNS lookup that bob-daemon's trace_dns
   # gadget observes; R0005 fires per query (`<chunk>.1.1.1.1.nip.io`
   # is not in chain-redis NN egress) and alertmanager records the
   # encoded label in alert.labels.address — operators see the actual
@@ -128,7 +128,7 @@ attacks:
   # nip.io is a public wildcard DNS service: any subdomain of
   # <a.b.c.d>.nip.io resolves to a.b.c.d. So `<chunk>.1.1.1.1.nip.io`
   # always returns 1.1.1.1, which gives us a guaranteed-resolvable
-  # DNS query name per chunk (node-agent's R0005 only fires on
+  # DNS query name per chunk (bob-daemon's R0005 only fires on
   # queries the resolver actually answers — NXDOMAIN responses
   # don't populate event.name reliably, so the previous
   # attacker.example.com pattern was silently BLIND even with the

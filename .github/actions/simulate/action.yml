@@ -73,16 +73,16 @@ runs:
         kubectl -n kube-system rollout status ds/cilium --timeout=300s || { echo "Cilium not ready on the second cluster: Portability is not measured"; exit 0; }
         kubectl wait --for=condition=ready node --all --timeout=150s
         echo "second cluster: Cilium 1.20.5 (the first cluster runs k3s's Flannel), pods $(kubectl get nodes -o jsonpath='{.items[0].spec.podCIDR}')"
-        agent=no; for try in 1 2 3; do make kubescape KUBESCAPE_CHART_VER="$CHART_VER" KS_LEARN_PERIOD=8m > /tmp/kubescape-b.log 2>&1 && { agent=yes; break; }; echo "agent install failed on the second cluster, try $try"; sleep 30; done
-        [ "$agent" = yes ] || { tail -5 /tmp/kubescape-b.log; echo "agent install failed on the second cluster: Portability is not measured"; exit 0; }
+        agent=no; for try in 1 2 3; do make bob-daemon BOB_CHART_VER="$CHART_VER" BOB_LEARN_PERIOD=8m > /tmp/bob-daemon-b.log 2>&1 && { agent=yes; break; }; echo "agent install failed on the second cluster, try $try"; sleep 30; done
+        [ "$agent" = yes ] || { tail -5 /tmp/bob-daemon-b.log; echo "agent install failed on the second cluster: Portability is not measured"; exit 0; }
         if [ -s out/enabled-rules.txt ]; then
-          kubectl -n honey get rules default-rules -o json | python3 scripts/enable-rules.py "$(cat out/enabled-rules.txt)" | kubectl replace -f -
+          kubectl -n bob get rules.rules.sbob default-rules -o json | python3 scripts/enable-rules.py "$(cat out/enabled-rules.txt)" | kubectl replace -f -
         fi
-        kubectl -n honey rollout status ds/node-agent --timeout=600s
-        kubectl -n honey rollout status deploy/storage --timeout=300s
+        kubectl -n bob rollout status ds/bob-daemon --timeout=600s
+        kubectl -n bob rollout status deploy/bob-keeper --timeout=300s
         for i in $(seq 1 120); do
-          APOD=$(kubectl -n honey get pods -l app=node-agent --field-selector=status.phase=Running -o jsonpath='{.items[0].metadata.name}' 2>/dev/null || true)
-          L=$(kubectl -n honey logs "$APOD" 2>/dev/null || true)
+          APOD=$(kubectl -n bob get pods -l app.kubernetes.io/component=bob-daemon --field-selector=status.phase=Running -o jsonpath='{.items[0].metadata.name}' 2>/dev/null || true)
+          L=$(kubectl -n bob logs "$APOD" -c bob-daemon 2>/dev/null || true)
           cw=$(printf '%s' "$L" | grep -c 'ContainerWatcher started successfully' || true)
           tr=$(printf '%s' "$L" | grep -c 'Started tracer' || true)
           if [ "${cw:-0}" -ge 1 ] && [ "${tr:-0}" -ge 15 ]; then break; fi

@@ -15,7 +15,7 @@ kind: Namespace
 metadata:
   name: chain
   labels:
-    kubescape.io/ignore: "false"
+    sbob/ignore: "false"
 
 # ────────────────────── postgres-vuln ─────────────────────────────────
 ---
@@ -47,14 +47,14 @@ spec:
     metadata:
       labels:
         app: chain-postgres
-        # User-supplied profile + network labels (node-agent contract:
+        # User-supplied profile + network labels (bob-daemon contract:
         # pkg/objectcache/shared_container_data.go:26,167,177).
         # When example/chain/sbobs/{ap,nn}-chain-postgres.yaml are
-        # applied BEFORE the pod starts, node-agent loads them directly
+        # applied BEFORE the pod starts, bob-daemon loads them directly
         # without going through the learning phase. If the sbobs aren't
-        # present, the pod still runs and kubescape relearns from
+        # present, the pod still runs and bob-daemon relearns from
         # scratch — labels are harmless absent the referenced AP/NN.
-        kubescape.io/user-defined-profile: chain-postgres
+        sbob/user-defined-profile: chain-postgres
     spec:
       containers:
         - name: pg-vuln
@@ -141,7 +141,7 @@ spec:
     metadata:
       labels:
         app: chain-redis
-        kubescape.io/user-defined-profile: chain-redis
+        sbob/user-defined-profile: chain-redis
     spec:
       containers:
         - name: redis
@@ -203,7 +203,7 @@ spec:
     metadata:
       labels:
         app: chain-backend
-        kubescape.io/user-defined-profile: chain-backend
+        sbob/user-defined-profile: chain-backend
     spec:
       containers:
         - name: chain-backend
@@ -269,7 +269,7 @@ spec:
     metadata:
       labels:
         app: chain-frontend
-        kubescape.io/user-defined-profile: chain-frontend
+        sbob/user-defined-profile: chain-frontend
     spec:
       containers:
         - name: chain-frontend

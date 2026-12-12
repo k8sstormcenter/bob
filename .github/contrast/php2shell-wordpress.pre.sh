@@ -8,7 +8,7 @@ docker pull -q "$IMG:$TAG"
 docker tag "$IMG:$TAG" php2shell-wordpress:demo
 docker save php2shell-wordpress:demo | sudo k3s ctr images import -
 for f in mariadb wordpress loadgen; do
-  sed -e 's#ghcr.io/k8sstormcenter/php2shell-wordpress:latest#php2shell-wordpress:demo#' -e '/kubescape.io\/user-defined-profile/d' \
+  sed -e 's#ghcr.io/k8sstormcenter/php2shell-wordpress:latest#php2shell-wordpress:demo#' -e '/sbob\/user-defined-profile/d' \
     "example/php2shell-wordpress/$f.yaml" | kubectl apply -f -
 done
 kubectl label namespace wordpress bobctl.k8sstormcenter.io/simulation=allowed --overwrite

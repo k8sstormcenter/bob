@@ -15,7 +15,7 @@ The draft spec maybe found [here](https://github.com/k8sstormcenter/sbob-spec/bl
 | | Feature | When |
 |---|---|---|
 | 1 | MCP server: produce an SBOB for your own application | soon |
-| 2 | Signature fragment release of node-agent | ~January 2027 (fork and open PR to upstream) |
+| 2 | Signature fragment release of bob-daemon | ~January 2027 (fork and open PR to upstream) |
 | 3 | Auto-suggestion of SBOBs from discovery in a live cluster | TBD |
 
 # Software Bill of Behavior SBOB 
@@ -122,7 +122,7 @@ One file per container still works. But `nobody knows everything`: the vendor kn
 
 ## Also new
 
-- **Tighter paths.** `/etc/envoy/..⋯` now means the dated ConfigMap directory and nothing else. Before, we had to allow any name in there, which is exactly where an attacker would drop a file. Needs bobctl v0.1.32 or newer and the kubescape-operator chart `1.41.0-duckling231` or newer.
+- **Tighter paths.** `/etc/envoy/..⋯` now means the dated ConfigMap directory and nothing else. Before, we had to allow any name in there, which is exactly where an attacker would drop a file. Needs bobctl v0.2.0 or newer and the bob-daemon chart `1.41.0-duckling255` or newer.
 - **runc is not your app.** What the container runtime does to start a container, or to get you in with `kubectl exec`, no longer pollutes the application's profile. It gets its own.
 - **Coming: know what it was learned on.** A node's profile already comes in parts: kernel, packages, container runtime, and your own. Next, each part will say in plain text where it comes from: kernel release and build, the OS and its package database, the runtime and CNI with their versions. Readable by a human, no decoder ring, with a short hash of the same fields next to it for machines. `Specified, not shipped yet`: no agent writes it today.
 - **Same SBoB, different cluster.** Every SBoB gets bound a second time on a fresh cluster with a different CNI and different addresses. If it only alerts there, it wasn't portable: that's the P in D · N · P.
@@ -142,7 +142,7 @@ Release binaries are cosign-signed (`bobctl-linux-amd64.sigstore.json`). Version
 | fetch what the agent learned | `bobctl get <profile> -n NS -o yaml > profiles/app.yaml` |
 | turn it into an SBoB | `bobctl generalize -d profiles/ --sbob <label>-<container> -n NS -o sbob.yaml` |
 | check that the agent will accept it | `bobctl validate --file sbob.yaml` |
-| put it on the cluster | `bobctl apply -f sbob.yaml -n NS`, then label the pod template `kubescape.io/user-defined-profile: <label>` |
+| put it on the cluster | `bobctl apply -f sbob.yaml -n NS`, then label the pod template `sbob/user-defined-profile: <label>` |
 | split it into fragments | `bobctl bundle sbob.yaml --name <label>-<container> -d fragments/` |
 | see what changed between two versions | `bobctl diff --file-a old.yaml --file-b new.yaml` |
 | check recorded alerts against it, offline | `bobctl replay -p sbob.yaml -a alerts/` |

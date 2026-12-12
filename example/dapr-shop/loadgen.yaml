@@ -5,9 +5,9 @@
 
 # Benign baseline / "functional confusion" traffic for the dapr-shop demo — k6 edition.
 #
-# Lives in its OWN namespace (`shop-loadgen`) so node-agent's
+# Lives in its OWN namespace (`shop-loadgen`) so bob-daemon's
 # `excludeNamespaces` rule skips the client pods. Add `shop-loadgen` to
-# excludeNamespaces in bob/kubescape/values.yaml. Same convention as
+# excludeNamespaces in bob/bob-daemon/values.yaml. Same convention as
 # example/chain/loadgen.yaml.
 #
 # Replaces the earlier curl-loop with a k6 model that behaves like a real
@@ -33,7 +33,7 @@ kind: Namespace
 metadata:
   name: shop-loadgen
   labels:
-    kubescape.io/ignore: "true"
+    sbob/ignore: "true"
     app.kubernetes.io/part-of: dapr-shop-demo
 ---
 apiVersion: v1
@@ -41,7 +41,7 @@ kind: ConfigMap
 metadata:
   name: shop-loadgen-k6
   namespace: shop-loadgen
-  labels: {kubescape.io/ignore: "true"}
+  labels: {sbob/ignore: "true"}
 data:
   script.js: |
     import http from 'k6/http';
@@ -106,13 +106,13 @@ kind: Deployment
 metadata:
   name: shop-loadgen
   namespace: shop-loadgen
-  labels: {app: shop-loadgen, kubescape.io/ignore: "true"}
+  labels: {app: shop-loadgen, sbob/ignore: "true"}
 spec:
   replicas: 2   # multiple client source IPs
   selector: {matchLabels: {app: shop-loadgen}}
   template:
     metadata:
-      labels: {app: shop-loadgen, kubescape.io/ignore: "true"}
+      labels: {app: shop-loadgen, sbob/ignore: "true"}
     spec:
       containers:
         - name: k6

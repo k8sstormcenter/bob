@@ -16,7 +16,7 @@ SRC=${1:?directory with the downloaded sbob-* artifacts}
 MAP=${2:-.github/contrast/examples.txt}
 REPORT=${3:-/dev/stdout}
 placed=0 held=0 same=0 fragments=0
-content() { grep -v -e '^#' -e 'signature.kubescape.io/generator-ref:' -e 'sbob/generator-ref:' "$1"; }
+content() { grep -v -e '^#' -e 'sbob/generator-ref:' "$1"; }
 header() {
   echo '# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>'
   echo '# SPDX-License-Identifier: Apache-2.0'
@@ -26,7 +26,7 @@ header() {
 place_fragments() {
   local dir=$1 app=$2 dest=$3 stem=${3%.yaml} g part fdest keep=" "
   for g in "$dir/$app"-fragment-*.yaml; do
-    [ -f "$g" ] && grep -q '^kind: ContainerProfile' "$g" || continue
+    [ -f "$g" ] && grep -q '^kind: RuntimeProfile' "$g" || continue
     part=$(basename "$g" .yaml); part=${part#"$app"-fragment-}
     fdest="$stem.$part.yaml"; keep="$keep$fdest "
     [ -f "$fdest" ] && cmp -s <(content "$fdest") <(content "$g") && continue
@@ -52,7 +52,7 @@ while IFS= read -r f; do
     held=$((held + 1))
     continue
   fi
-  if [ "$(jq -r .pass "$gate")" != true ] || ! grep -q '^kind: ContainerProfile' "$f"; then
+  if [ "$(jq -r .pass "$gate")" != true ] || ! grep -q '^kind: RuntimeProfile' "$f"; then
     why=$(jq -r '[.checks[] | select(.pass == false) | .name + ": " + .value] | join("; ")' "$gate")
     echo "| $app | held back | $dest left as it is | ${why//|/ } |" >> "$REPORT"
     held=$((held + 1))

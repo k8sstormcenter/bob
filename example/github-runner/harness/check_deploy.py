@@ -7,7 +7,7 @@
 """Guards for deploy/: what Flux applies must be bindable authored profiles.
 
 - every file is a kustomization resource and every resource exists
-- each ContainerProfile is authored (managed-by: User) and carries no kubescape.io/status
+- each ContainerProfile is authored (managed-by: User) and carries no sbob/status
 - no fragment labels: the agent binds one profile per container and composes nothing
 - a multi-container workload has one profile per container (<label>-<container>), never the flat <label>
 - no exec path whose basename is a wildcard, except the collapsed exec {path: DIR/⋯, args: [DIR/⋯, ⋯⋯]}
@@ -41,11 +41,11 @@ def main():
             ann, lab = md.get("annotations") or {}, md.get("labels") or {}
             if d.get("kind") != "ContainerProfile":
                 continue
-            if ann.get("kubescape.io/managed-by") != "User":
-                errs.append(f"{n}: annotation kubescape.io/managed-by must be User")
-            if "kubescape.io/status" in ann:
-                errs.append(f"{n}: authored profile carries kubescape.io/status")
-            errs += [f"{n}: fragment label {k}" for k in lab if k.startswith("kubescape.io/profile-fragment")]
+            if ann.get("sbob/managed-by") != "User":
+                errs.append(f"{n}: annotation sbob/managed-by must be User")
+            if "sbob/status" in ann:
+                errs.append(f"{n}: authored profile carries sbob/status")
+            errs += [f"{n}: fragment label {k}" for k in lab if k.startswith("sbob/profile-fragment")]
             spec = d.get("spec") or {}
             for e in spec.get("execs") or []:
                 path = e.get("path") or ""
