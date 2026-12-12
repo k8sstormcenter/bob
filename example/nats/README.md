@@ -27,9 +27,9 @@ You need bobctl v0.1.30 or newer. Older releases cannot write the subtract list 
 
 ```bash
 make bob-daemon BOB_CHART_VER=1.41.0-duckling256 BOB_LEARN_PERIOD=8m
-kubectl -n bob rollout status ds/bob-daemon --timeout=600s
-kubectl -n bob rollout status deploy/bob-keeper --timeout=300s
-kubectl -n bob get rules.rules.sbob default-rules -o json | python3 scripts/enable-rules.py R0002 | kubectl replace -f -
+kubectl -n honey rollout status ds/bob-daemon --timeout=600s
+kubectl -n honey rollout status deploy/bob-keeper --timeout=300s
+kubectl -n honey get rules.rules.sbob default-rules -o json | python3 scripts/enable-rules.py R0002 | kubectl replace -f -
 ```
 
 The last line switches on the file access rule, which ships switched off.
@@ -104,7 +104,7 @@ Let the traffic run for five minutes, repeat the operator commands of step 3 onc
 
 ```bash
 UID_NOW=$(kubectl -n nats get pod nats-0 -o jsonpath='{.metadata.uid}')
-kubectl -n bob logs ds/bob-daemon --since=10m | grep -a '"RuleID"' | sed 's/^[^{]*//' \
+kubectl -n honey logs ds/bob-daemon --since=10m | grep -a '"RuleID"' | sed 's/^[^{]*//' \
   | jq -r --arg u "$UID_NOW" 'select(.RuntimeK8sDetails.podUID==$u and .RuntimeK8sDetails.containerName=="nats") | [.RuleID, .RuntimeProcessDetails.processTree.comm, (.BaseRuntimeMetadata.arguments.message // "")] | @tsv' \
   | sort | uniq -c
 ```

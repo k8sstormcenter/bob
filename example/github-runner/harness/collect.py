@@ -180,7 +180,7 @@ def main():
     kp.add_argument("--out", required=True)
     kp.set_defaults(fn=kpi)
     rh = sub.add_parser("rules-hash", help="sha256[:12] of the live Rules spec, sorted-keys JSON")
-    rh.add_argument("--rules-namespace", default="bob")
+    rh.add_argument("--rules-namespace", default="honey")
     rh.add_argument("--rules-name", default="default-rules")
     rh.set_defaults(fn=rules_hash)
     a = p.parse_args()

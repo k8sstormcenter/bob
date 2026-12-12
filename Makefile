@@ -78,10 +78,10 @@ help:
 .PHONY: bob-daemon
 bob-daemon:
 	@echo "chart: $(BOB_CHART_URL)"
-	kubectl create ns bob --dry-run=client -o yaml | kubectl apply -f -
+	kubectl create ns honey --dry-run=client -o yaml | kubectl apply -f -
 	@test -s $(BOB_PULL_CONFIG) || { echo "ERROR: no docker config at $(BOB_PULL_CONFIG): the chart's images are private, run docker login first"; exit 1; }
-	kubectl create secret docker-registry duckling-pull -n bob --from-file=.dockerconfigjson=$(BOB_PULL_CONFIG) --dry-run=client -o yaml | kubectl apply -f -
-	helm upgrade --install bob-daemon $(BOB_CHART_URL) -n bob --create-namespace --values bob-daemon/values.yaml $(BOB_RUNC_FLAGS) $(BOB_LEARN_FLAGS) $(BOB_POST_RENDER_FLAGS) $(BOB_EXTRA)
+	kubectl create secret docker-registry duckling-pull -n honey --from-file=.dockerconfigjson=$(BOB_PULL_CONFIG) --dry-run=client -o yaml | kubectl apply -f -
+	helm upgrade --install bob-daemon $(BOB_CHART_URL) -n honey --create-namespace --values bob-daemon/values.yaml $(BOB_RUNC_FLAGS) $(BOB_LEARN_FLAGS) $(BOB_POST_RENDER_FLAGS) $(BOB_EXTRA)
 	./bob-daemon/set-signature-verification.sh $(BOB_SIGNATURES)
 
 .PHONY: show-config
@@ -99,35 +99,35 @@ show-config:
 .PHONY: wait-bob-daemon
 wait-bob-daemon:
 	@echo "Waiting for the bob-daemon DaemonSet to become ready (no restart)..."
-	kubectl rollout status -n bob ds bob-daemon --timeout=300s
-	@for p in $$(kubectl -n bob get pods -l app.kubernetes.io/component=bob-daemon -o name); do \
+	kubectl rollout status -n honey ds bob-daemon --timeout=300s
+	@for p in $$(kubectl -n honey get pods -l app.kubernetes.io/component=bob-daemon -o name); do \
 	  for i in $$(seq 1 90); do \
-	    L=$$(kubectl -n bob logs $$p 2>/dev/null | grep 'Started tracer'); \
+	    L=$$(kubectl -n honey logs $$p 2>/dev/null | grep 'Started tracer'); \
 	    echo "$$L" | grep -q trace_open && echo "$$L" | grep -q trace_exec && break; \
 	    sleep 5; \
 	  done; \
 	  prev=-1; for i in $$(seq 1 30); do \
-	    n=$$(kubectl -n bob logs $$p 2>/dev/null | grep -c 'Started tracer'); \
+	    n=$$(kubectl -n honey logs $$p 2>/dev/null | grep -c 'Started tracer'); \
 	    [ "$$n" = "$$prev" ] && break; prev=$$n; sleep 10; \
 	  done; \
 	  echo "$$p: $$prev tracers started"; \
 	done
 	@echo "=== bob-daemon pods ==="
-	kubectl get pods -n bob -l app.kubernetes.io/component=bob-daemon -o wide
+	kubectl get pods -n honey -l app.kubernetes.io/component=bob-daemon -o wide
 
 .PHONY: alertmanager
 alertmanager:
-	@echo "Deploying alertmanager in namespace bob..."
-	kubectl create namespace bob --dry-run=client -o yaml | kubectl apply -f -
-	kubectl apply -n bob -f bob-daemon/alertmanager.yaml
-	kubectl wait --for=create pod -l app=alertmanager -n bob --timeout=60s
-	kubectl wait --for=condition=ready pod -l app=alertmanager -n bob --timeout=120s
-	@echo "Alertmanager ready. Forward with: kubectl -n bob port-forward svc/alertmanager 9093:9093"
+	@echo "Deploying alertmanager in namespace honey..."
+	kubectl create namespace honey --dry-run=client -o yaml | kubectl apply -f -
+	kubectl apply -n honey -f bob-daemon/alertmanager.yaml
+	kubectl wait --for=create pod -l app=alertmanager -n honey --timeout=60s
+	kubectl wait --for=condition=ready pod -l app=alertmanager -n honey --timeout=120s
+	@echo "Alertmanager ready. Forward with: kubectl -n honey port-forward svc/alertmanager 9093:9093"
 
 .PHONY: uninstall
 uninstall:
-	-helm uninstall -n bob bob-daemon
-	-kubectl delete -n bob -f bob-daemon/alertmanager.yaml --ignore-not-found
+	-helm uninstall -n honey bob-daemon
+	-kubectl delete -n honey -f bob-daemon/alertmanager.yaml --ignore-not-found
 
 .PHONY: rules-from-chart
 rules-from-chart: $(BOB_RULES)
