@@ -25,12 +25,13 @@ cat >"$work/state/findings.json" <<JSON
 JSON
 profile() {
   cat <<YAML
-apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
-kind: ContainerProfile
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
 metadata:
   name: tiny
-  annotations: {kubescape.io/status: $1, kubescape.io/completion: complete}
-  labels: {kubescape.io/workload-container-name: tiny}
+  annotations: {sbob/status: $1, sbob/completion: complete}
+  labels: {sbob/subject-type: container, sbob/workload-container-name: tiny}
+subject: container
 spec:
   imageID: $ref
   execs:
