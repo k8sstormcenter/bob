@@ -2,34 +2,29 @@
 # SPDX-License-Identifier: Apache-2.0
 # Licensed under the Apache License, Version 2.0; see LICENSE.
 # All trademarks are expressly reserved.
-apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
-kind: ContainerProfile
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
 metadata:
   annotations:
-    kubescape.io/managed-by: User
     sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026","kernelRelease":"6.8.0-1073-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
-    sbob/spec-version: 0.3.2
-    signature.kubescape.io/certificate: "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJXekNDQVFLZ0F3SUJBZ0lSQUo2THdQTXN5NUMwejZIME5yV2NVL1F3Q2dZSUtvWkl6ajBFQXdJd0ZERVMKTUJBR0ExVUVBeE1KYkc5allXd3RhMlY1TUI0WERUSTJNVEl3TkRFek1qQXhPVm9YRFRJM01USXdOREV6TWpBeApPVm93RkRFU01CQUdBMVVFQXhNSmJHOWpZV3d0YTJWNU1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEClFnQUVmWFpPYWtWY1hFOTEvaG03YjFDcG5EZElyRmxOWVFRelRIN21uVm9GRTQ2ZERzdC9xemtNSUd2Y3VoOFIKQTZ5TEVmUFM3TWJMSEVLaGZLMEJLbUMvdHFNMU1ETXdEZ1lEVlIwUEFRSC9CQVFEQWdlQU1CTUdBMVVkSlFRTQpNQW9HQ0NzR0FRVUZCd01ETUF3R0ExVWRFd0VCL3dRQ01BQXdDZ1lJS29aSXpqMEVBd0lEUndBd1JBSWdEeHN3CmZYeEovZmExYndpN29oZUN1YXlBbzZNWXQwT0dDSlNiRUVkTnRQOENJR1NlNFBHUWE3cnRJMUhYM3VjRnV5c3QKMGQya2dDWXZ3T3ZCV2hnVHBXV2gKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
-    signature.kubescape.io/content: "H4sIAAAAAAAA/8xY3W7jNhN9FWGudj9Ipu0v2Y0F5KLI5mKBRbNIF0UXdWCMqJHEmiJZkkriBn6CPkzfqU9S0D+R0yjZYG2huYklDeecOUcUOeEdoBE/k3VCK0jBmfx24HThb9AS17XRTnih1WDeZOQ4GhoIza5HGXkcQQxzoXJI4Uwrj0KR/Wx1ISRBDDV5zNEjpHcgMSPpwtUDmBtt51JjnvBteqKwJkjBWF2Tr6hxEIPLdMayRuUyhJyokzacPB5ZWCxrUj7hEp2DFPQ1WYmLbbwkRRa9tpBCpjPu5aNIYqmAFPLj8dFkON6GK+18UghVkjVWKA8pTAhPitHJcHL0bvIej06K4Yiy4yFNjvL/j3B4sk2t0fOKbHJ9b3R2kuXvj99NJuN8TEfH77Yj2xHBXidKhb6x9ND/l5nRnfucPd0Z3YZ9Y+xjC7sTXuZMd+6uV8sYNnPnSU+SjdJEm1Cj0MqFNGeIh6mJllfCEw88DlLVSBkDR4OZkMKL9hndEneQ/noHBn0FKbDGWZYJxQKX1zr4g7YMY+Dfz5N7pVfL+JsIl1TSbYjvxqIW4wUQXUXwivg8/GpViBJiYOQ5a51i68BMN37n6YDU9WCBtdyj9BVztIaPXsQ6nQbe6XTNvKfgilD6arF6D42Vp5X3JmVMao4yfN7pZDgZ7i1vwxI9x7GnEEuY9y1jxdGniBvKkien4A1ls3WQteMOM/1avEdTsJN1z8n3e0M2vCuhnEflwzTsdDN8j43ybxoTnZ5Go7d76FxRRhvCqJMuWpFNp28aM53ejoenp6uf0XT69nuFepdnEIMULojcsXUPJQEzCojRLt7yKgZtSD1chsO7RIO8IlaLmgZ+YSjshIXEdcEXs7NPF+e/nJ9BDBezyw8XP376CldxaDc4OUdrVY/qe1B9SzLumSW8qn6AvTf5arXtWUG/6Mq5G+F5NQhK+iB4+YbYL7ltJDnW3dOEhuiJdiekhWbcJcNXXyD732svcfTaCxz3XOAzG3IPxJaclte9fNphLPv7z78YL61uTG/wddhghSp0Dwztv3lPIH/4eHl+9uXi8utBeNZ2VY2a/xeU4bI/D1dEQuV02zNHTR4Hvzmteubxus6c1+rwu65bOFa4zXdz+CU7wM/JKpKsrpm3qJxBS8rPqqYkgyWxKvydmTqfOfEHPSzg+0g7utGDigrRVefNXIV23ZmyUurMHXzBDtF+SK5icAvHUcr7UxBHnOvabA/80rv7g5ScCmyk/4H79eEMLJcxkMqNFsrf54saS/r4IcQ3N1+wXN+FPe2zloKvDl3uljGInJQXhaD8DKX8ySOft0CqtOTa05mdu+XynwAAAP//Xhoj998UAAA="
-    signature.kubescape.io/identity: "local-key"
-    signature.kubescape.io/issuer: "local"
-    signature.kubescape.io/signature: "MEYCIQCRE2MeCk7yV/g42MQ0bMgRhor5FdjqlYePJP54aSZS/wIhAKBbSLXhw6fwMKcFOpnUeHqVJFodZ7Ju3TP1N9mB63jL"
-    signature.kubescape.io/timestamp: "1796390419"
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+    sbob/certificate: "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJXekNDQVFLZ0F3SUJBZ0lSQU5DdkphT3V4OWFJNlV0Q2ExejV2WkV3Q2dZSUtvWkl6ajBFQXdJd0ZERVMKTUJBR0ExVUVBeE1KYkc5allXd3RhMlY1TUI0WERUSTJNVEl4TXpFMU1qazBNbG9YRFRJM01USXhNekUxTWprMApNbG93RkRFU01CQUdBMVVFQXhNSmJHOWpZV3d0YTJWNU1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEClFnQUVmWFpPYWtWY1hFOTEvaG03YjFDcG5EZElyRmxOWVFRelRIN21uVm9GRTQ2ZERzdC9xemtNSUd2Y3VoOFIKQTZ5TEVmUFM3TWJMSEVLaGZLMEJLbUMvdHFNMU1ETXdEZ1lEVlIwUEFRSC9CQVFEQWdlQU1CTUdBMVVkSlFRTQpNQW9HQ0NzR0FRVUZCd01ETUF3R0ExVWRFd0VCL3dRQ01BQXdDZ1lJS29aSXpqMEVBd0lEUndBd1JBSWdMSzFRCkdWUDNjS3ZxVGp0T1VWWmE3OEJsYnp1TzBpMTYybFFrR3gxQUI0c0NJQmpRenVKeGZzOGpXbGFFdzhMSW5DV1QKVjU1c3hLVFJSWGRCMm90SzV2VjEKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
+    sbob/content: "H4sIAAAAAAAA/8xY3W7jNhN9FYFXux8k0/KXPwvIRZHkYoFFs0gXRRdVYFDUSOKaIllylMQN/AR9mL5Tn6SgZFtO42yDtYXmxpY4w3PmDH+G4iNhRvwM1gmtSEKM1YWQ4EYu0xm9izNAFpOQzIXKSUJuGoWihk+dFwlJDchyhowkj0SyDKTzT23nrFG5BJIQJ+rIWF0DVtC4rUcSdp6FZWUNCiMumXMkIfoOrGSLtb0EBZahtiQhmc44ymeWyELhrfHk9ATitbnSDqNCqBKssUIhScgU2FkRn42nRyfTU3Z0VoxjyI7HMD3K/x+z8dm6a82QV2Cju01qsrMsPz0+mU4n+QSOjk/Wnq7JvgLHCBfGq+VaIRMK7NreI2ziutd2LjXLo41zpFgNXf7XyVmGZNX4YgKjVaIibXwahFZtN2eA+2FgllcCgWNjwZFENVKGhDPDMiEFir4NHoA7kvz6SAzDiiSENs7STCjquVBrn3BmS+9D/tkebXJ0uwz/FeEGSnjw9m1b0GO8AmJXELwCPvf/WhWiJCGhgJz2maKdYaYb3GodgbobLVgt9wi9ZQ46+OBVrGnqedO0Y95TcAVMYrVox6Gx8rxCNAmlUnMm/fRPpuPpeG95K5bgWxx7CrHA8qFltBxDiriHLHpxCt5DNuuMtPc7zPTr8Z5NwZ2se06+3xqwfqyEcsgU+mm4M5t+PTYK3zUmOD8P4vd76GwpgxVhsJMuaMnS9F1j0vRhMj4/b//iNH3/vULR5RkJiRTOi9xK6x5KPGbgEYNtvOVtSLQB9XQb9mPJDOMV0FrUMPI1xpfNQrIu4OvZxcfrq1+uLkhIrmc3l9c/fvxCbkNfRzg4B52qZ/E9ib4nmQzM4odqGGBEk7e77cAKhkVXzt0L5NXIKxmC4PUFcVhy20hwdPeZZt5k8MJxx3drj6fR+M0HSP/31kOM33qAk4ED/EZBHoDYgtPybpCl7X3pX3/8SXlpdWMGg699gRWq0AMw9N+ELyBffri5uvh8ffPlIDxduqpGzf8LSv84XA5bIqFyeBiYw3/9j746rQbmQV1nDrU6fNV1C0cLt1o3h9+yPfwcrAJJ65qiZcoZZkHhrGpKMKwEWvnfmanzmRO/w9MAvo90x2n0oKK8tT15U1cx251MaSl15g6+YXvrMCS3IXELx5mUm1sQB5zr2qwvt5LHzUVKDgVrJP7AsbvIIctlSEDlRguFm/6iZiV8uPT21ctnVnZvvqZ90lLw9tLlcRkSkYNCUQjIL5iUPyHj8x5IlRZcfzuz9bZc/h0AAP//eWigP7ETAAA="
+    sbob/identity: "local-key"
+    sbob/issuer: "local"
+    sbob/signature: "MEYCIQCDAPdYV37IUWunI8urbbnsmrXNROvgyyBdK64Pl4EVMQIhAME+qy8JPuaB4fOPDvaot+WDUJZNIYBeTyM71wnG7iR0"
+    sbob/timestamp: "1797175782"
   labels:
-    kubescape.io/workload-container-name: prometheus
     sbob/bundle: sim-prometheus-prometheus
     sbob/fragment-class: overlay
     sbob/generator: bobctl
-    sbob/generator-ref: d524902
+    sbob/generator-ref: b1276e1
     sbob/host-fingerprint: 9ea8f18094697a48f01eb50e94d31a08
     sbob/matcher-version: b8bd756992d2e456
+    sbob/subject-type: container
     sbob/version: "1"
-    signature.kubescape.io/bundle: sim-prometheus-prometheus
-    signature.kubescape.io/fragment-class: overlay
-    signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: d524902
-    signature.kubescape.io/matcher-version: b8bd756992d2e456
-    signature.kubescape.io/version: "1"
+    sbob/workload-container-name: prometheus
   name: sim-prometheus-prometheus-overlay-operations
   namespace: sim-prometheus
 spec:
@@ -89,3 +84,4 @@ spec:
       defaultAction: ""
   syscalls: null
 status: {}
+subject: container

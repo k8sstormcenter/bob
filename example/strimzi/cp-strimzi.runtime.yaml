@@ -9,11 +9,17 @@ metadata:
     sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026","kernelRelease":"6.8.0-1073-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
     sbob/managed-by: User
     sbob/spec-version: 0.4.0
+    sbob/certificate: "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJXekNDQVFHZ0F3SUJBZ0lRSUpRL0RPYUc2SG5abmprNTRDV1YzREFLQmdncWhrak9QUVFEQWpBVU1SSXcKRUFZRFZRUURFd2xzYjJOaGJDMXJaWGt3SGhjTk1qWXhNakV6TVRRMU1EQXlXaGNOTWpjeE1qRXpNVFExTURBeQpXakFVTVJJd0VBWURWUVFERXdsc2IyTmhiQzFyWlhrd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DCkFBUVdkZUU3MmxlQWp3NllNakh4dmxRb0VYRWtFZXl5QU94b3I0c2l1VWtuSzkvcjJYTTlDOFZDLzJiR0x5eG4KUDRpZ1R6dStIL3VSaVBvazE2anl4aHI0b3pVd016QU9CZ05WSFE4QkFmOEVCQU1DQjRBd0V3WURWUjBsQkF3dwpDZ1lJS3dZQkJRVUhBd013REFZRFZSMFRBUUgvQkFJd0FEQUtCZ2dxaGtqT1BRUURBZ05JQURCRkFpRUFoanZPCkxNYWZTNVNnMVJqVWVPV2o1U2ZQcFNPMlJ0dnh3RUoyZnlXYXUvMENJRXdsMlhiSi83UlVJQ2xqUHMwRzc2K3YKMzViUU04U3VBYnBEQU9yRm5lOVgKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
+    sbob/content: "H4sIAAAAAAAA/6xUUY7iRhC9S33b42HCMOA/ZFAWaTMg2OxmFY2scrtsOm53t7rLu2GRT5DD5E45SWQDZkarKFHEj9VVr+rV87O7joBWfiTnpdEQg3WmkIr8nc9MFn0ZZcQ4ggAqqXOIYdtoljVtTlUQQE2MOTJCfASFGSnfnfrmrNG5IojByzr07GT9TYYVFhVCcKooHJY1aQ6FQu8hBneiv+AlaXLIxkEMmckEq++Q0FHRoaOHpwmNLvDeeA4LqUty1knNEMOMcFqMpvez8WT2hONpcT+i7PGeZuP8hxHeTy+tNbLYkwu/DJZk0yx/epzMZg/5A40fJ5dK32S/keCQD7Z7S2E0o9TkLviVYdD11bhKGczDoTjUWHfdJ1/aAM7xd56FF2/aALwl0dmMTuwlk+DGkYdYN0oFINBiJpVk2eV+hWS+SZN360/PEPTnxTxJ1x+X2+1qsXyV2i7ni3S3nG+Td+fsbvnhx9XiGmyS+eYa/XyFPu/S+eKn1TO8BEC/kxikGEu603AEi7yHGCJiEZXONBYCKBSWvcJ1mrxfL39ZJhDAOt0u1s/vP3dc1hlB3p9eI3KNFvDSBm/JLHr/Nb8FW4dH/b9/8Ey1vxmnP/ioIqdJRQJtqtBzKvAmDvT8f/3xZ+SJe1tvp7pjZfRVf0BmF6G16Grjou4b//OcT9v/P6e4yZd0jY6GC5b3BVE19XfS9EM6+XeFLMzbWf9dd5+5gc5XP0ZdR+xQe4uONKf7piSLJUX77pnaOk+9/EZvh/7LoJcA/MELVGq4j56EMLW9bO9uUZ83SU4FNorngk8bC9o2ANK5NVLz0C9rLGm16PBz8AHLU+QaRRujpOi3zrENQOakWRaS8gSV2jGK6kqkS0d+COlV1LZ/BwAA//8dZ6irkgYAAA=="
+    sbob/identity: "local-key"
+    sbob/issuer: "local"
+    sbob/signature: "MEQCIGW+jU7/qkulp0Il1ej5o9xTW5KywsmnL7oHjNYby1CxAiBMdHqh+865uEYSc8FbDMsrtk9xepsM76VBu9yLl5akpg=="
+    sbob/timestamp: "1797173402"
   labels:
     sbob/bundle: sim-strimzi-kafka
     sbob/fragment-class: runtime
     sbob/generator: bobctl
-    sbob/generator-ref: 7668b81
+    sbob/generator-ref: b1276e1
     sbob/host-fingerprint: 9ea8f18094697a48f01eb50e94d31a08
     sbob/matcher-version: b8bd756992d2e456
     sbob/subject-type: container
@@ -25,6 +31,8 @@ spec:
   architectures: null
   capabilities:
     - CAP_CHOWN
+    - CAP_DAC_OVERRIDE
+    - CAP_DAC_READ_SEARCH
     - CAP_SETGID
     - CAP_SETPCAP
     - CAP_SETUID
@@ -44,6 +52,7 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/setgroups, processes: [/runc]}
     - {flags: [O_CLOEXEC, O_WRONLY], path: /proc/⋯/task/⋯/attr/apparmor/exec, processes: [/runc]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/task/⋯/fd, processes: [/runc]}
+    - {flags: [O_WRONLY], path: /run/containerd/runc/k8s.io/⋯/exec.fifo, processes: [/runc]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /runc, processes: [/runc]}
     - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/runc]}
   rulePolicies: null

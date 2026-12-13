@@ -3,13 +3,12 @@
 # Licensed under the Apache License, Version 2.0; see LICENSE.
 # All trademarks are expressly reserved.
 
-imagePullSecrets: duckling-pull
 nodeAgent:
   image:
     pullPolicy: Always
   config:
     alertManagerExporterUrls:
-      - alertmanager.bob.svc.cluster.local:9093
+      - alertmanager.honey.svc.cluster.local:9093
     maxLearningPeriod: 2m
     learningPeriod: 2m
     updatePeriod: 10000m
@@ -33,5 +32,5 @@ alertCRD:
   installDefault: true
   scopeClustered: true
 clusterName: bobexample
-namespace: bob
-excludeNamespaces: "kube-system,kube-public,kube-node-lease,local-path-storage,gmp-system,gmp-public,storm,lightening,cert-manager,kube-flannel,ingress-nginx,olm,px-operator,bob,pl,clickhouse,chain-loadgen"
+namespace: honey
+excludeNamespaces: "kube-system,kube-public,kube-node-lease,local-path-storage,gmp-system,gmp-public,storm,lightening,cert-manager,kube-flannel,ingress-nginx,olm,px-operator,honey,pl,clickhouse,chain-loadgen"
