@@ -71,7 +71,6 @@ help:
 	@echo "make show-config         print what bob-daemon would install"
 	@echo "make uninstall           remove the agent, storage and alertmanager"
 	@echo "make rules-from-chart    write the chart's ruleset to $(BOB_RULES)"
-	@echo "make rule-coverage-gifs  render the rule-coverage cards (APP=<name> for one)"
 
 # bob-daemon is the agent of this project, released as the chart bob-daemon.
 # The agent is never restarted by a target here: it binds profiles and starts learning at pod start.
@@ -137,15 +136,3 @@ $(BOB_RULES):
 	  | python3 -c "import sys,yaml;[yaml.safe_dump(d,sys.stdout) for d in yaml.safe_load_all(sys.stdin) if d and d.get('kind')=='Rules']" > $@
 	@test -s $@ || { rm -f $@; echo 'ERROR: no Rules object in $(BOB_CHART_VER)'; exit 1; }
 	@echo "wrote $@ from $(BOB_CHART_VER)"
-
-# One rule-coverage card per contrast SBoB, defined in bob-daemon/rule-coverage.yaml.
-# Every rule in the ruleset is accounted for as verified / probe / excluded / gap,
-# so a rule that cannot fire on an app is never confused with one nobody covered.
-#   make rule-coverage-gifs              # all apps
-#   make rule-coverage-gifs APP=redis    # one app
-.PHONY: rule-coverage-gifs
-rule-coverage-gifs: rules-from-chart
-	python3 scripts/render-rule-coverage-gif.py \
-	  --config bob-daemon/rule-coverage.yaml \
-	  --ruleset $(BOB_RULES) \
-	  $(if $(APP),$(foreach a,$(APP),--app $(a)),)
