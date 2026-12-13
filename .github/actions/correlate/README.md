@@ -4,7 +4,7 @@ One step, no cluster required by the caller. It joins what a container was seen 
 profile) with the packages of its image (an SBOM) and their findings, and says which vulnerable packages
 had code executed or mapped by the application.
 
-It needs `bobctl` `v0.2.1` or later. Put it on the `PATH` or name it with `bobctl:`.
+It needs `bobctl` `v0.2.3` or later. Put it on the `PATH` or name it with `bobctl:`.
 
 ## With BOMHort
 

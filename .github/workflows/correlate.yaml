@@ -91,7 +91,7 @@ jobs:
                 usable=false
                 break
               fi
-              if ! grep -Rqs 'sbob/status:' "$tmp/$app"; then
+              if ! grep -qs 'sbob/status:' "$tmp/$app/$app-learned-in0.yaml"; then
                 if [ -n "$RUN_ID" ]; then
                   rm -rf "$tmp"
                   echo "Contrast run $RUN_ID has no sbob/status: legacy kubescape.io keys: re-learn with chart 256 or newer" >&2
@@ -100,7 +100,7 @@ jobs:
                 usable=false
                 break
               fi
-              if ! grep -RqsE 'sbob/status:[[:space:]]*(ready|completed)([[:space:]]|$)' "$tmp/$app"; then
+              if ! grep -qsE 'sbob/status:[[:space:]]*(ready|completed)([[:space:]]|$)' "$tmp/$app/$app-learned-in0.yaml"; then
                 if [ -n "$RUN_ID" ]; then
                   rm -rf "$tmp"
                   echo "Contrast run $RUN_ID has no ready or completed sbob/status" >&2
