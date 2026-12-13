@@ -1,0 +1,107 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${APP:?application name}" "${LEARNED:?learned RuntimeProfile}" "${RUNNER_TEMP:?runner temp directory}"
+WORK=$RUNNER_TEMP/bomhort
+mkdir -p "$WORK"
+CLUSTER=correlate-$APP
+NAMESPACE=$(yq '.metadata.namespace' "$LEARNED")
+IMAGE_ID=$(yq '.spec.imageID' "$LEARNED")
+API_KEY=$(openssl rand -hex 32)
+CH_PASSWORD=$(openssl rand -hex 24)
+BOMHORT_URL=http://127.0.0.1:18080
+PF_PID=
+
+cleanup() {
+  if [ -n "$PF_PID" ]; then kill "$PF_PID" >/dev/null 2>&1 || true; fi
+}
+trap cleanup EXIT
+echo "::add-mask::$API_KEY"
+echo "::add-mask::$CH_PASSWORD"
+
+download() {
+  local url=$1 output=$2 checksum_url=$3
+  curl -fsSL -o "$output" "$url"
+  curl -fsSL -o "$output.sha256" "$checksum_url"
+  if grep -qE '^[0-9a-f]{64}$' "$output.sha256"; then
+    echo "$(cat "$output.sha256")  $output" | sha256sum -c -
+  else
+    (cd "$(dirname "$output")" && sha256sum -c "$(basename "$output").sha256")
+  fi
+}
+
+mkdir -p "$WORK/bin"
+download https://github.com/kubernetes-sigs/kind/releases/download/v0.31.0/kind-linux-amd64 "$WORK/bin/kind" https://github.com/kubernetes-sigs/kind/releases/download/v0.31.0/kind-linux-amd64.sha256sum
+download https://get.helm.sh/helm-v4.0.4-linux-amd64.tar.gz "$WORK/helm.tar.gz" https://get.helm.sh/helm-v4.0.4-linux-amd64.tar.gz.sha256sum
+download https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl "$WORK/bin/kubectl" https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256
+chmod +x "$WORK/bin/kind" "$WORK/bin/kubectl"
+tar -xzf "$WORK/helm.tar.gz" -C "$WORK"
+mv "$WORK/linux-amd64/helm" "$WORK/bin/helm"
+chmod +x "$WORK/bin/helm"
+export PATH="$WORK/bin:$PATH"
+
+kind create cluster --name "$CLUSTER"
+helm repo add altinity https://helm.altinity.com
+helm repo update
+helm upgrade --install clickhouse-operator altinity/clickhouse-operator --version 0.26.0 \
+  --namespace clickhouse --create-namespace
+kubectl -n clickhouse wait --for=condition=Available deployment/clickhouse-operator --timeout=10m
+helm upgrade --install bomhort oci://ghcr.io/seebom-labs/bomhort/charts/bomhort --version 0.8.0 \
+  --namespace bomhort --create-namespace \
+  --set gitSync.enabled=false \
+  --set clickhouse.password="$CH_PASSWORD" \
+  --set apiGateway.auth.enabled=true \
+  --set apiGateway.auth.serviceToken="$API_KEY" \
+  --set apiGateway.auth.apiKeys="$API_KEY" \
+  --set sbomSource.writable=true \
+  --set ui.enabled=false \
+  --set parsingWorker.replicas=1 \
+  --set apiGateway.replicas=1
+kubectl -n bomhort wait --for=condition=Complete job -l app.kubernetes.io/component=migrate --timeout=15m
+kubectl -n bomhort wait --for=condition=Available deployment -l app.kubernetes.io/component=api-gateway --timeout=10m
+kubectl -n bomhort port-forward service/bomhort-api-gateway 18080:80 >"$WORK/port-forward.log" 2>&1 &
+PF_PID=$!
+for _ in $(seq 1 60); do
+  if curl -fsS "$BOMHORT_URL/healthz" >/dev/null 2>&1; then break; fi
+  sleep 2
+done
+curl -fsS "$BOMHORT_URL/healthz" >/dev/null
+
+if [ -n "${OFFICIAL_SBOM:-}" ]; then
+  case $OFFICIAL_SBOM in
+    https://*) ;;
+    *) echo "official_sbom must be an https URL" >&2; exit 1 ;;
+  esac
+  SBOM=$WORK/official-sbom.json
+  curl -fsSL "$OFFICIAL_SBOM" -o "$SBOM"
+  ORIGIN=registry
+  echo "SBOM source: official $OFFICIAL_SBOM" >>"$GITHUB_STEP_SUMMARY"
+else
+  echo "No official SBOM for $IMAGE_ID; set official_sbom to a published artifact" >&2
+  exit 1
+fi
+
+curl -fsS -X POST "$BOMHORT_URL/api/v1/sboms/upload" \
+  -H "X-API-Key: $API_KEY" \
+  -H "X-Filename: $(basename "$SBOM")" \
+  --url-query "cluster=ci" \
+  --url-query "namespace=$NAMESPACE" \
+  --url-query "project=$APP" \
+  --url-query "origin=$ORIGIN" \
+  --url-query "image=$IMAGE_ID" \
+  --data-binary "@$SBOM" \
+  -o "$WORK/upload.json" -w '%{http_code}' | grep -E '^(200|202)$' >/dev/null
+
+SBOM_SHA256=$(sha256sum "$SBOM" | awk '{print $1}')
+SBOM_ID=$(curl -fsS -H "X-API-Key: $API_KEY" "$BOMHORT_URL/api/v1/sboms?digest=$IMAGE_ID&page_size=1" | jq -r '.data[-1].sbom_id // empty')
+[ -n "$SBOM_ID" ] || { echo "BOMHort returned no SBOM id for $IMAGE_ID" >&2; exit 1; }
+{
+  echo "SBOM SHA-256: $SBOM_SHA256"
+  echo "BOMHort SBOM id: $SBOM_ID"
+} >>"$GITHUB_STEP_SUMMARY"
+
+{
+  echo "url=$BOMHORT_URL"
+  echo "token=$API_KEY"
+  echo "sbom-id=$SBOM_ID"
+} >>"$GITHUB_OUTPUT"

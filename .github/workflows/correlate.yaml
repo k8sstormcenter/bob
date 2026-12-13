@@ -13,6 +13,9 @@ on:
         description: Upload runtime OpenVEX statements to BOMHort
         type: boolean
         default: false
+      official_sbom:
+        description: HTTPS URL of an official published SBOM; empty = stop with an explicit error
+        default: ''
   pull_request:
     paths:
       - '.github/workflows/correlate.yaml'
@@ -27,8 +30,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  BOBCTL_VERSION: v0.2.0
-  BOBCTL_SHA256: 1814ee94889d7699022ee84c07e072605ef2d6b06d3f484c949d5e417116936e
+  BOBCTL_VERSION: v0.2.2
+  BOBCTL_SHA256: 98bb15fe3658396f411a48f4c5ad06823095d8308293b95fc8100bc2b3f53cda
   GRYPE_VERSION: v0.122.1
   GRYPE_SHA256: f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538
 
@@ -44,7 +47,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Check scripts
-        run: bash -n .github/actions/correlate/correlate.sh .github/actions/correlate/test/run.sh
+        run: bash -n .github/actions/correlate/correlate.sh .github/actions/correlate/test/run.sh .github/actions/correlate/install-bomhort.sh
       - name: Released bobctl
         run: |
           set -euo pipefail
@@ -58,9 +61,6 @@ jobs:
     if: github.event_name == 'workflow_dispatch'
     name: Select current Contrast profiles
     runs-on: ubuntu-24.04
-    env:
-      BOMHORT_URL: ${{ secrets.BOMHORT_URL }}
-      BOMHORT_TOKEN: ${{ secrets.BOMHORT_TOKEN }}
     outputs:
       run_id: ${{ steps.plan.outputs.run_id }}
       apps: ${{ steps.plan.outputs.apps }}
@@ -72,10 +72,6 @@ jobs:
           APPS: ${{ github.event.inputs.apps || 'nginx2root redis' }}
         run: |
           set -euo pipefail
-          if [ -z "${BOMHORT_URL:-}" ] || [ -z "${BOMHORT_TOKEN:-}" ]; then
-            echo "BOMHORT_URL and BOMHORT_TOKEN repository secrets are required for workflow_dispatch" >&2
-            exit 1
-          fi
           if [ -n "$RUN_ID" ]; then
             runs=("$RUN_ID")
           else
@@ -130,7 +126,7 @@ jobs:
     name: ${{ matrix.app }}
     needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -175,13 +171,23 @@ jobs:
           img=$(yq '.spec.imageID' "$learned")
           echo "$APP: $img" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Install job-local BOMHort and upload the SBOM
+        id: bomhort
+        env:
+          APP: ${{ matrix.app }}
+          LEARNED: ${{ runner.temp }}/contrast/${{ matrix.app }}-learned-in0.yaml
+          OFFICIAL_SBOM: ${{ github.event.inputs.official_sbom }}
+        run: .github/actions/correlate/install-bomhort.sh
+
       - name: BOMHort SBOM/findings and Grype over that SBOM
         id: correlate
         uses: ./.github/actions/correlate
         with:
           learned: ${{ runner.temp }}/work/learned
-          bomhort-url: ${{ secrets.BOMHORT_URL }}
-          bomhort-token: ${{ secrets.BOMHORT_TOKEN }}
+          bomhort-url: ${{ steps.bomhort.outputs.url }}
+          bomhort-token: ${{ steps.bomhort.outputs.token }}
+          bomhort-auth: api-key
+          bomhort-sbom-id: ${{ steps.bomhort.outputs.sbom-id }}
           bomhort-upload: ${{ github.event.inputs.upload_openvex }}
           grype: ${{ runner.temp }}/bin/grype
           out-dir: ${{ runner.temp }}/correlate
@@ -203,6 +209,15 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: correlate-${{ matrix.app }}
-          path: ${{ runner.temp }}/correlate/
+          path: |
+            ${{ runner.temp }}/correlate/correlate.json
+            ${{ runner.temp }}/correlate/correlate.md
+            ${{ runner.temp }}/correlate/runtime.openvex.json
           if-no-files-found: warn
           retention-days: 7
+
+      - name: Remove the throwaway cluster
+        if: always()
+        run: |
+          kind=${{ runner.temp }}/bomhort/bin/kind
+          if [ -x "$kind" ]; then "$kind" delete cluster --name "correlate-${{ matrix.app }}"; fi

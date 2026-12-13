@@ -1,10 +1,10 @@
 # Correlate runtime use with vulnerabilities
 
-One step, no cluster and no SBOM generation. It joins what a container was seen to use (its learned
-profile) with the packages of its image (an existing SBOM) and their findings, and says which vulnerable
-packages had code executed or mapped by the application.
+One step, no cluster required by the caller. It joins what a container was seen to use (its learned
+profile) with the packages of its image (an SBOM) and their findings, and says which vulnerable packages
+had code executed or mapped by the application.
 
-It needs `bobctl` `v0.1.37` or later. Put it on the `PATH` or name it with `bobctl:`.
+It needs `bobctl` `v0.2.1` or later. Put it on the `PATH` or name it with `bobctl:`.
 
 ## With BOMHort
 
@@ -21,16 +21,28 @@ the learned profile, runs `bobctl correlate`, and can upload an OpenVEX document
 ```
 
 - The SBOM must list the files of each package, or every package is `unknown-no-files`.
-- The SBOM must already be registered under the digest the learned profile names in `spec.imageID`.
-- What BOMHort receives when upload is enabled: one `under_investigation` statement per finding that has
-  no deciding VEX status and sits on a package the application executed or mapped. The note names the file
-  and the program. Never `not_affected`. A finding somebody already decided is left alone.
+- The SBOM must be registered under the digest the learned profile names in `spec.imageID`.
+- What BOMHort receives when upload is enabled: one `under_investigation` statement per undecided finding
+  on a package the application executed or mapped. The note names the file and program. Never
+  `not_affected`. A finding somebody already decided is left alone.
 - `bomhort-upload` defaults to `"true"` for compatibility. The public Correlate workflow defaults its
   manual `upload_openvex` input to `false`.
 
-The public workflow reads `BOMHORT_URL` and `BOMHORT_TOKEN` from repository secrets only in its manual
-`workflow_dispatch` jobs. Both are required and must be created by the repository owner. Missing secrets
-stop the job before any Contrast or BOMHort work. Tokens are never printed.
+## Self-contained real workflow
+
+The public `Correlate` workflow performs its real work only on `workflow_dispatch`. It creates a
+throwaway kind cluster, installs BOMHort from its published chart, generates a ClickHouse password and
+API key inside the job, and never prints them. Repository secrets are not required.
+
+SBOM source: if the `official_sbom` input contains a URL, the workflow downloads that official SBOM and
+uploads it to the job-local BOMHort. Otherwise it stops with `No official SBOM for <digest>`; no custom
+image or operator is built. Real Grype runs only over that SBOM, never over the image.
+
+SBOMs and credentials stay job-local and are deleted with the cluster. Uploaded artifacts contain only
+`correlate.json`, `correlate.md` and `runtime.openvex.json`, with seven-day retention.
+
+Pull requests use fake BOMHort and a fake SBOM-only Grype. They do not create a cluster, pull an image,
+contact a live BOMHort or download Grype's vulnerability database.
 
 ## Grype over an existing SBOM
 
@@ -46,10 +58,6 @@ it only as `grype sbom:<path-to-existing-sbom>`; it never scans or catalogs an i
     bomhort-upload: "false"
     grype: /usr/local/bin/grype
 ```
-
-The real workflow downloads Grype and updates its vulnerability database only during `workflow_dispatch`.
-Pull requests use a fake SBOM-only Grype and fake BOMHort, with no registry pull, live BOMHort call or
-Grype database download.
 
 ## With files
 
@@ -70,13 +78,16 @@ Grype database download.
 - `openvex`, `uploaded`, and `sbom-id`.
 
 The result path and hash are written to the job summary. The lists name packages and vulnerability ids
-and are added only with `job-summary: "true"`. Public workflow artifacts contain only result files and
-have seven-day retention.
+and are added only with `job-summary: "true"`.
 
 ## Outside GitHub
 
 `correlate.sh` is the whole step: the inputs are the environment variables at its top. It needs `bobctl`,
 `curl` and `jq`. `GRYPE` is optional and must name an executable when set.
+
+`install-bomhort.sh` is the dispatch-only local-cluster installer. It needs `APP`, `LEARNED` and
+`RUNNER_TEMP`, and optionally `OFFICIAL_SBOM` as a URL. It writes the job-local URL and token to
+`GITHUB_OUTPUT` for the correlate step. Do not run it in pull-request checks.
 
 ## What the result means
 
