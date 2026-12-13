@@ -9,11 +9,17 @@ metadata:
     sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026","kernelRelease":"6.8.0-1073-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
     sbob/managed-by: User
     sbob/spec-version: 0.4.0
+    sbob/certificate: "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJXekNDQVFLZ0F3SUJBZ0lSQUxLL09vUUlUWTV5TEx1TG1NQmFxQm93Q2dZSUtvWkl6ajBFQXdJd0ZERVMKTUJBR0ExVUVBeE1KYkc5allXd3RhMlY1TUI0WERUSTJNVEl4TXpFMU1qZ3lPVm9YRFRJM01USXhNekUxTWpneQpPVm93RkRFU01CQUdBMVVFQXhNSmJHOWpZV3d0YTJWNU1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEClFnQUVGblhoTzlwWGdJOE9tREl4OGI1VUtCRnhKQkhzc2dEc2FLK0xJcmxKSnl2ZjY5bHpQUXZGUXY5bXhpOHMKWnorSW9FODd2aC83a1lqNkpOZW84c1lhK0tNMU1ETXdEZ1lEVlIwUEFRSC9CQVFEQWdlQU1CTUdBMVVkSlFRTQpNQW9HQ0NzR0FRVUZCd01ETUF3R0ExVWRFd0VCL3dRQ01BQXdDZ1lJS29aSXpqMEVBd0lEUndBd1JBSWdjSVFqCkV0SERmRFlXTkV0dVFMaFlXNzZET1JvOTV0cTNBeXo1eWIrS1htQUNJRjM3V0JZN1BBckVpMHhNdU9jTEJveEoKSHpqcGF6Zkh1NURUczBUbE4zbzIKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
+    sbob/content: "H4sIAAAAAAAA/6xUXW7bPBC8yz5Ln+x8jmPrzbCDIkAaG0n6ExSBsKJWMmuKJMhVUtfwCXqY3qknKShbdoIiaB/8InA4uzOrAckNoJUfyXlpNKRgnSmlIv+fz02ePPVzYuxDBCupC0jhttEsa1rsqiCCmhgLZIR0AwpzUj6s2ua80YUiSMHLOn42rrCOvD+uINrVlQ6rmjTHQqH3kILbmXR8RZocsnGQQm5yweoPJnZUBrZ/djGkfkcvjee4lLoiZ53UDCmMCUdlf9QbD4bjCxyMyl6f8vMejQfF/33sjbrWGlksycVPh2DyUV5cnA/H47PijAbnw67SN/lXEhzz2oZ/FUYzSk2u448Kh7mejVspg0V8KI411qH7mM02gv3eG+nF+5Ri+kYilHtLImSPTiwlk+DGkYdUN0pFINBiLpVkGfa+wHSyyO4u799dzSDqwGI6WRzRhyP1cJdNZu+vbuAxguB2UDWWdJDbgEVeQgoJsUgqZxoLEZQKq9Zsnk2v55efL6cQwTy7nc1vrh+ClnVGkPe7iRLXaAGP2+i1mEXvn4tTqAU+ac/22jPV/mSafu2TFTlNKhFoM4WeM4EnSaDV//XjZ+KJ21hPN3VQZfSrdoHMLkFr0dXGJe2JetPn0+2/+rQ7J5j3RcB1nbBD7S060pwtm4osVpQswzezdZF5+Z1em/7F6DECv/YClTqca09CmNp2r1x40PaXq6ASG8UTwbs7DdttBKQLa6TmQ7+ssaKrWeD34B6rHXKNooVRUrQXcbONQBakWZaSiikqdccoVkchXbWvwR7SC7Td/g4AAP//6jo/jboFAAA="
+    sbob/identity: "local-key"
+    sbob/issuer: "local"
+    sbob/signature: "MEQCIDwH/dVPPCJ7Ds/S+4wYmO4jFk6JMcahYj1CU6VWUG0pAiAMLjsoP+FDsWx6Ut0TvNSjllfmr08xxPHGfpSh/WL5cA=="
+    sbob/timestamp: "1797175709"
   labels:
     sbob/bundle: sim-wordpress-wordpress
     sbob/fragment-class: runtime
     sbob/generator: bobctl
-    sbob/generator-ref: 7668b81
+    sbob/generator-ref: b1276e1
     sbob/host-fingerprint: 9ea8f18094697a48f01eb50e94d31a08
     sbob/matcher-version: b8bd756992d2e456
     sbob/subject-type: container
@@ -37,7 +43,6 @@ spec:
   ingress: null
   opens:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/runc]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache, processes: [/usr/bin/dash]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/runc]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/filesystems, processes: [/runc]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/kernel/cap_last_cap, processes: [/runc]}
@@ -45,7 +50,6 @@ spec:
     - {flags: [O_CLOEXEC, O_WRONLY], path: /proc/⋯/task/⋯/attr/apparmor/exec, processes: [/runc]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /runc, processes: [/runc]}
     - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/runc]}
-    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/libc.so.6, processes: [/usr/bin/dash]}
   rulePolicies: null
   seccompProfile:
     spec:

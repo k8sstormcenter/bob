@@ -2,22 +2,20 @@
 # SPDX-License-Identifier: Apache-2.0
 # Licensed under the Apache License, Version 2.0; see LICENSE.
 # All trademarks are expressly reserved.
-apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
-kind: ContainerProfile
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
 metadata:
   annotations:
-    kubescape.io/managed-by: User
     sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026","kernelRelease":"6.8.0-1073-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
-    sbob/spec-version: 0.3.2
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
   labels:
-    kubescape.io/workload-container-name: alertmanager
     sbob/generator: bobctl
-    sbob/generator-ref: d524902922e7a553ef389682ac776db10dab7398
+    sbob/generator-ref: 7668b81
     sbob/host-fingerprint: 9ea8f18094697a48f01eb50e94d31a08
     sbob/matcher-version: b8bd756992d2e456
-    signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: d524902922e7a553ef389682ac776db10dab7398
-    signature.kubescape.io/matcher-version: b8bd756992d2e456
+    sbob/subject-type: container
+    sbob/workload-container-name: alertmanager
   name: sim-alertmanager-alertmanager
   namespace: sim-prometheus
 spec:
@@ -45,8 +43,6 @@ spec:
     - {argsRegex: /bin/amtool --version, path: /bin/amtool}
     - {args: [/bin/amtool, check-config, /etc/alertmanager/config_out/alertmanager.env.yaml], path: /bin/amtool}
     - {argsRegex: /bin/amtool check-config /etc/alertmanager/config_out/alertmanager\.env\.yaml, path: /bin/amtool}
-    - {args: [runc, init], path: /runc}
-    - {argsRegex: runc init, path: /runc}
   identifiedCallStacks: null
   imageID: quay.io/prometheus/alertmanager@sha256:03d4e362b9948eee910802ddac55f9175b320862a2de1fdef5206c3213875a09
   imageTag: quay.io/prometheus/alertmanager:v0.35.1
@@ -57,7 +53,7 @@ spec:
     - {dns: "", dnsNames: null, identifier: 'pods:instance=prometheus-kube-prometheus-prometheus,managed-by=prometheus-operator,name=prometheus,name=prometheus-kube-prometheus-prometheus,prometheus=prometheus-kube-prometheus-prometheus,shard=0', ipAddress: "", namespaceSelector: null, podSelector: {matchLabels: {app.kubernetes.io/instance: prometheus-kube-prometheus-prometheus, app.kubernetes.io/managed-by: prometheus-operator, app.kubernetes.io/name: prometheus, operator.prometheus.io/name: prometheus-kube-prometheus-prometheus, operator.prometheus.io/shard: "0", prometheus: prometheus-kube-prometheus-prometheus}}, ports: [{name: TCP-8080, port: 8080, protocol: TCP}, {name: TCP-9093, port: 9093, protocol: TCP}], type: internal}
   opens:
     - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_RDWR, O_TRUNC], path: /alertmanager/⋯, processes: [/bin/alertmanager]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /bin/alertmanager, processes: [/bin/alertmanager, /runc]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /bin/alertmanager, processes: [/bin/alertmanager]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /bin/amtool, processes: [/bin/amtool]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/alertmanager/config, processes: [/bin/alertmanager, /bin/amtool]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/alertmanager/config_out/alertmanager.env.yaml, processes: [/bin/alertmanager, /bin/amtool]}
@@ -343,3 +339,4 @@ spec:
         path: /var/spool/cron/*
   syscalls: null
 status: {}
+subject: container
