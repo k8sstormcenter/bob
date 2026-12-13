@@ -76,13 +76,13 @@ runs:
         agent=no; for try in 1 2 3; do make bob-daemon BOB_CHART_VER="$CHART_VER" BOB_LEARN_PERIOD=8m > /tmp/bob-daemon-b.log 2>&1 && { agent=yes; break; }; echo "agent install failed on the second cluster, try $try"; sleep 30; done
         [ "$agent" = yes ] || { tail -5 /tmp/bob-daemon-b.log; echo "agent install failed on the second cluster: Portability is not measured"; exit 0; }
         if [ -s out/enabled-rules.txt ]; then
-          kubectl -n bob get rules.rules.sbob default-rules -o json | python3 scripts/enable-rules.py "$(cat out/enabled-rules.txt)" | kubectl replace -f -
+          kubectl -n honey get rules.rules.sbob default-rules -o json | python3 scripts/enable-rules.py "$(cat out/enabled-rules.txt)" | kubectl replace -f -
         fi
-        kubectl -n bob rollout status ds/bob-daemon --timeout=600s
-        kubectl -n bob rollout status deploy/bob-keeper --timeout=300s
+        kubectl -n honey rollout status ds/bob-daemon --timeout=600s
+        kubectl -n honey rollout status deploy/bob-keeper --timeout=300s
         for i in $(seq 1 120); do
-          APOD=$(kubectl -n bob get pods -l app.kubernetes.io/component=bob-daemon --field-selector=status.phase=Running -o jsonpath='{.items[0].metadata.name}' 2>/dev/null || true)
-          L=$(kubectl -n bob logs "$APOD" -c bob-daemon 2>/dev/null || true)
+          APOD=$(kubectl -n honey get pods -l app.kubernetes.io/component=bob-daemon --field-selector=status.phase=Running -o jsonpath='{.items[0].metadata.name}' 2>/dev/null || true)
+          L=$(kubectl -n honey logs "$APOD" -c bob-daemon 2>/dev/null || true)
           cw=$(printf '%s' "$L" | grep -c 'ContainerWatcher started successfully' || true)
           tr=$(printf '%s' "$L" | grep -c 'Started tracer' || true)
           if [ "${cw:-0}" -ge 1 ] && [ "${tr:-0}" -ge 15 ]; then break; fi

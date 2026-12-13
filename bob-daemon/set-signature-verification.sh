@@ -21,7 +21,7 @@
 set -euo pipefail
 
 MODE="${1:-off}"
-NS="${BOB_NAMESPACE:-bob}"
+NS="${BOB_NAMESPACE:-honey}"
 CM="${BOB_DAEMON_CM:-bob-daemon}"
 
 case "$MODE" in

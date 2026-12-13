@@ -14,8 +14,8 @@
 BOB_CHART_LATEST_API ?= https://api.github.com/repos/k8sstormcenter/helm-charts/releases/latest
 BOB_CHART_VER ?= $(eval BOB_CHART_VER := $(shell curl -fsSL $(if $(GH_TOKEN),-H "Authorization: Bearer $(GH_TOKEN)") $(BOB_CHART_LATEST_API) | sed -n 's/.*"tag_name": *"bob-daemon-\([^"]*\)".*/\1/p'))$(if $(BOB_CHART_VER),$(BOB_CHART_VER),$(error could not resolve the promoted bob-daemon chart from $(BOB_CHART_LATEST_API); set BOB_CHART_VER))
 BOB_CHART_URL ?= https://github.com/k8sstormcenter/helm-charts/releases/download/bob-daemon-$(BOB_CHART_VER)/bob-daemon-$(BOB_CHART_VER).tgz
-# The chart's images are private: the pull secret duckling-pull is made from this docker config (docker login first).
-BOB_PULL_CONFIG ?= $(HOME)/.docker/config.json
+BOB_PULL_CONFIG ?=
+BOB_PULL_FLAGS := $(if $(BOB_PULL_CONFIG),--set imagePullSecrets=duckling-pull)
 # The ruleset is the chart's. Tools that need it as a file generate it rather
 # than reading a committed copy that can drift from what the cluster runs.
 BOB_RULES ?= bob-daemon/.rules-from-chart.yaml
@@ -65,7 +65,7 @@ endif
 
 .PHONY: help
 help:
-	@echo "make bob-daemon          install the agent and storage (BOB_CHART_VER, BOB_LEARN_PERIOD, BOB_RUNC, BOB_RUNC_MNT, BOB_SIGNATURES, BOB_EXTRA)"
+	@echo "make bob-daemon          install the agent and storage (BOB_CHART_VER, BOB_PULL_CONFIG, BOB_LEARN_PERIOD, BOB_RUNC, BOB_RUNC_MNT, BOB_SIGNATURES, BOB_EXTRA)"
 	@echo "make wait-bob-daemon     wait until the agent's tracers run"
 	@echo "make alertmanager        install the alertmanager the agent reports to"
 	@echo "make show-config         print what bob-daemon would install"
@@ -77,16 +77,15 @@ help:
 .PHONY: bob-daemon
 bob-daemon:
 	@echo "chart: $(BOB_CHART_URL)"
-	kubectl create ns bob --dry-run=client -o yaml | kubectl apply -f -
-	@test -s $(BOB_PULL_CONFIG) || { echo "ERROR: no docker config at $(BOB_PULL_CONFIG): the chart's images are private, run docker login first"; exit 1; }
-	kubectl create secret docker-registry duckling-pull -n bob --from-file=.dockerconfigjson=$(BOB_PULL_CONFIG) --dry-run=client -o yaml | kubectl apply -f -
-	helm upgrade --install bob-daemon $(BOB_CHART_URL) -n bob --create-namespace --values bob-daemon/values.yaml $(BOB_RUNC_FLAGS) $(BOB_LEARN_FLAGS) $(BOB_POST_RENDER_FLAGS) $(BOB_EXTRA)
+	kubectl create ns honey --dry-run=client -o yaml | kubectl apply -f -
+	@if [ -n "$(BOB_PULL_CONFIG)" ]; then test -s $(BOB_PULL_CONFIG) || { echo "ERROR: no docker config at $(BOB_PULL_CONFIG)"; exit 1; }; kubectl create secret docker-registry duckling-pull -n honey --from-file=.dockerconfigjson=$(BOB_PULL_CONFIG) --dry-run=client -o yaml | kubectl apply -f -; fi
+	helm upgrade --install bob-daemon $(BOB_CHART_URL) -n honey --create-namespace --values bob-daemon/values.yaml $(BOB_PULL_FLAGS) $(BOB_RUNC_FLAGS) $(BOB_LEARN_FLAGS) $(BOB_POST_RENDER_FLAGS) $(BOB_EXTRA)
 	./bob-daemon/set-signature-verification.sh $(BOB_SIGNATURES)
 
 .PHONY: show-config
 show-config:
 	@echo "chart:            $(BOB_CHART_URL)"
-	@echo "pull config:      $(BOB_PULL_CONFIG)"
+	@echo "pull config:      $(if $(BOB_PULL_CONFIG),$(BOB_PULL_CONFIG),(unset: public images, no pull secret))"
 	@echo "BOB_RUNC:         $(if $(BOB_RUNC),$(BOB_RUNC),(unset: the stock runc paths))"
 	@echo "BOB_RUNC_MNT:     $(if $(BOB_RUNC_MNT),$(BOB_RUNC_MNT),(unset: no extra mount))"
 	@echo "BOB_LEARN_PERIOD: $(if $(BOB_LEARN_PERIOD),$(BOB_LEARN_PERIOD),(unset: chart default 2m))"
@@ -98,35 +97,35 @@ show-config:
 .PHONY: wait-bob-daemon
 wait-bob-daemon:
 	@echo "Waiting for the bob-daemon DaemonSet to become ready (no restart)..."
-	kubectl rollout status -n bob ds bob-daemon --timeout=300s
-	@for p in $$(kubectl -n bob get pods -l app.kubernetes.io/component=bob-daemon -o name); do \
+	kubectl rollout status -n honey ds bob-daemon --timeout=300s
+	@for p in $$(kubectl -n honey get pods -l app.kubernetes.io/component=bob-daemon -o name); do \
 	  for i in $$(seq 1 90); do \
-	    L=$$(kubectl -n bob logs $$p 2>/dev/null | grep 'Started tracer'); \
+	    L=$$(kubectl -n honey logs $$p 2>/dev/null | grep 'Started tracer'); \
 	    echo "$$L" | grep -q trace_open && echo "$$L" | grep -q trace_exec && break; \
 	    sleep 5; \
 	  done; \
 	  prev=-1; for i in $$(seq 1 30); do \
-	    n=$$(kubectl -n bob logs $$p 2>/dev/null | grep -c 'Started tracer'); \
+	    n=$$(kubectl -n honey logs $$p 2>/dev/null | grep -c 'Started tracer'); \
 	    [ "$$n" = "$$prev" ] && break; prev=$$n; sleep 10; \
 	  done; \
 	  echo "$$p: $$prev tracers started"; \
 	done
 	@echo "=== bob-daemon pods ==="
-	kubectl get pods -n bob -l app.kubernetes.io/component=bob-daemon -o wide
+	kubectl get pods -n honey -l app.kubernetes.io/component=bob-daemon -o wide
 
 .PHONY: alertmanager
 alertmanager:
-	@echo "Deploying alertmanager in namespace bob..."
-	kubectl create namespace bob --dry-run=client -o yaml | kubectl apply -f -
-	kubectl apply -n bob -f bob-daemon/alertmanager.yaml
-	kubectl wait --for=create pod -l app=alertmanager -n bob --timeout=60s
-	kubectl wait --for=condition=ready pod -l app=alertmanager -n bob --timeout=120s
-	@echo "Alertmanager ready. Forward with: kubectl -n bob port-forward svc/alertmanager 9093:9093"
+	@echo "Deploying alertmanager in namespace honey..."
+	kubectl create namespace honey --dry-run=client -o yaml | kubectl apply -f -
+	kubectl apply -n honey -f bob-daemon/alertmanager.yaml
+	kubectl wait --for=create pod -l app=alertmanager -n honey --timeout=60s
+	kubectl wait --for=condition=ready pod -l app=alertmanager -n honey --timeout=120s
+	@echo "Alertmanager ready. Forward with: kubectl -n honey port-forward svc/alertmanager 9093:9093"
 
 .PHONY: uninstall
 uninstall:
-	-helm uninstall -n bob bob-daemon
-	-kubectl delete -n bob -f bob-daemon/alertmanager.yaml --ignore-not-found
+	-helm uninstall -n honey bob-daemon
+	-kubectl delete -n honey -f bob-daemon/alertmanager.yaml --ignore-not-found
 
 .PHONY: rules-from-chart
 rules-from-chart: $(BOB_RULES)
