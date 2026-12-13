@@ -2,34 +2,29 @@
 # SPDX-License-Identifier: Apache-2.0
 # Licensed under the Apache License, Version 2.0; see LICENSE.
 # All trademarks are expressly reserved.
-apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
-kind: ContainerProfile
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
 metadata:
   annotations:
-    kubescape.io/managed-by: User
     sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026","kernelRelease":"6.8.0-1073-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
-    sbob/spec-version: 0.3.2
-    signature.kubescape.io/certificate: "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJXekNDQVFLZ0F3SUJBZ0lSQU52ZXZueW4wblJSQ1A2dmpIZFlFR0V3Q2dZSUtvWkl6ajBFQXdJd0ZERVMKTUJBR0ExVUVBeE1KYkc5allXd3RhMlY1TUI0WERUSTJNVEl3TkRFek1qQXpOMW9YRFRJM01USXdOREV6TWpBegpOMW93RkRFU01CQUdBMVVFQXhNSmJHOWpZV3d0YTJWNU1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEClFnQUVGblhoTzlwWGdJOE9tREl4OGI1VUtCRnhKQkhzc2dEc2FLK0xJcmxKSnl2ZjY5bHpQUXZGUXY5bXhpOHMKWnorSW9FODd2aC83a1lqNkpOZW84c1lhK0tNMU1ETXdEZ1lEVlIwUEFRSC9CQVFEQWdlQU1CTUdBMVVkSlFRTQpNQW9HQ0NzR0FRVUZCd01ETUF3R0ExVWRFd0VCL3dRQ01BQXdDZ1lJS29aSXpqMEVBd0lEUndBd1JBSWdTUjFJCkZmWUswNnNPYUJkZVRnMmZSczVKMmJoNDh6TlNCaFRQMnN5dEZjc0NJREUxaHpKcVFHR0hXMm9aOHBTUnNVTnAKSmNMMVlRR08ybCtrSDZNNncxVEYKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
-    signature.kubescape.io/content: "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"
-    signature.kubescape.io/identity: "local-key"
-    signature.kubescape.io/issuer: "local"
-    signature.kubescape.io/signature: "MEYCIQCr3tmDATQDFNqrvWJN66TTpDL0LJTkuCWiBrpoQn5PtwIhAPzFO4Cz3mcTlXVAnprx562VV1/aYJ2R4hJvGtfVAsSI"
-    signature.kubescape.io/timestamp: "1796390437"
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+    sbob/certificate: "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJXakNDQVFHZ0F3SUJBZ0lRR2doSE01aDhtbWs3Z0luYW1xZjNWREFLQmdncWhrak9QUVFEQWpBVU1SSXcKRUFZRFZRUURFd2xzYjJOaGJDMXJaWGt3SGhjTk1qWXhNakV6TVRVek1EQXlXaGNOTWpjeE1qRXpNVFV6TURBeQpXakFVTVJJd0VBWURWUVFERXdsc2IyTmhiQzFyWlhrd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DCkFBUVdkZUU3MmxlQWp3NllNakh4dmxRb0VYRWtFZXl5QU94b3I0c2l1VWtuSzkvcjJYTTlDOFZDLzJiR0x5eG4KUDRpZ1R6dStIL3VSaVBvazE2anl4aHI0b3pVd016QU9CZ05WSFE4QkFmOEVCQU1DQjRBd0V3WURWUjBsQkF3dwpDZ1lJS3dZQkJRVUhBd013REFZRFZSMFRBUUgvQkFJd0FEQUtCZ2dxaGtqT1BRUURBZ05IQURCRUFpQmQzRU5yCnAra1NtZ0hKNGZjbmFiVmhDUHYyZ1NQb1hmeFpva2U3bEVrd1lBSWdTZDlmUW12amo5RzM3VmRHTXp5NWZBWTcKb2VDc0xMME14KytPYzQrdStpYz0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
+    sbob/content: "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"
+    sbob/identity: "local-key"
+    sbob/issuer: "local"
+    sbob/signature: "MEQCIDXsGjjwhFiSjM8SBZ4o/iaThZQmPTZDjHhW5n6p+3N8AiAOtMBCIbqYXDn4urKDSySYoyHgAYmINiJs1m6SEiuY0w=="
+    sbob/timestamp: "1797175802"
   labels:
-    kubescape.io/workload-container-name: alertmanager
     sbob/bundle: sim-alertmanager-alertmanager
     sbob/fragment-class: base
     sbob/generator: bobctl
-    sbob/generator-ref: d524902
+    sbob/generator-ref: b1276e1
     sbob/host-fingerprint: 9ea8f18094697a48f01eb50e94d31a08
     sbob/matcher-version: b8bd756992d2e456
+    sbob/subject-type: container
     sbob/version: "1"
-    signature.kubescape.io/bundle: sim-alertmanager-alertmanager
-    signature.kubescape.io/fragment-class: base
-    signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: d524902
-    signature.kubescape.io/matcher-version: b8bd756992d2e456
-    signature.kubescape.io/version: "1"
+    sbob/workload-container-name: alertmanager
   name: sim-alertmanager-alertmanager-base
   namespace: sim-prometheus
 spec:
@@ -42,15 +37,13 @@ spec:
   execs:
     - {args: [/bin/alertmanager, --config.file=/etc/alertmanager/config_out/alertmanager.env.yaml, --storage.path=/alertmanager, --data.retention=120h, --cluster.listen-address=, '--web.listen-address=:9093', '--web.external-url=http://prometheus-kube-prometheus-alertmanager.sim-prometheus:9093', --web.route-prefix=/, --cluster.peer-name=alertmanager-prometheus-kube-prometheus-alertmanager-0, --cluster.label=sim-prometheus/prometheus-kube-prometheus-alertmanager, '--cluster.peer=alertmanager-prometheus-kube-prometheus-alertmanager-0.alertmanager-operated:9094', --cluster.reconnect-timeout=5m, --web.config.file=/etc/alertmanager/web_config/web-config.yaml], path: /bin/alertmanager}
     - {argsRegex: '/bin/alertmanager --config\.file=/etc/alertmanager/config_out/alertmanager\.env\.yaml --storage\.path=/alertmanager --data\.retention=120h --cluster\.listen-address= --web\.listen-address=:9093 --web\.external-url=http://prometheus-kube-prometheus-alertmanager\.sim-prometheus:9093 --web\.route-prefix=/ --cluster\.peer-name=alertmanager-prometheus-kube-prometheus-alertmanager-0 --cluster\.label=sim-prometheus/prometheus-kube-prometheus-alertmanager --cluster\.peer=alertmanager-prometheus-kube-prometheus-alertmanager-0\.alertmanager-operated:9094 --cluster\.reconnect-timeout=5m --web\.config\.file=/etc/alertmanager/web_config/web-config\.yaml', path: /bin/alertmanager}
-    - {args: [runc, init], path: /runc}
-    - {argsRegex: runc init, path: /runc}
   identifiedCallStacks: null
   imageID: quay.io/prometheus/alertmanager@sha256:03d4e362b9948eee910802ddac55f9175b320862a2de1fdef5206c3213875a09
   imageTag: quay.io/prometheus/alertmanager:v0.35.1
   ingress: null
   opens:
     - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_RDWR, O_TRUNC], path: /alertmanager/⋯, processes: [/bin/alertmanager]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /bin/alertmanager, processes: [/bin/alertmanager, /runc]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /bin/alertmanager, processes: [/bin/alertmanager]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/alertmanager/config, processes: [/bin/alertmanager]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/alertmanager/config_out/alertmanager.env.yaml, processes: [/bin/alertmanager]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/alertmanager/web_config/web-config.yaml, processes: [/bin/alertmanager]}
@@ -296,3 +289,4 @@ spec:
         path: /var/spool/cron/*
   syscalls: null
 status: {}
+subject: container
