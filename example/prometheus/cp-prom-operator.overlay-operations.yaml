@@ -2,34 +2,23 @@
 # SPDX-License-Identifier: Apache-2.0
 # Licensed under the Apache License, Version 2.0; see LICENSE.
 # All trademarks are expressly reserved.
-apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
-kind: ContainerProfile
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
 metadata:
   annotations:
-    kubescape.io/managed-by: User
     sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026","kernelRelease":"6.8.0-1073-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
-    sbob/spec-version: 0.3.2
-    signature.kubescape.io/certificate: "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJXakNDQVFHZ0F3SUJBZ0lRSjdSVW1JZGc1Sm9SRm5USWpUQkVzekFLQmdncWhrak9QUVFEQWpBVU1SSXcKRUFZRFZRUURFd2xzYjJOaGJDMXJaWGt3SGhjTk1qWXhNakEwTVRNeU1EVTNXaGNOTWpjeE1qQTBNVE15TURVMwpXakFVTVJJd0VBWURWUVFERXdsc2IyTmhiQzFyWlhrd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DCkFBUjlkazVxUlZ4Y1QzWCtHYnR2VUttY04waXNXVTFoQkROTWZ1YWRXZ1VUanAwT3kzK3JPUXdnYTl5Nkh4RUQKcklzUjg5THN4c3NjUXFGOHJRRXFZTCsyb3pVd016QU9CZ05WSFE4QkFmOEVCQU1DQjRBd0V3WURWUjBsQkF3dwpDZ1lJS3dZQkJRVUhBd013REFZRFZSMFRBUUgvQkFJd0FEQUtCZ2dxaGtqT1BRUURBZ05IQURCRUFpQkhsSE5tCnNqZTd2TWhZMndidEx4RC9XQ1crenphSTQzNUJYMXU1ckIyakhRSWdLUnhiMnVzUEZrV3BGZDJ5VFFtd01jUmcKaitiZHZRcmtrVGFQVGl1dEN6RT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
-    signature.kubescape.io/content: "H4sIAAAAAAAA/5yTP2/bMBDFv0pxsxj/qZ1Y3Ip06Ra0RZciw5E8yQdTJEFSjgND372QbVlJbbhBNx3fe0fdj+QeMPAviom9AwkpmN1d8lV+wUjaN8Enzuzd3aZVlDQGumM/2c4UZZxBARt2BiQ8epeRHcWn6Cu2BAU0lNFgRpB7sKjIpv7rXZsXHzfWoxF6iAuHDYE82ESIvqG8pjaJlFFvoICkvJqo1hnbuxI3B5PwgSJmH8XNXBWxbshloS2mBBL8lqLF10GvyR3bgATllc72QhGRKpBglvNFOZ0P8tqnLCp2NcUQ2WWQUBKuqtlqWi7uywdcrKrpjNRySuXCfJ7hdDVEG8x6TVFszyegVso8LO/Lcm7mtFjeD87R0XNPXDvMbaT3B/M/aK53ugXreuI6vn94L4FeD3yM0/XsW3JdAacr9kFC4jT3ycbepb5JCqT7+4xRrzmT7ndNIF1rbQEaAyq2nHlcox3pBPL3HgLmNUiYKHaTYW8oAGPd6xfr4jzzc1fcTH+nmnZ/a5/GfPdcgA/kzv+UXpNGa8eadP/khzcs9+cxDVXY2vxF5yNI6LoCyJng2eVznhus6dvXXj8VP7E+VrG19OQt6wOSfVcAG3KZKybziNb+6FmPjVwdKY3s3lRd9ycAAP//ouOp0rIEAAA="
-    signature.kubescape.io/identity: "local-key"
-    signature.kubescape.io/issuer: "local"
-    signature.kubescape.io/signature: "MEYCIQDaGHAyMl1bwtE6FhKXA2/5MPZGIa1VuCj1D/bgRZVZCQIhAIfuwBsBrbGAu/w0tWyGuU2aaR+DOlodbCxuk1IcKOvB"
-    signature.kubescape.io/timestamp: "1796390457"
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
   labels:
-    kubescape.io/workload-container-name: kube-prometheus-stack
     sbob/bundle: sim-prom-operator-kube-prometheus-stack
     sbob/fragment-class: overlay
     sbob/generator: bobctl
-    sbob/generator-ref: d524902
+    sbob/generator-ref: 7668b81
     sbob/host-fingerprint: 9ea8f18094697a48f01eb50e94d31a08
     sbob/matcher-version: b8bd756992d2e456
+    sbob/subject-type: container
     sbob/version: "1"
-    signature.kubescape.io/bundle: sim-prom-operator-kube-prometheus-stack
-    signature.kubescape.io/fragment-class: overlay
-    signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: d524902
-    signature.kubescape.io/matcher-version: b8bd756992d2e456
-    signature.kubescape.io/version: "1"
+    sbob/workload-container-name: kube-prometheus-stack
   name: sim-prom-operator-kube-prometheus-stack-overlay-operations
   namespace: sim-prometheus
 spec:
@@ -51,3 +40,4 @@ spec:
       defaultAction: ""
   syscalls: null
 status: {}
+subject: container

@@ -2,34 +2,23 @@
 # SPDX-License-Identifier: Apache-2.0
 # Licensed under the Apache License, Version 2.0; see LICENSE.
 # All trademarks are expressly reserved.
-apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
-kind: ContainerProfile
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
 metadata:
   annotations:
-    kubescape.io/managed-by: User
     sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026","kernelRelease":"6.8.0-1073-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
-    sbob/spec-version: 0.3.2
-    signature.kubescape.io/certificate: "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJYRENDQVFHZ0F3SUJBZ0lRRzlBQWRST0tsU0VaTVFrNTZsU0ltREFLQmdncWhrak9QUVFEQWpBVU1SSXcKRUFZRFZRUURFd2xzYjJOaGJDMXJaWGt3SGhjTk1qWXhNakEwTVRNeE9EUTVXaGNOTWpjeE1qQTBNVE14T0RRNQpXakFVTVJJd0VBWURWUVFERXdsc2IyTmhiQzFyWlhrd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DCkFBUVdkZUU3MmxlQWp3NllNakh4dmxRb0VYRWtFZXl5QU94b3I0c2l1VWtuSzkvcjJYTTlDOFZDLzJiR0x5eG4KUDRpZ1R6dStIL3VSaVBvazE2anl4aHI0b3pVd016QU9CZ05WSFE4QkFmOEVCQU1DQjRBd0V3WURWUjBsQkF3dwpDZ1lJS3dZQkJRVUhBd013REFZRFZSMFRBUUgvQkFJd0FEQUtCZ2dxaGtqT1BRUURBZ05KQURCR0FpRUF3OGVPCmZZU080MDB1aFE4T0xPZzY2NGhZNXZ1elgwR1AwYjNPTG1VUG85a0NJUURDaG1laXExODNxTHpCdmJmWThHSTkKVmRlSDJ4dFVnMnY4VUZwajdpOFAvQT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K"
-    signature.kubescape.io/content: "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"
-    signature.kubescape.io/identity: "local-key"
-    signature.kubescape.io/issuer: "local"
-    signature.kubescape.io/signature: "MEUCIQDhr7YyAjfEff32kTiSyR0FhrtrwecKiDyDBQDSJqmPCwIgWrsdhGjiPpIJXthNsv3CaqsLPvqtfDHepCZsWbfLWAs="
-    signature.kubescape.io/timestamp: "1796390329"
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
   labels:
-    kubescape.io/workload-container-name: nginx
     sbob/bundle: sim-nginx2root-nginx
     sbob/fragment-class: base
     sbob/generator: bobctl
-    sbob/generator-ref: d524902
+    sbob/generator-ref: 7668b81
     sbob/host-fingerprint: 9ea8f18094697a48f01eb50e94d31a08
     sbob/matcher-version: b8bd756992d2e456
+    sbob/subject-type: container
     sbob/version: "1"
-    signature.kubescape.io/bundle: sim-nginx2root-nginx
-    signature.kubescape.io/fragment-class: base
-    signature.kubescape.io/generator: bobctl
-    signature.kubescape.io/generator-ref: d524902
-    signature.kubescape.io/matcher-version: b8bd756992d2e456
-    signature.kubescape.io/version: "1"
+    sbob/workload-container-name: nginx
   name: sim-nginx2root-nginx-base
   namespace: sim-nginx2root
 spec:
@@ -323,3 +312,4 @@ spec:
         path: /var/spool/cron/*
   syscalls: null
 status: {}
+subject: container
