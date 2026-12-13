@@ -120,7 +120,7 @@ runs:
         APP="${{ inputs.app }}"
         mkdir -p out
         if [ -x bin/sign-object ] && [ -f .github/contrast/trust-policy.signed.json ]; then
-          K=example/deprecated/redis/distros/signed-bundles/keys
+          K=.github/contrast/demo-keys
           mkdir -p out/bundle-keys
           cp "$K/root.pem" out/bundle-keys/root.pem; cp "$K/vendor.pem" out/bundle-keys/base.pem; cp "$K/operator.pem" out/bundle-keys/operator.pem
           for k in root base operator; do openssl pkey -in "out/bundle-keys/$k.pem" -pubout -out "out/bundle-keys/$k.pem.pub"; done

@@ -34,7 +34,6 @@ read this directory.
 ## What a real deployment does instead
 
 Generate your own keys, keep the private halves offline, and rebuild
-`node-agent` with your own root public key — see "Bring your own root key" in
-[`../demo.md`](../demo.md). The signing keys never touch the cluster: only
+`bob-daemon` with your own root public key. The signing keys never touch the cluster: only
 public-key fingerprints (in the trust policy) and the root public key (compiled
 into the image) are deployed.
