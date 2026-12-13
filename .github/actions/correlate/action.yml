@@ -46,6 +46,9 @@ inputs:
     description: Path of a released bobctl
     required: false
     default: bobctl
+  grype:
+    description: Optional Grype executable. It scans only the SBOM supplied here or downloaded from BOMHort, never an image
+    required: false
   out-dir:
     description: Directory for the result files
     required: false
@@ -58,6 +61,9 @@ outputs:
   result:
     description: The correlation as JSON (schema bobctl.correlate/v1alpha1)
     value: ${{ steps.run.outputs.result }}
+  result-sha256:
+    description: SHA-256 of the exact correlation result file bytes
+    value: ${{ steps.run.outputs.result-sha256 }}
   summary:
     description: The lists as markdown
     value: ${{ steps.run.outputs.summary }}
@@ -89,6 +95,7 @@ runs:
         BOMHORT_SBOM_ID: ${{ inputs.bomhort-sbom-id }}
         BOMHORT_UPLOAD: ${{ inputs.bomhort-upload }}
         BOBCTL: ${{ inputs.bobctl }}
+        GRYPE: ${{ inputs.grype }}
         OUT_DIR: ${{ inputs.out-dir }}
         JOB_SUMMARY: ${{ inputs.job-summary }}
       run: '"$GITHUB_ACTION_PATH/correlate.sh"'

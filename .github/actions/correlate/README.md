@@ -1,33 +1,63 @@
 # Correlate runtime use with vulnerabilities
 
-One step, no cluster. It joins what a container was seen to use (its learned profile) with the
-packages of its image (an SBOM) and their findings, and says which vulnerable packages had code
-executed or mapped by the application.
+One step, no cluster required by the caller. It joins what a container was seen to use (its learned
+profile) with the packages of its image (an SBOM) and their findings, and says which vulnerable packages
+had code executed or mapped by the application.
 
-It makes no SBOM and matches no vulnerabilities. Both come from BOMHort or from files.
-
-It needs `bobctl` `v0.1.37` or later. Put it on the `PATH` or name it with `bobctl:`.
+It needs `bobctl` `v0.2.3` or later. Put it on the `PATH` or name it with `bobctl:`.
 
 ## With BOMHort
 
-BOMHort holds the SBOM of the image and its findings. The step looks the SBOM up by the image
-digest in the learned profile, runs `bobctl correlate`, and uploads an OpenVEX document scoped to
-that SBOM.
+BOMHort holds the SBOM of the image and its findings. The step looks the SBOM up by the image digest in
+the learned profile, runs `bobctl correlate`, and can upload an OpenVEX document scoped to that SBOM.
 
 ```yaml
 - uses: k8sstormcenter/bob/.github/actions/correlate@main
   with:
-    learned: learned/redis          # one container's learned profiles, before generalize
+    learned: learned/redis
     bomhort-url: https://bomhort.example
     bomhort-token: ${{ secrets.BOMHORT_TOKEN }}
+    bomhort-upload: "false"
 ```
 
-- The SBOM must list the files of each package (Waybill does), or every package is `unknown-no-files`.
+- The SBOM must list the files of each package, or every package is `unknown-no-files`.
 - The SBOM must be registered under the digest the learned profile names in `spec.imageID`.
-- What BOMHort receives: one `under_investigation` statement per finding that has no deciding VEX
-  status and sits on a package the application executed or mapped. The note names the file and the
-  program. Never `not_affected`. A finding somebody already decided is left alone.
-- `bomhort-upload: "false"` keeps the document local.
+- What BOMHort receives when upload is enabled: one `under_investigation` statement per undecided finding
+  on a package the application executed or mapped. The note names the file and program. Never
+  `not_affected`. A finding somebody already decided is left alone.
+- `bomhort-upload` defaults to `"true"` for compatibility. The public Correlate workflow defaults its
+  manual `upload_openvex` input to `false`.
+
+## Self-contained real workflow
+
+The public `Correlate` workflow performs its real work only on `workflow_dispatch`. It creates a
+throwaway kind cluster, installs BOMHort from its published chart, generates a ClickHouse password and
+API key inside the job, and never prints them. Repository secrets are not required.
+
+SBOM source: if the `official_sbom` input contains a URL, the workflow downloads that official SBOM and
+uploads it to the job-local BOMHort. Otherwise it stops with `No official SBOM for <digest>`; no custom
+image or operator is built. Real Grype runs only over that SBOM, never over the image.
+
+SBOMs and credentials stay job-local and are deleted with the cluster. Uploaded artifacts contain only
+`correlate.json`, `correlate.md` and `runtime.openvex.json`, with seven-day retention.
+
+Pull requests use fake BOMHort and a fake SBOM-only Grype. They do not create a cluster, pull an image,
+contact a live BOMHort or download Grype's vulnerability database.
+
+## Grype over an existing SBOM
+
+Set `grype` to an executable to include Grype's findings alongside BOMHort's findings. The action invokes
+it only as `grype sbom:<path-to-existing-sbom>`; it never scans or catalogs an image.
+
+```yaml
+- uses: k8sstormcenter/bob/.github/actions/correlate@main
+  with:
+    learned: learned/redis
+    bomhort-url: https://bomhort.example
+    bomhort-token: ${{ secrets.BOMHORT_TOKEN }}
+    bomhort-upload: "false"
+    grype: /usr/local/bin/grype
+```
 
 ## With files
 
@@ -37,19 +67,27 @@ that SBOM.
     learned: learned/redis
     sbom: redis.spdx.json
     vulns: |
-      grype-image.json
       grype-sbom.json
 ```
 
 ## Outputs
 
-`result` (JSON, schema `bobctl.correlate/v1alpha1`), `summary` (markdown), `openvex`, `uploaded`, `sbom-id`.
-The lists name packages and vulnerability ids. They go to the job summary only with `job-summary: "true"`.
+- `result`: correlation JSON, schema `bobctl.correlate/v1alpha1`.
+- `result-sha256`: SHA-256 of the exact result file bytes.
+- `summary`: prioritized findings as markdown.
+- `openvex`, `uploaded`, and `sbom-id`.
+
+The result path and hash are written to the job summary. The lists name packages and vulnerability ids
+and are added only with `job-summary: "true"`.
 
 ## Outside GitHub
 
-`correlate.sh` is the whole step: the inputs are the environment variables at its top. It needs
-`bobctl`, `curl` and `jq`.
+`correlate.sh` is the whole step: the inputs are the environment variables at its top. It needs `bobctl`,
+`curl` and `jq`. `GRYPE` is optional and must name an executable when set.
+
+`install-bomhort.sh` is the dispatch-only local-cluster installer. It needs `APP`, `LEARNED` and
+`RUNNER_TEMP`, and optionally `OFFICIAL_SBOM` as a URL. It writes the job-local URL and token to
+`GITHUB_OUTPUT` for the correlate step. Do not run it in pull-request checks.
 
 ## What the result means
 

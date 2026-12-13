@@ -23,6 +23,24 @@ cat >"$work/state/findings.json" <<JSON
 [{"vuln_id":"CVE-0000-0010","severity":"HIGH","purl":"pkg:deb/debian/tinytool@1.0-1?arch=amd64"},
  {"vuln_id":"CVE-0000-0011","severity":"CRITICAL","purl":"pkg:deb/debian/unused@2.0-1?arch=amd64"}]
 JSON
+mkdir -p "$work/bin"
+cat >"$work/bin/grype" <<'SCRIPT'
+#!/usr/bin/env bash
+set -euo pipefail
+case $1 in
+  sbom:*) ;;
+  *) echo "fake grype received an image reference" >&2; exit 1 ;;
+esac
+out=
+while [ $# -gt 0 ]; do
+  if [ "$1" = "--file" ]; then out=$2; shift 2; else shift; fi
+done
+cat >"$out" <<'JSON'
+{"matches":[{"vulnerability":{"id":"CVE-0000-0010","severity":"HIGH","fix":{"versions":[]}},"artifact":{"id":"Package-T","name":"tinytool","version":"1.0-1","purl":"pkg:deb/debian/tinytool@1.0-1?arch=amd64"}}],"source":{"type":"sbom-file","target":"sbom.json"}}
+JSON
+SCRIPT
+chmod +x "$work/bin/grype"
+
 profile() {
   cat <<YAML
 apiVersion: profiles.sbob/v1beta1
@@ -48,11 +66,17 @@ for _ in $(seq 50); do curl -s -o /dev/null "http://127.0.0.1:$port/" && break; 
 
 export BOBCTL BOMHORT_URL="http://127.0.0.1:$port" BOMHORT_TOKEN=test-token
 echo "== BOMHort supplies the SBOM and the findings and receives the statement"
-LEARNED="$work/learned" OUT_DIR="$work/out" "$here/../correlate.sh"
+GRYPE="$work/bin/grype" LEARNED="$work/learned" OUT_DIR="$work/out" \
+  GITHUB_OUTPUT="$work/out/github-output" GITHUB_STEP_SUMMARY="$work/out/job-summary.md" "$here/../correlate.sh"
 jq -e '.packages[] | select(.name == "tinytool") | .use == "executed" and .vulnerabilities[0].id == "CVE-0000-0010"' "$work/out/correlate.json" >/dev/null || fail "tinytool is executed and carries its finding"
 jq -e '.packages[] | select(.name == "unused") | .use == "not-observed"' "$work/out/correlate.json" >/dev/null || fail "unused is not observed"
 jq -e '.statements | length == 1 and .[0].status == "under_investigation" and .[0].vulnerability.name == "CVE-0000-0010"' "$work/state/uploaded.openvex.json" >/dev/null || fail "one statement reached BOMHort, on the package in use only"
 grep -q '| CVE-0000-0010 | High | tinytool |' "$work/out/correlate.md" || fail "the summary lists the finding in use"
+jq -e '.inputs.vulnsSbom != "" and .inputs.vulnsBomhort != ""' "$work/out/correlate.json" >/dev/null || fail "both vulnerability inputs are named"
+jq -e '.packages[] | select(.name == "tinytool") | .vulnerabilities[0].sources | index("sbom") and index("bomhort")' "$work/out/correlate.json" >/dev/null || fail "the merged finding preserves both sources"
+result_sha=$(sha256sum "$work/out/correlate.json" | awk '{print $1}')
+grep -q "^result-sha256=$result_sha$" "$work/out/github-output" || fail "the output hash names the exact result bytes"
+grep -q "SHA-256: \`$result_sha\`" "$work/out/job-summary.md" || fail "the job summary names the result hash"
 
 echo "== a learned profile that is not ready is refused and nothing is uploaded"
 rm -f "$work/state/uploaded.openvex.json"

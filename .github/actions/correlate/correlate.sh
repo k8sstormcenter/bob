@@ -9,6 +9,7 @@ BOMHORT_URL=${BOMHORT_URL:-}
 BOMHORT_URL=${BOMHORT_URL%/}
 BOMHORT_AUTH=${BOMHORT_AUTH:-bearer}
 BOMHORT_UPLOAD=${BOMHORT_UPLOAD:-true}
+GRYPE=${GRYPE:-}
 mkdir -p "$OUT_DIR"
 
 die() { echo "correlate: $*" >&2; exit 1; }
@@ -43,7 +44,7 @@ sbom_id() {
 }
 
 args=(--learned "$LEARNED" --out "$OUT_DIR/correlate.json" --summary "$OUT_DIR/correlate.md" --openvex "$OUT_DIR/runtime.openvex.json")
-rm -f "$OUT_DIR/correlate.json" "$OUT_DIR/correlate.md" "$OUT_DIR/runtime.openvex.json"
+rm -f "$OUT_DIR/correlate.json" "$OUT_DIR/correlate.md" "$OUT_DIR/runtime.openvex.json" "$OUT_DIR/grype-sbom.json"
 
 id=
 if [ -n "$BOMHORT_URL" ]; then
@@ -59,6 +60,11 @@ if [ -n "$BOMHORT_URL" ]; then
 fi
 
 [ -n "${SBOM:-}" ] || die "SBOM is needed when no BOMHORT_URL is given"
+if [ -n "$GRYPE" ]; then
+  [ -x "$GRYPE" ] || die "grype is not executable: $GRYPE"
+  "$GRYPE" "sbom:$SBOM" -o json --file "$OUT_DIR/grype-sbom.json" -q
+  args+=(--vulns "$OUT_DIR/grype-sbom.json")
+fi
 args+=(--sbom "$SBOM")
 while IFS= read -r f; do [ -z "$f" ] || args+=(--vulns "$f"); done <<<"${VULNS:-}"
 while IFS= read -r f; do [ -z "$f" ] || args+=(--before "$f"); done <<<"${BEFORE:-}"
@@ -66,6 +72,7 @@ while IFS= read -r f; do [ -z "$f" ] || args+=(--after "$f"); done <<<"${AFTER:-
 [ -z "${VEX:-}" ] || args+=(--vex "$VEX")
 
 "$BOBCTL" correlate "${args[@]}"
+result_sha256=$(sha256sum "$OUT_DIR/correlate.json" | awk '{print $1}')
 
 uploaded=false
 if [ -n "$id" ] && [ "$BOMHORT_UPLOAD" = true ] && [ -s "$OUT_DIR/runtime.openvex.json" ]; then
@@ -81,11 +88,15 @@ echo "correlate: OpenVEX statements written: $(jq '.statements | length' "$OUT_D
 if [ -n "${GITHUB_OUTPUT:-}" ]; then
   {
     echo "result=$OUT_DIR/correlate.json"
+    echo "result-sha256=$result_sha256"
     echo "summary=$OUT_DIR/correlate.md"
     echo "openvex=$([ -s "$OUT_DIR/runtime.openvex.json" ] && echo "$OUT_DIR/runtime.openvex.json" || true)"
     echo "uploaded=$uploaded"
     echo "sbom-id=$id"
   } >>"$GITHUB_OUTPUT"
+fi
+if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+  printf 'Correlation result: `%s`\n\nSHA-256: `%s`\n\n' "$OUT_DIR/correlate.json" "$result_sha256" >>"$GITHUB_STEP_SUMMARY"
 fi
 if [ "${JOB_SUMMARY:-false}" = true ] && [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
   cat "$OUT_DIR/correlate.md" >>"$GITHUB_STEP_SUMMARY"
