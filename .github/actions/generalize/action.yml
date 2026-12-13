@@ -99,7 +99,7 @@ runs:
         kubectl -n honey rollout status ds/bob-daemon --timeout=600s
         kubectl -n honey rollout status deploy/bob-keeper --timeout=300s
         kubectl -n honey get ds/bob-daemon deploy/bob-keeper -o jsonpath='{range .items[*]}{.metadata.name}{" "}{.spec.template.spec.containers[0].image}{" pullSecrets="}{.spec.template.spec.imagePullSecrets[*].name}{"\n"}{end}' | tee /tmp/agent-images.txt
-        [ "$(grep -c -E ' pullSecrets=duckling-pull$' /tmp/agent-images.txt)" = 2 ] || { echo "::error::the agent and storage must pull the chart's private images with the secret duckling-pull"; exit 1; }
+        [ "$(grep -c -E ' docker\.io/billofbehavior/bob-(daemon|keeper)[:@][^ ]* pullSecrets=$' /tmp/agent-images.txt)" = 2 ] || { echo "::error::the agent and storage must run the public images without a pull secret"; exit 1; }
         for i in $(seq 1 120); do
           APOD=$(kubectl -n honey get pods -l app.kubernetes.io/component=bob-daemon --field-selector=status.phase=Running -o jsonpath='{.items[0].metadata.name}' 2>/dev/null || true)
           L=$(kubectl -n honey logs "$APOD" -c bob-daemon 2>/dev/null || true)

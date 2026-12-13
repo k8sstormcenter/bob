@@ -13,7 +13,7 @@ What you do not get: the simulation of common CVE types and the D, N, P numbers.
 ## 0. What you need
 
 - A Kubernetes cluster you may break (k3s, kind, a playground), `kubectl`, `helm`, `make`, `python3`, `jq`.
-- This repository checked out, and `docker login` done for the registry the bob-daemon image comes from (`make bob-daemon` tells you if it is missing).
+- This repository checked out.
 
 ```bash
 git clone https://github.com/k8sstormcenter/bob && cd bob
