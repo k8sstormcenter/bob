@@ -130,6 +130,50 @@ One file per container still works. But `nobody knows everything`: the vendor kn
 - `bobctl bundle sbob.yaml --name <label>-<container> -d fragments/` cuts an SBoB into pieces for you.
 - ⚠️ The examples are `unsigned`. The agent only takes a fragment that is signed by a key it trusts for that kind of fragment, and a bundle that doesn't verify means deny-all. Bring your own keys. Signing ships with the agent release on the roadmap above.
 
+## What the labels on an SBoB mean 🏷️
+
+Everything now lives under one prefix: `sbob/`. Nothing got lost, the fragment class is still there as `sbob/fragment-class`. The meanings below are the spec's own, from `conventions` in [sbob-go](https://github.com/k8sstormcenter/sbob-go), spec version 0.4.0.
+
+**On every SBoB**
+
+| label | example | what it says |
+|---|---|---|
+| `sbob/subject-type` | `container` | what the document describes: a `container` or a `host`. Every document carries it. |
+| `sbob/workload-container-name` | `langflow-ide` | the container it is for; on a host document, the host part |
+| `sbob/generator` | `bobctl` | the tool that wrote it |
+| `sbob/generator-ref` | `7668b81` | the bobctl build commit that wrote it. Same binary, same ref. |
+| `sbob/matcher-version` | `b8bd756992d2e456` | the version of the path and exec grammar it was written against |
+| `sbob/host-fingerprint` | `9ea8f180…` | first 32 hex digits of the SHA-256 of `sbob/host-fingerprint-parts`: the kind of node it was learned on, short |
+
+**On fragments only** (the whole `cp-<app>.yaml` has none of these)
+
+| label | example | what it says |
+|---|---|---|
+| `sbob/bundle` | `sim-langflow-langflow-ide` | the bundle the fragment belongs to, `<label>-<container>`. The agent glues every fragment with this name together. |
+| `sbob/fragment-class` | `base`, `overlay`, `admission`, `runtime` | which piece it is (table above), and so whose key has to sign it |
+| `sbob/version` | `"1"` | the fragment's version. It only goes up. |
+
+**Annotations**
+
+| annotation | what it says |
+|---|---|
+| `sbob/spec-version` | the spec version the document follows, `0.4.0` |
+| `sbob/managed-by: User` | written, not learned: the agent binds it as it is. Exact value. |
+| `sbob/host-fingerprint-parts` | the node it was learned on, readable: kernel release and build, OS image, arch, cgroup version, container runtime and version, kubelet version |
+| `sbob/signature`, `sbob/certificate`, `sbob/identity`, `sbob/issuer`, `sbob/timestamp`, `sbob/content` | the signature of a signed fragment. Only on signed fragments. |
+
+**On your pod:** `sbob/user-defined-profile: <label>` binds it to the SBoB `<label>-<container>`.
+
+**Renamed from before**
+
+| was | is now |
+|---|---|
+| `kubescape.io/workload-container-name` | `sbob/workload-container-name` |
+| `kubescape.io/managed-by` | `sbob/managed-by` |
+| `kubescape.io/user-defined-profile` | `sbob/user-defined-profile` |
+| `signature.kubescape.io/{bundle, fragment-class, version, generator, generator-ref, matcher-version}` | gone: they were copies of the `sbob/` labels |
+| `signature.kubescape.io/{signature, certificate, identity, issuer, timestamp, content}` | `sbob/{signature, certificate, identity, issuer, timestamp, content}` |
+
 ## Also new
 
 - **Tighter paths.** `/etc/envoy/..⋯` now means the dated ConfigMap directory and nothing else. Before, we had to allow any name in there, which is exactly where an attacker would drop a file. Needs bobctl v0.2.0 or newer and the bob-daemon chart `1.41.0-duckling256` or newer.

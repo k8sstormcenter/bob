@@ -70,14 +70,6 @@ genuine RCE (`uid=33(www-data)`) → bob-daemon R0001 on the `apache2→sh→id`
 lineage. Pause the loadgen during the exploit (it contends for the single
 Apache worker and perturbs the heap grooming).
 
-## Run on the NNF gha-runner cluster
-
-The NNF cluster is GitOps-managed by Flux from `example/github-runner/`. Run
-this there the same way — apply the three manifests above into the NNF cluster
-(via its kubeconfig, or by adding them to the Flux-synced path and merging),
-then drive `run-php2shell.sh` against the pod from an in-cluster client. Keep it
-separate from the teampcp tradecraft (its own `php2shell` namespace).
-
 ## Detection payoff
 
 The benign baseline never spawns a child process from the web worker. A
