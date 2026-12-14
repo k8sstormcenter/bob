@@ -47,7 +47,7 @@ helm repo add altinity https://helm.altinity.com
 helm repo update
 helm upgrade --install clickhouse-operator altinity/altinity-clickhouse-operator --version 0.26.0 \
   --namespace clickhouse --create-namespace \
-  --set 'configs.files.config\.yaml.watch.namespaces=bomhort'
+  --set 'configs.files.config\.yaml.watch.namespaces={bomhort}'
 kubectl -n clickhouse wait --for=condition=Available deployment/clickhouse-operator-altinity-clickhouse-operator --timeout=10m
 helm upgrade --install bomhort oci://ghcr.io/seebom-labs/bomhort/charts/bomhort --version 0.8.0 \
   --namespace bomhort --create-namespace \
