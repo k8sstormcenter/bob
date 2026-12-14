@@ -5,8 +5,7 @@ set -euo pipefail
 WORK=$RUNNER_TEMP/bomhort
 mkdir -p "$WORK"
 CLUSTER=correlate-$APP
-NAMESPACE=$(yq '.metadata.namespace' "$LEARNED")
-IMAGE_ID=$(yq '.spec.imageID' "$LEARNED")
+LEARNED_DIR=${LEARNED_DIR:-$RUNNER_TEMP/work/learned}
 API_KEY=$(openssl rand -hex 32)
 CH_PASSWORD=$(openssl rand -hex 24)
 BOMHORT_URL=http://127.0.0.1:18080
@@ -44,6 +43,47 @@ chmod +x "$WORK/bin/helm"
 export PATH="$WORK/bin:$PATH"
 
 kind create cluster --name "$CLUSTER"
+
+if [ ! -s "$LEARNED" ]; then
+  [ "$APP" = redis ] || { echo "no raw RuntimeProfile for $APP; public learning is currently implemented for redis" >&2; exit 1; }
+  kubectl create namespace sim-redis
+  kubectl -n sim-redis create deployment redis --image=docker.io/library/redis:7.4.12-bookworm
+  kubectl -n sim-redis expose deployment redis --port=6379 --target-port=6379
+  kubectl -n sim-redis wait --for=condition=Available deployment/redis --timeout=5m
+  helm upgrade --install bob-daemon https://github.com/k8sstormcenter/helm-charts/releases/download/bob-daemon-1.41.0-duckling262/bob-daemon-1.41.0-duckling262.tgz \
+    --namespace honey --create-namespace
+  kubectl -n honey rollout status daemonset/bob-daemon --timeout=10m
+  kubectl -n honey rollout status deployment/bob-keeper --timeout=10m
+  kubectl -n honey logs daemonset/bob-daemon --tail=200 | grep -q 'Started tracer'
+  pod=$(kubectl -n sim-redis get pod -l app=redis -o jsonpath='{.items[0].metadata.name}')
+  kubectl -n sim-redis exec "$pod" -- redis-cli SET bob-observation live
+  kubectl -n sim-redis exec "$pod" -- redis-cli APPEND bob-observation -traffic
+  kubectl -n sim-redis exec "$pod" -- redis-cli GET bob-observation
+  kubectl -n sim-redis exec "$pod" -- redis-cli INFO server
+  kubectl -n sim-redis exec "$pod" -- redis-cli DEL bob-observation
+  kubectl -n sim-redis wait --for=jsonpath='{.metadata.annotations.sbob/status}'=ready runtimeprofile -l sbob/workload-name=redis --timeout=10m
+  profile=$(kubectl -n sim-redis get runtimeprofiles.profiles.sbob -l sbob/workload-container-name=redis -o jsonpath='{.items[0].metadata.name}')
+  [ -n "$profile" ] || { echo "bob-daemon produced no raw RuntimeProfile for redis" >&2; exit 1; }
+  mkdir -p "$(dirname "$LEARNED")"
+  kubectl -n sim-redis get runtimeprofiles.profiles.sbob "$profile" -o yaml >"$LEARNED"
+fi
+
+if [ -n "$(yq '.metadata.labels["sbob/fragment-class"] // ""' "$LEARNED")" ]; then
+  echo "generalized SBoBs cannot be correlated; a raw shadow-profile is required" >&2
+  exit 1
+fi
+STATUS=$(yq '.metadata.annotations["sbob/status"]' "$LEARNED")
+case $STATUS in
+  ready | completed) ;;
+  *) echo "raw RuntimeProfile is not ready or completed: $STATUS" >&2; exit 1 ;;
+esac
+NAMESPACE=$(yq '.metadata.namespace' "$LEARNED")
+IMAGE_ID=$(yq '.spec.imageID' "$LEARNED")
+[ -n "$NAMESPACE" ] && [ -n "$IMAGE_ID" ] || { echo "raw RuntimeProfile lacks namespace or imageID" >&2; exit 1; }
+echo "image-id=$IMAGE_ID" >>"$GITHUB_OUTPUT"
+mkdir -p "$LEARNED_DIR"
+cp "$LEARNED" "$LEARNED_DIR/runtime-observed.yaml"
+
 helm repo add altinity https://helm.altinity.com
 helm repo update
 helm upgrade --install clickhouse-operator altinity/altinity-clickhouse-operator --version 0.26.0 \

@@ -84,9 +84,8 @@ jobs:
             for app in $APPS; do
               if ! gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "contrast-$app" --dir "$tmp/$app" >/dev/null 2>&1; then
                 if [ -n "$RUN_ID" ]; then
-                  rm -rf "$tmp"
-                  echo "Contrast run $RUN_ID has no complete learned profiles for $APPS" >&2
-                  exit 1
+                  echo "$app has no stored raw RuntimeProfile; learning with public bob-daemon" >> "$GITHUB_STEP_SUMMARY"
+                  continue
                 fi
                 usable=false
                 break
@@ -116,7 +115,11 @@ jobs:
               break
             fi
           done
-          [ -n "$selected" ] || { echo "no successful Contrast run on main carries sbob/status; use chart 256 or newer" >&2; exit 1; }
+          if [ -z "$selected" ]; then
+            selected=${runs[0]}
+            echo "No stored raw RuntimeProfile is usable for $APPS; learning with public bob-daemon" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          [ -n "$selected" ] || { echo "no successful Contrast run on main" >&2; exit 1; }
           echo "run_id=$selected" >> "$GITHUB_OUTPUT"
           echo "apps=$(jq -nc --arg a "$APPS" '$a | split(" ") | map(select(length > 0))')" >> "$GITHUB_OUTPUT"
           echo "Contrast run [$selected](https://github.com/$GITHUB_REPOSITORY/actions/runs/$selected): $APPS" >> "$GITHUB_STEP_SUMMARY"
@@ -138,6 +141,7 @@ jobs:
           persist-credentials: false
 
       - name: Learned profile of the Contrast run
+        continue-on-error: true
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: contrast-${{ matrix.app }}
@@ -166,15 +170,18 @@ jobs:
         run: |
           set -euo pipefail
           learned=$RUNNER_TEMP/contrast/$APP-learned-in0.yaml
-          [ -s "$learned" ] || { echo "the Contrast run kept no learned profile of $APP" >&2; exit 1; }
-          mkdir -p "$RUNNER_TEMP/work/learned"
-          cp "$learned" "$RUNNER_TEMP/work/learned/"
-          img=$(yq '.spec.imageID' "$learned")
-          echo "image-id=$img" >> "$GITHUB_OUTPUT"
-          echo "$APP: $img" >> "$GITHUB_STEP_SUMMARY"
+          if [ -s "$learned" ]; then
+            mkdir -p "$RUNNER_TEMP/work/learned"
+            cp "$learned" "$RUNNER_TEMP/work/learned/"
+            img=$(yq '.spec.imageID' "$learned")
+            echo "image-id=$img" >> "$GITHUB_OUTPUT"
+            echo "$APP: $img" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "$APP: no stored raw RuntimeProfile; learn with public bob-daemon" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Restore the generated SBOM
-        if: github.event.inputs.official_sbom == ''
+        if: github.event.inputs.official_sbom == '' && steps.learned.outputs.image-id != ''
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: ${{ runner.temp }}/bomhort/${{ matrix.app }}-generated-sbom.json
@@ -185,6 +192,7 @@ jobs:
         env:
           APP: ${{ matrix.app }}
           LEARNED: ${{ runner.temp }}/contrast/${{ matrix.app }}-learned-in0.yaml
+          LEARNED_DIR: ${{ runner.temp }}/work/learned
           OFFICIAL_SBOM: ${{ github.event.inputs.official_sbom }}
         run: .github/actions/correlate/install-bomhort.sh
 
@@ -193,7 +201,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: ${{ runner.temp }}/bomhort/${{ matrix.app }}-generated-sbom.json
-          key: waybill-v0.21.0-${{ matrix.app }}-${{ steps.learned.outputs.image-id }}
+          key: waybill-v0.21.0-${{ matrix.app }}-${{ steps.bomhort.outputs.image-id }}
 
       - name: BOMHort SBOM/findings and Grype over that SBOM
         id: correlate
@@ -229,6 +237,7 @@ jobs:
             ${{ runner.temp }}/correlate/correlate.json
             ${{ runner.temp }}/correlate/correlate.md
             ${{ runner.temp }}/correlate/runtime.openvex.json
+            ${{ runner.temp }}/work/learned/runtime-observed.yaml
           if-no-files-found: warn
           retention-days: 7
 

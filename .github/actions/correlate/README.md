@@ -34,11 +34,12 @@ The public `Correlate` workflow performs its real work only on `workflow_dispatc
 throwaway kind cluster, installs BOMHort from its published chart, generates a ClickHouse password and
 API key inside the job, and never prints them. Repository secrets are not required.
 
-Learning is a separate public Contrast workflow. It installs bob-daemon chart `1.41.0-duckling262` and
-its public `billofbehavior` images with anonymous pulls. The correlate action consumes those public
-RuntimeProfiles and never installs a private bob-daemon variant. Maintainers can select an existing
-Contrast run or use the newest usable public artifacts; no private daemon installation or credential is
-required.
+Learning uses public bob-daemon chart `1.41.0-duckling262` and public `billofbehavior` images with
+anonymous pulls. Maintainers can select an existing public Contrast run or use the newest usable
+artifacts. If no raw RuntimeProfile exists for an application, the dispatch installs that application
+and the same public bob-daemon, drives live traffic and captures `runtime-observed.yaml` directly from
+Kubernetes. Generalized SBoBs are rejected: correlation accepts only raw, ready or completed
+shadow-profiles. No private daemon installation or credential is required.
 
 SBOM source: if the `official_sbom` input contains a URL, the workflow downloads that official SBOM.
 Otherwise a pinned Waybill v0.21.0 binary, verified by SHA-256, scans the learned image digest and emits
@@ -47,8 +48,9 @@ application, image digest and Waybill version so later dispatches can reuse it. 
 job-local BOMHort. Real Grype runs only over that SBOM, never over the image.
 
 Credentials and the BOMHort installation stay job-local and are deleted with the cluster. Only the
-Waybill-generated SBOM is retained in GitHub's cache for reuse. Uploaded artifacts contain only
-`correlate.json`, `correlate.md` and `runtime.openvex.json`, with seven-day retention.
+Waybill-generated SBOM is retained in GitHub's cache for reuse. Uploaded artifacts contain
+`correlate.json`, `correlate.md`, `runtime.openvex.json` and the raw `runtime-observed.yaml`, with
+seven-day retention.
 
 Pull requests use fake BOMHort and a fake SBOM-only Grype. They do not create a cluster, pull an image,
 contact a live BOMHort or download Grype's vulnerability database.
