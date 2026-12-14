@@ -130,6 +130,10 @@ One file per container still works. But `nobody knows everything`: the vendor kn
 - `bobctl bundle sbob.yaml --name <label>-<container> -d fragments/` cuts an SBoB into pieces for you.
 - ⚠️ The examples are `unsigned`. The agent only takes a fragment that is signed by a key it trusts for that kind of fragment, and a bundle that doesn't verify means deny-all. Bring your own keys. Signing ships with the agent release on the roadmap above.
 
+Here is Prometheus from `example/prometheus`, cut into pieces, with the host fragments of a node next to it and the two labels that bind it all 👇
+
+![Prometheus as a bundle: base, admission, overlay, runtime and init-container fragments, the host fragments of a node, and the node and pod labels that bind them](docs/fragments/prometheus-fragments.webp)
+
 ## What the labels on an SBoB mean 🏷️
 
 Everything now lives under one prefix: `sbob/`. Nothing got lost, the fragment class is still there as `sbob/fragment-class`. The meanings below are the spec's own, from `conventions` in [sbob-go](https://github.com/k8sstormcenter/sbob-go), spec version 0.4.0.
