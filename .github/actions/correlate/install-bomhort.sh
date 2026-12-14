@@ -13,7 +13,8 @@ BOMHORT_URL=http://127.0.0.1:18080
 PF_PID=
 
 cleanup() {
-  if [ -n "$PF_PID" ]; then kill "$PF_PID" >/dev/null 2>&1 || true; fi
+  status=$?
+  if [ "$status" -ne 0 ] && [ -n "$PF_PID" ]; then kill "$PF_PID" >/dev/null 2>&1 || true; fi
 }
 trap cleanup EXIT
 echo "::add-mask::$API_KEY"
