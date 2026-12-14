@@ -34,6 +34,12 @@ The public `Correlate` workflow performs its real work only on `workflow_dispatc
 throwaway kind cluster, installs BOMHort from its published chart, generates a ClickHouse password and
 API key inside the job, and never prints them. Repository secrets are not required.
 
+Learning is a separate public Contrast workflow. It installs bob-daemon chart `1.41.0-duckling262` and
+its public `billofbehavior` images with anonymous pulls. The correlate action consumes those public
+RuntimeProfiles and never installs a private bob-daemon variant. Maintainers can select an existing
+Contrast run or use the newest usable public artifacts; no private daemon installation or credential is
+required.
+
 SBOM source: if the `official_sbom` input contains a URL, the workflow downloads that official SBOM.
 Otherwise a pinned Waybill v0.21.0 binary, verified by SHA-256, scans the learned image digest and emits
 SPDX with per-file evidence. No operator or custom image is built. The generated SBOM is cached by
