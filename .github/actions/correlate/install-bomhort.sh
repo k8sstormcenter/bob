@@ -64,7 +64,7 @@ if [ ! -s "$LEARNED" ]; then
   profile=
   status=
   for _ in $(seq 1 60); do
-    profile=$(kubectl -n sim-redis get runtimeprofiles.profiles.sbob -l sbob/workload-container-name=redis -o jsonpath='{.items[0].metadata.name}')
+    profile=$(kubectl -n sim-redis get runtimeprofiles.profiles.sbob -l sbob/workload-container-name=redis -o name | sed -n '1{s|.*/||;p;q}')
     if [ -n "$profile" ]; then
       status=$(kubectl -n sim-redis get runtimeprofiles.profiles.sbob "$profile" -o jsonpath='{.metadata.annotations.sbob/status}')
       [ "$status" = ready ] && break
