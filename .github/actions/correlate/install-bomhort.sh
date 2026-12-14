@@ -117,7 +117,13 @@ curl -fsS -X POST "$BOMHORT_URL/api/v1/sboms/upload" \
   -o "$WORK/upload.json" -w '%{http_code}' | grep -E '^(200|202)$' >/dev/null
 
 SBOM_SHA256=$(sha256sum "$SBOM" | awk '{print $1}')
-SBOM_ID=$(curl -fsS -H "X-API-Key: $API_KEY" "$BOMHORT_URL/api/v1/sboms?digest=$IMAGE_ID&page_size=1" | jq -r '.data[-1].sbom_id // empty')
+IMAGE_DIGEST=${IMAGE_ID##*@}
+SBOM_ID=$(jq -r '.sbom_id // .id // empty' "$WORK/upload.json")
+for _ in $(seq 1 60); do
+  if [ -n "$SBOM_ID" ]; then break; fi
+  SBOM_ID=$(curl -fsS -H "X-API-Key: $API_KEY" --get --data-urlencode "digest=$IMAGE_DIGEST" --data-urlencode "page_size=1" "$BOMHORT_URL/api/v1/sboms" | jq -r '.data[-1].sbom_id // empty')
+  [ -n "$SBOM_ID" ] || sleep 2
+done
 [ -n "$SBOM_ID" ] || { echo "BOMHort returned no SBOM id for $IMAGE_ID" >&2; exit 1; }
 {
   echo "SBOM SHA-256: $SBOM_SHA256"
