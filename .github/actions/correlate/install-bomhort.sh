@@ -26,7 +26,9 @@ download() {
   if grep -qE '^[0-9a-f]{64}$' "$output.sha256"; then
     echo "$(cat "$output.sha256")  $output" | sha256sum -c -
   else
-    (cd "$(dirname "$output")" && sha256sum -c "$(basename "$output").sha256")
+    expected=$(awk -v file="$(basename "$url")" '$2 == file {print $1}' "$output.sha256")
+    [ -n "$expected" ] || { echo "no checksum for $(basename "$url")" >&2; exit 1; }
+    echo "$expected  $output" | sha256sum -c -
   fi
 }
 
