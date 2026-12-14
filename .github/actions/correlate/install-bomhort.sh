@@ -59,10 +59,12 @@ helm upgrade --install bomhort oci://ghcr.io/seebom-labs/bomhort/charts/bomhort 
   --set ui.enabled=false \
   --set parsingWorker.replicas=1 \
   --set apiGateway.replicas=1
-if ! kubectl -n bomhort wait --for=condition=Complete job -l app.kubernetes.io/component=migrate --timeout=15m; then
+if ! kubectl -n bomhort wait --for=condition=Complete job -l app.kubernetes.io/component=migrate --timeout=6m; then
   kubectl -n bomhort get clickhouseinstallation,job,pod -o wide || true
+  kubectl -n bomhort get events --sort-by=.lastTimestamp | tail -40 || true
   kubectl -n bomhort logs -l app.kubernetes.io/component=migrate --all-containers=true --tail=200 || true
   kubectl -n bomhort logs -l app.kubernetes.io/instance=bomhort-clickhouse --all-containers=true --tail=80 || true
+  kubectl -n clickhouse logs deployment/clickhouse-operator-altinity-clickhouse-operator --all-containers=true --tail=200 || true
   exit 1
 fi
 kubectl -n bomhort wait --for=condition=Available deployment -l app.kubernetes.io/component=api-gateway --timeout=10m
