@@ -74,12 +74,19 @@ if [ -n "${OFFICIAL_SBOM:-}" ]; then
   esac
   SBOM=$WORK/official-sbom.json
   curl -fsSL "$OFFICIAL_SBOM" -o "$SBOM"
-  ORIGIN=registry
   echo "SBOM source: official $OFFICIAL_SBOM" >>"$GITHUB_STEP_SUMMARY"
 else
-  echo "No official SBOM for $IMAGE_ID; set official_sbom to a published artifact" >&2
-  exit 1
+  WAYBILL_VERSION=v0.21.0
+  WAYBILL_SHA256=0e9be5e3003a28a7c5110087d6ddcf6898985c179c11b31d4a28e332e5c28092
+  WAYBILL_ARCHIVE=waybill-$WAYBILL_VERSION-x86_64-unknown-linux-gnu
+  curl -fsSL -o "$WORK/waybill.tar.gz" "https://github.com/kusari-oss/waybill/releases/download/$WAYBILL_VERSION/$WAYBILL_ARCHIVE.tar.gz"
+  echo "$WAYBILL_SHA256  $WORK/waybill.tar.gz" | sha256sum -c -
+  tar -xzf "$WORK/waybill.tar.gz" -C "$WORK"
+  SBOM=$WORK/waybill-sbom.json
+  "$WORK/$WAYBILL_ARCHIVE/waybill" sbom scan --image "$IMAGE_ID" --image-platform linux/amd64 --format spdx-2.3-json --output "$SBOM"
+  echo "SBOM source: waybill $WAYBILL_VERSION from learned image digest" >>"$GITHUB_STEP_SUMMARY"
 fi
+ORIGIN=registry
 
 curl -fsS -X POST "$BOMHORT_URL/api/v1/sboms/upload" \
   -H "X-API-Key: $API_KEY" \

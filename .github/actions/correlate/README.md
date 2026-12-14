@@ -34,9 +34,10 @@ The public `Correlate` workflow performs its real work only on `workflow_dispatc
 throwaway kind cluster, installs BOMHort from its published chart, generates a ClickHouse password and
 API key inside the job, and never prints them. Repository secrets are not required.
 
-SBOM source: if the `official_sbom` input contains a URL, the workflow downloads that official SBOM and
-uploads it to the job-local BOMHort. Otherwise it stops with `No official SBOM for <digest>`; no custom
-image or operator is built. Real Grype runs only over that SBOM, never over the image.
+SBOM source: if the `official_sbom` input contains a URL, the workflow downloads that official SBOM.
+Otherwise a pinned Waybill v0.21.0 binary, verified by SHA-256, scans the learned image digest and emits
+SPDX with per-file evidence. No operator or custom image is built. Either SBOM goes to the job-local
+BOMHort. Real Grype runs only over that SBOM, never over the image.
 
 SBOMs and credentials stay job-local and are deleted with the cluster. Uploaded artifacts contain only
 `correlate.json`, `correlate.md` and `runtime.openvex.json`, with seven-day retention.
