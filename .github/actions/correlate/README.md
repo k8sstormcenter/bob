@@ -36,10 +36,12 @@ API key inside the job, and never prints them. Repository secrets are not requir
 
 SBOM source: if the `official_sbom` input contains a URL, the workflow downloads that official SBOM.
 Otherwise a pinned Waybill v0.21.0 binary, verified by SHA-256, scans the learned image digest and emits
-SPDX with per-file evidence. No operator or custom image is built. Either SBOM goes to the job-local
-BOMHort. Real Grype runs only over that SBOM, never over the image.
+SPDX with per-file evidence. No operator or custom image is built. The generated SBOM is cached by
+application, image digest and Waybill version so later dispatches can reuse it. Either SBOM goes to the
+job-local BOMHort. Real Grype runs only over that SBOM, never over the image.
 
-SBOMs and credentials stay job-local and are deleted with the cluster. Uploaded artifacts contain only
+Credentials and the BOMHort installation stay job-local and are deleted with the cluster. Only the
+Waybill-generated SBOM is retained in GitHub's cache for reuse. Uploaded artifacts contain only
 `correlate.json`, `correlate.md` and `runtime.openvex.json`, with seven-day retention.
 
 Pull requests use fake BOMHort and a fake SBOM-only Grype. They do not create a cluster, pull an image,

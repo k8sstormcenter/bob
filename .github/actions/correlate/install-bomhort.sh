@@ -47,7 +47,7 @@ helm repo add altinity https://helm.altinity.com
 helm repo update
 helm upgrade --install clickhouse-operator altinity/altinity-clickhouse-operator --version 0.26.0 \
   --namespace clickhouse --create-namespace
-kubectl -n clickhouse wait --for=condition=Available deployment/clickhouse-operator --timeout=10m
+kubectl -n clickhouse wait --for=condition=Available deployment/clickhouse-operator-altinity-clickhouse-operator --timeout=10m
 helm upgrade --install bomhort oci://ghcr.io/seebom-labs/bomhort/charts/bomhort --version 0.8.0 \
   --namespace bomhort --create-namespace \
   --set gitSync.enabled=false \
@@ -64,10 +64,10 @@ kubectl -n bomhort wait --for=condition=Available deployment -l app.kubernetes.i
 kubectl -n bomhort port-forward service/bomhort-api-gateway 18080:80 >"$WORK/port-forward.log" 2>&1 &
 PF_PID=$!
 for _ in $(seq 1 60); do
-  if curl -fsS "$BOMHORT_URL/healthz" >/dev/null 2>&1; then break; fi
+  if curl -fsS "$BOMHORT_URL/readyz" >/dev/null 2>&1; then break; fi
   sleep 2
 done
-curl -fsS "$BOMHORT_URL/healthz" >/dev/null
+curl -fsS "$BOMHORT_URL/readyz" >/dev/null
 
 if [ -n "${OFFICIAL_SBOM:-}" ]; then
   case $OFFICIAL_SBOM in
@@ -79,13 +79,20 @@ if [ -n "${OFFICIAL_SBOM:-}" ]; then
   echo "SBOM source: official $OFFICIAL_SBOM" >>"$GITHUB_STEP_SUMMARY"
 else
   WAYBILL_VERSION=v0.21.0
-  WAYBILL_SHA256=0e9be5e3003a28a7c5110087d6ddcf6898985c179c11b31d4a28e332e5c28092
-  WAYBILL_ARCHIVE=waybill-$WAYBILL_VERSION-x86_64-unknown-linux-gnu
-  curl -fsSL -o "$WORK/waybill.tar.gz" "https://github.com/kusari-oss/waybill/releases/download/$WAYBILL_VERSION/$WAYBILL_ARCHIVE.tar.gz"
-  echo "$WAYBILL_SHA256  $WORK/waybill.tar.gz" | sha256sum -c -
-  tar -xzf "$WORK/waybill.tar.gz" -C "$WORK"
-  SBOM=$WORK/waybill-sbom.json
-  "$WORK/$WAYBILL_ARCHIVE/waybill" sbom scan --image "$IMAGE_ID" --image-platform linux/amd64 --format spdx-2.3-json --output "$SBOM"
+  SBOM=$WORK/$APP-generated-sbom.json
+  if [ ! -s "$SBOM" ]; then
+    WAYBILL_SHA256=0e9be5e3003a28a7c5110087d6ddcf6898985c179c11b31d4a28e332e5c28092
+    WAYBILL_ARCHIVE=waybill-$WAYBILL_VERSION-x86_64-unknown-linux-gnu
+    curl -fsSL -o "$WORK/waybill.tar.gz" "https://github.com/kusari-oss/waybill/releases/download/$WAYBILL_VERSION/$WAYBILL_ARCHIVE.tar.gz"
+    echo "$WAYBILL_SHA256  $WORK/waybill.tar.gz" | sha256sum -c -
+    tar -xzf "$WORK/waybill.tar.gz" -C "$WORK"
+    "$WORK/$WAYBILL_ARCHIVE/waybill" sbom scan --image "$IMAGE_ID" --image-platform linux/amd64 --format spdx-2.3-json --output "$SBOM"
+    jq -e 'any(.packages[]?.annotations[]?; .comment | test("evidence.occurrences|waybill:(file-paths|source-files)"))' "$SBOM" >/dev/null || {
+      echo "Waybill produced no per-package file evidence for $IMAGE_ID" >&2
+      exit 1
+    }
+    echo "generated=true" >>"$GITHUB_OUTPUT"
+  fi
   echo "SBOM source: waybill $WAYBILL_VERSION from learned image digest" >>"$GITHUB_STEP_SUMMARY"
 fi
 ORIGIN=registry

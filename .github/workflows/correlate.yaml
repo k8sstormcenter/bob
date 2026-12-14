@@ -160,6 +160,7 @@ jobs:
           echo "$bin" >> "$GITHUB_PATH"
 
       - name: Learned image
+        id: learned
         env:
           APP: ${{ matrix.app }}
         run: |
@@ -169,7 +170,15 @@ jobs:
           mkdir -p "$RUNNER_TEMP/work/learned"
           cp "$learned" "$RUNNER_TEMP/work/learned/"
           img=$(yq '.spec.imageID' "$learned")
+          echo "image-id=$img" >> "$GITHUB_OUTPUT"
           echo "$APP: $img" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Restore the generated SBOM
+        if: github.event.inputs.official_sbom == ''
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/bomhort/${{ matrix.app }}-generated-sbom.json
+          key: waybill-v0.21.0-${{ matrix.app }}-${{ steps.learned.outputs.image-id }}
 
       - name: Install job-local BOMHort and upload the SBOM
         id: bomhort
@@ -178,6 +187,13 @@ jobs:
           LEARNED: ${{ runner.temp }}/contrast/${{ matrix.app }}-learned-in0.yaml
           OFFICIAL_SBOM: ${{ github.event.inputs.official_sbom }}
         run: .github/actions/correlate/install-bomhort.sh
+
+      - name: Save the generated SBOM for later dispatches
+        if: always() && steps.bomhort.outputs.generated == 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/bomhort/${{ matrix.app }}-generated-sbom.json
+          key: waybill-v0.21.0-${{ matrix.app }}-${{ steps.learned.outputs.image-id }}
 
       - name: BOMHort SBOM/findings and Grype over that SBOM
         id: correlate
