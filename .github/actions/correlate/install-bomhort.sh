@@ -46,15 +46,15 @@ kind create cluster --name "$CLUSTER"
 
 if [ ! -s "$LEARNED" ]; then
   [ "$APP" = redis ] || { echo "no raw RuntimeProfile for $APP; public learning is currently implemented for redis" >&2; exit 1; }
-  kubectl create namespace sim-redis
-  kubectl -n sim-redis create deployment redis --image=docker.io/library/redis:7.4.12-bookworm
-  kubectl -n sim-redis expose deployment redis --port=6379 --target-port=6379
-  kubectl -n sim-redis wait --for=condition=Available deployment/redis --timeout=5m
   helm upgrade --install bob-daemon https://github.com/k8sstormcenter/helm-charts/releases/download/bob-daemon-1.41.0-duckling262/bob-daemon-1.41.0-duckling262.tgz \
     --namespace honey --create-namespace
   kubectl -n honey rollout status daemonset/bob-daemon --timeout=10m
   kubectl -n honey rollout status deployment/bob-keeper --timeout=10m
   kubectl -n honey logs daemonset/bob-daemon --tail=200 | grep -q 'Started tracer'
+  kubectl create namespace sim-redis
+  kubectl -n sim-redis create deployment redis --image=docker.io/library/redis:7.4.12-bookworm
+  kubectl -n sim-redis expose deployment redis --port=6379 --target-port=6379
+  kubectl -n sim-redis wait --for=condition=Available deployment/redis --timeout=5m
   pod=$(kubectl -n sim-redis get pod -l app=redis -o jsonpath='{.items[0].metadata.name}')
   kubectl -n sim-redis exec "$pod" -- redis-cli SET bob-observation live
   kubectl -n sim-redis exec "$pod" -- redis-cli APPEND bob-observation -traffic
@@ -85,6 +85,8 @@ case $STATUS in
   ready | completed) ;;
   *) echo "raw RuntimeProfile is not ready or completed: $STATUS" >&2; exit 1 ;;
 esac
+COMPLETION=$(yq '.metadata.annotations["sbob/completion"]' "$LEARNED")
+[ "$COMPLETION" = complete ] || { echo "raw RuntimeProfile is partial: the agent did not see the complete container start" >&2; exit 1; }
 NAMESPACE=$(yq '.metadata.namespace' "$LEARNED")
 IMAGE_ID=$(yq '.spec.imageID' "$LEARNED")
 [ -n "$NAMESPACE" ] && [ -n "$IMAGE_ID" ] || { echo "raw RuntimeProfile lacks namespace or imageID" >&2; exit 1; }
