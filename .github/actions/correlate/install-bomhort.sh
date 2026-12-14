@@ -61,9 +61,17 @@ if [ ! -s "$LEARNED" ]; then
   kubectl -n sim-redis exec "$pod" -- redis-cli GET bob-observation
   kubectl -n sim-redis exec "$pod" -- redis-cli INFO server
   kubectl -n sim-redis exec "$pod" -- redis-cli DEL bob-observation
-  kubectl -n sim-redis wait --for=jsonpath='{.metadata.annotations.sbob/status}'=ready runtimeprofile -l sbob/workload-name=redis --timeout=10m
-  profile=$(kubectl -n sim-redis get runtimeprofiles.profiles.sbob -l sbob/workload-container-name=redis -o jsonpath='{.items[0].metadata.name}')
-  [ -n "$profile" ] || { echo "bob-daemon produced no raw RuntimeProfile for redis" >&2; exit 1; }
+  profile=
+  status=
+  for _ in $(seq 1 60); do
+    profile=$(kubectl -n sim-redis get runtimeprofiles.profiles.sbob -l sbob/workload-container-name=redis -o jsonpath='{.items[0].metadata.name}')
+    if [ -n "$profile" ]; then
+      status=$(kubectl -n sim-redis get runtimeprofiles.profiles.sbob "$profile" -o jsonpath='{.metadata.annotations.sbob/status}')
+      [ "$status" = ready ] && break
+    fi
+    sleep 10
+  done
+  [ "$status" = ready ] || { echo "bob-daemon produced no ready raw RuntimeProfile for redis" >&2; exit 1; }
   mkdir -p "$(dirname "$LEARNED")"
   kubectl -n sim-redis get runtimeprofiles.profiles.sbob "$profile" -o yaml >"$LEARNED"
 fi
