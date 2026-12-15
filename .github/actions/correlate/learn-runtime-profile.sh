@@ -31,7 +31,8 @@ if [ ! -s "$LEARNED" ]; then
   kubectl -n "$NS" expose deployment "$APP" --port="$PORT" --target-port="$PORT"
   kubectl -n "$NS" wait --for=condition=Available deployment/"$APP" --timeout=5m
   bobctl learn -n "$NS" --functional-tests "$SUITE" --require-complete --timeout 10m
-  profile=$(kubectl -n "$NS" get runtimeprofiles.profiles.sbob -l sbob/workload-container-name="$APP" -o name | sed -n '1{s|.*/||;p;q}')
+  profile=$(kubectl -n "$NS" get runtimeprofiles.profiles.sbob -l sbob/workload-container-name="$APP" -o json | jq -r '.items | map(select(.metadata.annotations["sbob/completion"] == "complete")) | sort_by(.metadata.creationTimestamp) | last | .metadata.name // empty')
+  [ -n "$profile" ] || { echo "no complete raw RuntimeProfile for $APP" >&2; exit 1; }
   mkdir -p "$(dirname "$LEARNED")"
   kubectl -n "$NS" get runtimeprofiles.profiles.sbob "$profile" -o yaml >"$LEARNED"
   if [ "$APP" = tomcat ]; then
@@ -63,7 +64,7 @@ if [ "$COMPLETION" != complete ] && [ "$APP" = tomcat ] && kubectl get namespace
   bobctl learn -n sim-tomcat --functional-tests "$SUITE" --require-complete --timeout 10m
   bobctl simulate --suite "$GITHUB_WORKSPACE/.github/actions/correlate/tomcat-simulation.yaml" -n sim-tomcat --pod tomcat --container tomcat --record "$RUNNER_TEMP/bomhort/simulation-steps.json"
   bobctl learn -n sim-tomcat --functional-tests "$SUITE" --require-complete --timeout 10m
-  profile=$(kubectl -n sim-tomcat get runtimeprofiles.profiles.sbob -l sbob/workload-container-name=tomcat -o json | jq -r '.items | sort_by(.metadata.creationTimestamp) | last | .metadata.name')
+  profile=$(kubectl -n sim-tomcat get runtimeprofiles.profiles.sbob -l sbob/workload-container-name=tomcat -o json | jq -r '.items | map(select(.metadata.annotations["sbob/completion"] == "complete")) | sort_by(.metadata.creationTimestamp) | last | .metadata.name // empty')
   kubectl -n sim-tomcat get runtimeprofiles.profiles.sbob "$profile" -o yaml >"$LEARNED"
   cp "$LEARNED" "$LEARNED_DIR/runtime-observed-after-simulation.yaml"
   COMPLETION=$(yq '.metadata.annotations["sbob/completion"]' "$LEARNED")
