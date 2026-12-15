@@ -37,9 +37,10 @@ API key inside the job, and never prints them. Repository secrets are not requir
 Learning uses public bob-daemon chart `1.41.0-duckling262` and public `billofbehavior` images with
 anonymous pulls. Maintainers can select an existing public Contrast run or use the newest usable
 artifacts. If no raw RuntimeProfile exists for an application, the dispatch installs that application
-and the same public bob-daemon, drives live traffic and captures `runtime-observed.yaml` directly from
-Kubernetes. Generalized SBoBs are rejected: correlation accepts only raw, ready or completed
-shadow-profiles. No private daemon installation or credential is required.
+and the same public bob-daemon, then runs `bobctl learn --require-complete` with a benign
+FunctionalTestSuite that drives live application traffic. The resulting `runtime-observed.yaml` is
+captured directly from Kubernetes. Generalized SBoBs are rejected: correlation accepts only raw, ready
+or completed shadow-profiles. No private daemon installation or credential is required.
 
 SBOM source: if the `official_sbom` input contains a URL, the workflow downloads that official SBOM.
 Otherwise a pinned Waybill v0.21.0 binary, verified by SHA-256, scans the learned image digest and emits

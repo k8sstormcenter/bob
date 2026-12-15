@@ -55,23 +55,8 @@ if [ ! -s "$LEARNED" ]; then
   kubectl -n sim-redis create deployment redis --image=docker.io/library/redis:7.4.12-bookworm
   kubectl -n sim-redis expose deployment redis --port=6379 --target-port=6379
   kubectl -n sim-redis wait --for=condition=Available deployment/redis --timeout=5m
-  pod=$(kubectl -n sim-redis get pod -l app=redis -o jsonpath='{.items[0].metadata.name}')
-  kubectl -n sim-redis exec "$pod" -- redis-cli SET bob-observation live
-  kubectl -n sim-redis exec "$pod" -- redis-cli APPEND bob-observation -traffic
-  kubectl -n sim-redis exec "$pod" -- redis-cli GET bob-observation
-  kubectl -n sim-redis exec "$pod" -- redis-cli INFO server
-  kubectl -n sim-redis exec "$pod" -- redis-cli DEL bob-observation
-  profile=
-  status=
-  for _ in $(seq 1 60); do
-    profile=$(kubectl -n sim-redis get runtimeprofiles.profiles.sbob -l sbob/workload-container-name=redis -o name | sed -n '1{s|.*/||;p;q}')
-    if [ -n "$profile" ]; then
-      status=$(kubectl -n sim-redis get runtimeprofiles.profiles.sbob "$profile" -o jsonpath='{.metadata.annotations.sbob/status}')
-      [ "$status" = ready ] && break
-    fi
-    sleep 10
-  done
-  [ "$status" = ready ] || { echo "bob-daemon produced no ready raw RuntimeProfile for redis" >&2; exit 1; }
+  bobctl learn -n sim-redis --functional-tests "$GITHUB_WORKSPACE/.github/actions/correlate/redis-functional-tests.yaml" --require-complete --timeout 10m
+  profile=$(kubectl -n sim-redis get runtimeprofiles.profiles.sbob -l sbob/workload-container-name=redis -o name | sed -n '1{s|.*/||;p;q}')
   mkdir -p "$(dirname "$LEARNED")"
   kubectl -n sim-redis get runtimeprofiles.profiles.sbob "$profile" -o yaml >"$LEARNED"
 fi

@@ -1,0 +1,19 @@
+apiVersion: bobctl.k8sstormcenter.io/v1alpha1
+kind: FunctionalTestSuite
+metadata:
+  name: redis-runtime-observations
+  description: benign application operations used while learning the raw RuntimeProfile
+target: {service: redis, namespace: sim-redis, port: 6379, scheme: tcp}
+tests:
+  - {name: set-key, exec: {command: [redis-cli, SET, bob-observation, live], expectedExitCode: 0}}
+  - {name: append-key, exec: {command: [redis-cli, APPEND, bob-observation, -traffic], expectedExitCode: 0}}
+  - {name: get-key, exec: {command: [redis-cli, GET, bob-observation], expectedExitCode: 0}}
+  - {name: info-server, exec: {command: [redis-cli, INFO, server], expectedExitCode: 0}}
+  - {name: info-memory, exec: {command: [redis-cli, INFO, memory], expectedExitCode: 0}}
+  - {name: info-stats, exec: {command: [redis-cli, INFO, stats], expectedExitCode: 0}}
+  - {name: keyspace-size, exec: {command: [redis-cli, DBSIZE], expectedExitCode: 0}}
+  - {name: scan-keys, exec: {command: [redis-cli, --scan, --pattern, "bob-*"], expectedExitCode: 0}}
+  - {name: client-list, exec: {command: [redis-cli, CLIENT, LIST], expectedExitCode: 0}}
+  - {name: mass-insert, exec: {command: [sh, -c, "printf 'SET bulk:1 a\r\nSET bulk:2 b\r\nDEL bulk:1 bulk:2\r\n' | redis-cli --pipe"], expectedExitCode: 0}}
+  - {name: benchmark, exec: {command: [redis-benchmark, -q, -n, "1000", -t, "set,get"], expectedExitCode: 0}}
+  - {name: delete-key, exec: {command: [redis-cli, DEL, bob-observation], expectedExitCode: 0}}
