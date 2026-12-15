@@ -19,59 +19,12 @@ trap cleanup EXIT
 echo "::add-mask::$API_KEY"
 echo "::add-mask::$CH_PASSWORD"
 
-download() {
-  local url=$1 output=$2 checksum_url=$3
-  curl -fsSL -o "$output" "$url"
-  curl -fsSL -o "$output.sha256" "$checksum_url"
-  if grep -qE '^[0-9a-f]{64}$' "$output.sha256"; then
-    echo "$(cat "$output.sha256")  $output" | sha256sum -c -
-  else
-    expected=$(awk -v file="$(basename "$url")" '$2 == file {print $1}' "$output.sha256")
-    [ -n "$expected" ] || { echo "no checksum for $(basename "$url")" >&2; exit 1; }
-    echo "$expected  $output" | sha256sum -c -
-  fi
-}
+source "$GITHUB_ACTION_PATH/runtime-tools.sh"
 
-mkdir -p "$WORK/bin"
-download https://github.com/kubernetes-sigs/kind/releases/download/v0.31.0/kind-linux-amd64 "$WORK/bin/kind" https://github.com/kubernetes-sigs/kind/releases/download/v0.31.0/kind-linux-amd64.sha256sum
-download https://get.helm.sh/helm-v4.0.4-linux-amd64.tar.gz "$WORK/helm.tar.gz" https://get.helm.sh/helm-v4.0.4-linux-amd64.tar.gz.sha256sum
-download https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl "$WORK/bin/kubectl" https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl.sha256
-chmod +x "$WORK/bin/kind" "$WORK/bin/kubectl"
-tar -xzf "$WORK/helm.tar.gz" -C "$WORK"
-mv "$WORK/linux-amd64/helm" "$WORK/bin/helm"
-chmod +x "$WORK/bin/helm"
-export PATH="$WORK/bin:$PATH"
-
-kind create cluster --name "$CLUSTER"
-
-if [ ! -s "$LEARNED" ]; then
-  [ "$APP" = redis ] || { echo "no raw RuntimeProfile for $APP; public learning is currently implemented for redis" >&2; exit 1; }
-  helm upgrade --install bob-daemon https://github.com/k8sstormcenter/helm-charts/releases/download/bob-daemon-1.41.0-duckling262/bob-daemon-1.41.0-duckling262.tgz \
-    --namespace honey --create-namespace
-  kubectl -n honey rollout status daemonset/bob-daemon --timeout=10m
-  kubectl -n honey rollout status deployment/bob-keeper --timeout=10m
-  kubectl -n honey logs daemonset/bob-daemon --tail=200 | grep -q 'Started tracer'
-  kubectl create namespace sim-redis
-  kubectl -n sim-redis create deployment redis --image=docker.io/library/redis:7.4.12-bookworm
-  kubectl -n sim-redis expose deployment redis --port=6379 --target-port=6379
-  kubectl -n sim-redis wait --for=condition=Available deployment/redis --timeout=5m
-  bobctl learn -n sim-redis --functional-tests "$GITHUB_WORKSPACE/.github/actions/correlate/redis-functional-tests.yaml" --require-complete --timeout 10m
-  profile=$(kubectl -n sim-redis get runtimeprofiles.profiles.sbob -l sbob/workload-container-name=redis -o name | sed -n '1{s|.*/||;p;q}')
-  mkdir -p "$(dirname "$LEARNED")"
-  kubectl -n sim-redis get runtimeprofiles.profiles.sbob "$profile" -o yaml >"$LEARNED"
+if ! kind get clusters | grep -qx "$CLUSTER"; then
+  kind create cluster --name "$CLUSTER"
 fi
 
-if [ -n "$(yq '.metadata.labels["sbob/fragment-class"] // ""' "$LEARNED")" ]; then
-  echo "generalized SBoBs cannot be correlated; a raw shadow-profile is required" >&2
-  exit 1
-fi
-STATUS=$(yq '.metadata.annotations["sbob/status"]' "$LEARNED")
-case $STATUS in
-  ready | completed) ;;
-  *) echo "raw RuntimeProfile is not ready or completed: $STATUS" >&2; exit 1 ;;
-esac
-COMPLETION=$(yq '.metadata.annotations["sbob/completion"]' "$LEARNED")
-[ "$COMPLETION" = complete ] || { echo "raw RuntimeProfile is partial: the agent did not see the complete container start" >&2; exit 1; }
 NAMESPACE=$(yq '.metadata.namespace' "$LEARNED")
 IMAGE_ID=$(yq '.spec.imageID' "$LEARNED")
 [ -n "$NAMESPACE" ] && [ -n "$IMAGE_ID" ] || { echo "raw RuntimeProfile lacks namespace or imageID" >&2; exit 1; }

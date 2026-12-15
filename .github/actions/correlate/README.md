@@ -97,6 +97,8 @@ and are added only with `job-summary: "true"`.
 `correlate.sh` is the whole step: the inputs are the environment variables at its top. It needs `bobctl`,
 `curl` and `jq`. `GRYPE` is optional and must name an executable when set.
 
+`learn-runtime-profile.sh` is the separate visible learning step. It validates raw profiles, or uses
+public bob-daemon and `bobctl learn` when none exists. `runtime-tools.sh` supplies the shared pinned tools.
 `install-bomhort.sh` is the dispatch-only local-cluster installer. It needs `APP`, `LEARNED` and
 `RUNNER_TEMP`, and optionally `OFFICIAL_SBOM` as a URL. It writes the job-local URL and token to
 `GITHUB_OUTPUT` for the correlate step. Do not run it in pull-request checks.

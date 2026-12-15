@@ -140,8 +140,21 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Detect the stored raw profile artifact
+        id: artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ needs.plan.outputs.run_id }}
+          APP: ${{ matrix.app }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" --jq ".artifacts[] | select(.expired == false and .name == \"contrast-$APP\") | .name" | grep -q .; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Learned profile of the Contrast run
-        continue-on-error: true
+        if: steps.artifact.outputs.exists == 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: contrast-${{ matrix.app }}
@@ -179,6 +192,13 @@ jobs:
           else
             echo "$APP: no stored raw RuntimeProfile; learn with public bob-daemon" >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      - name: Learn the raw RuntimeProfile with public bob-daemon
+        env:
+          APP: ${{ matrix.app }}
+          LEARNED: ${{ runner.temp }}/contrast/${{ matrix.app }}-learned-in0.yaml
+          LEARNED_DIR: ${{ runner.temp }}/work/learned
+        run: .github/actions/correlate/learn-runtime-profile.sh
 
       - name: Restore the generated SBOM
         if: github.event.inputs.official_sbom == '' && steps.learned.outputs.image-id != ''
