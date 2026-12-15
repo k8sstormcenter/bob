@@ -68,7 +68,13 @@ curl -fsS "$BOMHORT_URL/readyz" >/dev/null
 
 ORIGIN=registry
 
-curl -fsS -X POST "$BOMHORT_URL/api/v1/sboms/upload" \
+dump_sbom_diagnostics() {
+  kubectl -n bomhort get pods -o wide || true
+  kubectl -n bomhort logs -l app.kubernetes.io/component=parsing-worker --all-containers=true --tail=300 || true
+  kubectl -n bomhort logs -l app.kubernetes.io/component=api-gateway --all-containers=true --tail=200 || true
+}
+
+UPLOAD_STATUS=$(curl -sS -X POST "$BOMHORT_URL/api/v1/sboms/upload" \
   -H "X-API-Key: $API_KEY" \
   -H "X-Filename: $(basename "$SBOM")" \
   --url-query "cluster=ci" \
@@ -77,17 +83,35 @@ curl -fsS -X POST "$BOMHORT_URL/api/v1/sboms/upload" \
   --url-query "origin=$ORIGIN" \
   --url-query "image=$IMAGE_ID" \
   --data-binary "@$SBOM" \
-  -o "$WORK/upload.json" -w '%{http_code}' | grep -E '^(200|202)$' >/dev/null
+  -o "$WORK/upload.json" -w '%{http_code}')
+echo "BOMHort upload HTTP status: $UPLOAD_STATUS"
+jq . "$WORK/upload.json" || true
+if ! grep -E '^(200|202)$' <<<"$UPLOAD_STATUS" >/dev/null; then
+  dump_sbom_diagnostics
+  exit 1
+fi
 
 SBOM_SHA256=$(sha256sum "$SBOM" | awk '{print $1}')
 IMAGE_DIGEST=${IMAGE_ID##*@}
 SBOM_ID=$(jq -r '.sbom_id // .id // empty' "$WORK/upload.json")
-for _ in $(seq 1 60); do
+QUERY_STATUS=unavailable
+for _ in $(seq 1 300); do
   if [ -n "$SBOM_ID" ]; then break; fi
-  SBOM_ID=$(curl -fsS -H "X-API-Key: $API_KEY" --get --data-urlencode "digest=$IMAGE_DIGEST" --data-urlencode "page_size=1" "$BOMHORT_URL/api/v1/sboms" | jq -r '.data[-1].sbom_id // empty')
+  QUERY_STATUS=$(curl -sS -H "X-API-Key: $API_KEY" --get \
+    --data-urlencode "digest=$IMAGE_DIGEST" --data-urlencode "page_size=1" \
+    "$BOMHORT_URL/api/v1/sboms" -o "$WORK/query.json" -w '%{http_code}') || true
+  if grep -E '^2[0-9][0-9]$' <<<"$QUERY_STATUS" >/dev/null; then
+    SBOM_ID=$(jq -r '.data[-1].sbom_id // empty' "$WORK/query.json")
+  fi
   [ -n "$SBOM_ID" ] || sleep 2
 done
-[ -n "$SBOM_ID" ] || { echo "BOMHort returned no SBOM id for $IMAGE_ID" >&2; exit 1; }
+if [ -z "$SBOM_ID" ]; then
+  echo "BOMHort returned no SBOM id for $IMAGE_ID" >&2
+  echo "Last SBOM query HTTP status: $QUERY_STATUS" >&2
+  jq . "$WORK/query.json" >&2 || true
+  dump_sbom_diagnostics
+  exit 1
+fi
 {
   echo "SBOM SHA-256: $SBOM_SHA256"
   echo "BOMHort SBOM id: $SBOM_ID"
