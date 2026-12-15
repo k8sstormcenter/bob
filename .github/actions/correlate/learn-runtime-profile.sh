@@ -57,6 +57,22 @@ case $STATUS in
   *) echo "raw RuntimeProfile is not ready or completed: $STATUS" >&2; exit 1 ;;
 esac
 COMPLETION=$(yq '.metadata.annotations["sbob/completion"]' "$LEARNED")
-[ "$COMPLETION" = complete ] || { echo "raw RuntimeProfile is partial: the agent did not see the complete container start" >&2; exit 1; }
+if [ "$COMPLETION" != complete ] && [ "$APP" = tomcat ] && kubectl get namespace sim-tomcat >/dev/null 2>&1; then
+  kubectl -n sim-tomcat rollout restart deployment/tomcat
+  kubectl -n sim-tomcat rollout status deployment/tomcat --timeout=5m
+  bobctl learn -n sim-tomcat --functional-tests "$SUITE" --require-complete --timeout 10m
+  bobctl simulate --suite "$GITHUB_WORKSPACE/.github/actions/correlate/tomcat-simulation.yaml" -n sim-tomcat --pod tomcat --container tomcat --record "$RUNNER_TEMP/bomhort/simulation-steps.json"
+  bobctl learn -n sim-tomcat --functional-tests "$SUITE" --require-complete --timeout 10m
+  profile=$(kubectl -n sim-tomcat get runtimeprofiles.profiles.sbob -l sbob/workload-container-name=tomcat -o json | jq -r '.items | sort_by(.metadata.creationTimestamp) | last | .metadata.name')
+  kubectl -n sim-tomcat get runtimeprofiles.profiles.sbob "$profile" -o yaml >"$LEARNED"
+  cp "$LEARNED" "$LEARNED_DIR/runtime-observed-after-simulation.yaml"
+  COMPLETION=$(yq '.metadata.annotations["sbob/completion"]' "$LEARNED")
+fi
+if [ "$COMPLETION" != complete ]; then
+  kubectl -n honey get pods -o wide || true
+  kubectl -n honey logs daemonset/bob-daemon --tail=100 || true
+  echo "raw RuntimeProfile is partial after recovery: the agent did not see the complete container start" >&2
+  exit 1
+fi
 mkdir -p "$LEARNED_DIR"
 cp "$LEARNED" "$LEARNED_DIR/runtime-observed.yaml"
