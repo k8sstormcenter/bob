@@ -8,24 +8,14 @@ All trademarks are expressly reserved.
 
 [Sovereign-SOC-Chart](https://github.com/k8sstormcenter/soc/blob/main/skaffold.yaml) that contains the runtime security stack, for which this tool is built and there is also a Gardener Shoot extension
 
-The draft spec may be found [here](https://github.com/k8sstormcenter/sbob-spec/blob/main/spec/sbob-v0.3.2.md) , this repo is using `simulated attacks only`, so if you see a CNCF application getting a detection, that means we could detect the `weakness`, not that it `has` a weakness. This is not a pen-test-tool!
+Following an [emerging spec](https://github.com/k8sstormcenter/sbob-spec/blob/main/spec/) , this repo is using `simulated attacks only`, so if you see a CNCF application getting a detection, that means we could detect the `weakness`, not that it `has` a weakness. This is not a pen-test-tool!
 
-### 🗺️ Roadmap — coming soon
-
-| | Feature | When |
-|---|---|---|
-| 1 | MCP server: produce an SBOB for your own application | soon |
-| 2 | Signature fragment release of bob-daemon | ~January 2027 (fork and open PR to upstream) |
-| 3 | Auto-suggestion of SBOBs from discovery in a live cluster | TBD |
 
 # Software Bill of Behavior SBOB 
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/k8sstormcenter/bob/badge)](https://scorecard.dev/viewer/?uri=github.com/k8sstormcenter/bob) [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16510/badge)](https://www.bestpractices.dev/projects/16510)
 
-Imagine a software vendor distills all their knowledge of their own testing into a standard file and ships it `with each update` . Just like a Container Package-Insert (Packungsbeilage) 📦📃🩻
-
-
-An SBOB is a profile that provides contrast between intended benign and malicious runtime behaviors. 
+An SBOB is a bundle of profile that provides contrast between intended benign and malicious runtime behaviors. 
 
 It's understood to be an abstraction of linux kernel level behavior to express `intent` across systems:
 
