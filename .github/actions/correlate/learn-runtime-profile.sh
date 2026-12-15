@@ -26,7 +26,7 @@ if [ ! -s "$LEARNED" ]; then
   kubectl label namespace "$NS" bobctl.k8sstormcenter.io/simulation=allowed
   kubectl -n "$NS" create deployment "$APP" --image="$IMAGE_ID"
   if [ "$APP" = tomcat ]; then
-    kubectl -n "$NS" set command deployment/tomcat -- sh -c "cp -r /usr/local/tomcat/webapps.dist/. /usr/local/tomcat/webapps/ && rm -f /usr/local/tomcat/webapps/docs/META-INF/context.xml /usr/local/tomcat/webapps/examples/META-INF/context.xml && exec catalina.sh run"
+    kubectl -n "$NS" patch deployment tomcat --type=json -p='[{"op":"add","path":"/spec/template/spec/containers/0/command","value":["sh","-c","cp -r /usr/local/tomcat/webapps.dist/. /usr/local/tomcat/webapps/ && rm -f /usr/local/tomcat/webapps/docs/META-INF/context.xml /usr/local/tomcat/webapps/examples/META-INF/context.xml && exec catalina.sh run"]}]'
   fi
   kubectl -n "$NS" expose deployment "$APP" --port="$PORT" --target-port="$PORT"
   kubectl -n "$NS" wait --for=condition=Available deployment/"$APP" --timeout=5m
