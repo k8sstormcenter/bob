@@ -193,7 +193,11 @@ jobs:
             ns=$(yq '.metadata.namespace' "$learned")
             echo "$APP: $img" >> "$GITHUB_STEP_SUMMARY"
           else
-            img=docker.io/library/redis:7.4.12-bookworm@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738
+            case $APP in
+              redis) img=docker.io/library/redis:7.4.12-bookworm@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738 ;;
+              tomcat) img=docker.io/library/tomcat:10.1-jre21-temurin@sha256:465ea45da84a7414252f3b85b1aeda06e3cc09d506a9fc9f79c890dbb9d81acc ;;
+              *) echo "no canonical image for $APP" >&2; exit 1 ;;
+            esac
             ns=sim-$APP
             echo "$APP: no stored raw RuntimeProfile; learn with public bob-daemon" >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -232,6 +236,7 @@ jobs:
         run: .github/actions/correlate/install-bomhort.sh
 
       - name: Drive application traffic and learn the raw RuntimeProfile
+        id: learn
         env:
           APP: ${{ matrix.app }}
           LEARNED: ${{ runner.temp }}/contrast/${{ matrix.app }}-learned-in0.yaml
@@ -245,6 +250,8 @@ jobs:
         uses: ./.github/actions/correlate
         with:
           learned: ${{ runner.temp }}/work/learned
+          before: ${{ steps.learn.outputs.before }}
+          after: ${{ steps.learn.outputs.after }}
           bomhort-url: ${{ steps.bomhort.outputs.url }}
           bomhort-token: ${{ steps.bomhort.outputs.token }}
           bomhort-auth: api-key
@@ -265,6 +272,24 @@ jobs:
           jq -e '.schema == "bobctl.correlate/v1alpha1"' "$RESULT"
           echo "$RESULT_SHA256  $RESULT" | sha256sum -c -
 
+      - name: Runtime correlation visualization
+        env:
+          APP: ${{ matrix.app }}
+          RESULT: ${{ steps.correlate.outputs.result }}
+        run: |
+          set -euo pipefail
+          opens=$(yq '.spec.opens | length' "$RUNNER_TEMP/work/learned/runtime-observed.yaml")
+          {
+            echo "## Runtime correlation visualization"
+            echo "| app | raw opens | executed | mapped | opened | simulation-only | not observed | unknown vulnerability data |"
+            echo "|---|---:|---:|---:|---:|---:|---:|---:|"
+            jq -r --arg app "$APP" --arg opens "$opens" '.summary as $s | "| \($app) | \($opens) | \($s.executed) | \($s.mapped) | \($s.opened) | \($s.simulationOnly) | \($s.notObserved) | \($s.unknownNoVulnerabilityData) |"' "$RESULT"
+            echo
+            echo "| vulnerability | severity | package | version | runtime use | fix |"
+            echo "|---|---|---|---|---|---|"
+            jq -r '.packages[] | select(.use == "executed" or .use == "mapped") | . as $p | .vulnerabilities[]? | "| \(.id) | \(.severity) | \($p.name) | \($p.version) | \($p.use) | \(.fix) |"' "$RESULT"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Upload result files
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -275,6 +300,9 @@ jobs:
             ${{ runner.temp }}/correlate/correlate.md
             ${{ runner.temp }}/correlate/runtime.openvex.json
             ${{ runner.temp }}/work/learned/runtime-observed.yaml
+            ${{ runner.temp }}/work/learned/runtime-observed-before-simulation.yaml
+            ${{ runner.temp }}/work/learned/runtime-observed-after-simulation.yaml
+            ${{ runner.temp }}/bomhort/simulation-steps.json
           if-no-files-found: warn
           retention-days: 7
 

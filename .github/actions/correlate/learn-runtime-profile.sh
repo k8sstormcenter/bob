@@ -4,19 +4,47 @@ set -euo pipefail
 : "${APP:?application name}" "${LEARNED:?raw RuntimeProfile path}" "${RUNNER_TEMP:?runner temp directory}" "${IMAGE_ID:?canonical image reference}"
 LEARNED_DIR=${LEARNED_DIR:-$RUNNER_TEMP/work/learned}
 export PATH="$RUNNER_TEMP/bomhort/bin:$PATH"
+mkdir -p "$LEARNED_DIR"
 
 if [ ! -s "$LEARNED" ]; then
-  [ "$APP" = redis ] || { echo "no raw RuntimeProfile for $APP; public learning is currently implemented for redis" >&2; exit 1; }
-  kubectl create namespace sim-redis
-  kubectl -n sim-redis create deployment redis --image="$IMAGE_ID"
-  kubectl -n sim-redis expose deployment redis --port=6379 --target-port=6379
-  kubectl -n sim-redis wait --for=condition=Available deployment/redis --timeout=5m
-  SUITE=${FUNCTIONAL_TESTS:-.github/actions/correlate/redis-functional-tests.yaml}
+  case $APP in
+    redis)
+      NS=sim-redis
+      PORT=6379
+      SUITE=.github/actions/correlate/redis-functional-tests.yaml
+      ;;
+    tomcat)
+      NS=sim-tomcat
+      PORT=8080
+      SUITE=.github/actions/correlate/tomcat-functional-tests.yaml
+      ;;
+    *) echo "no raw RuntimeProfile for $APP; public learning currently supports redis and tomcat" >&2; exit 1 ;;
+  esac
+  if [ -n "${FUNCTIONAL_TESTS:-}" ]; then SUITE=$FUNCTIONAL_TESTS; fi
   case $SUITE in /*) ;; *) SUITE=$GITHUB_WORKSPACE/$SUITE ;; esac
-  bobctl learn -n sim-redis --functional-tests "$SUITE" --require-complete --timeout 10m
-  profile=$(kubectl -n sim-redis get runtimeprofiles.profiles.sbob -l sbob/workload-container-name=redis -o name | sed -n '1{s|.*/||;p;q}')
+  kubectl create namespace "$NS"
+  kubectl label namespace "$NS" bobctl.k8sstormcenter.io/simulation=allowed
+  kubectl -n "$NS" create deployment "$APP" --image="$IMAGE_ID"
+  if [ "$APP" = tomcat ]; then
+    kubectl -n "$NS" set command deployment/tomcat -- sh -c "cp -r /usr/local/tomcat/webapps.dist/. /usr/local/tomcat/webapps/ && rm -f /usr/local/tomcat/webapps/docs/META-INF/context.xml /usr/local/tomcat/webapps/examples/META-INF/context.xml && exec catalina.sh run"
+  fi
+  kubectl -n "$NS" expose deployment "$APP" --port="$PORT" --target-port="$PORT"
+  kubectl -n "$NS" wait --for=condition=Available deployment/"$APP" --timeout=5m
+  bobctl learn -n "$NS" --functional-tests "$SUITE" --require-complete --timeout 10m
+  profile=$(kubectl -n "$NS" get runtimeprofiles.profiles.sbob -l sbob/workload-container-name="$APP" -o name | sed -n '1{s|.*/||;p;q}')
   mkdir -p "$(dirname "$LEARNED")"
-  kubectl -n sim-redis get runtimeprofiles.profiles.sbob "$profile" -o yaml >"$LEARNED"
+  kubectl -n "$NS" get runtimeprofiles.profiles.sbob "$profile" -o yaml >"$LEARNED"
+  if [ "$APP" = tomcat ]; then
+    cp "$LEARNED" "$LEARNED_DIR/runtime-observed-before-simulation.yaml"
+    bobctl simulate --suite builtin:generic --app-type web-app -n "$NS" --pod "$APP" --container "$APP" --record "$RUNNER_TEMP/bomhort/simulation-steps.json"
+    bobctl learn -n "$NS" --functional-tests "$SUITE" --require-complete --timeout 10m
+    kubectl -n "$NS" get runtimeprofiles.profiles.sbob "$profile" -o yaml >"$LEARNED_DIR/runtime-observed-after-simulation.yaml"
+    cp "$LEARNED_DIR/runtime-observed-after-simulation.yaml" "$LEARNED"
+    {
+      echo "before=$LEARNED_DIR/runtime-observed-before-simulation.yaml"
+      echo "after=$LEARNED_DIR/runtime-observed-after-simulation.yaml"
+    } >>"$GITHUB_OUTPUT"
+  fi
 fi
 
 if [ -n "$(yq '.metadata.labels["sbob/fragment-class"] // ""' "$LEARNED")" ]; then

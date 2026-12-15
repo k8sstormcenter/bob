@@ -1,0 +1,17 @@
+apiVersion: bobctl.k8sstormcenter.io/v1alpha1
+kind: FunctionalTestSuite
+metadata:
+  name: tomcat-runtime-observations
+  description: application traffic and operator actions used while learning the raw RuntimeProfile
+target: {service: tomcat, namespace: sim-tomcat, port: 8080}
+tests:
+  - {name: root, http: {method: GET, path: /, expectedStatus: 200}}
+  - {name: documentation, http: {method: GET, path: /docs/, expectedStatus: 200}}
+  - {name: hello-servlet, http: {method: GET, path: /examples/servlets/servlet/HelloWorldExample, expectedStatus: 200}}
+  - {name: request-info, http: {method: GET, path: "/examples/servlets/servlet/RequestInfoExample?a=1", expectedStatus: 200}}
+  - {name: jsp-arithmetic, http: {method: GET, path: /examples/jsp/jsp2/el/basic-arithmetic.jsp, expectedStatus: 200}}
+  - {name: jsp-dates, http: {method: GET, path: /examples/jsp/dates/date.jsp, expectedStatus: 200}}
+  - {name: catalina-version, exec: {command: [catalina.sh, version], expectedExitCode: 0}}
+  - {name: java-version, exec: {command: [java, -version], expectedExitCode: 0}}
+  - {name: webapp-files, exec: {command: [find, /usr/local/tomcat/webapps, -type, f], expectedExitCode: 0}}
+  - {name: application-size, exec: {command: [du, -sh, /usr/local/tomcat/webapps], expectedExitCode: 0}}

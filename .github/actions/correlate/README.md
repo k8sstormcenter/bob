@@ -39,10 +39,11 @@ anonymous pulls. Maintainers can select an existing public Contrast run or use t
 artifacts. The dispatch gets the SBOM first, then installs public bob-daemon, ClickHouse and BOMHort.
 If no raw RuntimeProfile exists for an application, it starts the application with the sensor already
 ready and runs `bobctl learn --require-complete` with a benign FunctionalTestSuite that drives live
-application traffic. An optional `functional_tests` input supplies a custom suite. The resulting
-`runtime-observed.yaml` is captured directly from Kubernetes. Generalized SBoBs are rejected: correlation
-accepts only raw, ready or completed shadow-profiles. No private daemon installation or credential is
-required.
+application traffic. An optional `functional_tests` input supplies a custom suite. Bundled suites cover
+Redis and Tomcat; the Tomcat path also runs `bobctl simulate` and keeps before/after raw profiles. The
+resulting `runtime-observed.yaml` is captured directly from Kubernetes. Generalized SBoBs are rejected:
+correlation accepts only raw, ready or completed shadow-profiles. No private daemon installation or
+credential is required.
 
 SBOM source: if the `official_sbom` input contains a URL, the workflow downloads that official SBOM.
 Otherwise a pinned Waybill v0.21.0 binary, verified by SHA-256, scans the learned image digest and emits
@@ -92,7 +93,8 @@ it only as `grype sbom:<path-to-existing-sbom>`; it never scans or catalogs an i
 - `openvex`, `uploaded`, and `sbom-id`.
 
 The result path and hash are written to the job summary. The lists name packages and vulnerability ids
-and are added only with `job-summary: "true"`.
+and are added only with `job-summary: "true"`. The workflow also adds a runtime-count/CVE visualization
+table directly to the GitHub summary; artifact upload remains enabled.
 
 ## Outside GitHub
 
