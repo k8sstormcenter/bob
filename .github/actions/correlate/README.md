@@ -36,11 +36,13 @@ API key inside the job, and never prints them. Repository secrets are not requir
 
 Learning uses public bob-daemon chart `1.41.0-duckling262` and public `billofbehavior` images with
 anonymous pulls. Maintainers can select an existing public Contrast run or use the newest usable
-artifacts. If no raw RuntimeProfile exists for an application, the dispatch installs that application
-and the same public bob-daemon, then runs `bobctl learn --require-complete` with a benign
-FunctionalTestSuite that drives live application traffic. The resulting `runtime-observed.yaml` is
-captured directly from Kubernetes. Generalized SBoBs are rejected: correlation accepts only raw, ready
-or completed shadow-profiles. No private daemon installation or credential is required.
+artifacts. The dispatch gets the SBOM first, then installs public bob-daemon, ClickHouse and BOMHort.
+If no raw RuntimeProfile exists for an application, it starts the application with the sensor already
+ready and runs `bobctl learn --require-complete` with a benign FunctionalTestSuite that drives live
+application traffic. An optional `functional_tests` input supplies a custom suite. The resulting
+`runtime-observed.yaml` is captured directly from Kubernetes. Generalized SBoBs are rejected: correlation
+accepts only raw, ready or completed shadow-profiles. No private daemon installation or credential is
+required.
 
 SBOM source: if the `official_sbom` input contains a URL, the workflow downloads that official SBOM.
 Otherwise a pinned Waybill v0.21.0 binary, verified by SHA-256, scans the learned image digest and emits
@@ -97,8 +99,9 @@ and are added only with `job-summary: "true"`.
 `correlate.sh` is the whole step: the inputs are the environment variables at its top. It needs `bobctl`,
 `curl` and `jq`. `GRYPE` is optional and must name an executable when set.
 
-`learn-runtime-profile.sh` is the separate visible learning step. It validates raw profiles, or uses
-public bob-daemon and `bobctl learn` when none exists. `runtime-tools.sh` supplies the shared pinned tools.
+`prepare-sbom.sh` gets or generates the SBOM before runtime setup. `learn-runtime-profile.sh` is the
+separate visible learning step. It validates raw profiles, or uses public bob-daemon and `bobctl learn`
+when none exists. `runtime-tools.sh` supplies the shared pinned tools.
 `install-bomhort.sh` is the dispatch-only local-cluster installer. It needs `APP`, `LEARNED` and
 `RUNNER_TEMP`, and optionally `OFFICIAL_SBOM` as a URL. It writes the job-local URL and token to
 `GITHUB_OUTPUT` for the correlate step. Do not run it in pull-request checks.

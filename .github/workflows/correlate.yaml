@@ -16,6 +16,9 @@ on:
       official_sbom:
         description: HTTPS URL of an official published SBOM; empty = generate one with pinned Waybill
         default: ''
+      functional_tests:
+        description: FunctionalTestSuite YAML used for application traffic; empty = bundled Redis suite
+        default: ''
   pull_request:
     paths:
       - '.github/workflows/correlate.yaml'
@@ -187,41 +190,54 @@ jobs:
             mkdir -p "$RUNNER_TEMP/work/learned"
             cp "$learned" "$RUNNER_TEMP/work/learned/"
             img=$(yq '.spec.imageID' "$learned")
-            echo "image-id=$img" >> "$GITHUB_OUTPUT"
+            ns=$(yq '.metadata.namespace' "$learned")
             echo "$APP: $img" >> "$GITHUB_STEP_SUMMARY"
           else
+            img=docker.io/library/redis:7.4.12-bookworm
+            ns=sim-$APP
             echo "$APP: no stored raw RuntimeProfile; learn with public bob-daemon" >> "$GITHUB_STEP_SUMMARY"
           fi
-
-      - name: Learn the raw RuntimeProfile with public bob-daemon
-        env:
-          APP: ${{ matrix.app }}
-          LEARNED: ${{ runner.temp }}/contrast/${{ matrix.app }}-learned-in0.yaml
-          LEARNED_DIR: ${{ runner.temp }}/work/learned
-        run: .github/actions/correlate/learn-runtime-profile.sh
+          echo "image-id=$img" >> "$GITHUB_OUTPUT"
+          echo "namespace=$ns" >> "$GITHUB_OUTPUT"
 
       - name: Restore the generated SBOM
-        if: github.event.inputs.official_sbom == '' && steps.learned.outputs.image-id != ''
+        if: github.event.inputs.official_sbom == ''
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: ${{ runner.temp }}/bomhort/${{ matrix.app }}-generated-sbom.json
           key: waybill-v0.21.0-${{ matrix.app }}-${{ steps.learned.outputs.image-id }}
 
-      - name: Install job-local BOMHort and upload the SBOM
+      - name: Get or generate the SBOM
+        id: prepare-sbom
+        env:
+          APP: ${{ matrix.app }}
+          IMAGE_ID: ${{ steps.learned.outputs.image-id }}
+          OFFICIAL_SBOM: ${{ github.event.inputs.official_sbom }}
+        run: .github/actions/correlate/prepare-sbom.sh
+
+      - name: Save the generated SBOM for later dispatches
+        if: always() && steps.prepare-sbom.outputs.generated == 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/bomhort/${{ matrix.app }}-generated-sbom.json
+          key: waybill-v0.21.0-${{ matrix.app }}-${{ steps.learned.outputs.image-id }}
+
+      - name: Install public bob-daemon and job-local BOMHort
         id: bomhort
+        env:
+          APP: ${{ matrix.app }}
+          IMAGE_ID: ${{ steps.learned.outputs.image-id }}
+          NAMESPACE: ${{ steps.learned.outputs.namespace }}
+          SBOM: ${{ steps.prepare-sbom.outputs.sbom }}
+        run: .github/actions/correlate/install-bomhort.sh
+
+      - name: Drive application traffic and learn the raw RuntimeProfile
         env:
           APP: ${{ matrix.app }}
           LEARNED: ${{ runner.temp }}/contrast/${{ matrix.app }}-learned-in0.yaml
           LEARNED_DIR: ${{ runner.temp }}/work/learned
-          OFFICIAL_SBOM: ${{ github.event.inputs.official_sbom }}
-        run: .github/actions/correlate/install-bomhort.sh
-
-      - name: Save the generated SBOM for later dispatches
-        if: always() && steps.bomhort.outputs.generated == 'true'
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: ${{ runner.temp }}/bomhort/${{ matrix.app }}-generated-sbom.json
-          key: waybill-v0.21.0-${{ matrix.app }}-${{ steps.bomhort.outputs.image-id }}
+          FUNCTIONAL_TESTS: ${{ github.event.inputs.functional_tests }}
+        run: .github/actions/correlate/learn-runtime-profile.sh
 
       - name: BOMHort SBOM/findings and Grype over that SBOM
         id: correlate

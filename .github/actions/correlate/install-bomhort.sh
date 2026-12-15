@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-: "${APP:?application name}" "${LEARNED:?learned RuntimeProfile}" "${RUNNER_TEMP:?runner temp directory}"
+: "${APP:?application name}" "${RUNNER_TEMP:?runner temp directory}" "${IMAGE_ID:?image reference}" "${NAMESPACE:?application namespace}" "${SBOM:?prepared SBOM}"
 WORK=$RUNNER_TEMP/bomhort
 mkdir -p "$WORK"
 CLUSTER=correlate-$APP
-LEARNED_DIR=${LEARNED_DIR:-$RUNNER_TEMP/work/learned}
 API_KEY=$(openssl rand -hex 32)
 CH_PASSWORD=$(openssl rand -hex 24)
 BOMHORT_URL=http://127.0.0.1:18080
@@ -26,12 +25,12 @@ if ! kind get clusters | grep -qx "$CLUSTER"; then
   kind create cluster --name "$CLUSTER"
 fi
 
-NAMESPACE=$(yq '.metadata.namespace' "$LEARNED")
-IMAGE_ID=$(yq '.spec.imageID' "$LEARNED")
-[ -n "$NAMESPACE" ] && [ -n "$IMAGE_ID" ] || { echo "raw RuntimeProfile lacks namespace or imageID" >&2; exit 1; }
+helm upgrade --install bob-daemon https://github.com/k8sstormcenter/helm-charts/releases/download/bob-daemon-1.41.0-duckling262/bob-daemon-1.41.0-duckling262.tgz \
+  --namespace honey --create-namespace
+kubectl -n honey rollout status daemonset/bob-daemon --timeout=10m
+kubectl -n honey rollout status deployment/bob-keeper --timeout=10m
+kubectl -n honey logs daemonset/bob-daemon --tail=200 | grep -q 'Started tracer'
 echo "image-id=$IMAGE_ID" >>"$GITHUB_OUTPUT"
-mkdir -p "$LEARNED_DIR"
-cp "$LEARNED" "$LEARNED_DIR/runtime-observed.yaml"
 
 helm repo add altinity https://helm.altinity.com
 helm repo update
@@ -67,32 +66,6 @@ for _ in $(seq 1 60); do
 done
 curl -fsS "$BOMHORT_URL/readyz" >/dev/null
 
-if [ -n "${OFFICIAL_SBOM:-}" ]; then
-  case $OFFICIAL_SBOM in
-    https://*) ;;
-    *) echo "official_sbom must be an https URL" >&2; exit 1 ;;
-  esac
-  SBOM=$WORK/official-sbom.json
-  curl -fsSL "$OFFICIAL_SBOM" -o "$SBOM"
-  echo "SBOM source: official $OFFICIAL_SBOM" >>"$GITHUB_STEP_SUMMARY"
-else
-  WAYBILL_VERSION=v0.21.0
-  SBOM=$WORK/$APP-generated-sbom.json
-  if [ ! -s "$SBOM" ]; then
-    WAYBILL_SHA256=0e9be5e3003a28a7c5110087d6ddcf6898985c179c11b31d4a28e332e5c28092
-    WAYBILL_ARCHIVE=waybill-$WAYBILL_VERSION-x86_64-unknown-linux-gnu
-    curl -fsSL -o "$WORK/waybill.tar.gz" "https://github.com/kusari-oss/waybill/releases/download/$WAYBILL_VERSION/$WAYBILL_ARCHIVE.tar.gz"
-    echo "$WAYBILL_SHA256  $WORK/waybill.tar.gz" | sha256sum -c -
-    tar -xzf "$WORK/waybill.tar.gz" -C "$WORK"
-    "$WORK/$WAYBILL_ARCHIVE/waybill" sbom scan --image "$IMAGE_ID" --image-platform linux/amd64 --format spdx-2.3-json --output "$SBOM"
-    jq -e 'any(.packages[]?.annotations[]?; .comment | test("evidence.occurrences|waybill:(file-paths|source-files)"))' "$SBOM" >/dev/null || {
-      echo "Waybill produced no per-package file evidence for $IMAGE_ID" >&2
-      exit 1
-    }
-    echo "generated=true" >>"$GITHUB_OUTPUT"
-  fi
-  echo "SBOM source: waybill $WAYBILL_VERSION from learned image digest" >>"$GITHUB_STEP_SUMMARY"
-fi
 ORIGIN=registry
 
 curl -fsS -X POST "$BOMHORT_URL/api/v1/sboms/upload" \
