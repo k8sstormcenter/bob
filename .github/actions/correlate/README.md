@@ -42,8 +42,8 @@ ready and runs `bobctl learn --require-complete` with a benign FunctionalTestSui
 application traffic. An optional `functional_tests` input supplies a custom suite. Bundled suites cover
 Redis and Tomcat; the Tomcat path also runs `bobctl simulate` and keeps before/after raw profiles. The
 resulting `runtime-observed.yaml` is captured directly from Kubernetes. Generalized SBoBs are rejected:
-correlation accepts only raw, ready or completed shadow-profiles. No private daemon installation or
-credential is required.
+correlation accepts only raw, complete shadow-profiles with ready or completed status. No private daemon
+installation or credential is required.
 
 SBOM source: if the `official_sbom` input contains a URL, the workflow downloads that official SBOM.
 Otherwise a pinned Waybill v0.21.0 binary, verified by SHA-256, scans the learned image digest and emits
@@ -53,8 +53,9 @@ job-local BOMHort. Real Grype runs only over that SBOM, never over the image.
 
 Credentials and the BOMHort installation stay job-local and are deleted with the cluster. Only the
 Waybill-generated SBOM is retained in GitHub's cache for reuse. Uploaded artifacts contain
-`correlate.json`, `correlate.md`, `runtime.openvex.json` and the raw `runtime-observed.yaml`, with
-seven-day retention.
+`correlate.json`, `correlate.md`, `runtime.openvex.json` and the raw `runtime-observed.yaml`. Tomcat
+artifacts also contain the before/after simulation profiles and `simulation-steps.json`. Retention is
+seven days.
 
 Pull requests use fake BOMHort and a fake SBOM-only Grype. They do not create a cluster, pull an image,
 contact a live BOMHort or download Grype's vulnerability database.
@@ -104,8 +105,8 @@ table directly to the GitHub summary; artifact upload remains enabled.
 `prepare-sbom.sh` gets or generates the SBOM before runtime setup. `learn-runtime-profile.sh` is the
 separate visible learning step. It validates raw profiles, or uses public bob-daemon and `bobctl learn`
 when none exists. `runtime-tools.sh` supplies the shared pinned tools.
-`install-bomhort.sh` is the dispatch-only local-cluster installer. It needs `APP`, `LEARNED` and
-`RUNNER_TEMP`, and optionally `OFFICIAL_SBOM` as a URL. It writes the job-local URL and token to
+`install-bomhort.sh` is the dispatch-only local-cluster installer. It needs `APP`, `IMAGE_ID`,
+`NAMESPACE`, `SBOM` and `RUNNER_TEMP`. It writes the job-local URL, token and ingested SBOM id to
 `GITHUB_OUTPUT` for the correlate step. Do not run it in pull-request checks.
 
 ## What the result means
