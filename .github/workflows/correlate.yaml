@@ -220,13 +220,13 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: ${{ runner.temp }}/bomhort/${{ matrix.app }}-generated-sbom.json
-          key: waybill-v0.21.0-${{ matrix.app }}-${{ steps.learned.outputs.image-id }}
+          key: waybill-v0.21.0-${{ matrix.app }}-${{ steps.prepare-sbom.outputs.image-id }}
 
       - name: Install public bob-daemon and job-local BOMHort
         id: bomhort
         env:
           APP: ${{ matrix.app }}
-          IMAGE_ID: ${{ steps.learned.outputs.image-id }}
+          IMAGE_ID: ${{ steps.prepare-sbom.outputs.image-id }}
           NAMESPACE: ${{ steps.learned.outputs.namespace }}
           SBOM: ${{ steps.prepare-sbom.outputs.sbom }}
         run: .github/actions/correlate/install-bomhort.sh

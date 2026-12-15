@@ -32,4 +32,15 @@ else
   echo "SBOM source: waybill $WAYBILL_VERSION from learned image digest" >>"$GITHUB_STEP_SUMMARY"
 fi
 
-echo "sbom=$SBOM" >>"$GITHUB_OUTPUT"
+ROOT=$(jq -r '(.documentDescribes[0]) // ([.relationships[] | select(.relationshipType == "DESCRIBES") | .relatedSpdxElement][0]) // empty' "$SBOM")
+[ -n "$ROOT" ] || { echo "SBOM has no root package: $SBOM" >&2; exit 1; }
+IMAGE_ID=$(jq -r --arg root "$ROOT" '.packages[] | select(.SPDXID == $root) | .name' "$SBOM")
+case $IMAGE_ID in
+  *@sha256:*) ;;
+  *) echo "SBOM root package has no image digest: $IMAGE_ID" >&2; exit 1 ;;
+esac
+{
+  echo "sbom=$SBOM"
+  echo "image-id=$IMAGE_ID"
+} >>"$GITHUB_OUTPUT"
+echo "SBOM image: $IMAGE_ID" >>"$GITHUB_STEP_SUMMARY"
