@@ -3,7 +3,8 @@ set -euo pipefail
 
 : "${APP:?application name}" "${LEARNED:?raw RuntimeProfile path}" "${RUNNER_TEMP:?runner temp directory}"
 LEARNED_DIR=${LEARNED_DIR:-$RUNNER_TEMP/work/learned}
-source "$GITHUB_ACTION_PATH/runtime-tools.sh"
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+source "$SCRIPT_DIR/runtime-tools.sh"
 
 if [ ! -s "$LEARNED" ]; then
   [ "$APP" = redis ] || { echo "no raw RuntimeProfile for $APP; public learning is currently implemented for redis" >&2; exit 1; }

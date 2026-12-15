@@ -19,7 +19,8 @@ trap cleanup EXIT
 echo "::add-mask::$API_KEY"
 echo "::add-mask::$CH_PASSWORD"
 
-source "$GITHUB_ACTION_PATH/runtime-tools.sh"
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+source "$SCRIPT_DIR/runtime-tools.sh"
 
 if ! kind get clusters | grep -qx "$CLUSTER"; then
   kind create cluster --name "$CLUSTER"
