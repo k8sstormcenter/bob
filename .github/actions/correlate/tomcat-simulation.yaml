@@ -1,0 +1,27 @@
+apiVersion: bobctl.k8sstormcenter.io/v1alpha1
+kind: AttackSuite
+metadata:
+  name: tomcat-runtime-simulation
+  description: bounded discovery and staging operations against the simulation-owned Tomcat container
+target:
+  namespace: sim-tomcat
+  pod: tomcat
+  container: tomcat
+  protocol: tcp
+attacks:
+  - name: read-system-accounts
+    type: discovery
+    exec:
+      command: [cat, /etc/passwd]
+  - name: discover-application-files
+    type: discovery
+    exec:
+      command: [find, /usr/local/tomcat/webapps, -maxdepth, "2", -type, f]
+  - name: stage-copy
+    type: staging
+    exec:
+      command: [sh, -c, "cp /etc/hosts /tmp/bob-runtime-hosts"]
+  - name: remove-staged-copy
+    type: custom
+    exec:
+      command: [rm, -f, /tmp/bob-runtime-hosts]

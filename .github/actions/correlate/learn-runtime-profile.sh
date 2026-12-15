@@ -36,7 +36,7 @@ if [ ! -s "$LEARNED" ]; then
   kubectl -n "$NS" get runtimeprofiles.profiles.sbob "$profile" -o yaml >"$LEARNED"
   if [ "$APP" = tomcat ]; then
     cp "$LEARNED" "$LEARNED_DIR/runtime-observed-before-simulation.yaml"
-    bobctl simulate --suite builtin:generic --app-type web-app -n "$NS" --pod "$APP" --container "$APP" --record "$RUNNER_TEMP/bomhort/simulation-steps.json"
+    bobctl simulate --suite "$GITHUB_WORKSPACE/.github/actions/correlate/tomcat-simulation.yaml" -n "$NS" --pod "$APP" --container "$APP" --record "$RUNNER_TEMP/bomhort/simulation-steps.json"
     bobctl learn -n "$NS" --functional-tests "$SUITE" --require-complete --timeout 10m
     kubectl -n "$NS" get runtimeprofiles.profiles.sbob "$profile" -o yaml >"$LEARNED_DIR/runtime-observed-after-simulation.yaml"
     cp "$LEARNED_DIR/runtime-observed-after-simulation.yaml" "$LEARNED"
