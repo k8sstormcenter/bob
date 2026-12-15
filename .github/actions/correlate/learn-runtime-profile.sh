@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-: "${APP:?application name}" "${LEARNED:?raw RuntimeProfile path}" "${RUNNER_TEMP:?runner temp directory}"
+: "${APP:?application name}" "${LEARNED:?raw RuntimeProfile path}" "${RUNNER_TEMP:?runner temp directory}" "${IMAGE_ID:?canonical image reference}"
 LEARNED_DIR=${LEARNED_DIR:-$RUNNER_TEMP/work/learned}
 export PATH="$RUNNER_TEMP/bomhort/bin:$PATH"
 
 if [ ! -s "$LEARNED" ]; then
   [ "$APP" = redis ] || { echo "no raw RuntimeProfile for $APP; public learning is currently implemented for redis" >&2; exit 1; }
   kubectl create namespace sim-redis
-  kubectl -n sim-redis create deployment redis --image=docker.io/library/redis:7.4.12-bookworm
+  kubectl -n sim-redis create deployment redis --image="$IMAGE_ID"
   kubectl -n sim-redis expose deployment redis --port=6379 --target-port=6379
   kubectl -n sim-redis wait --for=condition=Available deployment/redis --timeout=5m
   SUITE=${FUNCTIONAL_TESTS:-.github/actions/correlate/redis-functional-tests.yaml}

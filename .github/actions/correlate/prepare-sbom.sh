@@ -3,6 +3,7 @@ set -euo pipefail
 
 : "${APP:?application name}" "${IMAGE_ID:?image reference}" "${RUNNER_TEMP:?runner temp directory}"
 WORK=$RUNNER_TEMP/bomhort
+INPUT_IMAGE_ID=$IMAGE_ID
 mkdir -p "$WORK"
 
 if [ -n "${OFFICIAL_SBOM:-}" ]; then
@@ -37,7 +38,12 @@ ROOT=$(jq -r '(.documentDescribes[0]) // ([.relationships[] | select(.relationsh
 IMAGE_ID=$(jq -r --arg root "$ROOT" '.packages[] | select(.SPDXID == $root) | .name' "$SBOM")
 case $IMAGE_ID in
   *@sha256:*) ;;
-  *) echo "SBOM root package has no image digest: $IMAGE_ID" >&2; exit 1 ;;
+  *)
+    case $INPUT_IMAGE_ID in
+      *@sha256:*) IMAGE_ID=$INPUT_IMAGE_ID ;;
+      *) echo "SBOM root package has no image digest: $IMAGE_ID" >&2; exit 1 ;;
+    esac
+    ;;
 esac
 {
   echo "sbom=$SBOM"
