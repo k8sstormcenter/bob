@@ -30,13 +30,17 @@ the learned profile, runs `bobctl correlate`, and can upload an OpenVEX document
 
 ## Self-contained real workflow
 
-The public `Correlate` workflow performs its real work only on `workflow_dispatch`. It creates a
-throwaway kind cluster, installs BOMHort from its published chart, generates a ClickHouse password and
-API key inside the job, and never prints them. Repository secrets are not required.
+The public `Correlate` workflow performs its real work only on `workflow_dispatch`. By default
+(`upload_openvex: false` and `use_bomhort: false`), it runs without a cluster: it fetches the official
+SBOM (`official_sbom`), scans that SBOM locally with Grype, and runs `bobctl correlate` directly. When
+`upload_openvex` or `use_bomhort` is `true`, it creates a throwaway kind cluster, installs BOMHort from
+its published chart, generates a ClickHouse password and API key inside the job, and never prints them.
+Repository secrets are not required.
 
-SBOM source: if the `official_sbom` input contains a URL, the workflow downloads that official SBOM and
-uploads it to the job-local BOMHort. Otherwise it stops with `No official SBOM for <digest>`; no custom
-image or operator is built. Real Grype runs only over that SBOM, never over the image.
+SBOM source: if the `official_sbom` input contains an HTTPS URL, the workflow downloads that official SBOM
+(and uploads it to the job-local BOMHort when BOMHort is enabled). Otherwise it stops immediately with
+`No official SBOM for <digest>`; no custom image or operator is built. Real Grype runs only over that SBOM,
+never over the image.
 
 SBOMs and credentials stay job-local and are deleted with the cluster. Uploaded artifacts contain only
 `correlate.json`, `correlate.md` and `runtime.openvex.json`, with seven-day retention.
