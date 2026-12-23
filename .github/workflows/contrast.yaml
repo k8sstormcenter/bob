@@ -26,6 +26,19 @@ on:
       bob_extra:
         description: extra helm arguments for the agent chart, e.g. to try another agent image on a chart (empty = none)
         default: ''
+      learn:
+        description: seconds of traffic before profiles are collected (empty = the action's default, 600)
+        default: ''
+      replay:
+        description: seconds of usual traffic before the simulation (empty = the action's default, 240)
+        default: ''
+      skip_portability:
+        description: skip the second cluster Cilium rebuild for Portability measurement
+        type: boolean
+        default: false
+      capture_host:
+        description: capture host profiles (auto = 1 when apps is all, 0 otherwise; or 1 / 0)
+        default: auto
   push:
     branches: [main]
     paths:
@@ -47,6 +60,7 @@ jobs:
       bobctl_tag: ${{ steps.pins.outputs.bobctl_tag }}
       bobctl_sha256: ${{ steps.pins.outputs.bobctl_sha256 }}
       chart_ver: ${{ steps.pins.outputs.chart_ver }}
+      capture_host: ${{ steps.pins.outputs.capture_host }}
       images: ${{ steps.images.outputs.missing }}
     steps:
       - name: Checkout
@@ -60,9 +74,16 @@ jobs:
           IN_BOBCTL_TAG: ${{ github.event.inputs.bobctl_tag }}
           IN_BOBCTL_SHA256: ${{ github.event.inputs.bobctl_sha256 }}
           IN_CHART_VER: ${{ github.event.inputs.chart_ver }}
+          IN_CAPTURE_HOST: ${{ github.event.inputs.capture_host || 'auto' }}
         run: |
           set -euo pipefail
           . .github/contrast/pins.env
+          CH="${IN_CAPTURE_HOST:-auto}"
+          case "$CH" in
+            auto) if [ "$WANT" = all ]; then CH=1; else CH=0; fi ;;
+            0|1) ;;
+            *) echo "capture_host must be auto, 0 or 1 (got: $CH)" >&2; exit 1 ;;
+          esac
           if [ "$WANT" = all ]; then WANT=$(printf '%s\n' $ALL_APPS | grep -vxF -f <(grep -v '^#' .github/contrast/parked.txt | cut -d'|' -f1) | tr '\n' ' '); fi
           {
             echo "apps=$(printf '%s\n' $WANT | jq -R . | jq -sc .)"
@@ -71,6 +92,7 @@ jobs:
             echo "bobctl_tag=${IN_BOBCTL_TAG:-$BOBCTL_TAG}"
             echo "bobctl_sha256=${IN_BOBCTL_SHA256:-$BOBCTL_SHA256}"
             echo "chart_ver=${IN_CHART_VER:-$CHART_VER}"
+            echo "capture_host=$CH"
           } | tee -a "$GITHUB_OUTPUT"
 
       - name: Images whose content the registry does not hold yet
@@ -135,6 +157,7 @@ jobs:
       packages: read
     env:
       BOB_EXTRA: --values .github/contrast/agent-values.yaml ${{ github.event.inputs.bob_extra }}
+      CAPTURE_HOST: ${{ needs.plan.outputs.capture_host }}
     strategy:
       fail-fast: false
       matrix:
@@ -150,7 +173,8 @@ jobs:
         uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
           go-version-file: go.mod
-          cache: false
+          cache: true
+          cache-dependency-path: go.sum
 
       - name: Build the secret check
         run: GOWORK=off go build -o "$RUNNER_TEMP/examplecheck" ./scripts/examplecheck
@@ -163,6 +187,8 @@ jobs:
           bobctl-tag: ${{ needs.plan.outputs.bobctl_tag }}
           bobctl-sha256: ${{ needs.plan.outputs.bobctl_sha256 }}
           chart-ver: ${{ needs.plan.outputs.chart_ver }}
+          learn: ${{ github.event.inputs.learn || '600' }}
+          capture-host: ${{ needs.plan.outputs.capture_host }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           entlein-pat: ${{ secrets.ENTLEIN_PAT }}
           dockerhub-username: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -176,6 +202,9 @@ jobs:
         uses: ./.github/actions/simulate
         with:
           app: ${{ matrix.app }}
+          replay: ${{ github.event.inputs.replay || '240' }}
+          skip-portability: ${{ github.event.inputs.skip_portability || 'false' }}
+          capture-host: ${{ needs.plan.outputs.capture_host }}
           chart-ver: ${{ needs.plan.outputs.chart_ver }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -258,7 +287,8 @@ jobs:
         uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
           go-version-file: go.mod
-          cache: false
+          cache: true
+          cache-dependency-path: go.sum
 
       - name: Withhold the record if it carries a token or secret
         run: |
@@ -301,7 +331,8 @@ jobs:
         uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
           go-version-file: src/go.mod
-          cache: false
+          cache: true
+          cache-dependency-path: src/go.sum
 
       - name: Build the example check
         working-directory: src

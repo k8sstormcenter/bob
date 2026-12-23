@@ -17,11 +17,11 @@ What you do not get: the simulation of common CVE types and the D, N, P numbers.
 
 ```bash
 git clone https://github.com/k8sstormcenter/bob && cd bob
-curl -fsSL -o bobctl https://github.com/k8sstormcenter/bob/releases/download/v0.1.31/bobctl-linux-amd64
+curl -fsSL -o bobctl https://github.com/k8sstormcenter/bob/releases/download/v0.2.3/bobctl-linux-amd64
 chmod +x bobctl && sudo mv bobctl /usr/local/bin/
 ```
 
-You need bobctl v0.1.30 or newer. Older releases cannot write the subtract list and do not have the `conditions` and `signatures` verbs.
+You need bobctl v0.2.3 or newer. Older releases lack `learn --require-complete` or cannot write the current `sbob/` labels and subtract list.
 
 ## 1. Install the agent
 
@@ -58,18 +58,17 @@ for i in 1 2 3; do
 done
 ```
 
-Then wait until the learned profile is complete:
+Then wait until the learned `RuntimeProfile` reaches `sbob/status: ready` (never wait for `completed` on a running server container; `completed` is only for terminated init/Job containers):
 
 ```bash
-until kubectl get containerprofiles -n nats -l sbob/workload-name=nats,sbob/workload-container-name=nats \
-  -o jsonpath='{.items[*].metadata.annotations.sbob/status}' | grep -q completed; do sleep 20; done
+bobctl learn -n nats --require-complete --timeout 10m
 ```
 
 ## 4. Turn what was learned into an SBoB
 
 ```bash
 mkdir -p nats-sbob/in
-P=$(kubectl get containerprofiles -n nats -l sbob/workload-name=nats,sbob/workload-container-name=nats -o jsonpath='{.items[0].metadata.name}')
+P=$(kubectl get runtimeprofiles -n nats -l 'sbob/workload-name=nats,sbob/workload-container-name=nats,sbob/fragment-class!=runtime' -o jsonpath='{.items[0].metadata.name}')
 bobctl get "$P" -n nats -o yaml > nats-sbob/in/learned.yaml
 
 TRAITS=$(bobctl conditions -n nats --pod nats-0 --container nats -o traits)

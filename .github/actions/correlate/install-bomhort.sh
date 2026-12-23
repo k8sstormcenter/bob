@@ -67,7 +67,10 @@ for _ in $(seq 1 60); do
 done
 curl -fsS "$BOMHORT_URL/healthz" >/dev/null
 
-if [ -n "${OFFICIAL_SBOM:-}" ]; then
+if [ -n "${SBOM_FILE:-}" ] && [ -s "$SBOM_FILE" ]; then
+  SBOM=$SBOM_FILE
+  ORIGIN=registry
+elif [ -n "${OFFICIAL_SBOM:-}" ]; then
   case $OFFICIAL_SBOM in
     https://*) ;;
     *) echo "official_sbom must be an https URL" >&2; exit 1 ;;
@@ -96,7 +99,7 @@ SBOM_SHA256=$(sha256sum "$SBOM" | awk '{print $1}')
 SBOM_ID=$(curl -fsS -H "X-API-Key: $API_KEY" "$BOMHORT_URL/api/v1/sboms?digest=$IMAGE_ID&page_size=1" | jq -r '.data[-1].sbom_id // empty')
 [ -n "$SBOM_ID" ] || { echo "BOMHort returned no SBOM id for $IMAGE_ID" >&2; exit 1; }
 {
-  echo "SBOM SHA-256: $SBOM_SHA256"
+  [ -n "${SBOM_FILE:-}" ] || echo "SBOM SHA-256: $SBOM_SHA256"
   echo "BOMHort SBOM id: $SBOM_ID"
 } >>"$GITHUB_STEP_SUMMARY"
 

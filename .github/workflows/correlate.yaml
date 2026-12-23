@@ -13,6 +13,10 @@ on:
         description: Upload runtime OpenVEX statements to BOMHort
         type: boolean
         default: false
+      use_bomhort:
+        description: Deploy a job-local BOMHort in kind even when upload_openvex is false
+        type: boolean
+        default: false
       official_sbom:
         description: HTTPS URL of an official published SBOM; empty = stop with an explicit error
         default: ''
@@ -171,19 +175,48 @@ jobs:
           img=$(yq '.spec.imageID' "$learned")
           echo "$APP: $img" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Fetch official SBOM
+        id: sbom
+        env:
+          LEARNED: ${{ runner.temp }}/contrast/${{ matrix.app }}-learned-in0.yaml
+          OFFICIAL_SBOM: ${{ github.event.inputs.official_sbom }}
+        run: |
+          set -euo pipefail
+          IMAGE_ID=$(yq '.spec.imageID' "$LEARNED")
+          if [ -n "${OFFICIAL_SBOM:-}" ]; then
+            case $OFFICIAL_SBOM in
+              https://*) ;;
+              *) echo "official_sbom must be an https URL" >&2; exit 1 ;;
+            esac
+            SBOM=$RUNNER_TEMP/work/official-sbom.json
+            curl -fsSL "$OFFICIAL_SBOM" -o "$SBOM"
+            SBOM_SHA256=$(sha256sum "$SBOM" | awk '{print $1}')
+            {
+              echo "SBOM source: official $OFFICIAL_SBOM"
+              echo "SBOM SHA-256: $SBOM_SHA256"
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "path=$SBOM" >> "$GITHUB_OUTPUT"
+          else
+            echo "No official SBOM for $IMAGE_ID; set official_sbom to a published artifact" >&2
+            exit 1
+          fi
+
       - name: Install job-local BOMHort and upload the SBOM
         id: bomhort
+        if: github.event.inputs.upload_openvex == 'true' || github.event.inputs.use_bomhort == 'true'
         env:
           APP: ${{ matrix.app }}
           LEARNED: ${{ runner.temp }}/contrast/${{ matrix.app }}-learned-in0.yaml
           OFFICIAL_SBOM: ${{ github.event.inputs.official_sbom }}
+          SBOM_FILE: ${{ steps.sbom.outputs.path }}
         run: .github/actions/correlate/install-bomhort.sh
 
-      - name: BOMHort SBOM/findings and Grype over that SBOM
+      - name: Correlate runtime profile with SBOM and Grype findings
         id: correlate
         uses: ./.github/actions/correlate
         with:
           learned: ${{ runner.temp }}/work/learned
+          sbom: ${{ !steps.bomhort.outputs.url && steps.sbom.outputs.path || '' }}
           bomhort-url: ${{ steps.bomhort.outputs.url }}
           bomhort-token: ${{ steps.bomhort.outputs.token }}
           bomhort-auth: api-key
@@ -217,7 +250,7 @@ jobs:
           retention-days: 7
 
       - name: Remove the throwaway cluster
-        if: always()
+        if: always() && steps.bomhort.outcome != 'skipped'
         run: |
           kind=${{ runner.temp }}/bomhort/bin/kind
           if [ -x "$kind" ]; then "$kind" delete cluster --name "correlate-${{ matrix.app }}"; fi

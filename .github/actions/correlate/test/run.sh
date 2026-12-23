@@ -101,6 +101,13 @@ BOMHORT_URL='' LEARNED="$work/learned" SBOM="$work/state/sbom.json" VULNS="$work
 $work/vs.json" OUT_DIR="$work/out5" "$here/../correlate.sh"
 jq -e '.summary.executed == 1 and .inputs.vulnsImage != ""' "$work/out5/correlate.json" >/dev/null || fail "the plain run wrote its result"
 [ ! -e "$work/out5/runtime.openvex.json" ] || fail "nothing to state, yet a document was written"
+
+echo "== without BOMHort: SBOM + Grype fast path writes result and local OpenVEX without upload"
+BOMHORT_URL='' BOMHORT_UPLOAD=false LEARNED="$work/learned" SBOM="$work/state/sbom.json" GRYPE="$work/bin/grype" \
+  GITHUB_OUTPUT="$work/out6-gh" OUT_DIR="$work/out6" "$here/../correlate.sh"
+jq -e '.packages[] | select(.name == "tinytool") | .use == "executed" and .vulnerabilities[0].id == "CVE-0000-0010"' "$work/out6/correlate.json" >/dev/null || fail "fast path placed Grype finding on executed package"
+jq -e '.statements | length == 1 and .[0].status == "under_investigation"' "$work/out6/runtime.openvex.json" >/dev/null || fail "fast path wrote local OpenVEX document"
+grep -q '^uploaded=false$' "$work/out6-gh" || fail "fast path reported uploaded=false"
 if [ -n "${KEEP:-}" ]; then
   mkdir -p "$KEEP"
   cp -r "$work/learned" "$work/state/sbom.json" "$work/vi.json" "$work/vs.json" "$KEEP"/
