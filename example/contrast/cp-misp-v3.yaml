@@ -1,0 +1,1716 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+metadata:
+  annotations:
+    sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#86~22.04.1-Ubuntu SMP Thu Dec  3 01:05:53 UTC 2026","kernelRelease":"6.8.0-1077-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/generator: bobctl
+    sbob/generator-ref: 3c758a4
+    sbob/host-fingerprint: 07d84c3b4588be1881a5a4417ed342ad
+    sbob/matcher-version: b8bd756992d2e456
+    sbob/subject-type: container
+    sbob/workload-container-name: misp-core
+  name: sim-misp-v3-misp-core
+  namespace: sim-misp-v3
+spec:
+  architectures:
+    - amd64
+  capabilities:
+    - CAP_DAC_OVERRIDE
+  egress:
+    - {dns: "", dnsNames: [misp-modules., misp-modules.cluster.local., misp-modules.sim-misp-v3.svc.cluster.local., misp-modules.svc.cluster.local., misp-mysql., misp-mysql.cluster.local., misp-mysql.sim-misp-v3.svc.cluster.local., misp-mysql.svc.cluster.local., redis., redis.cluster.local., redis.sim-misp-v3.svc.cluster.local., redis.svc.cluster.local.], identifier: 'dns:misp-modules', ipAddress: "", namespaceSelector: null, podSelector: null, ports: [{name: lookup-only, port: null, protocol: ""}], type: external}
+    - {dns: "", dnsNames: [kube-dns., kube-dns.cluster.local., kube-dns.kube-system.svc.cluster.local., kube-dns.svc.cluster.local.], identifier: 'service:kube-system/kube-dns', ipAddress: "", namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}, podSelector: {matchLabels: {k8s-app: kube-dns}}, ports: [{name: UDP-53, port: 53, protocol: UDP}], serviceRefName: kube-dns, serviceRefNamespace: kube-system, type: internal}
+    - {dns: "", dnsNames: null, identifier: 'service:sim-misp-v3/misp-modules', ipAddress: "", namespaceSelector: null, podSelector: {matchLabels: {app.kubernetes.io/name: misp-modules}}, ports: [{name: TCP-6666, port: 6666, protocol: TCP}], serviceRefName: misp-modules, serviceRefNamespace: sim-misp-v3, type: internal}
+    - {dns: "", dnsNames: null, identifier: 'service:sim-misp-v3/misp-mysql', ipAddress: "", namespaceSelector: null, podSelector: {matchLabels: {app.kubernetes.io/name: misp-mysql}}, ports: [{name: TCP-3306, port: 3306, protocol: TCP}], serviceRefName: misp-mysql, serviceRefNamespace: sim-misp-v3, type: internal}
+    - {dns: "", dnsNames: null, identifier: 'service:sim-misp-v3/redis', ipAddress: "", namespaceSelector: null, podSelector: {matchLabels: {app.kubernetes.io/name: redis}}, ports: [{name: TCP-6379, port: 6379, protocol: TCP}], serviceRefName: redis, serviceRefNamespace: sim-misp-v3, type: internal}
+  endpoints: null
+  execs:
+    - {args: [/usr/bin/basename, --, /var/www/MISP/app/Console/cake], path: /usr/bin/basename}
+    - {argsRegex: /usr/bin/basename -- /var/www/MISP/app/Console/cake, path: /usr/bin/basename}
+    - {args: [/usr/bin/basename, /var/www/MISP/INSTALL/MARIADB.sql], path: /usr/bin/basename}
+    - {argsRegex: /usr/bin/basename /var/www/MISP/INSTALL/MARIADB\.sql, path: /usr/bin/basename}
+    - {args: [/bin/bash, -e, /kubernetes/entrypoint_fpm.sh], path: /usr/bin/bash}
+    - {argsRegex: /bin/bash -e /kubernetes/entrypoint_fpm\.sh, path: /usr/bin/bash}
+    - {args: [/bin/bash, /var/www/MISP/app/Console/cake, admin, updateGalaxies, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/bin/bash /var/www/MISP/app/Console/cake admin updateGalaxies [0-9]+', path: /usr/bin/bash}
+    - {args: [/bin/bash, /var/www/MISP/app/Console/cake, admin, updateNoticeLists, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/bin/bash /var/www/MISP/app/Console/cake admin updateNoticeLists [0-9]+', path: /usr/bin/bash}
+    - {args: [/bin/bash, /var/www/MISP/app/Console/cake, admin, updateObjectTemplates, ⋯, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/bin/bash /var/www/MISP/app/Console/cake admin updateObjectTemplates [0-9]+ [0-9]+', path: /usr/bin/bash}
+    - {args: [/bin/bash, /var/www/MISP/app/Console/cake, admin, updateTaxonomies, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/bin/bash /var/www/MISP/app/Console/cake admin updateTaxonomies [0-9]+', path: /usr/bin/bash}
+    - {args: [/bin/bash, /var/www/MISP/app/Console/cake, admin, updateWarningLists, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/bin/bash /var/www/MISP/app/Console/cake admin updateWarningLists [0-9]+', path: /usr/bin/bash}
+    - {args: [/bin/bash, /var/www/MISP/app/Console/cake, event, attribute_enrichment, ⋯, ⋯, '["stix2_pattern_syntax_validator"]', ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/bin/bash /var/www/MISP/app/Console/cake event attribute_enrichment [0-9]+ [0-9]+ \["stix2_pattern_syntax_validator"\] [0-9]+', path: /usr/bin/bash}
+    - {args: [/bin/bash, /var/www/MISP/app/Console/cake, server, cacheFeed, ⋯, all, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/bin/bash /var/www/MISP/app/Console/cake server cacheFeed [0-9]+ all [0-9]+', path: /usr/bin/bash}
+    - {args: [/bin/bash, /var/www/MISP/app/Console/cake, server, fetchFeed, ⋯, all, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/bin/bash /var/www/MISP/app/Console/cake server fetchFeed [0-9]+ all [0-9]+', path: /usr/bin/bash}
+    - {args: [/bin/bash, /var/www/MISP/app/Console/cake, server, pullAll, ⋯, full, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/bin/bash /var/www/MISP/app/Console/cake server pullAll [0-9]+ full [0-9]+', path: /usr/bin/bash}
+    - {args: [/bin/bash, /var/www/MISP/app/Console/cake, server, pushAll, ⋯, full, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/bin/bash /var/www/MISP/app/Console/cake server pushAll [0-9]+ full [0-9]+', path: /usr/bin/bash}
+    - {args: [/configure_misp.sh], path: /usr/bin/bash}
+    - {argsRegex: /configure_misp\.sh, path: /usr/bin/bash}
+    - {args: [/init_misp.sh], path: /usr/bin/bash}
+    - {argsRegex: /init_misp\.sh, path: /usr/bin/bash}
+    - {args: [/kubernetes/entrypoint_fpm.sh], path: /usr/bin/bash}
+    - {argsRegex: /kubernetes/entrypoint_fpm\.sh, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, --help], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake --help, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, getSetting, MISP.baseurl], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin getSetting MISP\.baseurl, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, getSetting, Security.password_policy_complexity], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin getSetting Security\.password_policy_complexity, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, getSetting, Security.password_policy_length], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin getSetting Security\.password_policy_length, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, live, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin live [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, runUpdates], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin runUpdates, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, -f, MISP.ca_path, /etc/ssl/certs/ca-certificates.crt], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q -f MISP\.ca_path /etc/ssl/certs/ca-certificates\.crt, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, -f, MISP.uuid], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q -f MISP\.uuid, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, -f, MISP.welcome_text_bottom], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q -f MISP\.welcome_text_bottom, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, -f, MISP.welcome_text_top], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q -f MISP\.welcome_text_top, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, -f, Security.encryption_key], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q -f Security\.encryption_key, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, -f, Security.salt], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q -f Security\.salt, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, -f, debug, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q -f debug [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, -n, Plugin.CustomAuth_custom_logout], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q -n Plugin\.CustomAuth_custom_logout, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, -n, Plugin.CustomAuth_custom_password_reset], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q -n Plugin\.CustomAuth_custom_password_reset, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, -n, Plugin.CustomAuth_header], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q -n Plugin\.CustomAuth_header, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, -n, Plugin.CustomAuth_only_allow_source], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q -n Plugin\.CustomAuth_only_allow_source, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, GnuPG.binary, /usr/bin/gpg], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q GnuPG\.binary /usr/bin/gpg, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.attachments_dir, /var/www/MISP/app/files], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.attachments_dir /var/www/MISP/app/files, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.background_jobs, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.background_jobs true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.baseurl, 'http://nginx:8080'], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.baseurl http://nginx:8080', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.contact, admin@admin.test], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.contact admin@admin\.test, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.default_attribute_distribution, event], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.default_attribute_distribution event, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.default_event_distribution, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.default_event_distribution [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.default_event_tag_collection, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.default_event_tag_collection [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.delegation, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.delegation true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.disable_user_login_change, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.disable_user_login_change false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.download_gpg_from_homedir, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.download_gpg_from_homedir true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.email, admin@admin.test], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.email admin@admin\.test, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.enableEventBlocklisting, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.enableEventBlocklisting true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.enableOrgBlocklisting, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.enableOrgBlocklisting true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.enable_themes, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.enable_themes false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.event_alert_republish_ban, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.event_alert_republish_ban true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.event_alert_republish_ban_refresh_on_retry, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.event_alert_republish_ban_refresh_on_retry true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.event_alert_republish_ban_threshold, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.event_alert_republish_ban_threshold [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.external_baseurl, 'http://nginx:8080'], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.external_baseurl http://nginx:8080', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.full_tags_on_event_index, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.full_tags_on_event_index [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.host_org_id, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.host_org_id [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.incoming_tags_disabled_by_default, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.incoming_tags_disabled_by_default false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.language, eng], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.language eng, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.log_auth, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.log_auth true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.log_client_ip, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.log_client_ip true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.log_new_audit, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.log_new_audit true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.log_user_ips, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.log_user_ips true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.log_user_ips_authkeys, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.log_user_ips_authkeys true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.menu_custom_right_link], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.menu_custom_right_link, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.menu_custom_right_link_html], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.menu_custom_right_link_html, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.online_version_check, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.online_version_check true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.org, MISP-Sim-Org], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.org MISP-Sim-Org, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.osuser, www-data], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.osuser www-data, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.proposals_block_attributes, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.proposals_block_attributes false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.python_bin, /usr/local/bin/python3], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.python_bin /usr/local/bin/python3, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.redis_database, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.redis_database [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.redis_host, redis], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.redis_host redis, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.redis_password, sim-only-Misp-Redis-1], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.redis_password [A-Za-z0-9_-]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.redis_port, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.redis_port [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.self_update, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.self_update false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.server_settings_skip_backup_rotate, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.server_settings_skip_backup_rotate false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.showCorrelationsOnIndex, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.showCorrelationsOnIndex true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.showorg, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.showorg true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.showorgalternate, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.showorgalternate false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.store_api_access_time, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.store_api_access_time false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.system_setting_db, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.system_setting_db false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.system_setting_db, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.system_setting_db true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.tagging, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.tagging true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.take_ownership_xml_import, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.take_ownership_xml_import false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.terms_download, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.terms_download false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.tmpdir, /var/www/MISP/app/tmp], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.tmpdir /var/www/MISP/app/tmp, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.unpublishedprivate, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.unpublishedprivate false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.user_email_notification_ban, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.user_email_notification_ban true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Action_services_enable, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Action_services_enable true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Action_services_url, 'http://misp-modules'], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Action_services_url http://misp-modules', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Cortex_services_enable, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Cortex_services_enable false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.CustomAuth_disable_logout, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.CustomAuth_disable_logout false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.CustomAuth_enable, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.CustomAuth_enable false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.CustomAuth_header_namespace, HTTP_], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.CustomAuth_header_namespace HTTP_, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.CustomAuth_name, External Authentication], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.CustomAuth_name External\x20Authentication, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.CustomAuth_required, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.CustomAuth_required false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.CustomAuth_use_header_namespace, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.CustomAuth_use_header_namespace true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Enrichment_hover_enable, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Enrichment_hover_enable false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Enrichment_hover_popover_only, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Enrichment_hover_popover_only false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Enrichment_hover_timeout, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Enrichment_hover_timeout [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Enrichment_services_enable, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Enrichment_services_enable true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Enrichment_services_url, 'http://misp-modules'], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Enrichment_services_url http://misp-modules', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Enrichment_timeout, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Enrichment_timeout [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Export_services_enable, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Export_services_enable true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Export_services_url, 'http://misp-modules'], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Export_services_url http://misp-modules', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Import_services_enable, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Import_services_enable true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Import_services_url, 'http://misp-modules'], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Import_services_url http://misp-modules', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Workflow_enable, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Workflow_enable true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.ZeroMQ_enable, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.ZeroMQ_enable false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.ZeroMQ_redis_database, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.ZeroMQ_redis_database [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.ZeroMQ_redis_host, redis], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.ZeroMQ_redis_host redis, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.ZeroMQ_redis_password, sim-only-Misp-Redis-1], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.ZeroMQ_redis_password [A-Za-z0-9_-]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.ZeroMQ_redis_port, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.ZeroMQ_redis_port [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, SecureAuth.amount, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q SecureAuth\.amount [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, SecureAuth.expire, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q SecureAuth\.expire [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.advanced_authkeys, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Security\.advanced_authkeys true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.alert_on_suspicious_logins, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Security\.alert_on_suspicious_logins true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.auth_enforced, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Security\.auth_enforced false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.check_sec_fetch_site_header, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Security\.check_sec_fetch_site_header true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.csp_enforce, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Security\.csp_enforce true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.disable_browser_cache, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Security\.disable_browser_cache true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.disable_instance_file_uploads, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Security\.disable_instance_file_uploads false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.disable_local_feed_access, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Security\.disable_local_feed_access false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.do_not_log_authkeys, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Security\.do_not_log_authkeys true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.log_each_individual_auth_fail, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Security\.log_each_individual_auth_fail true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.password_policy_complexity, /.*/], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Security\.password_policy_complexity /\.\*/, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.password_policy_complexity, '/^((?=.*\d)|(?=.*\W+))(?![\n])(?=.*[A-Z])(?=.*[a-z]).*$|.{16,}/'], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Security\.password_policy_complexity /\^\(\(\?=\.\*\\d\)\|\(\?=\.\*\\W\+\)\)\(\?!\[\\n\]\)\(\?=\.\*\[A-Z\]\)\(\?=\.\*\[a-z\]\)\.\*\$\|\.\{16,\}/', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.password_policy_length, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Security\.password_policy_length [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.require_password_confirmation, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Security\.require_password_confirmation true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.rest_client_baseurl, 'http://nginx:8080'], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Security\.rest_client_baseurl http://nginx:8080', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.rest_client_enable_arbitrary_urls, "false"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Security\.rest_client_enable_arbitrary_urls false, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.username_in_response_header, "true"], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q Security\.username_in_response_header true, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.max_job_history_ttl, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.max_job_history_ttl [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.redis_database, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.redis_database [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.redis_host, redis], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.redis_host redis, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.redis_namespace, background_jobs], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.redis_namespace background_jobs, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.redis_password, sim-only-Misp-Redis-1], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.redis_password [A-Za-z0-9_-]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.redis_port, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.redis_port [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.supervisor_host, 127.0.0.1], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.supervisor_host 127\.0\.0\.1, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.supervisor_password, sim-only-Misp-Sup-1], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.supervisor_password sim-only-Misp-Sup-1, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.supervisor_port, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.supervisor_port [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.supervisor_user, supervisor], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.supervisor_user supervisor, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, updateGalaxies], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin updateGalaxies, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, updateNoticeLists], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin updateNoticeLists, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, updateObjectTemplates, ⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake Admin updateObjectTemplates [0-9]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, updateTaxonomies], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin updateTaxonomies, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, Admin, updateWarningLists], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake Admin updateWarningLists, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, User, change_authkey, ⋯, SIMONLYMISPADMINTESTAUTHKEYPLACEHOLDEROK], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake User change_authkey [0-9]+ SIMONLYMISPADMINTESTAUTHKEYPLACEHOLDEROK', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, User, change_pw, admin@admin.test, sim-only-Misp-Admin-1], path: /usr/bin/bash}
+    - {argsRegex: '/usr/bin/bash /var/www/MISP/app/Console/cake User change_pw admin@admin\.test [A-Za-z0-9_-]+', path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, scheduler_worker], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake scheduler_worker, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, start_worker, cache], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake start_worker cache, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, start_worker, default], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake start_worker default, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, start_worker, email], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake start_worker email, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, start_worker, prio], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake start_worker prio, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, start_worker, update], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake start_worker update, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /var/www/MISP/app/Console/cake, user, init, -q], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /var/www/MISP/app/Console/cake user init -q, path: /usr/bin/bash}
+    - {args: [/usr/bin/cat, /etc/misp-docker/critical.defaults.json], path: /usr/bin/cat}
+    - {argsRegex: /usr/bin/cat /etc/misp-docker/critical\.defaults\.json, path: /usr/bin/cat}
+    - {args: [/usr/bin/cat, /etc/misp-docker/initialisation.defaults.json], path: /usr/bin/cat}
+    - {argsRegex: /usr/bin/cat /etc/misp-docker/initialisation\.defaults\.json, path: /usr/bin/cat}
+    - {args: [/usr/bin/cat, /etc/misp-docker/minimum_config.defaults.json], path: /usr/bin/cat}
+    - {argsRegex: /usr/bin/cat /etc/misp-docker/minimum_config\.defaults\.json, path: /usr/bin/cat}
+    - {args: [/usr/bin/cat, /etc/misp-docker/optional.defaults.json], path: /usr/bin/cat}
+    - {argsRegex: /usr/bin/cat /etc/misp-docker/optional\.defaults\.json, path: /usr/bin/cat}
+    - {args: [/usr/bin/cat, /tmp/⋯], path: /usr/bin/cat}
+    - {argsRegex: '/usr/bin/cat /tmp/[A-Za-z0-9._-]+', path: /usr/bin/cat}
+    - {args: [/usr/bin/cat, /var/www/MISP/app/Config.dist/bootstrap.default.php], path: /usr/bin/cat}
+    - {argsRegex: /usr/bin/cat /var/www/MISP/app/Config\.dist/bootstrap\.default\.php, path: /usr/bin/cat}
+    - {args: [/usr/bin/cat, /var/www/MISP/app/Config.dist/config.default.php], path: /usr/bin/cat}
+    - {argsRegex: /usr/bin/cat /var/www/MISP/app/Config\.dist/config\.default\.php, path: /usr/bin/cat}
+    - {args: [/usr/bin/cat, /var/www/MISP/app/Config.dist/core.default.php], path: /usr/bin/cat}
+    - {argsRegex: /usr/bin/cat /var/www/MISP/app/Config\.dist/core\.default\.php, path: /usr/bin/cat}
+    - {args: [/usr/bin/cat, /var/www/MISP/app/Config.dist/database.default.php], path: /usr/bin/cat}
+    - {argsRegex: /usr/bin/cat /var/www/MISP/app/Config\.dist/database\.default\.php, path: /usr/bin/cat}
+    - {args: [/usr/bin/cat, /var/www/MISP/app/files/VERSION], path: /usr/bin/cat}
+    - {argsRegex: /usr/bin/cat /var/www/MISP/app/files/VERSION, path: /usr/bin/cat}
+    - {args: [/usr/bin/chmod, +w, ⋯], path: /usr/bin/chmod}
+    - {argsRegex: '/usr/bin/chmod \+w [^ ]*', path: /usr/bin/chmod}
+    - {args: [/usr/bin/chmod, ⋯, /var/www/MISP/app/Config/bootstrap.php, /var/www/MISP/app/Config/config.php, /var/www/MISP/app/Config/database.php, /var/www/MISP/app/Config/email.php], path: /usr/bin/chmod}
+    - {argsRegex: '/usr/bin/chmod [0-9]+ /var/www/MISP/app/Config/bootstrap\.php /var/www/MISP/app/Config/config\.php /var/www/MISP/app/Config/database\.php /var/www/MISP/app/Config/email\.php', path: /usr/bin/chmod}
+    - {args: [/usr/bin/chmod, ⋯, /var/www/MISP/app/Config/config.php.template, /var/www/MISP/app/Config/config.php, /var/www/MISP/app/Config/core.php, /var/www/MISP/app/Config/bootstrap.php, /var/www/MISP/app/Config/database.php], path: /usr/bin/chmod}
+    - {argsRegex: '/usr/bin/chmod [0-9]+ /var/www/MISP/app/Config/config\.php\.template /var/www/MISP/app/Config/config\.php /var/www/MISP/app/Config/core\.php /var/www/MISP/app/Config/bootstrap\.php /var/www/MISP/app/Config/database\.php', path: /usr/bin/chmod}
+    - {args: [/usr/bin/chmod, ⋯, /var/www/MISP/app/Lib/cakephp/lib/Cake/Config/cacert.pem, /var/www/MISP/app/Lib/cakephp/lib/Cake/Config/etag.txt], path: /usr/bin/chmod}
+    - {argsRegex: '/usr/bin/chmod [^ ]* /var/www/MISP/app/Lib/cakephp/lib/Cake/Config/cacert\.pem /var/www/MISP/app/Lib/cakephp/lib/Cake/Config/etag\.txt', path: /usr/bin/chmod}
+    - {args: [/usr/bin/cp, /etc/ssl/certs/ca-certificates.crt, /var/www/MISP/app/Lib/cakephp/lib/Cake/Config/cacert.pem], path: /usr/bin/cp}
+    - {argsRegex: /usr/bin/cp /etc/ssl/certs/ca-certificates\.crt /var/www/MISP/app/Lib/cakephp/lib/Cake/Config/cacert\.pem, path: /usr/bin/cp}
+    - {args: [/usr/bin/cp, /var/www/MISP/app/Config/email.php, /var/www/MISP/app/Config/email.php.rewrite], path: /usr/bin/cp}
+    - {argsRegex: /usr/bin/cp /var/www/MISP/app/Config/email\.php /var/www/MISP/app/Config/email\.php\.rewrite, path: /usr/bin/cp}
+    - {args: [/bin/sh, -c, --, /usr/local/bin/python3 /var/www/MISP/app/files/scripts/mispzmq/mispzmq.py >> /var/www/MISP/app/tmp/logs/mispzmq.log 2>> /var/www/MISP/app/tmp/logs/mispzmq.error.log &], path: /usr/bin/dash}
+    - {argsRegex: /bin/sh -c -- /usr/local/bin/python3\x20/var/www/MISP/app/files/scripts/mispzmq/mispzmq\.py\x20>>\x20/var/www/MISP/app/tmp/logs/mispzmq\.log\x202>>\x20/var/www/MISP/app/tmp/logs/mispzmq\.error\.log\x20&, path: /usr/bin/dash}
+    - {args: [/usr/bin/which, gpg], path: /usr/bin/dash}
+    - {argsRegex: /usr/bin/which gpg, path: /usr/bin/dash}
+    - {args: [/usr/bin/which, python3], path: /usr/bin/dash}
+    - {argsRegex: /usr/bin/which python3, path: /usr/bin/dash}
+    - {args: [/usr/bin/dirname, --, /var/www/MISP/app/Console/cake], path: /usr/bin/dirname}
+    - {argsRegex: /usr/bin/dirname -- /var/www/MISP/app/Console/cake, path: /usr/bin/dirname}
+    - {args: [/usr/bin/dirname, ⋯], path: /usr/bin/dirname}
+    - {argsRegex: '/usr/bin/dirname [^ ]*', path: /usr/bin/dirname}
+    - {args: [/var/www/MISP/app/Console/cake, --help], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake --help, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, getSetting, MISP.baseurl], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin getSetting MISP\.baseurl, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, getSetting, Security.password_policy_complexity], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin getSetting Security\.password_policy_complexity, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, getSetting, Security.password_policy_length], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin getSetting Security\.password_policy_length, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, live, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin live [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, runUpdates], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin runUpdates, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, -f, MISP.ca_path, /etc/ssl/certs/ca-certificates.crt], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q -f MISP\.ca_path /etc/ssl/certs/ca-certificates\.crt, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, -f, MISP.uuid], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q -f MISP\.uuid, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, -f, MISP.welcome_text_bottom], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q -f MISP\.welcome_text_bottom, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, -f, MISP.welcome_text_top], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q -f MISP\.welcome_text_top, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, -f, Security.encryption_key], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q -f Security\.encryption_key, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, -f, Security.salt], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q -f Security\.salt, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, -f, debug, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q -f debug [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, -n, Plugin.CustomAuth_custom_logout], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q -n Plugin\.CustomAuth_custom_logout, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, -n, Plugin.CustomAuth_custom_password_reset], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q -n Plugin\.CustomAuth_custom_password_reset, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, -n, Plugin.CustomAuth_header], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q -n Plugin\.CustomAuth_header, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, -n, Plugin.CustomAuth_only_allow_source], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q -n Plugin\.CustomAuth_only_allow_source, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, GnuPG.binary, /usr/bin/gpg], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q GnuPG\.binary /usr/bin/gpg, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.attachments_dir, /var/www/MISP/app/files], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.attachments_dir /var/www/MISP/app/files, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.background_jobs, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.background_jobs true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.baseurl, 'http://nginx:8080'], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q MISP\.baseurl http://nginx:8080', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.contact, admin@admin.test], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.contact admin@admin\.test, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.default_attribute_distribution, event], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.default_attribute_distribution event, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.default_event_distribution, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q MISP\.default_event_distribution [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.default_event_tag_collection, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q MISP\.default_event_tag_collection [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.delegation, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.delegation true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.disable_user_login_change, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.disable_user_login_change false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.download_gpg_from_homedir, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.download_gpg_from_homedir true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.email, admin@admin.test], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.email admin@admin\.test, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.enableEventBlocklisting, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.enableEventBlocklisting true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.enableOrgBlocklisting, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.enableOrgBlocklisting true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.enable_themes, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.enable_themes false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.event_alert_republish_ban, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.event_alert_republish_ban true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.event_alert_republish_ban_refresh_on_retry, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.event_alert_republish_ban_refresh_on_retry true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.event_alert_republish_ban_threshold, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q MISP\.event_alert_republish_ban_threshold [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.external_baseurl, 'http://nginx:8080'], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q MISP\.external_baseurl http://nginx:8080', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.full_tags_on_event_index, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q MISP\.full_tags_on_event_index [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.host_org_id, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q MISP\.host_org_id [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.incoming_tags_disabled_by_default, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.incoming_tags_disabled_by_default false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.language, eng], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.language eng, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.log_auth, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.log_auth true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.log_client_ip, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.log_client_ip true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.log_new_audit, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.log_new_audit true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.log_user_ips, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.log_user_ips true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.log_user_ips_authkeys, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.log_user_ips_authkeys true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.menu_custom_right_link], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.menu_custom_right_link, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.menu_custom_right_link_html], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.menu_custom_right_link_html, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.online_version_check, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.online_version_check true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.org, MISP-Sim-Org], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.org MISP-Sim-Org, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.osuser, www-data], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.osuser www-data, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.proposals_block_attributes, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.proposals_block_attributes false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.python_bin, /usr/local/bin/python3], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.python_bin /usr/local/bin/python3, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.redis_database, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q MISP\.redis_database [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.redis_host, redis], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.redis_host redis, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.redis_password, sim-only-Misp-Redis-1], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q MISP\.redis_password [A-Za-z0-9_-]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.redis_port, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q MISP\.redis_port [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.self_update, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.self_update false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.server_settings_skip_backup_rotate, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.server_settings_skip_backup_rotate false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.showCorrelationsOnIndex, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.showCorrelationsOnIndex true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.showorg, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.showorg true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.showorgalternate, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.showorgalternate false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.store_api_access_time, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.store_api_access_time false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.system_setting_db, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.system_setting_db false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.system_setting_db, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.system_setting_db true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.tagging, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.tagging true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.take_ownership_xml_import, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.take_ownership_xml_import false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.terms_download, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.terms_download false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.tmpdir, /var/www/MISP/app/tmp], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.tmpdir /var/www/MISP/app/tmp, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.unpublishedprivate, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.unpublishedprivate false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, MISP.user_email_notification_ban, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q MISP\.user_email_notification_ban true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Action_services_enable, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Action_services_enable true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Action_services_url, 'http://misp-modules'], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Action_services_url http://misp-modules', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Cortex_services_enable, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Cortex_services_enable false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.CustomAuth_disable_logout, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.CustomAuth_disable_logout false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.CustomAuth_enable, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.CustomAuth_enable false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.CustomAuth_header_namespace, HTTP_], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.CustomAuth_header_namespace HTTP_, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.CustomAuth_name, External Authentication], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.CustomAuth_name External\x20Authentication, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.CustomAuth_required, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.CustomAuth_required false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.CustomAuth_use_header_namespace, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.CustomAuth_use_header_namespace true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Enrichment_hover_enable, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Enrichment_hover_enable false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Enrichment_hover_popover_only, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Enrichment_hover_popover_only false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Enrichment_hover_timeout, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Enrichment_hover_timeout [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Enrichment_services_enable, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Enrichment_services_enable true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Enrichment_services_url, 'http://misp-modules'], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Enrichment_services_url http://misp-modules', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Enrichment_timeout, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Enrichment_timeout [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Export_services_enable, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Export_services_enable true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Export_services_url, 'http://misp-modules'], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Export_services_url http://misp-modules', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Import_services_enable, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Import_services_enable true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Import_services_url, 'http://misp-modules'], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Import_services_url http://misp-modules', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.Workflow_enable, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.Workflow_enable true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.ZeroMQ_enable, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.ZeroMQ_enable false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.ZeroMQ_redis_database, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.ZeroMQ_redis_database [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.ZeroMQ_redis_host, redis], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.ZeroMQ_redis_host redis, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.ZeroMQ_redis_password, sim-only-Misp-Redis-1], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.ZeroMQ_redis_password [A-Za-z0-9_-]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Plugin.ZeroMQ_redis_port, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q Plugin\.ZeroMQ_redis_port [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, SecureAuth.amount, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q SecureAuth\.amount [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, SecureAuth.expire, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q SecureAuth\.expire [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.advanced_authkeys, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Security\.advanced_authkeys true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.alert_on_suspicious_logins, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Security\.alert_on_suspicious_logins true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.auth_enforced, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Security\.auth_enforced false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.check_sec_fetch_site_header, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Security\.check_sec_fetch_site_header true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.csp_enforce, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Security\.csp_enforce true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.disable_browser_cache, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Security\.disable_browser_cache true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.disable_instance_file_uploads, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Security\.disable_instance_file_uploads false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.disable_local_feed_access, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Security\.disable_local_feed_access false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.do_not_log_authkeys, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Security\.do_not_log_authkeys true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.log_each_individual_auth_fail, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Security\.log_each_individual_auth_fail true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.password_policy_complexity, /.*/], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Security\.password_policy_complexity /\.\*/, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.password_policy_complexity, '/^((?=.*\d)|(?=.*\W+))(?![\n])(?=.*[A-Z])(?=.*[a-z]).*$|.{16,}/'], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q Security\.password_policy_complexity /\^\(\(\?=\.\*\\d\)\|\(\?=\.\*\\W\+\)\)\(\?!\[\\n\]\)\(\?=\.\*\[A-Z\]\)\(\?=\.\*\[a-z\]\)\.\*\$\|\.\{16,\}/', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.password_policy_length, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q Security\.password_policy_length [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.require_password_confirmation, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Security\.require_password_confirmation true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.rest_client_baseurl, 'http://nginx:8080'], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q Security\.rest_client_baseurl http://nginx:8080', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.rest_client_enable_arbitrary_urls, "false"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Security\.rest_client_enable_arbitrary_urls false, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, Security.username_in_response_header, "true"], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q Security\.username_in_response_header true, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.max_job_history_ttl, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.max_job_history_ttl [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.redis_database, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.redis_database [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.redis_host, redis], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.redis_host redis, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.redis_namespace, background_jobs], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.redis_namespace background_jobs, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.redis_password, sim-only-Misp-Redis-1], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.redis_password [A-Za-z0-9_-]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.redis_port, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.redis_port [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.supervisor_host, 127.0.0.1], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.supervisor_host 127\.0\.0\.1, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.supervisor_password, sim-only-Misp-Sup-1], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.supervisor_password sim-only-Misp-Sup-1, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.supervisor_port, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.supervisor_port [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, setSetting, -q, SimpleBackgroundJobs.supervisor_user, supervisor], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin setSetting -q SimpleBackgroundJobs\.supervisor_user supervisor, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, updateGalaxies], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin updateGalaxies, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, updateNoticeLists], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin updateNoticeLists, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, updateObjectTemplates, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake Admin updateObjectTemplates [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, updateTaxonomies], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin updateTaxonomies, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, updateWarningLists], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin updateWarningLists, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, User, change_authkey, ⋯, SIMONLYMISPADMINTESTAUTHKEYPLACEHOLDEROK], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake User change_authkey [0-9]+ SIMONLYMISPADMINTESTAUTHKEYPLACEHOLDEROK', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, User, change_pw, admin@admin.test, sim-only-Misp-Admin-1], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake User change_pw admin@admin\.test [A-Za-z0-9_-]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, admin, updateGalaxies, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake admin updateGalaxies [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, admin, updateNoticeLists, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake admin updateNoticeLists [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, admin, updateObjectTemplates, ⋯, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake admin updateObjectTemplates [0-9]+ [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, admin, updateTaxonomies, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake admin updateTaxonomies [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, admin, updateWarningLists, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake admin updateWarningLists [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, event, attribute_enrichment, ⋯, ⋯, '["stix2_pattern_syntax_validator"]', ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake event attribute_enrichment [0-9]+ [0-9]+ \["stix2_pattern_syntax_validator"\] [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, scheduler_worker], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake scheduler_worker, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, server, cacheFeed, ⋯, all, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake server cacheFeed [0-9]+ all [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, server, fetchFeed, ⋯, all, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake server fetchFeed [0-9]+ all [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, server, pullAll, ⋯, full, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake server pullAll [0-9]+ full [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, server, pushAll, ⋯, full, ⋯], path: /usr/bin/env}
+    - {argsRegex: '/var/www/MISP/app/Console/cake server pushAll [0-9]+ full [0-9]+', path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, start_worker, cache], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake start_worker cache, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, start_worker, default], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake start_worker default, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, start_worker, email], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake start_worker email, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, start_worker, prio], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake start_worker prio, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, start_worker, update], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake start_worker update, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, user, init, -q], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake user init -q, path: /usr/bin/env}
+    - {args: [/usr/bin/envsubst], path: /usr/bin/envsubst}
+    - {argsRegex: /usr/bin/envsubst, path: /usr/bin/envsubst}
+    - {args: [/usr/bin/find, /var/www/MISP/app/Config, -type, d, '!', -perm, "-0770", -exec, chmod, ⋯, '{}', +], path: /usr/bin/find}
+    - {argsRegex: '/usr/bin/find /var/www/MISP/app/Config -type d ! -perm -0770 -exec chmod [0-9]+ \{\} \+', path: /usr/bin/find}
+    - {args: [/usr/bin/find, /var/www/MISP/app/Config, -type, f, '!', -perm, "-0550", -exec, chmod, ⋯, '{}', +], path: /usr/bin/find}
+    - {argsRegex: '/usr/bin/find /var/www/MISP/app/Config -type f ! -perm -0550 -exec chmod [0-9]+ \{\} \+', path: /usr/bin/find}
+    - {args: [/usr/bin/grep, -E, '^\w+://'], path: /usr/bin/grep}
+    - {argsRegex: '/usr/bin/grep -E \^\\w\+://', path: /usr/bin/grep}
+    - {args: [/usr/bin/grep, -q, Detect what auth modules, /var/www/MISP/app/Config/bootstrap.php], path: /usr/bin/grep}
+    - {argsRegex: /usr/bin/grep -q Detect\x20what\x20auth\x20modules /var/www/MISP/app/Config/bootstrap\.php, path: /usr/bin/grep}
+    - {args: [/usr/bin/grep, -qi, mariadb], path: /usr/bin/grep}
+    - {argsRegex: /usr/bin/grep -qi mariadb, path: /usr/bin/grep}
+    - {args: [/usr/bin/id, -u], path: /usr/bin/id}
+    - {argsRegex: /usr/bin/id -u, path: /usr/bin/id}
+    - {args: [/usr/bin/jq, -r, ⋯, /var/www/MISP/VERSION.json], path: /usr/bin/jq}
+    - {argsRegex: '/usr/bin/jq -r [^ ]* /var/www/MISP/VERSION\.json', path: /usr/bin/jq}
+    - {args: [/usr/bin/jq, ⋯, ⋯], path: /usr/bin/jq}
+    - {argsRegex: '/usr/bin/jq [^ ]* [^ ]*', path: /usr/bin/jq}
+    - {args: [/usr/bin/mysql, -u, misp, -psim-only-Misp-Db-1, -P, ⋯, -h, misp-mysql, -r, -N, misp, --skip-ssl], path: /usr/bin/mariadb}
+    - {argsRegex: '/usr/bin/mysql -u misp -psim-only-Misp-Db-1 -P [0-9]+ -h misp-mysql -r -N misp --skip-ssl', path: /usr/bin/mariadb}
+    - {args: [/usr/bin/mysql, -u, misp, -psim-only-Misp-Db-1, -P, ⋯, -h, misp-mysql, -r, -N, misp, --skip-ssl, -N, -s, -e, SELECT authkey FROM auth_keys WHERE user_id = 1 AND (expiration = 0 OR expiration > UNIX_TIMESTAMP());], path: /usr/bin/mariadb}
+    - {argsRegex: '/usr/bin/mysql -u misp -psim-only-Misp-Db-1 -P [0-9]+ -h misp-mysql -r -N misp --skip-ssl -N -s -e SELECT\x20authkey\x20FROM\x20auth_keys\x20WHERE\x20user_id\x20=\x201\x20AND\x20\(expiration\x20=\x200\x20OR\x20expiration\x20>\x20UNIX_TIMESTAMP\(\)\);', path: /usr/bin/mariadb}
+    - {args: [/usr/bin/awk, 'END {print $NF; exit}'], path: /usr/bin/mawk}
+    - {argsRegex: '/usr/bin/awk END\x20\{print\x20\$NF;\x20exit\}', path: /usr/bin/mawk}
+    - {args: [/usr/bin/mktemp], path: /usr/bin/mktemp}
+    - {argsRegex: /usr/bin/mktemp, path: /usr/bin/mktemp}
+    - {args: [/usr/bin/mv, /etc/supervisor/conf.d/10-supervisor.conf.kubernetes, /etc/supervisor/conf.d/10-supervisor.conf], path: /usr/bin/mv}
+    - {argsRegex: /usr/bin/mv /etc/supervisor/conf\.d/10-supervisor\.conf\.kubernetes /etc/supervisor/conf\.d/10-supervisor\.conf, path: /usr/bin/mv}
+    - {args: [/usr/bin/mv, /etc/supervisor/conf.d/50-workers.conf.kubernetes, /etc/supervisor/conf.d/50-workers.conf], path: /usr/bin/mv}
+    - {argsRegex: /usr/bin/mv /etc/supervisor/conf\.d/50-workers\.conf\.kubernetes /etc/supervisor/conf\.d/50-workers\.conf, path: /usr/bin/mv}
+    - {args: [/usr/bin/mv, /var/www/MISP/app/Config/email.php.rewrite, /var/www/MISP/app/Config/email.php], path: /usr/bin/mv}
+    - {argsRegex: /usr/bin/mv /var/www/MISP/app/Config/email\.php\.rewrite /var/www/MISP/app/Config/email\.php, path: /usr/bin/mv}
+    - {args: [/usr/bin/php], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -m], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -m, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, --help], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app --help, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, getSetting, MISP.baseurl], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin getSetting MISP\.baseurl, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, getSetting, Security.password_policy_complexity], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin getSetting Security\.password_policy_complexity, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, getSetting, Security.password_policy_length], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin getSetting Security\.password_policy_length, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, live, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin live [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, runUpdates], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin runUpdates, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, -f, MISP.ca_path, /etc/ssl/certs/ca-certificates.crt], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q -f MISP\.ca_path /etc/ssl/certs/ca-certificates\.crt, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, -f, MISP.uuid], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q -f MISP\.uuid, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, -f, MISP.welcome_text_bottom], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q -f MISP\.welcome_text_bottom, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, -f, MISP.welcome_text_top], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q -f MISP\.welcome_text_top, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, -f, Security.encryption_key], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q -f Security\.encryption_key, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, -f, Security.salt], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q -f Security\.salt, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, -f, debug, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q -f debug [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, -n, Plugin.CustomAuth_custom_logout], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q -n Plugin\.CustomAuth_custom_logout, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, -n, Plugin.CustomAuth_custom_password_reset], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q -n Plugin\.CustomAuth_custom_password_reset, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, -n, Plugin.CustomAuth_header], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q -n Plugin\.CustomAuth_header, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, -n, Plugin.CustomAuth_only_allow_source], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q -n Plugin\.CustomAuth_only_allow_source, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, GnuPG.binary, /usr/bin/gpg], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q GnuPG\.binary /usr/bin/gpg, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.attachments_dir, /var/www/MISP/app/files], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.attachments_dir /var/www/MISP/app/files, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.background_jobs, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.background_jobs true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.baseurl, 'http://nginx:8080'], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.baseurl http://nginx:8080', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.contact, admin@admin.test], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.contact admin@admin\.test, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.default_attribute_distribution, event], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.default_attribute_distribution event, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.default_event_distribution, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.default_event_distribution [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.default_event_tag_collection, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.default_event_tag_collection [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.delegation, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.delegation true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.disable_user_login_change, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.disable_user_login_change false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.download_gpg_from_homedir, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.download_gpg_from_homedir true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.email, admin@admin.test], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.email admin@admin\.test, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.enableEventBlocklisting, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.enableEventBlocklisting true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.enableOrgBlocklisting, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.enableOrgBlocklisting true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.enable_themes, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.enable_themes false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.event_alert_republish_ban, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.event_alert_republish_ban true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.event_alert_republish_ban_refresh_on_retry, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.event_alert_republish_ban_refresh_on_retry true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.event_alert_republish_ban_threshold, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.event_alert_republish_ban_threshold [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.external_baseurl, 'http://nginx:8080'], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.external_baseurl http://nginx:8080', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.full_tags_on_event_index, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.full_tags_on_event_index [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.host_org_id, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.host_org_id [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.incoming_tags_disabled_by_default, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.incoming_tags_disabled_by_default false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.language, eng], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.language eng, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.log_auth, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.log_auth true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.log_client_ip, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.log_client_ip true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.log_new_audit, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.log_new_audit true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.log_user_ips, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.log_user_ips true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.log_user_ips_authkeys, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.log_user_ips_authkeys true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.menu_custom_right_link], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.menu_custom_right_link, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.menu_custom_right_link_html], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.menu_custom_right_link_html, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.online_version_check, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.online_version_check true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.org, MISP-Sim-Org], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.org MISP-Sim-Org, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.osuser, www-data], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.osuser www-data, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.proposals_block_attributes, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.proposals_block_attributes false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.python_bin, /usr/local/bin/python3], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.python_bin /usr/local/bin/python3, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.redis_database, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.redis_database [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.redis_host, redis], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.redis_host redis, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.redis_password, sim-only-Misp-Redis-1], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.redis_password [A-Za-z0-9_-]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.redis_port, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.redis_port [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.self_update, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.self_update false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.server_settings_skip_backup_rotate, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.server_settings_skip_backup_rotate false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.showCorrelationsOnIndex, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.showCorrelationsOnIndex true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.showorg, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.showorg true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.showorgalternate, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.showorgalternate false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.store_api_access_time, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.store_api_access_time false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.system_setting_db, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.system_setting_db false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.system_setting_db, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.system_setting_db true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.tagging, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.tagging true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.take_ownership_xml_import, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.take_ownership_xml_import false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.terms_download, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.terms_download false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.tmpdir, /var/www/MISP/app/tmp], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.tmpdir /var/www/MISP/app/tmp, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.unpublishedprivate, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.unpublishedprivate false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, MISP.user_email_notification_ban, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q MISP\.user_email_notification_ban true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.Action_services_enable, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.Action_services_enable true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.Action_services_url, 'http://misp-modules'], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.Action_services_url http://misp-modules', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.Cortex_services_enable, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.Cortex_services_enable false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.CustomAuth_disable_logout, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.CustomAuth_disable_logout false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.CustomAuth_enable, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.CustomAuth_enable false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.CustomAuth_header_namespace, HTTP_], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.CustomAuth_header_namespace HTTP_, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.CustomAuth_name, External Authentication], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.CustomAuth_name External\x20Authentication, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.CustomAuth_required, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.CustomAuth_required false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.CustomAuth_use_header_namespace, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.CustomAuth_use_header_namespace true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.Enrichment_hover_enable, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.Enrichment_hover_enable false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.Enrichment_hover_popover_only, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.Enrichment_hover_popover_only false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.Enrichment_hover_timeout, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.Enrichment_hover_timeout [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.Enrichment_services_enable, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.Enrichment_services_enable true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.Enrichment_services_url, 'http://misp-modules'], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.Enrichment_services_url http://misp-modules', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.Enrichment_timeout, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.Enrichment_timeout [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.Export_services_enable, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.Export_services_enable true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.Export_services_url, 'http://misp-modules'], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.Export_services_url http://misp-modules', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.Import_services_enable, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.Import_services_enable true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.Import_services_url, 'http://misp-modules'], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.Import_services_url http://misp-modules', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.Workflow_enable, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.Workflow_enable true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.ZeroMQ_enable, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.ZeroMQ_enable false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.ZeroMQ_redis_database, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.ZeroMQ_redis_database [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.ZeroMQ_redis_host, redis], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.ZeroMQ_redis_host redis, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.ZeroMQ_redis_password, sim-only-Misp-Redis-1], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.ZeroMQ_redis_password [A-Za-z0-9_-]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Plugin.ZeroMQ_redis_port, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Plugin\.ZeroMQ_redis_port [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, SecureAuth.amount, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q SecureAuth\.amount [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, SecureAuth.expire, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q SecureAuth\.expire [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Security.advanced_authkeys, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Security\.advanced_authkeys true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Security.alert_on_suspicious_logins, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Security\.alert_on_suspicious_logins true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Security.auth_enforced, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Security\.auth_enforced false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Security.check_sec_fetch_site_header, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Security\.check_sec_fetch_site_header true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Security.csp_enforce, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Security\.csp_enforce true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Security.disable_browser_cache, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Security\.disable_browser_cache true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Security.disable_instance_file_uploads, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Security\.disable_instance_file_uploads false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Security.disable_local_feed_access, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Security\.disable_local_feed_access false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Security.do_not_log_authkeys, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Security\.do_not_log_authkeys true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Security.log_each_individual_auth_fail, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Security\.log_each_individual_auth_fail true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Security.password_policy_complexity, /.*/], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Security\.password_policy_complexity /\.\*/, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Security.password_policy_complexity, '/^((?=.*\d)|(?=.*\W+))(?![\n])(?=.*[A-Z])(?=.*[a-z]).*$|.{16,}/'], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Security\.password_policy_complexity /\^\(\(\?=\.\*\\d\)\|\(\?=\.\*\\W\+\)\)\(\?!\[\\n\]\)\(\?=\.\*\[A-Z\]\)\(\?=\.\*\[a-z\]\)\.\*\$\|\.\{16,\}/', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Security.password_policy_length, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Security\.password_policy_length [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Security.require_password_confirmation, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Security\.require_password_confirmation true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Security.rest_client_baseurl, 'http://nginx:8080'], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Security\.rest_client_baseurl http://nginx:8080', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Security.rest_client_enable_arbitrary_urls, "false"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Security\.rest_client_enable_arbitrary_urls false, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, Security.username_in_response_header, "true"], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q Security\.username_in_response_header true, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, SimpleBackgroundJobs.max_job_history_ttl, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q SimpleBackgroundJobs\.max_job_history_ttl [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, SimpleBackgroundJobs.redis_database, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q SimpleBackgroundJobs\.redis_database [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, SimpleBackgroundJobs.redis_host, redis], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q SimpleBackgroundJobs\.redis_host redis, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, SimpleBackgroundJobs.redis_namespace, background_jobs], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q SimpleBackgroundJobs\.redis_namespace background_jobs, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, SimpleBackgroundJobs.redis_password, sim-only-Misp-Redis-1], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q SimpleBackgroundJobs\.redis_password [A-Za-z0-9_-]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, SimpleBackgroundJobs.redis_port, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q SimpleBackgroundJobs\.redis_port [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, SimpleBackgroundJobs.supervisor_host, 127.0.0.1], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q SimpleBackgroundJobs\.supervisor_host 127\.0\.0\.1, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, SimpleBackgroundJobs.supervisor_password, sim-only-Misp-Sup-1], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q SimpleBackgroundJobs\.supervisor_password sim-only-Misp-Sup-1, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, SimpleBackgroundJobs.supervisor_port, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q SimpleBackgroundJobs\.supervisor_port [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, setSetting, -q, SimpleBackgroundJobs.supervisor_user, supervisor], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin setSetting -q SimpleBackgroundJobs\.supervisor_user supervisor, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, updateGalaxies], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin updateGalaxies, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, updateNoticeLists], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin updateNoticeLists, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, updateObjectTemplates, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin updateObjectTemplates [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, updateTaxonomies], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin updateTaxonomies, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, Admin, updateWarningLists], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app Admin updateWarningLists, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, User, change_authkey, ⋯, SIMONLYMISPADMINTESTAUTHKEYPLACEHOLDEROK], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app User change_authkey [0-9]+ SIMONLYMISPADMINTESTAUTHKEYPLACEHOLDEROK', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, User, change_pw, admin@admin.test, sim-only-Misp-Admin-1], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app User change_pw admin@admin\.test [A-Za-z0-9_-]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, admin, updateGalaxies, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app admin updateGalaxies [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, admin, updateNoticeLists, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app admin updateNoticeLists [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, admin, updateObjectTemplates, ⋯, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app admin updateObjectTemplates [0-9]+ [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, admin, updateTaxonomies, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app admin updateTaxonomies [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, admin, updateWarningLists, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app admin updateWarningLists [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, event, attribute_enrichment, ⋯, ⋯, '["stix2_pattern_syntax_validator"]', ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app event attribute_enrichment [0-9]+ [0-9]+ \["stix2_pattern_syntax_validator"\] [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, scheduler_worker], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app scheduler_worker, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, server, cacheFeed, ⋯, all, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app server cacheFeed [0-9]+ all [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, server, fetchFeed, ⋯, all, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app server fetchFeed [0-9]+ all [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, server, pullAll, ⋯, full, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app server pullAll [0-9]+ full [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, server, pushAll, ⋯, full, ⋯], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app server pushAll [0-9]+ full [0-9]+', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, start_worker, cache], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app start_worker cache, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, start_worker, default], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app start_worker default, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, start_worker, email], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app start_worker email, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, start_worker, prio], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app start_worker prio, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, start_worker, update], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app start_worker update, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -q, /var/www/MISP/app/Console/cake.php, -working, /var/www/MISP/app, user, init, -q], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -q /var/www/MISP/app/Console/cake\.php -working /var/www/MISP/app user init -q, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -r, '$match = false; while (($hash = fgets(STDIN)) !== false) { $match = $match || password_verify(getenv("ADMIN_KEY"), trim($hash)); } echo (int) $match;'], path: /usr/bin/php8.4}
+    - {argsRegex: '/usr/bin/php -r \$match\x20=\x20false;\x20while\x20\(\(\$hash\x20=\x20fgets\(STDIN\)\)\x20!==\x20false\)\x20\{\x20\$match\x20=\x20\$match\x20\|\|\x20password_verify\(getenv\("ADMIN_KEY"\),\x20trim\(\$hash\)\);\x20\}\x20echo\x20\(int\)\x20\$match;', path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -v], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -v, path: /usr/bin/php8.4}
+    - {argsRegex: "/usr/bin/php /var/www/MISP/tests/modify_config\\.php modify \\{\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\"OidcAuth\":\\x20\\{\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\"provider_url\":\\x20\"\",\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\"issuer\":\\x20\"\",\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\"client_id\":\\x20\"\",\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\"client_secret\":\\x20\"\",\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\"code_challenge_method\":\\x20\"\",\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\"roles_property\":\\x20\"\",\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20[^ ]*", path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, /var/www/MISP/tests/modify_config.php, modify, "{\n            \"Security\": {\n                \"auth\": {}\n            }\n        }"], path: /usr/bin/php8.4}
+    - {argsRegex: "/usr/bin/php /var/www/MISP/tests/modify_config\\.php modify \\{\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\"Security\":\\x20\\{\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\"auth\":\\x20\\{\\}\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\}\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\}", path: /usr/bin/php8.4}
+    - {argsRegex: "/usr/bin/php /var/www/MISP/tests/modify_config\\.php modify \\{\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\"Session\":\\x20\\{\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\"timeout\":\\x2060,\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\"cookieTimeout\":\\x2010080,\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\"defaults\":\\x20\"php\",\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\"autoRegenerate\":\\x20false,\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\"checkAgent\":\\x20false,\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\"ini\":\\x20\\{\n\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\\x20\"session\\.cookie_secure\":\\x20false,[^ ]*", path: /usr/bin/php8.4}
+    - {args: [/usr/bin/rm, -f, /tmp/⋯], path: /usr/bin/rm}
+    - {argsRegex: '/usr/bin/rm -f /tmp/[A-Za-z0-9._-]+', path: /usr/bin/rm}
+    - {args: [/usr/bin/rm, -f, /var/www/MISP/app/Config/bootstrap.php], path: /usr/bin/rm}
+    - {argsRegex: /usr/bin/rm -f /var/www/MISP/app/Config/bootstrap\.php, path: /usr/bin/rm}
+    - {args: [/usr/bin/rm, -f, /var/www/MISP/app/Config/config.php], path: /usr/bin/rm}
+    - {argsRegex: /usr/bin/rm -f /var/www/MISP/app/Config/config\.php, path: /usr/bin/rm}
+    - {args: [/usr/bin/rm, -f, /var/www/MISP/app/Config/config.php.template], path: /usr/bin/rm}
+    - {argsRegex: /usr/bin/rm -f /var/www/MISP/app/Config/config\.php\.template, path: /usr/bin/rm}
+    - {args: [/usr/bin/rm, -f, /var/www/MISP/app/Config/core.php], path: /usr/bin/rm}
+    - {argsRegex: /usr/bin/rm -f /var/www/MISP/app/Config/core\.php, path: /usr/bin/rm}
+    - {args: [/usr/bin/rm, -f, /var/www/MISP/app/Config/database.php], path: /usr/bin/rm}
+    - {argsRegex: /usr/bin/rm -f /var/www/MISP/app/Config/database\.php, path: /usr/bin/rm}
+    - {args: [/usr/bin/sed, -E, '/^[[:space:]]*''ssl_ca''[[:space:]]*=>/d', /var/www/MISP/app/Config/database.php], path: /usr/bin/sed}
+    - {argsRegex: '/usr/bin/sed -E /\^\[\[:space:\]\]\*''ssl_ca''\[\[:space:\]\]\*=>/d /var/www/MISP/app/Config/database\.php', path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -E, '/^[[:space:]]*''ssl_cert''[[:space:]]*=>/d', /var/www/MISP/app/Config/database.php], path: /usr/bin/sed}
+    - {argsRegex: '/usr/bin/sed -E /\^\[\[:space:\]\]\*''ssl_cert''\[\[:space:\]\]\*=>/d /var/www/MISP/app/Config/database\.php', path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -E, '/^[[:space:]]*''ssl_key''[[:space:]]*=>/d', /var/www/MISP/app/Config/database.php], path: /usr/bin/sed}
+    - {argsRegex: '/usr/bin/sed -E /\^\[\[:space:\]\]\*''ssl_key''\[\[:space:\]\]\*=>/d /var/www/MISP/app/Config/database\.php', path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -e, 's/[\/&]/\\&/g'], path: /usr/bin/sed}
+    - {argsRegex: '/usr/bin/sed -e s/\[\\/&\]/\\\\&/g', path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, -E, 's/;?pm.max_children = .*/pm.max_children = 3/', /etc/php/8.4/fpm/pool.d/www.conf], path: /usr/bin/sed}
+    - {argsRegex: '/usr/bin/sed -i -E s/;\?pm\.max_children\x20=\x20\.\*/pm\.max_children\x20=\x203/ /etc/php/8\.4/fpm/pool\.d/www\.conf', path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, -E, 's/;?pm.max_requests = .*/pm.max_requests = 0/', /etc/php/8.4/fpm/pool.d/www.conf], path: /usr/bin/sed}
+    - {argsRegex: '/usr/bin/sed -i -E s/;\?pm\.max_requests\x20=\x20\.\*/pm\.max_requests\x20=\x200/ /etc/php/8\.4/fpm/pool\.d/www\.conf', path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, -E, 's/;?pm.max_spare_servers = .*/pm.max_spare_servers = 2/', /etc/php/8.4/fpm/pool.d/www.conf], path: /usr/bin/sed}
+    - {argsRegex: '/usr/bin/sed -i -E s/;\?pm\.max_spare_servers\x20=\x20\.\*/pm\.max_spare_servers\x20=\x202/ /etc/php/8\.4/fpm/pool\.d/www\.conf', path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, -E, 's/;?pm.min_spare_servers = .*/pm.min_spare_servers = 1/', /etc/php/8.4/fpm/pool.d/www.conf], path: /usr/bin/sed}
+    - {argsRegex: '/usr/bin/sed -i -E s/;\?pm\.min_spare_servers\x20=\x20\.\*/pm\.min_spare_servers\x20=\x201/ /etc/php/8\.4/fpm/pool\.d/www\.conf', path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, -E, 's/;?pm.start_servers = .*/pm.start_servers = 2/', /etc/php/8.4/fpm/pool.d/www.conf], path: /usr/bin/sed}
+    - {argsRegex: '/usr/bin/sed -i -E s/;\?pm\.start_servers\x20=\x20\.\*/pm\.start_servers\x20=\x202/ /etc/php/8\.4/fpm/pool\.d/www\.conf', path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, -E, 's/;?pm.status_listen = .*/pm.status_listen = [::]:9003/', /etc/php/8.4/fpm/pool.d/www.conf], path: /usr/bin/sed}
+    - {argsRegex: '/usr/bin/sed -i -E s/;\?pm\.status_listen\x20=\x20\.\*/pm\.status_listen\x20=\x20\[::\]:9003/ /etc/php/8\.4/fpm/pool\.d/www\.conf', path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, -E, 's/;?pm.status_path = .*/pm.status_path = \/fpm-status/', /etc/php/8.4/fpm/pool.d/www.conf], path: /usr/bin/sed}
+    - {argsRegex: '/usr/bin/sed -i -E s/;\?pm\.status_path\x20=\x20\.\*/pm\.status_path\x20=\x20\\/fpm-status/ /etc/php/8\.4/fpm/pool\.d/www\.conf', path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, -E, s/^group = .*/;&/, /etc/php/8.4/fpm/pool.d/www.conf], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed -i -E s/\^group\x20=\x20\.\*/;&/ /etc/php/8\.4/fpm/pool\.d/www\.conf, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, -E, s/^listen\.group = .*/;&/, /etc/php/8.4/fpm/pool.d/www.conf], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed -i -E s/\^listen\\\.group\x20=\x20\.\*/;&/ /etc/php/8\.4/fpm/pool\.d/www\.conf, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, -E, s/^listen\.owner = .*/;&/, /etc/php/8.4/fpm/pool.d/www.conf], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed -i -E s/\^listen\\\.owner\x20=\x20\.\*/;&/ /etc/php/8\.4/fpm/pool\.d/www\.conf, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, -E, s/^user = .*/;&/, /etc/php/8.4/fpm/pool.d/www.conf], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed -i -E s/\^user\x20=\x20\.\*/;&/ /etc/php/8\.4/fpm/pool\.d/www\.conf, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, /'CustomAuth_custom_logout' =>/d, /var/www/MISP/app/Config/config.php], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed -i /'CustomAuth_custom_logout'\x20=>/d /var/www/MISP/app/Config/config\.php, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, '/''auth'' =>/,/)/ { /0 => ''OidcAuth.Oidc'',/d; }', /var/www/MISP/app/Config/config.php], path: /usr/bin/sed}
+    - {argsRegex: '/usr/bin/sed -i /''auth''\x20=>/,/\)/\x20\{\x20/0\x20=>\x20''OidcAuth\.Oidc'',/d;\x20\} /var/www/MISP/app/Config/config\.php', path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, /'scopes' =>/d, /var/www/MISP/app/Config/config.php], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed -i /'scopes'\x20=>/d /var/www/MISP/app/Config/config\.php, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, '/^listen =/s@=.*@= [::]:9002@', /etc/php/8.4/fpm/pool.d/www.conf], path: /usr/bin/sed}
+    - {argsRegex: '/usr/bin/sed -i /\^listen\x20=/s@=\.\*@=\x20\[::\]:9002@ /etc/php/8\.4/fpm/pool\.d/www\.conf', path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, s/max_execution_time = .*/max_execution_time = 300/, /etc/php/8.4/fpm/php.ini], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed -i s/max_execution_time\x20=\x20\.\*/max_execution_time\x20=\x20300/ /etc/php/8\.4/fpm/php\.ini, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, s/max_file_uploads = .*/max_file_uploads = 50/, /etc/php/8.4/fpm/php.ini], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed -i s/max_file_uploads\x20=\x20\.\*/max_file_uploads\x20=\x2050/ /etc/php/8\.4/fpm/php\.ini, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, s/max_input_time = .*/max_input_time = 300/, /etc/php/8.4/fpm/php.ini], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed -i s/max_input_time\x20=\x20\.\*/max_input_time\x20=\x20300/ /etc/php/8\.4/fpm/php\.ini, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, s/memory_limit = .*/memory_limit = 512M/, /etc/php/8.4/fpm/php.ini], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed -i s/memory_limit\x20=\x20\.\*/memory_limit\x20=\x20512M/ /etc/php/8\.4/fpm/php\.ini, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, s/post_max_size = .*/post_max_size = 50M/, /etc/php/8.4/fpm/php.ini], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed -i s/post_max_size\x20=\x20\.\*/post_max_size\x20=\x2050M/ /etc/php/8\.4/fpm/php\.ini, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, s/session.save_handler = .*/session.save_handler = redis/, /etc/php/8.4/fpm/php.ini], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed -i s/session\.save_handler\x20=\x20\.\*/session\.save_handler\x20=\x20redis/ /etc/php/8\.4/fpm/php\.ini, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, s/session.sid_length = .*/session.sid_length = 64/, /etc/php/8.4/fpm/php.ini], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed -i s/session\.sid_length\x20=\x20\.\*/session\.sid_length\x20=\x2064/ /etc/php/8\.4/fpm/php\.ini, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, s/session.use_strict_mode = .*/session.use_strict_mode = 1/, /etc/php/8.4/fpm/php.ini], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed -i s/session\.use_strict_mode\x20=\x20\.\*/session\.use_strict_mode\x20=\x201/ /etc/php/8\.4/fpm/php\.ini, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, s/upload_max_filesize = .*/upload_max_filesize = 50M/, /etc/php/8.4/fpm/php.ini], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed -i s/upload_max_filesize\x20=\x20\.\*/upload_max_filesize\x20=\x2050M/ /etc/php/8\.4/fpm/php\.ini, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, 's|.*session.save_path = .*|session.save_path = ''tcp://redis:6379?auth=sim-only-Misp-Redis-1''|', /etc/php/8.4/fpm/php.ini], path: /usr/bin/sed}
+    - {argsRegex: '/usr/bin/sed -i s\|\.\*session\.save_path\x20=\x20\.\*\|session\.save_path\x20=\x20''tcp://redis:6379\?auth=[A-Za-z0-9_-]+''\| /etc/php/8\.4/fpm/php\.ini', path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, s|^;date.timezone =.*|date.timezone = UTC|, /etc/php/8.4/cli/php.ini], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed -i s\|\^;date\.timezone\x20=\.\*\|date\.timezone\x20=\x20UTC\| /etc/php/8\.4/cli/php\.ini, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -i, s|^;date.timezone =.*|date.timezone = UTC|, /etc/php/8.4/fpm/php.ini], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed -i s\|\^;date\.timezone\x20=\.\*\|date\.timezone\x20=\x20UTC\| /etc/php/8\.4/fpm/php\.ini, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, -r, 's/[[:cntrl:]]\[[0-9]{1,3}m//g'], path: /usr/bin/sed}
+    - {argsRegex: '/usr/bin/sed -r s/\[\[:cntrl:\]\]\\\[\[0-9\]\{1,3\}m//g', path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, s/'database'\s*=>\s*'.*'/'database' => 'misp'/, /var/www/MISP/app/Config/database.php], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed s/'database'\\s\*=>\\s\*'\.\*'/'database'\x20=>\x20'misp'/ /var/www/MISP/app/Config/database\.php, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, s/'host'\s*=>\s*'.*'/'host' => 'misp-mysql'/, /var/www/MISP/app/Config/database.php], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed s/'host'\\s\*=>\\s\*'\.\*'/'host'\x20=>\x20'misp-mysql'/ /var/www/MISP/app/Config/database\.php, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, s/'login'\s*=>\s*'.*'/'login' => 'misp'/, /var/www/MISP/app/Config/database.php], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed s/'login'\\s\*=>\\s\*'\.\*'/'login'\x20=>\x20'misp'/ /var/www/MISP/app/Config/database\.php, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, s/'password'\s*=>\s*'.*'/'password' => 'sim-only-Misp-Db-1'/, /var/www/MISP/app/Config/database.php], path: /usr/bin/sed}
+    - {argsRegex: /usr/bin/sed s/'password'\\s\*=>\\s\*'\.\*'/'password'\x20=>\x20'sim-only-Misp-Db-1'/ /var/www/MISP/app/Config/database\.php, path: /usr/bin/sed}
+    - {args: [/usr/bin/sed, 's/''port''\s*=>\s*[0-9]*/''port'' => 3306/', /var/www/MISP/app/Config/database.php], path: /usr/bin/sed}
+    - {argsRegex: '/usr/bin/sed s/''port''\\s\*=>\\s\*\[0-9\]\*/''port''\x20=>\x203306/ /var/www/MISP/app/Config/database\.php', path: /usr/bin/sed}
+    - {args: [/usr/bin/stdbuf, -oL, sed, -r, 's/[[:cntrl:]]\[[0-9]{1,3}m//g'], path: /usr/bin/stdbuf}
+    - {argsRegex: '/usr/bin/stdbuf -oL sed -r s/\[\[:cntrl:\]\]\\\[\[0-9\]\{1,3\}m//g', path: /usr/bin/stdbuf}
+    - {args: [/usr/bin/stdbuf, -oL, supervisorctl, start, 'misp-workers:*'], path: /usr/bin/stdbuf}
+    - {argsRegex: '/usr/bin/stdbuf -oL supervisorctl start misp-workers:\*', path: /usr/bin/stdbuf}
+    - {args: [/usr/bin/tail, -F, /var/www/MISP/app/tmp/logs/error.log], path: /usr/bin/tail}
+    - {argsRegex: /usr/bin/tail -F /var/www/MISP/app/tmp/logs/error\.log, path: /usr/bin/tail}
+    - {args: [tail, -F, /var/www/MISP/app/tmp/logs/error.log], path: /usr/bin/tail}
+    - {argsRegex: tail -F /var/www/MISP/app/tmp/logs/error\.log, path: /usr/bin/tail}
+    - {args: [/usr/bin/tee, /var/www/MISP/app/Config/email.php], path: /usr/bin/tee}
+    - {argsRegex: /usr/bin/tee /var/www/MISP/app/Config/email\.php, path: /usr/bin/tee}
+    - {args: [/usr/bin/tini, --, /usr/local/sbin/php-fpm, -F], path: /usr/bin/tini}
+    - {argsRegex: /usr/bin/tini -- /usr/local/sbin/php-fpm -F, path: /usr/bin/tini}
+    - {args: [/usr/bin/tr, ',', \n], path: /usr/bin/tr}
+    - {argsRegex: '/usr/bin/tr , \\n', path: /usr/bin/tr}
+    - {args: [/usr/bin/whoami], path: /usr/bin/whoami}
+    - {argsRegex: /usr/bin/whoami, path: /usr/bin/whoami}
+    - {args: [/usr/local/bin/python3, --version], path: /usr/local/bin/python3.14}
+    - {argsRegex: /usr/local/bin/python3 --version, path: /usr/local/bin/python3.14}
+    - {args: [/usr/local/bin/python3, /var/www/MISP/app/files/scripts/misp_framing.py, stix2, -v, "2.1", --uuid, ⋯], path: /usr/local/bin/python3.14}
+    - {argsRegex: '/usr/local/bin/python3 /var/www/MISP/app/files/scripts/misp_framing\.py stix2 -v 2\.1 --uuid [0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}', path: /usr/local/bin/python3.14}
+    - {args: [/usr/local/bin/python3, /var/www/MISP/app/files/scripts/mispzmq/mispzmq.py], path: /usr/local/bin/python3.14}
+    - {argsRegex: /usr/local/bin/python3 /var/www/MISP/app/files/scripts/mispzmq/mispzmq\.py, path: /usr/local/bin/python3.14}
+    - {args: [/usr/local/bin/python3, /var/www/MISP/app/files/scripts/stix2/misp2stix2.py, -v, "2.1", -i, /var/www/MISP/app/tmp/⋯], path: /usr/local/bin/python3.14}
+    - {argsRegex: '/usr/local/bin/python3 /var/www/MISP/app/files/scripts/stix2/misp2stix2\.py -v 2\.1 -i /var/www/MISP/app/tmp/[^/ ]*', path: /usr/local/bin/python3.14}
+    - {args: [/usr/local/bin/python3.14, /usr/local/bin/supervisord, ⋯⋯], path: /usr/local/bin/python3.14}
+    - {argsRegex: '/usr/local/bin/python3\.14 /usr/local/bin/supervisord( [^ ]*)*', path: /usr/local/bin/python3.14}
+    - {args: [/usr/local/bin/supervisorctl, ⋯⋯], path: /usr/local/bin/python3.14}
+    - {argsRegex: '/usr/local/bin/supervisorctl( [^ ]*)*', path: /usr/local/bin/python3.14}
+    - {args: [/usr/local/bin/supervisord, ⋯⋯], path: /usr/local/bin/python3.14}
+    - {argsRegex: '/usr/local/bin/supervisord( [^ ]*)*', path: /usr/local/bin/python3.14}
+    - {args: [/usr/local/sbin/php-fpm, -F], path: /usr/sbin/php-fpm8.4}
+    - {argsRegex: /usr/local/sbin/php-fpm -F, path: /usr/sbin/php-fpm8.4}
+    - {args: [/usr/local/sbin/php-fpm, -v], path: /usr/sbin/php-fpm8.4}
+    - {argsRegex: /usr/local/sbin/php-fpm -v, path: /usr/sbin/php-fpm8.4}
+  identifiedCallStacks: null
+  imageID: ghcr.io/misp/misp-docker/misp-core@sha256:0394975c20ae8d70ebf3fee137bda7de3969efbbf0284ce6291d42af50417dcf
+  imageTag: ghcr.io/misp/misp-docker/misp-core:v3.0.1
+  ingress:
+    - {dns: "", dnsNames: null, entity: host, identifier: 'entity:host', ipAddress: "", namespaceSelector: null, podSelector: null, ports: [{name: TCP-9002, port: 9002, protocol: TCP}], type: internal}
+    - {dns: "", dnsNames: null, identifier: 'pods:name=nginx', ipAddress: "", namespaceSelector: null, podSelector: {matchLabels: {app.kubernetes.io/name: nginx}}, ports: [{name: TCP-9002, port: 9002, protocol: TCP}], type: internal}
+  opens:
+    - {flags: [O_RDONLY], path: /configure_misp.sh, processes: [/usr/bin/bash]}
+    - {flags: [O_CREAT, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /dev/null, processes: [/usr/bin/bash, /usr/bin/dash, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_APPEND, O_CLOEXEC, O_CREAT, O_WRONLY], path: /dev/stderr, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_APPEND, O_CLOEXEC, O_CREAT, O_TRUNC, O_WRONLY], path: /dev/stdout, processes: [/usr/bin/bash, /usr/local/bin/python3.14]}
+    - {flags: [O_NONBLOCK, O_RDWR], path: /dev/tty, processes: [/usr/bin/bash]}
+    - {flags: [O_RDONLY], path: /entrypoint.sh, processes: [/usr/bin/bash]}
+    - {flags: [O_RDONLY], path: /entrypoint_fpm.sh, processes: [/usr/bin/bash]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/gai.conf, processes: [/usr/bin/basename, /usr/bin/bash, /usr/bin/cat, /usr/bin/chmod, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/env, /usr/bin/envsubst, /usr/bin/find, /usr/bin/grep, /usr/bin/id, /usr/bin/jq, /usr/bin/mariadb, /usr/bin/mawk, /usr/bin/mktemp, /usr/bin/mv, /usr/bin/php8.4, /usr/bin/rm, /usr/bin/sed, /usr/bin/stdbuf, /usr/bin/tail, /usr/bin/tee, /usr/bin/tini, /usr/bin/tr, /usr/bin/whoami, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/usr/bin/basename, /usr/bin/bash, /usr/bin/cat, /usr/bin/chmod, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/env, /usr/bin/envsubst, /usr/bin/find, /usr/bin/grep, /usr/bin/id, /usr/bin/jq, /usr/bin/mariadb, /usr/bin/mawk, /usr/bin/mktemp, /usr/bin/mv, /usr/bin/php8.4, /usr/bin/rm, /usr/bin/sed, /usr/bin/stdbuf, /usr/bin/tail, /usr/bin/tee, /usr/bin/tini, /usr/bin/tr, /usr/bin/whoami, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/host.conf, processes: [/usr/bin/basename, /usr/bin/bash, /usr/bin/cat, /usr/bin/chmod, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/env, /usr/bin/envsubst, /usr/bin/find, /usr/bin/grep, /usr/bin/id, /usr/bin/jq, /usr/bin/mariadb, /usr/bin/mawk, /usr/bin/mktemp, /usr/bin/mv, /usr/bin/php8.4, /usr/bin/rm, /usr/bin/sed, /usr/bin/stdbuf, /usr/bin/tail, /usr/bin/tee, /usr/bin/tini, /usr/bin/tr, /usr/bin/whoami, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/usr/bin/basename, /usr/bin/bash, /usr/bin/cat, /usr/bin/chmod, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/env, /usr/bin/envsubst, /usr/bin/find, /usr/bin/grep, /usr/bin/id, /usr/bin/jq, /usr/bin/mariadb, /usr/bin/mawk, /usr/bin/mktemp, /usr/bin/mv, /usr/bin/php8.4, /usr/bin/rm, /usr/bin/sed, /usr/bin/stdbuf, /usr/bin/tail, /usr/bin/tee, /usr/bin/tini, /usr/bin/tr, /usr/bin/whoami, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache, processes: [/usr/bin/basename, /usr/bin/bash, /usr/bin/cat, /usr/bin/chmod, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/env, /usr/bin/envsubst, /usr/bin/find, /usr/bin/grep, /usr/bin/id, /usr/bin/jq, /usr/bin/mariadb, /usr/bin/mawk, /usr/bin/mktemp, /usr/bin/mv, /usr/bin/php8.4, /usr/bin/rm, /usr/bin/sed, /usr/bin/stdbuf, /usr/bin/tail, /usr/bin/tee, /usr/bin/tini, /usr/bin/tr, /usr/bin/whoami, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/localtime, processes: [/usr/bin/basename, /usr/bin/bash, /usr/bin/cat, /usr/bin/chmod, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/env, /usr/bin/envsubst, /usr/bin/find, /usr/bin/grep, /usr/bin/id, /usr/bin/jq, /usr/bin/mariadb, /usr/bin/mawk, /usr/bin/mktemp, /usr/bin/mv, /usr/bin/php8.4, /usr/bin/rm, /usr/bin/sed, /usr/bin/stdbuf, /usr/bin/tail, /usr/bin/tee, /usr/bin/tini, /usr/bin/tr, /usr/bin/whoami, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/misp-docker/critical.defaults.json, processes: [/usr/bin/cat]}
+    - {flags: [O_RDONLY], path: /etc/misp-docker/critical.envars.json, processes: [/usr/bin/bash]}
+    - {flags: [O_RDONLY], path: /etc/misp-docker/db_enable.envars.json, processes: [/usr/bin/bash]}
+    - {flags: [O_RDONLY], path: /etc/misp-docker/initialisation.defaults.json, processes: [/usr/bin/cat]}
+    - {flags: [O_RDONLY], path: /etc/misp-docker/initialisation.envars.json, processes: [/usr/bin/bash]}
+    - {flags: [O_RDONLY], path: /etc/misp-docker/minimum_config.defaults.json, processes: [/usr/bin/cat]}
+    - {flags: [O_RDONLY], path: /etc/misp-docker/minimum_config.envars.json, processes: [/usr/bin/bash]}
+    - {flags: [O_RDONLY], path: /etc/misp-docker/optional.defaults.json, processes: [/usr/bin/cat]}
+    - {flags: [O_RDONLY], path: /etc/misp-docker/optional.envars.json, processes: [/usr/bin/bash]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /etc/mysql/conf.d, processes: [/usr/bin/mariadb]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/mysql/conf.d/mysql.cnf, processes: [/usr/bin/mariadb]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/mysql/conf.d/mysqldump.cnf, processes: [/usr/bin/mariadb]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/mysql/mariadb.cnf, processes: [/usr/bin/mariadb]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /etc/mysql/mariadb.conf.d, processes: [/usr/bin/mariadb]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/mysql/mariadb.conf.d/50-client.cnf, processes: [/usr/bin/mariadb]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/mysql/mariadb.conf.d/50-mariadb-clients.cnf, processes: [/usr/bin/mariadb]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/mysql/mariadb.conf.d/60-galera.cnf, processes: [/usr/bin/mariadb]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/usr/bin/basename, /usr/bin/bash, /usr/bin/cat, /usr/bin/chmod, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/env, /usr/bin/envsubst, /usr/bin/find, /usr/bin/grep, /usr/bin/id, /usr/bin/jq, /usr/bin/mariadb, /usr/bin/mawk, /usr/bin/mktemp, /usr/bin/mv, /usr/bin/php8.4, /usr/bin/rm, /usr/bin/sed, /usr/bin/stdbuf, /usr/bin/tail, /usr/bin/tee, /usr/bin/tini, /usr/bin/tr, /usr/bin/whoami, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/usr/bin/basename, /usr/bin/bash, /usr/bin/cat, /usr/bin/chmod, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/env, /usr/bin/envsubst, /usr/bin/find, /usr/bin/grep, /usr/bin/id, /usr/bin/jq, /usr/bin/mariadb, /usr/bin/mawk, /usr/bin/mktemp, /usr/bin/mv, /usr/bin/php8.4, /usr/bin/rm, /usr/bin/sed, /usr/bin/stdbuf, /usr/bin/tail, /usr/bin/tee, /usr/bin/tini, /usr/bin/tr, /usr/bin/whoami, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /etc/php, processes: [/usr/bin/bash]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /etc/php/8.4/cli/conf.d, processes: [/usr/bin/php8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/cli/php-cli.ini, processes: [/usr/bin/php8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/cli/php.ini, processes: [/usr/bin/php8.4, /usr/bin/sed]}
+    - {flags: [O_CREAT, O_EXCL, O_RDWR], path: /etc/php/8.4/cli/⋯, processes: [/usr/bin/sed]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /etc/php/8.4/fpm/conf.d, processes: [/usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/fpm/php-fpm-fcgi.ini, processes: [/usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/fpm/php-fpm.conf, processes: [/usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/fpm/php.ini, processes: [/usr/bin/sed, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /etc/php/8.4/fpm/pool.d, processes: [/usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/fpm/pool.d/www.conf, processes: [/usr/bin/sed, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/fpm/pool.d/zz-openshift-env.conf, processes: [/usr/sbin/php-fpm8.4]}
+    - {flags: [O_CREAT, O_EXCL, O_RDWR], path: /etc/php/8.4/fpm/pool.d/⋯, processes: [/usr/bin/sed]}
+    - {flags: [O_CREAT, O_EXCL, O_RDWR], path: /etc/php/8.4/fpm/⋯, processes: [/usr/bin/sed]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/apcu.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/bcmath.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/brotli.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/calendar.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/ctype.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/curl.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/dom.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/exif.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/ffi.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/fileinfo.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/ftp.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/gd.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/gettext.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/iconv.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/igbinary.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/intl.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/ldap.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/mbstring.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/mysqli.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/mysqlnd.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/opcache.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/pdo.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/pdo_mysql.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/phar.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/posix.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/rdkafka.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/readline.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/redis.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/shmop.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/simplexml.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/sockets.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/ssdeep.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/sysvmsg.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/sysvsem.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/sysvshm.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/tokenizer.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/xml.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/xmlreader.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/xmlwriter.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/xsl.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/zip.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/php/8.4/mods-available/zstd.ini, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/protocols, processes: [/usr/bin/basename, /usr/bin/bash, /usr/bin/cat, /usr/bin/chmod, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/env, /usr/bin/envsubst, /usr/bin/find, /usr/bin/grep, /usr/bin/id, /usr/bin/jq, /usr/bin/mariadb, /usr/bin/mawk, /usr/bin/mktemp, /usr/bin/mv, /usr/bin/php8.4, /usr/bin/rm, /usr/bin/sed, /usr/bin/stdbuf, /usr/bin/tail, /usr/bin/tee, /usr/bin/tini, /usr/bin/tr, /usr/bin/whoami, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/usr/bin/basename, /usr/bin/bash, /usr/bin/cat, /usr/bin/chmod, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/env, /usr/bin/envsubst, /usr/bin/find, /usr/bin/grep, /usr/bin/id, /usr/bin/jq, /usr/bin/mariadb, /usr/bin/mawk, /usr/bin/mktemp, /usr/bin/mv, /usr/bin/php8.4, /usr/bin/rm, /usr/bin/sed, /usr/bin/stdbuf, /usr/bin/tail, /usr/bin/tee, /usr/bin/tini, /usr/bin/tr, /usr/bin/whoami, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/services, processes: [/usr/bin/basename, /usr/bin/bash, /usr/bin/cat, /usr/bin/chmod, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/env, /usr/bin/envsubst, /usr/bin/find, /usr/bin/grep, /usr/bin/id, /usr/bin/jq, /usr/bin/mariadb, /usr/bin/mawk, /usr/bin/mktemp, /usr/bin/mv, /usr/bin/php8.4, /usr/bin/rm, /usr/bin/sed, /usr/bin/stdbuf, /usr/bin/tail, /usr/bin/tee, /usr/bin/tini, /usr/bin/tr, /usr/bin/whoami, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/ssl/certs/ca-certificates.crt, processes: [/usr/bin/cp, /usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /etc/ssl/openssl.cnf, processes: [/usr/bin/mariadb, /usr/bin/php8.4, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /etc/supervisor/conf.d, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /etc/supervisor/conf.d/10-supervisor.conf, processes: [/usr/bin/mv, /usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/supervisor/conf.d/40-stunnel.conf, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_RDONLY], path: /etc/supervisor/conf.d/50-workers.conf, processes: [/usr/bin/mv, /usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/supervisor/supervisord.conf, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_RDONLY], path: /init_misp.sh, processes: [/usr/bin/bash]}
+    - {flags: [O_RDONLY], path: /kubernetes/entrypoint_fpm.sh, processes: [/usr/bin/bash]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/basename, /usr/bin/bash, /usr/bin/cat, /usr/bin/chmod, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/env, /usr/bin/envsubst, /usr/bin/find, /usr/bin/grep, /usr/bin/id, /usr/bin/jq, /usr/bin/mariadb, /usr/bin/mawk, /usr/bin/mktemp, /usr/bin/mv, /usr/bin/php8.4, /usr/bin/rm, /usr/bin/sed, /usr/bin/stdbuf, /usr/bin/tail, /usr/bin/tee, /usr/bin/tini, /usr/bin/tr, /usr/bin/whoami, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [MAPPED], path: /lib/*, processes: [/usr/bin/bash, /usr/bin/tail, /usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/cp, /usr/bin/find, /usr/bin/grep, /usr/bin/id, /usr/bin/jq, /usr/bin/mariadb, /usr/bin/mv, /usr/bin/php8.4, /usr/bin/sed, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/glibc-hwcaps/⋯/libnss_db.so.2, processes: [/usr/bin/mariadb]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/libnss_db.so.2, processes: [/usr/bin/mariadb]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/x86_64-linux-gnu/*, processes: [/usr/bin/basename, /usr/bin/bash, /usr/bin/cat, /usr/bin/chmod, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/env, /usr/bin/envsubst, /usr/bin/find, /usr/bin/grep, /usr/bin/id, /usr/bin/jq, /usr/bin/mariadb, /usr/bin/mawk, /usr/bin/mktemp, /usr/bin/mv, /usr/bin/php8.4, /usr/bin/rm, /usr/bin/sed, /usr/bin/stdbuf, /usr/bin/tail, /usr/bin/tee, /usr/bin/tini, /usr/bin/tr, /usr/bin/whoami, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/filesystems, processes: [/usr/bin/cp, /usr/bin/find, /usr/bin/id, /usr/bin/mv, /usr/bin/sed]}
+    - {flags: [O_RDONLY], path: /proc/sys/vm/overcommit_memory, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/maps, processes: [/usr/bin/grep, /usr/bin/php8.4, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /proc/⋯/stat, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_RDONLY], path: /rest_client.sh, processes: [/usr/bin/bash]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/devices/*, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_NOFOLLOW, O_RDWR, O_TRUNC, O_WRONLY], path: /tmp/*, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /tmp/⋯, processes: [/usr/bin/bash, /usr/bin/cat, /usr/bin/mktemp]}
+    - {flags: [MAPPED], path: /usr/bin/bash, processes: [/usr/bin/bash]}
+    - {flags: [O_RDONLY], path: /usr/bin/php-cli.ini, processes: [/usr/bin/php8.4]}
+    - {flags: [O_RDONLY], path: /usr/bin/php.ini, processes: [/usr/bin/php8.4]}
+    - {flags: [MAPPED], path: /usr/bin/tail, processes: [/usr/bin/tail]}
+    - {flags: [O_RDONLY], path: /usr/bin/which.debianutils, processes: [/usr/bin/dash]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/*, processes: [/usr/bin/basename, /usr/bin/bash, /usr/bin/cat, /usr/bin/chmod, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/env, /usr/bin/envsubst, /usr/bin/find, /usr/bin/grep, /usr/bin/id, /usr/bin/jq, /usr/bin/mariadb, /usr/bin/mawk, /usr/bin/mktemp, /usr/bin/mv, /usr/bin/php8.4, /usr/bin/rm, /usr/bin/sed, /usr/bin/stdbuf, /usr/bin/tail, /usr/bin/tee, /usr/bin/tini, /usr/bin/tr, /usr/bin/whoami, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/*, processes: [/usr/bin/mariadb, /usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/libexec/coreutils/*, processes: [/usr/bin/basename, /usr/bin/bash, /usr/bin/cat, /usr/bin/chmod, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/env, /usr/bin/envsubst, /usr/bin/find, /usr/bin/grep, /usr/bin/id, /usr/bin/jq, /usr/bin/mariadb, /usr/bin/mawk, /usr/bin/mktemp, /usr/bin/mv, /usr/bin/php8.4, /usr/bin/rm, /usr/bin/sed, /usr/bin/stdbuf, /usr/bin/tail, /usr/bin/tee, /usr/bin/tini, /usr/bin/tr, /usr/bin/whoami, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/local/bin, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_RDONLY], path: /usr/local/bin/pybuilddir.txt, processes: [/usr/local/bin/python3.14]}
+    - {flags: [MAPPED, O_RDONLY], path: /usr/local/bin/python3.14, processes: [/usr/bin/php8.4, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /usr/local/bin/python3.14._pth, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_RDONLY], path: /usr/local/bin/python3._pth, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_RDONLY], path: /usr/local/bin/pyvenv.cfg, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/local/bin/supervisorctl, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/local/bin/supervisord, processes: [/usr/local/bin/python3.14]}
+    - {flags: [MAPPED, O_CLOEXEC, O_CREAT, O_DIRECTORY, O_EXCL, O_NONBLOCK, O_RDONLY, O_WRONLY], path: /usr/local/lib/*, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_RDONLY], path: /usr/local/pyvenv.cfg, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_RDONLY], path: /usr/sbin/php-fpm-fcgi.ini, processes: [/usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /usr/sbin/php.ini, processes: [/usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/share/*, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/locale/*, processes: [/usr/bin/basename, /usr/bin/bash, /usr/bin/cat, /usr/bin/chmod, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/env, /usr/bin/envsubst, /usr/bin/find, /usr/bin/grep, /usr/bin/id, /usr/bin/jq, /usr/bin/mariadb, /usr/bin/mawk, /usr/bin/mktemp, /usr/bin/mv, /usr/bin/php8.4, /usr/bin/rm, /usr/bin/sed, /usr/bin/stdbuf, /usr/bin/tail, /usr/bin/tee, /usr/bin/tini, /usr/bin/tr, /usr/bin/whoami, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/zoneinfo/*, processes: [/usr/bin/basename, /usr/bin/bash, /usr/bin/cat, /usr/bin/chmod, /usr/bin/cp, /usr/bin/dash, /usr/bin/dirname, /usr/bin/env, /usr/bin/envsubst, /usr/bin/find, /usr/bin/grep, /usr/bin/id, /usr/bin/jq, /usr/bin/mariadb, /usr/bin/mawk, /usr/bin/mktemp, /usr/bin/mv, /usr/bin/php8.4, /usr/bin/rm, /usr/bin/sed, /usr/bin/stdbuf, /usr/bin/tail, /usr/bin/tee, /usr/bin/tini, /usr/bin/tr, /usr/bin/whoami, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /utilities.sh, processes: [/usr/bin/bash]}
+    - {flags: [O_APPEND, O_CREAT, O_WRONLY], path: /var/log/php8.4-fpm.log, processes: [/usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /var/log/supervisor, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_APPEND, O_CLOEXEC, O_CREAT, O_WRONLY], path: /var/log/supervisor/supervisord.log, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /var/www/MISP, processes: [/usr/bin/bash, /usr/bin/find]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /var/www/MISP/*, processes: [/usr/bin/bash, /usr/bin/php8.4, /usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_RDONLY], path: /var/www/MISP/*, processes: [/usr/bin/cat, /usr/bin/jq, /usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/www/MISP/*, processes: [/usr/bin/find]}
+    - {flags: [O_CREAT, O_NOCTTY, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/MISP/app/Config/bootstrap.php, processes: [/usr/bin/bash, /usr/bin/grep, /usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/MISP/app/Config/config.php, processes: [/usr/bin/bash, /usr/bin/php8.4, /usr/bin/sed, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /var/www/MISP/app/Config/config.php.template, processes: [/usr/bin/bash]}
+    - {flags: [O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/MISP/app/Config/core.php, processes: [/usr/bin/bash, /usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/MISP/app/Config/database.php, processes: [/usr/bin/bash, /usr/bin/php8.4, /usr/bin/sed, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CREAT, O_DIRECTORY, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/MISP/app/Config/email.php, processes: [/usr/bin/cp, /usr/bin/mv, /usr/bin/tee, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CREAT, O_DIRECTORY, O_EXCL, O_RDONLY, O_WRONLY], path: /var/www/MISP/app/Config/email.php.rewrite, processes: [/usr/bin/cp]}
+    - {flags: [O_CREAT, O_EXCL, O_RDWR], path: /var/www/MISP/app/Config/⋯, processes: [/usr/bin/sed]}
+    - {flags: [O_DIRECTORY, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/MISP/app/Lib/cakephp/lib/Cake/Config/cacert.pem, processes: [/usr/bin/cp]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/MISP/app/files/scripts/tmp/mispzmq.pid, processes: [/usr/bin/php8.4, /usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/MISP/app/files/scripts/tmp/mispzmq_settings.json, processes: [/usr/bin/php8.4, /usr/local/bin/python3.14]}
+    - {flags: [O_CREAT, O_RDONLY, O_RDWR], path: /var/www/MISP/app/tmp/cache/persistent/myapp_cake_core_object_map, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_APPEND, O_CREAT, O_WRONLY], path: /var/www/MISP/app/tmp/logs/debug.log, processes: [/usr/bin/php8.4, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_APPEND, O_CREAT, O_NONBLOCK, O_RDONLY, O_WRONLY], path: /var/www/MISP/app/tmp/logs/error.log, processes: [/usr/bin/tail, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_APPEND, O_CREAT, O_WRONLY], path: /var/www/MISP/app/tmp/logs/exec-errors.log, processes: [/usr/sbin/php-fpm8.4]}
+    - {flags: [O_APPEND, O_CLOEXEC, O_CREAT, O_WRONLY], path: /var/www/MISP/app/tmp/logs/misp-workers-errors.log, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_APPEND, O_CLOEXEC, O_CREAT, O_WRONLY], path: /var/www/MISP/app/tmp/logs/misp-workers.log, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_APPEND, O_CREAT, O_WRONLY], path: /var/www/MISP/app/tmp/logs/mispzmq.error.log, processes: [/usr/bin/dash]}
+    - {flags: [O_APPEND, O_CREAT, O_WRONLY], path: /var/www/MISP/app/tmp/logs/mispzmq.log, processes: [/usr/bin/dash]}
+    - {flags: [O_CREAT, O_EXCL, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /var/www/MISP/app/tmp/⋯, processes: [/usr/bin/php8.4]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /var/www/MISP/app/tmp/⋯, processes: [/usr/local/bin/python3.14, /usr/sbin/php-fpm8.4]}
+    - {flags: [O_CREAT, O_RDONLY, O_RDWR], path: /var/www/MISP/app/tmp/⋯/models/⋯, processes: [/usr/bin/php8.4]}
+    - {flags: [O_CREAT, O_RDONLY, O_RDWR], path: /var/www/MISP/app/tmp/⋯/persistent/myapp_cake_core_cake_console_eng, processes: [/usr/bin/php8.4]}
+    - {flags: [O_CREAT, O_RDONLY, O_RDWR], path: /var/www/MISP/app/tmp/⋯/persistent/myapp_cake_core_default_eng, processes: [/usr/bin/php8.4]}
+    - {flags: [O_CREAT, O_RDONLY, O_RDWR], path: /var/www/MISP/app/tmp/⋯/persistent/myapp_cake_core_file_map, processes: [/usr/bin/php8.4]}
+    - {flags: [O_CREAT, O_RDONLY, O_RDWR], path: /var/www/MISP/app/tmp/⋯/persistent/myapp_cake_core_method_cache, processes: [/usr/bin/php8.4]}
+  rulePolicies:
+    R0002:
+      processAllowed:
+        - runc:[1:CHILD]
+        - runc:[1:INIT]
+        - runc:[2:INIT]
+        - runc:[3:INIT]
+    R0004:
+      processAllowed:
+        - runc:[1:CHILD]
+        - runc:[1:INIT]
+        - runc:[2:INIT]
+        - runc:[3:INIT]
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  subtract:
+    egress:
+      - dns: ""
+        dnsNames: null
+        identifier: signature-container-api-egress
+        ipAddress: ""
+        namespaceSelector: null
+        podSelector: null
+        ports:
+          - name: TCP-2375
+            port: 2375
+            protocol: TCP
+          - name: TCP-2376
+            port: 2376
+            protocol: TCP
+        type: external
+      - dns: ""
+        dnsNames: null
+        identifier: signature-metadata-egress-ecs
+        ipAddress: 169.254.170.2
+        namespaceSelector: null
+        podSelector: null
+        ports: null
+        type: external
+      - dns: ""
+        dnsNames:
+          - metadata.google.internal.
+        identifier: signature-metadata-egress-name
+        ipAddress: ""
+        namespaceSelector: null
+        podSelector: null
+        ports: null
+        type: external
+      - dns: ""
+        dnsNames: null
+        identifier: signature-metadata-egress-v4
+        ipAddress: 169.254.169.254
+        namespaceSelector: null
+        podSelector: null
+        ports: null
+        type: external
+      - dns: ""
+        dnsNames: null
+        identifier: signature-pool-egress
+        ipAddress: ""
+        namespaceSelector: null
+        podSelector: null
+        ports:
+          - name: TCP-3333
+            port: 3333
+            protocol: TCP
+          - name: TCP-4444
+            port: 4444
+            protocol: TCP
+          - name: TCP-5555
+            port: 5555
+            protocol: TCP
+          - name: TCP-7777
+            port: 7777
+            protocol: TCP
+          - name: TCP-14444
+            port: 14444
+            protocol: TCP
+        type: external
+    execs:
+      - path: /*/apk
+      - path: /*/apt
+      - path: /*/apt-get
+      - path: /*/aria2c
+      - path: /*/arp
+      - path: /*/ash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/ash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/ash
+      - path: /*/auditctl
+      - path: /*/autossh
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/awk
+      - argsRegex: '[^ ]+( .*)? (-d|-D|--decode)( .*)?'
+        path: /*/base64
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/bash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/bash
+      - argsRegex: ([^ ]+ )?(sh|ash|dash|bash)( .*)?
+        path: /*/busybox
+      - argsRegex: ([^ ]+ )?(wget|nc|ncat|telnet|tftp|ftpget)( .*)?
+        path: /*/busybox
+      - argsRegex: ([^ ]+ )?nc( .*)? (-e|-c)( .*)?
+        path: /*/busybox
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/busybox
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/busybox
+      - argsRegex: '[^ ]+ chmod [^ ]+ (.* )?(0?[4-7][0-7]{3}|[ugoa]*u[ugoa]*[+=][rwxXst]*s[rwxXst]*|[+=][rwxXst]*s[rwxXst]*)( .*)?'
+        path: /*/busybox
+      - path: /*/capsh
+      - path: /*/chattr
+      - path: /*/chisel
+      - argsRegex: '[^ ]+ (.* )?(0?[4-7][0-7]{3}|[ugoa]*u[ugoa]*[+=][rwxXst]*s[rwxXst]*|[+=][rwxXst]*s[rwxXst]*)( .*)?'
+        path: /*/chmod
+      - path: /*/cloudflared
+      - path: /*/cpuminer
+      - path: /*/csh
+      - path: /*/curl
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/dash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/dash
+      - path: /*/dbclient
+      - path: /*/depmod
+      - path: /*/df
+      - path: /*/dnf
+      - path: /*/doas
+      - path: /*/dpkg
+      - path: /*/dropbear
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/env
+      - path: /*/ethminer
+      - path: /*/frpc
+      - path: /*/frps
+      - path: /*/fscan
+      - path: /*/ftpget
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/gawk
+      - path: /*/gost
+      - path: /*/hostname
+      - path: /*/ifconfig
+      - path: /*/insmod
+      - path: /*/ip
+      - path: /*/ip6tables
+      - path: /*/iptables
+      - path: /*/kdevtmpfsi
+      - path: /*/kinsing
+      - path: /*/kmod
+      - path: /*/ksh
+      - path: /*/lscpu
+      - path: /*/masscan
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/mawk
+      - path: /*/microdnf
+      - path: /*/minerd
+      - path: /*/modprobe
+      - path: /*/mount
+      - path: /*/naabu
+      - path: /*/nc
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc
+      - path: /*/nc.openbsd
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc.openbsd
+      - path: /*/nc.traditional
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc.traditional
+      - path: /*/ncat
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/ncat
+      - path: /*/netcat
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/netcat
+      - path: /*/netstat
+      - path: /*/nft
+      - path: /*/ngrok
+      - path: /*/nmap
+      - argsRegex: '[^ ]+( -[A-Za-z-]+)* (-e|-p|--eval|--print) .*'
+        path: /*/node
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/nohup
+      - path: /*/npc
+      - path: /*/nps
+      - argsRegex: '[^ ]+ s_client( .*)?'
+        path: /*/openssl
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
+        path: /*/perl
+      - path: /*/pip
+      - path: /*/pip3
+      - path: /*/pkexec
+      - path: /*/pnscan
+      - path: /*/printenv
+      - path: /*/proxychains
+      - path: /*/proxychains4
+      - path: /*/ps
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
+        path: /*/python
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
+        path: /*/python3
+      - path: /*/rmmod
+      - path: /*/rpm
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
+        path: /*/ruby
+      - path: /*/scp
+      - path: /*/script
+      - path: /*/setcap
+      - path: /*/setenforce
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/setsid
+      - path: /*/sftp
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/sh
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/sh
+      - path: /*/shred
+      - path: /*/socat
+      - argsRegex: '[^ ]+ .*EXEC:.*'
+        path: /*/socat
+      - path: /*/ss
+      - path: /*/ssh
+      - path: /*/ssh-add
+      - path: /*/ssh-agent
+      - path: /*/ssh-keygen
+      - path: /*/ssh-keyscan
+      - path: /*/sshd
+      - path: /*/sshpass
+      - path: /*/su
+      - path: /*/sudo
+      - path: /*/tcsh
+      - path: /*/telnet
+      - path: /*/tftp
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/timeout
+      - path: /*/tmate
+      - path: /*/tor
+      - argsRegex: ([^ ]+ )?(sh|ash|dash|bash)( .*)?
+        path: /*/toybox
+      - argsRegex: ([^ ]+ )?(wget|nc|ncat|telnet|tftp|ftpget)( .*)?
+        path: /*/toybox
+      - argsRegex: ([^ ]+ )?nc( .*)? (-e|-c)( .*)?
+        path: /*/toybox
+      - path: /*/uname
+      - path: /*/wget
+      - path: /*/xmr-stak
+      - path: /*/xmrig
+      - path: /*/yum
+      - path: /*/zgrab
+      - path: /*/zgrab2
+      - path: /*/zmap
+      - path: /*/zsh
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/zsh
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/zsh
+      - path: /dev/fd/*
+      - path: /dev/shm/*
+      - path: /proc/*/fd/*
+      - path: /tmp/*
+      - path: /var/tmp/*
+    opens:
+      - flags: null
+        path: /*/*/*/.env
+      - flags: null
+        path: /*/*/.env
+      - flags: null
+        path: /*/.ash_history
+      - flags: null
+        path: /*/.aws/*
+      - flags: null
+        path: /*/.azure/*
+      - flags: null
+        path: /*/.bash_history
+      - flags: null
+        path: /*/.bash_profile
+      - flags: null
+        path: /*/.bashrc
+      - flags: null
+        path: /*/.config/autostart/*
+      - flags: null
+        path: /*/.config/gcloud/*
+      - flags: null
+        path: /*/.config/systemd/user/*
+      - flags: null
+        path: /*/.docker/config.json
+      - flags: null
+        path: /*/.env
+      - flags: null
+        path: /*/.git-credentials
+      - flags: null
+        path: /*/.htpasswd
+      - flags: null
+        path: /*/.kube/*
+      - flags: null
+        path: /*/.my.cnf
+      - flags: null
+        path: /*/.mysql_history
+      - flags: null
+        path: /*/.netrc
+      - flags: null
+        path: /*/.node_repl_history
+      - flags: null
+        path: /*/.npmrc
+      - flags: null
+        path: /*/.pgpass
+      - flags: null
+        path: /*/.profile
+      - flags: null
+        path: /*/.psql_history
+      - flags: null
+        path: /*/.pypirc
+      - flags: null
+        path: /*/.python_history
+      - flags: null
+        path: /*/.rediscli_history
+      - flags: null
+        path: /*/.ssh/*
+      - flags: null
+        path: /*/env.php
+      - flags: null
+        path: /*/terraform.tfstate
+      - flags: null
+        path: /*/wp-config.php
+      - flags: null
+        path: /etc/cron.d/*
+      - flags: null
+        path: /etc/cron.daily/*
+      - flags: null
+        path: /etc/cron.hourly/*
+      - flags: null
+        path: /etc/cron.monthly/*
+      - flags: null
+        path: /etc/cron.weekly/*
+      - flags: null
+        path: /etc/crontab
+      - flags: null
+        path: /etc/gshadow
+      - flags: null
+        path: /etc/init.d/*
+      - flags: null
+        path: /etc/kubernetes/admin.conf
+      - flags: null
+        path: /etc/ld.so.preload
+      - flags: null
+        path: /etc/mysql/debian.cnf
+      - flags: null
+        path: /etc/profile.d/*
+      - flags: null
+        path: /etc/rancher/k3s/k3s.yaml
+      - flags: null
+        path: /etc/rc.local
+      - flags: null
+        path: /etc/redis/*
+      - flags: null
+        path: /etc/shadow
+      - flags: null
+        path: /etc/sudoers
+      - flags: null
+        path: /etc/sudoers.d/*
+      - flags: null
+        path: /etc/systemd/system/*
+      - flags: null
+        path: /lib/systemd/system/*
+      - flags: null
+        path: /proc/*/environ
+      - flags: null
+        path: /proc/*/mem
+      - flags: null
+        path: /proc/*/task/*/environ
+      - flags: null
+        path: /proc/*/task/*/mem
+      - flags: null
+        path: /proc/thread-self/environ
+      - flags: null
+        path: /proc/thread-self/mem
+      - flags: null
+        path: /run/secrets/kubernetes.io/serviceaccount/token
+      - flags: null
+        path: /run/secrets/kubernetes.io/serviceaccount/⋯/token
+      - flags: null
+        path: /usr/lib/systemd/system/*
+      - flags: null
+        path: /usr/local/etc/redis/*
+      - flags: null
+        path: /var/lib/postgresql/.pgpass
+      - flags: null
+        path: /var/run/secrets/kubernetes.io/serviceaccount/token
+      - flags: null
+        path: /var/run/secrets/kubernetes.io/serviceaccount/⋯/token
+      - flags: null
+        path: /var/spool/cron/*
+      - flags: null
+        path: /var/www/*/.htaccess
+  syscalls: null
+status: {}
+subject: container

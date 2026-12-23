@@ -1,0 +1,59 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+metadata:
+  annotations:
+    sbob/certificate: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJYVENDQVFLZ0F3SUJBZ0lSQU9xUmprVm9uYUJZWUJ2dENvbjNPQ0F3Q2dZSUtvWkl6ajBFQXdJd0ZERVMKTUJBR0ExVUVBeE1KYkc5allXd3RhMlY1TUI0WERUSTJNVEl5TXpFMk5URTBNbG9YRFRJM01USXlNekUyTlRFMApNbG93RkRFU01CQUdBMVVFQXhNSmJHOWpZV3d0YTJWNU1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEClFnQUVmWFpPYWtWY1hFOTEvaG03YjFDcG5EZElyRmxOWVFRelRIN21uVm9GRTQ2ZERzdC9xemtNSUd2Y3VoOFIKQTZ5TEVmUFM3TWJMSEVLaGZLMEJLbUMvdHFNMU1ETXdEZ1lEVlIwUEFRSC9CQVFEQWdlQU1CTUdBMVVkSlFRTQpNQW9HQ0NzR0FRVUZCd01ETUF3R0ExVWRFd0VCL3dRQ01BQXdDZ1lJS29aSXpqMEVBd0lEU1FBd1JnSWhBSnJJCm10M2R0bjRKbjBLVnNTdDJkWU1nUnhpMlJ4MFoxbmlEaURoa2k2NmdBaUVBOEdmdzNPd0lLUHF6SXk2TzBrS3MKTSs3bmZpSHBlajBxaHhhNGRNaVNkR009Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+    sbob/content: H4sIAAAAAAAA/6xUT2/iPhD9KmjOMflRQklzq/q79LBS1a72su1hbA/Bi2NbthOKEN99Zf6FLhStqj3BeN689/ISzxrQqR/kg7IGKnDezpSmMAzc8rwbcYo4ggwWykio4Lk1UTX0tENBBg1FlBgRqjVo5KRD+rcd5q2RmqCCoBrWqOBYN979CuvT7BY181g3ZCITGkOACmxHXuPqrB9XLpEJayIqQ/4AqMmQx2g9VMAtF1GfdZinGVQwFtNJicWhPbchspkyNXnnlYlQwX9TWRZizItJWXIaleUIJ1gUoynJcXGD8jDaYBRz8qw75sZLLqeT27u7G3lDxeT2gAwt/0Xic/c9w+hwtLR+oS1KdgQzg02a7sPbZLA/uxgu24fIrEsJKGtCGgmORHo96MVcRRKx9RSgMq3WGQh0yJVWUfVn9E4iQPVzDQ7jHCrI2+BzrkxOpoMM0NepDXmHPl8ul/m3x5enHJ3LH6wJVlMucJFeNWNz0g7eNtk1qmeq6T21rtIN9mTXuf7K1r1slIEMaoovFKMyNWSQwEOOgVqv/5Hjrc6gVxkk2OvrUeWSiJu7clicPs1JJ0XaXDb3Ye7o76Q7YM3XBLsvC3ZngtoK1DvAKs6tGQ9HZ9JnmO2HdLgxZ16uUH5wdYYb9KR/cob9I7CZay6Es6M6BX2S02WeC7ZOgdvc3jKwjszxSoZVEKh1X5MQtnGHjZyW7/6WS5phq+O9iLsFA5tNBmSks8rE47xqsKbH/1N/X3zHelf5VtOT1UpsN8J6k4GSZKKaKZIPqPVLRLHoiUztKfSr46TabH4HAAD//0BB2t5mBgAA
+    sbob/host-fingerprint-parts: "{\"arch\":\"amd64\",\"cgroupVersion\":\"v2\",\"kernelBuild\":\"#86~22.04.1-Ubuntu SMP Thu Dec  3 01:05:53 UTC 2026\",\"kernelRelease\":\"6.8.0-1077-azure\",\"kubeletVersion\":\"v1.33.3+k3s1\",\"osImage\":\"Ubuntu 22.04.5 LTS\",\"runtime\":\"containerd\",\"runtimeVersion\":\"2.0.5-k3s2\"}"
+    sbob/identity: local-key
+    sbob/issuer: local
+    sbob/managed-by: User
+    sbob/signature: MEUCIEGqdvylt2Tu3K4XdGFohh5BmjkE1nyKTfdQCYUw+qEPAiEAl/dvOGKVi8TGe8SXrl2OIYXyhtEQ3YhLH3T55kDp6zo=
+    sbob/spec-version: 0.4.0
+    sbob/timestamp: "1798044702"
+  labels:
+    sbob/bundle: sim-misp-v3-misp-core
+    sbob/fragment-class: overlay
+    sbob/fragment-type: container
+    sbob/generator: bobctl
+    sbob/generator-ref: 3c758a4
+    sbob/host-fingerprint: 07d84c3b4588be1881a5a4417ed342ad
+    sbob/matcher-version: b8bd756992d2e456
+    sbob/subject-type: container
+    sbob/version: "1"
+    sbob/workload-container-name: misp-core
+  name: sim-misp-v3-misp-core-overlay-operations
+  namespace: sim-misp-v3
+spec:
+  architectures: null
+  capabilities: null
+  egress: null
+  endpoints: null
+  execs:
+    - {args: [/var/www/MISP/app/Console/cake, --help], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake --help, path: /usr/bin/env}
+    - {args: [/var/www/MISP/app/Console/cake, Admin, getSetting, MISP.baseurl], path: /usr/bin/env}
+    - {argsRegex: /var/www/MISP/app/Console/cake Admin getSetting MISP\.baseurl, path: /usr/bin/env}
+    - {args: [/usr/bin/php, -m], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -m, path: /usr/bin/php8.4}
+    - {args: [/usr/bin/php, -v], path: /usr/bin/php8.4}
+    - {argsRegex: /usr/bin/php -v, path: /usr/bin/php8.4}
+    - {args: [/usr/local/bin/python3, --version], path: /usr/local/bin/python3.14}
+    - {argsRegex: /usr/local/bin/python3 --version, path: /usr/local/bin/python3.14}
+    - {args: [/usr/local/sbin/php-fpm, -v], path: /usr/sbin/php-fpm8.4}
+    - {argsRegex: /usr/local/sbin/php-fpm -v, path: /usr/sbin/php-fpm8.4}
+  identifiedCallStacks: null
+  imageID: ""
+  imageTag: ""
+  ingress: null
+  opens: null
+  rulePolicies: null
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  syscalls: null
+status: {}
