@@ -43,9 +43,9 @@ export PATH="$WORK/bin:$PATH"
 kind create cluster --name "$CLUSTER"
 helm repo add altinity https://helm.altinity.com
 helm repo update
-helm upgrade --install clickhouse-operator altinity/clickhouse-operator --version 0.26.0 \
+helm upgrade --install clickhouse-operator altinity/altinity-clickhouse-operator --version 0.26.0 \
   --namespace clickhouse --create-namespace
-kubectl -n clickhouse wait --for=condition=Available deployment/clickhouse-operator --timeout=10m
+kubectl -n clickhouse wait --for=condition=Available deployment -l app.kubernetes.io/instance=clickhouse-operator,app.kubernetes.io/name=altinity-clickhouse-operator --timeout=10m
 helm upgrade --install bomhort oci://ghcr.io/seebom-labs/bomhort/charts/bomhort --version 0.8.0 \
   --namespace bomhort --create-namespace \
   --set gitSync.enabled=false \
