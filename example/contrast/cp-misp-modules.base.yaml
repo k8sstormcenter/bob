@@ -1,0 +1,350 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+metadata:
+  annotations:
+    sbob/certificate: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJXekNDQVFLZ0F3SUJBZ0lSQU1UcXZuMktCRnFRSkpiNVJvc09nMXd3Q2dZSUtvWkl6ajBFQXdJd0ZERVMKTUJBR0ExVUVBeE1KYkc5allXd3RhMlY1TUI0WERUSTJNVEl5TXpFMk5URTBNRm9YRFRJM01USXlNekUyTlRFMApNRm93RkRFU01CQUdBMVVFQXhNSmJHOWpZV3d0YTJWNU1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEClFnQUVGblhoTzlwWGdJOE9tREl4OGI1VUtCRnhKQkhzc2dEc2FLK0xJcmxKSnl2ZjY5bHpQUXZGUXY5bXhpOHMKWnorSW9FODd2aC83a1lqNkpOZW84c1lhK0tNMU1ETXdEZ1lEVlIwUEFRSC9CQVFEQWdlQU1CTUdBMVVkSlFRTQpNQW9HQ0NzR0FRVUZCd01ETUF3R0ExVWRFd0VCL3dRQ01BQXdDZ1lJS29aSXpqMEVBd0lEUndBd1JBSWdYMDYrCldRV1laNGNJZ2ZNYjExNXJjYUZnT3ZLbGQrVVJWUnkvMEdCTTczOENJR3ZheEwwZVRsRkxER094TVNmcE96blQKaEppUlJyZ2J5S0tGMXRMbE5sVUMKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
+    sbob/content: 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
+    sbob/host-fingerprint-parts: "{\"arch\":\"amd64\",\"cgroupVersion\":\"v2\",\"kernelBuild\":\"#86~22.04.1-Ubuntu SMP Thu Dec  3 01:05:53 UTC 2026\",\"kernelRelease\":\"6.8.0-1077-azure\",\"kubeletVersion\":\"v1.33.3+k3s1\",\"osImage\":\"Ubuntu 22.04.5 LTS\",\"runtime\":\"containerd\",\"runtimeVersion\":\"2.0.5-k3s2\"}"
+    sbob/identity: local-key
+    sbob/issuer: local
+    sbob/managed-by: User
+    sbob/signature: MEUCIBpvX3wFYPSnSFWJtLlbTBfr3h9jcV5XinJcgqekl/ZiAiEAnt0zgJCMMRPqhUGx95RY4YNi08W/TZQp3fdIYCp3YRA=
+    sbob/spec-version: 0.4.0
+    sbob/timestamp: "1798044700"
+  labels:
+    sbob/bundle: sim-misp-modules-misp-modules
+    sbob/fragment-class: base
+    sbob/fragment-type: container
+    sbob/generator: bobctl
+    sbob/generator-ref: 3c758a4
+    sbob/host-fingerprint: 07d84c3b4588be1881a5a4417ed342ad
+    sbob/matcher-version: b8bd756992d2e456
+    sbob/subject-type: container
+    sbob/version: "1"
+    sbob/workload-container-name: misp-modules
+  name: sim-misp-modules-misp-modules-base
+  namespace: sim-misp-v3
+spec:
+  architectures:
+    - amd64
+  capabilities:
+    - CAP_DAC_OVERRIDE
+    - CAP_FOWNER
+  egress: null
+  endpoints: null
+  execs:
+    - {args: [/usr/bin/fc-list, '--format=%{file}\n'], path: /usr/bin/fc-list}
+    - {argsRegex: '/usr/bin/fc-list --format=%\{file\}\\n', path: /usr/bin/fc-list}
+    - {args: [/usr/bin/fc-list, --help], path: /usr/bin/fc-list}
+    - {argsRegex: /usr/bin/fc-list --help, path: /usr/bin/fc-list}
+    - {args: [/usr/bin/uname, -p], path: /usr/bin/uname}
+    - {argsRegex: /usr/bin/uname -p, path: /usr/bin/uname}
+    - {args: [/usr/local/bin/misp-modules, ⋯⋯], path: /usr/local/bin/python3.14}
+    - {argsRegex: '/usr/local/bin/misp-modules( [^ ]*)*', path: /usr/local/bin/python3.14}
+    - {args: [/usr/local/bin/python3.14, /usr/local/bin/misp-modules, ⋯⋯], path: /usr/local/bin/python3.14}
+    - {argsRegex: '/usr/local/bin/python3\.14 /usr/local/bin/misp-modules( [^ ]*)*', path: /usr/local/bin/python3.14}
+    - {args: [/sbin/ldconfig, -p], path: /usr/sbin/ldconfig}
+    - {argsRegex: /sbin/ldconfig -p, path: /usr/sbin/ldconfig}
+  identifiedCallStacks: null
+  imageID: ghcr.io/misp/misp-docker/misp-modules@sha256:1a905d0ce1203f8328c9ad12ba672508080e5e1875194c5266cf08fac36c798e
+  imageTag: ghcr.io/misp/misp-docker/misp-modules:v3.1.9
+  ingress: null
+  opens:
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /custom, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /custom/action_mod, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /custom/expansion, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /custom/export_mod, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /custom/import_mod, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDWR], path: /dev/null, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/20-unhint-small-dejavu-lgc-sans-mono.conf, processes: [/usr/bin/fc-list]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/20-unhint-small-dejavu-lgc-sans.conf, processes: [/usr/bin/fc-list]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/20-unhint-small-dejavu-lgc-serif.conf, processes: [/usr/bin/fc-list]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/20-unhint-small-dejavu-sans-mono.conf, processes: [/usr/bin/fc-list]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/20-unhint-small-dejavu-sans.conf, processes: [/usr/bin/fc-list]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/20-unhint-small-dejavu-serif.conf, processes: [/usr/bin/fc-list]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/57-dejavu-sans-mono.conf, processes: [/usr/bin/fc-list]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/57-dejavu-sans.conf, processes: [/usr/bin/fc-list]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/57-dejavu-serif.conf, processes: [/usr/bin/fc-list]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/58-dejavu-lgc-sans-mono.conf, processes: [/usr/bin/fc-list]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/58-dejavu-lgc-sans.conf, processes: [/usr/bin/fc-list]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/conf.avail/58-dejavu-lgc-serif.conf, processes: [/usr/bin/fc-list]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /etc/fonts/conf.d, processes: [/usr/bin/fc-list]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/fonts/fonts.conf, processes: [/usr/bin/fc-list]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/gai.conf, processes: [/usr/bin/fc-list, /usr/bin/uname, /usr/local/bin/python3.14, /usr/sbin/ldconfig]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/usr/bin/fc-list, /usr/bin/uname, /usr/local/bin/python3.14, /usr/sbin/ldconfig]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/host.conf, processes: [/usr/bin/fc-list, /usr/bin/uname, /usr/local/bin/python3.14, /usr/sbin/ldconfig]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/usr/bin/fc-list, /usr/bin/uname, /usr/local/bin/python3.14, /usr/sbin/ldconfig]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache, processes: [/usr/bin/fc-list, /usr/bin/uname, /usr/local/bin/python3.14, /usr/sbin/ldconfig]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/localtime, processes: [/usr/bin/fc-list, /usr/bin/uname, /usr/local/bin/python3.14, /usr/sbin/ldconfig]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/usr/bin/fc-list, /usr/bin/uname, /usr/local/bin/python3.14, /usr/sbin/ldconfig]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/usr/bin/fc-list, /usr/bin/uname, /usr/local/bin/python3.14, /usr/sbin/ldconfig]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/protocols, processes: [/usr/bin/fc-list, /usr/bin/uname, /usr/local/bin/python3.14, /usr/sbin/ldconfig]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/usr/bin/fc-list, /usr/bin/uname, /usr/local/bin/python3.14, /usr/sbin/ldconfig]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/services, processes: [/usr/bin/fc-list, /usr/bin/uname, /usr/local/bin/python3.14, /usr/sbin/ldconfig]}
+    - {flags: [O_RDONLY], path: /etc/ssl/certs/ca-certificates.crt, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_RDONLY], path: /etc/ssl/openssl.cnf, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_RDONLY, O_RDWR], path: /home/misp/.cache/*, processes: [/usr/bin/fc-list]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_EXCL, O_RDONLY, O_TRUNC, O_WRONLY], path: /home/misp/.cache/*, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /home/misp/.config/matplotlib/stylelib, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDONLY, O_RDWR], path: /home/misp/.fontconfig/⋯, processes: [/usr/bin/fc-list]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /home/misp/.fonts, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /home/misp/.local/share/fonts, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /home/misp/.reportlab_mods, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /home/misp/.reportlab_settings, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/fc-list, /usr/bin/uname]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/fc-list, /usr/bin/uname, /usr/local/bin/python3.14]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/fc-list, /usr/local/bin/python3.14]}
+    - {flags: [MAPPED, O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /lib/*, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/glibc-hwcaps/⋯/libfribidi.so, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/libfribidi.so, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/x86_64-linux-gnu/*, processes: [/usr/bin/fc-list, /usr/bin/uname, /usr/local/bin/python3.14, /usr/sbin/ldconfig]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/stat, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_RDONLY], path: /proc/sys/vm/overcommit_memory, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/maps, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/devices/*, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_DIRECTORY, O_EXCL, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_RDWR], path: /tmp/*, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/X11/lib/X11/fonts, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/X11R6/lib/X11/fonts/TTF, processes: [/usr/local/bin/python3.14]}
+    - {flags: [MAPPED, O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/lib/*, processes: [/usr/bin/fc-list, /usr/bin/uname, /usr/local/bin/python3.14, /usr/sbin/ldconfig]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/lib/x86_64-linux-gnu/*, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/local/bin, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/local/bin/misp-modules, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_RDONLY], path: /usr/local/bin/pybuilddir.txt, processes: [/usr/local/bin/python3.14]}
+    - {flags: [MAPPED], path: /usr/local/bin/python3.14, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_RDONLY], path: /usr/local/bin/python3.14._pth, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_RDONLY], path: /usr/local/bin/pyvenv.cfg, processes: [/usr/local/bin/python3.14]}
+    - {flags: [MAPPED, O_CLOEXEC, O_CREAT, O_DIRECTORY, O_EXCL, O_NONBLOCK, O_RDONLY, O_WRONLY], path: /usr/local/lib/*, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_RDONLY], path: /usr/local/pyvenv.cfg, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/local/share/fonts, processes: [/usr/bin/fc-list, /usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/local/share/fonts/.uuid, processes: [/usr/bin/fc-list]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/share/*, processes: [/usr/bin/fc-list]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/share/*, processes: [/usr/bin/fc-list, /usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/share/fonts/TTF, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/share/fonts/Type1, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /usr/share/fonts/type1, processes: [/usr/local/bin/python3.14]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/locale/*, processes: [/usr/bin/fc-list, /usr/bin/uname, /usr/local/bin/python3.14, /usr/sbin/ldconfig]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/zoneinfo/*, processes: [/usr/bin/fc-list, /usr/bin/uname, /usr/local/bin/python3.14, /usr/sbin/ldconfig]}
+    - {flags: [O_CLOEXEC, O_RDONLY, O_RDWR], path: /var/cache/fontconfig/⋯, processes: [/usr/bin/fc-list]}
+  rulePolicies: {}
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  subtract:
+    execs:
+      - {path: /*/apk}
+      - {path: /*/apt}
+      - {path: /*/apt-get}
+      - {path: /*/aria2c}
+      - {path: /*/arp}
+      - {path: /*/ash}
+      - {argsRegex: '.*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*', path: /*/ash}
+      - {argsRegex: '.*stratum\+(tcp|ssl)://.*', path: /*/ash}
+      - {path: /*/auditctl}
+      - {path: /*/autossh}
+      - {argsRegex: "[^ ]+ .*system\\(.*", path: /*/awk}
+      - {argsRegex: "[^ ]+( .*)? (-d|-D|--decode)( .*)?", path: /*/base64}
+      - {path: /*/bash}
+      - {argsRegex: '.*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*', path: /*/bash}
+      - {argsRegex: '.*stratum\+(tcp|ssl)://.*', path: /*/bash}
+      - {argsRegex: '([^ ]+ )?(sh|ash|dash|bash)( .*)?', path: /*/busybox}
+      - {argsRegex: '([^ ]+ )?(wget|nc|ncat|telnet|tftp|ftpget)( .*)?', path: /*/busybox}
+      - {argsRegex: '([^ ]+ )?nc( .*)? (-e|-c)( .*)?', path: /*/busybox}
+      - {argsRegex: '.*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*', path: /*/busybox}
+      - {argsRegex: '.*stratum\+(tcp|ssl)://.*', path: /*/busybox}
+      - {argsRegex: "[^ ]+ chmod [^ ]+ (.* )?(0?[4-7][0-7]{3}|[ugoa]*u[ugoa]*[+=][rwxXst]*s[rwxXst]*|[+=][rwxXst]*s[rwxXst]*)( .*)?", path: /*/busybox}
+      - {path: /*/capsh}
+      - {path: /*/chattr}
+      - {path: /*/chisel}
+      - {argsRegex: "[^ ]+ (.* )?(0?[4-7][0-7]{3}|[ugoa]*u[ugoa]*[+=][rwxXst]*s[rwxXst]*|[+=][rwxXst]*s[rwxXst]*)( .*)?", path: /*/chmod}
+      - {path: /*/cloudflared}
+      - {path: /*/cpuminer}
+      - {path: /*/csh}
+      - {path: /*/curl}
+      - {path: /*/dash}
+      - {argsRegex: '.*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*', path: /*/dash}
+      - {argsRegex: '.*stratum\+(tcp|ssl)://.*', path: /*/dash}
+      - {path: /*/dbclient}
+      - {path: /*/depmod}
+      - {path: /*/df}
+      - {path: /*/dnf}
+      - {path: /*/doas}
+      - {path: /*/dpkg}
+      - {path: /*/dropbear}
+      - {argsRegex: "[^ ]+( .*)? (sh|bash|dash|ash)( .*)?", path: /*/env}
+      - {path: /*/ethminer}
+      - {path: /*/frpc}
+      - {path: /*/frps}
+      - {path: /*/fscan}
+      - {path: /*/ftpget}
+      - {argsRegex: "[^ ]+ .*system\\(.*", path: /*/gawk}
+      - {path: /*/gost}
+      - {path: /*/hostname}
+      - {path: /*/id}
+      - {path: /*/ifconfig}
+      - {path: /*/insmod}
+      - {path: /*/ip}
+      - {path: /*/ip6tables}
+      - {path: /*/iptables}
+      - {path: /*/kdevtmpfsi}
+      - {path: /*/kinsing}
+      - {path: /*/kmod}
+      - {path: /*/ksh}
+      - {path: /*/lscpu}
+      - {path: /*/masscan}
+      - {argsRegex: "[^ ]+ .*system\\(.*", path: /*/mawk}
+      - {path: /*/microdnf}
+      - {path: /*/minerd}
+      - {path: /*/modprobe}
+      - {path: /*/mount}
+      - {path: /*/naabu}
+      - {path: /*/nc}
+      - {argsRegex: "[^ ]+( .*)? (-e|-c)( .*)?", path: /*/nc}
+      - {path: /*/nc.openbsd}
+      - {argsRegex: "[^ ]+( .*)? (-e|-c)( .*)?", path: /*/nc.openbsd}
+      - {path: /*/nc.traditional}
+      - {argsRegex: "[^ ]+( .*)? (-e|-c)( .*)?", path: /*/nc.traditional}
+      - {path: /*/ncat}
+      - {argsRegex: "[^ ]+( .*)? (-e|-c)( .*)?", path: /*/ncat}
+      - {path: /*/netcat}
+      - {argsRegex: "[^ ]+( .*)? (-e|-c)( .*)?", path: /*/netcat}
+      - {path: /*/netstat}
+      - {path: /*/nft}
+      - {path: /*/ngrok}
+      - {path: /*/nmap}
+      - {argsRegex: "[^ ]+( -[A-Za-z-]+)* (-e|-p|--eval|--print) .*", path: /*/node}
+      - {argsRegex: "[^ ]+( .*)? (sh|bash|dash|ash)( .*)?", path: /*/nohup}
+      - {path: /*/npc}
+      - {path: /*/nps}
+      - {argsRegex: "[^ ]+ s_client( .*)?", path: /*/openssl}
+      - {argsRegex: "[^ ]+( -[A-Za-z]+)* -[eE] .*", path: /*/perl}
+      - {argsRegex: "[^ ]+( -[A-Za-z]+)* -r .*", path: /*/php}
+      - {path: /*/pip}
+      - {path: /*/pip3}
+      - {path: /*/pkexec}
+      - {path: /*/pnscan}
+      - {path: /*/printenv}
+      - {path: /*/proxychains}
+      - {path: /*/proxychains4}
+      - {path: /*/ps}
+      - {argsRegex: "[^ ]+( -[A-Za-z]+)* -c .*", path: /*/python}
+      - {argsRegex: "[^ ]+( -[A-Za-z]+)* -c .*", path: /*/python3}
+      - {path: /*/rmmod}
+      - {path: /*/rpm}
+      - {argsRegex: "[^ ]+( -[A-Za-z]+)* -[eE] .*", path: /*/ruby}
+      - {path: /*/scp}
+      - {path: /*/script}
+      - {path: /*/setcap}
+      - {path: /*/setenforce}
+      - {argsRegex: "[^ ]+( .*)? (sh|bash|dash|ash)( .*)?", path: /*/setsid}
+      - {path: /*/sftp}
+      - {path: /*/sh}
+      - {argsRegex: '.*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*', path: /*/sh}
+      - {argsRegex: '.*stratum\+(tcp|ssl)://.*', path: /*/sh}
+      - {path: /*/shred}
+      - {path: /*/socat}
+      - {argsRegex: "[^ ]+ .*EXEC:.*", path: /*/socat}
+      - {path: /*/ss}
+      - {path: /*/ssh}
+      - {path: /*/ssh-add}
+      - {path: /*/ssh-agent}
+      - {path: /*/ssh-keygen}
+      - {path: /*/ssh-keyscan}
+      - {path: /*/sshd}
+      - {path: /*/sshpass}
+      - {path: /*/su}
+      - {path: /*/sudo}
+      - {path: /*/tcsh}
+      - {path: /*/telnet}
+      - {path: /*/tftp}
+      - {argsRegex: "[^ ]+( .*)? (sh|bash|dash|ash)( .*)?", path: /*/timeout}
+      - {path: /*/tmate}
+      - {path: /*/tor}
+      - {argsRegex: '([^ ]+ )?(sh|ash|dash|bash)( .*)?', path: /*/toybox}
+      - {argsRegex: '([^ ]+ )?(wget|nc|ncat|telnet|tftp|ftpget)( .*)?', path: /*/toybox}
+      - {argsRegex: '([^ ]+ )?nc( .*)? (-e|-c)( .*)?', path: /*/toybox}
+      - {path: /*/wget}
+      - {path: /*/whoami}
+      - {path: /*/xmr-stak}
+      - {path: /*/xmrig}
+      - {path: /*/yum}
+      - {path: /*/zgrab}
+      - {path: /*/zgrab2}
+      - {path: /*/zmap}
+      - {path: /*/zsh}
+      - {argsRegex: '.*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*', path: /*/zsh}
+      - {argsRegex: '.*stratum\+(tcp|ssl)://.*', path: /*/zsh}
+      - {path: /dev/fd/*}
+      - {path: /dev/shm/*}
+      - {path: /proc/*/fd/*}
+      - {path: /tmp/*}
+      - {path: /var/tmp/*}
+    opens:
+      - {flags: null, path: /*/*/*/.env}
+      - {flags: null, path: /*/*/.env}
+      - {flags: null, path: /*/.ash_history}
+      - {flags: null, path: /*/.aws/*}
+      - {flags: null, path: /*/.azure/*}
+      - {flags: null, path: /*/.bash_history}
+      - {flags: null, path: /*/.bash_profile}
+      - {flags: null, path: /*/.bashrc}
+      - {flags: null, path: /*/.config/autostart/*}
+      - {flags: null, path: /*/.config/gcloud/*}
+      - {flags: null, path: /*/.config/systemd/user/*}
+      - {flags: null, path: /*/.docker/config.json}
+      - {flags: null, path: /*/.env}
+      - {flags: null, path: /*/.git-credentials}
+      - {flags: null, path: /*/.htpasswd}
+      - {flags: null, path: /*/.kube/*}
+      - {flags: null, path: /*/.my.cnf}
+      - {flags: null, path: /*/.mysql_history}
+      - {flags: null, path: /*/.netrc}
+      - {flags: null, path: /*/.node_repl_history}
+      - {flags: null, path: /*/.npmrc}
+      - {flags: null, path: /*/.pgpass}
+      - {flags: null, path: /*/.profile}
+      - {flags: null, path: /*/.psql_history}
+      - {flags: null, path: /*/.pypirc}
+      - {flags: null, path: /*/.python_history}
+      - {flags: null, path: /*/.rediscli_history}
+      - {flags: null, path: /*/.ssh/*}
+      - {flags: null, path: /*/env.php}
+      - {flags: null, path: /*/terraform.tfstate}
+      - {flags: null, path: /*/wp-config.php}
+      - {flags: null, path: /etc/cron.d/*}
+      - {flags: null, path: /etc/cron.daily/*}
+      - {flags: null, path: /etc/cron.hourly/*}
+      - {flags: null, path: /etc/cron.monthly/*}
+      - {flags: null, path: /etc/cron.weekly/*}
+      - {flags: null, path: /etc/crontab}
+      - {flags: null, path: /etc/gshadow}
+      - {flags: null, path: /etc/init.d/*}
+      - {flags: null, path: /etc/kubernetes/admin.conf}
+      - {flags: null, path: /etc/ld.so.preload}
+      - {flags: null, path: /etc/profile.d/*}
+      - {flags: null, path: /etc/rancher/k3s/k3s.yaml}
+      - {flags: null, path: /etc/rc.local}
+      - {flags: null, path: /etc/shadow}
+      - {flags: null, path: /etc/sudoers}
+      - {flags: null, path: /etc/sudoers.d/*}
+      - {flags: null, path: /etc/systemd/system/*}
+      - {flags: null, path: /lib/systemd/system/*}
+      - {flags: null, path: /proc/*/environ}
+      - {flags: null, path: /proc/*/mem}
+      - {flags: null, path: /proc/*/task/*/environ}
+      - {flags: null, path: /proc/*/task/*/mem}
+      - {flags: null, path: /proc/thread-self/environ}
+      - {flags: null, path: /proc/thread-self/mem}
+      - {flags: null, path: /run/secrets/kubernetes.io/serviceaccount/token}
+      - {flags: null, path: /run/secrets/kubernetes.io/serviceaccount/⋯/token}
+      - {flags: null, path: /usr/lib/systemd/system/*}
+      - {flags: null, path: /var/lib/postgresql/.pgpass}
+      - {flags: null, path: /var/run/secrets/kubernetes.io/serviceaccount/token}
+      - {flags: null, path: /var/run/secrets/kubernetes.io/serviceaccount/⋯/token}
+      - {flags: null, path: /var/spool/cron/*}
+  syscalls: null
+status: {}
