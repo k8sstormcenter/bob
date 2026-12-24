@@ -116,10 +116,15 @@ func TestContainerFragmentsCarryNoHostLabels(t *testing.T) {
 			continue
 		}
 		seen++
+		ftype := s.doc.label("sbob/fragment-type")
 		switch class {
-		case "base", "admission", "overlay", "runtime":
+		case "base", "admission", "overlay":
+		case "runtime":
+			if ftype != "" {
+				t.Errorf("%s: fragment carries sbob/fragment-type=%q with deprecated sbob/fragment-class=%q; want base, admission, or overlay", s.file, ftype, class)
+			}
 		default:
-			t.Errorf("%s: fragment class %q is none of base, admission, overlay, runtime", s.file, class)
+			t.Errorf("%s: fragment class %q is none of base, admission, overlay", s.file, class)
 		}
 		if v := s.doc.Metadata.Labels["sbob/host-fragment"]; v != "" {
 			t.Errorf("%s: a container fragment of class %s carries the host label sbob/host-fragment=%q", s.file, class, v)
