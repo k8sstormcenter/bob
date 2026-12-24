@@ -137,18 +137,23 @@ jobs:
             echo "SOC_DISPATCH_REPO or token not configured; skipping external harness suite."
             exit 0
           fi
+          echo "::add-mask::${HARNESS_REPO}"
+          echo "::add-mask::${HARNESS_REPO#*/}"
+          [ -z "${EXTRA_CONVENTIONS}" ] || echo "::add-mask::${EXTRA_CONVENTIONS}"
           if [ -n "${PRIVATE_GO_MOD}" ]; then
+            echo "::add-mask::${PRIVATE_GO_MOD}"
             git config --global url."https://x-access-token:${HARNESS_TOKEN}@${PRIVATE_GO_MOD}".insteadOf "https://${PRIVATE_GO_MOD}"
           fi
-          git clone --depth=1 https://github.com/k8sstormcenter/sbob-spec.git "$RUNNER_TEMP/sbob-spec"
-          git clone --depth=1 "https://x-access-token:${HARNESS_TOKEN}@github.com/${HARNESS_REPO}.git" "$RUNNER_TEMP/harness"
+          git clone -q --depth=1 https://github.com/k8sstormcenter/sbob-spec.git "$RUNNER_TEMP/sbob-spec"
+          git clone -q --depth=1 "https://x-access-token:${HARNESS_TOKEN}@github.com/${HARNESS_REPO}.git" "$RUNNER_TEMP/harness"
           python3 -c 'import yaml' || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-yaml)
           go -C pkg build -o "$RUNNER_TEMP/bobctl" .
           python3 "$RUNNER_TEMP/harness/runners/library_sync.py" --gomod "bobctl=$GITHUB_WORKSPACE/pkg/go.mod"
-          conv_args=("$RUNNER_TEMP/sbob-spec/conventions/conventions.yaml")
           if [ -n "${EXTRA_CONVENTIONS}" ] && [ -f "$RUNNER_TEMP/harness/${EXTRA_CONVENTIONS}" ]; then
-            conv_args+=("$RUNNER_TEMP/harness/${EXTRA_CONVENTIONS}")
+            python3 "$RUNNER_TEMP/harness/runners/conventions_check.py" \
+              "$RUNNER_TEMP/sbob-spec/conventions/conventions.yaml" \
+              "$RUNNER_TEMP/harness/${EXTRA_CONVENTIONS}" \
+              "bob=$GITHUB_WORKSPACE/pkg"
           fi
-          python3 "$RUNNER_TEMP/harness/runners/conventions_check.py" "${conv_args[@]}" "bob=$GITHUB_WORKSPACE/pkg"
           python3 "$RUNNER_TEMP/harness/runners/contract_sync.py" "bob=$GITHUB_WORKSPACE/pkg:internal/contractvectors" "bob-public=$GITHUB_WORKSPACE"
           python3 "$RUNNER_TEMP/harness/runners/heuristics_gate.py" "bobctl=$GITHUB_WORKSPACE/pkg" --binary "$RUNNER_TEMP/bobctl"

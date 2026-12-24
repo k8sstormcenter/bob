@@ -295,14 +295,16 @@ jobs:
         env:
           HARNESS_TOKEN: ${{ secrets.ENTLEIN_PAT }}
           SOC_DISPATCH_REPO: ${{ vars.SOC_DISPATCH_REPO || secrets.SOC_DISPATCH_REPO }}
-          DISPATCH_PRIMARY_TOKEN: ${{ secrets.SOC_DISPATCH_TOKEN || secrets.PRIVATE_REPO_PAT }}
-          DISPATCH_FALLBACK_TOKEN: ${{ secrets.ENTLEIN_PAT }}
+          DISPATCH_PRIMARY_TOKEN: ${{ secrets.SOC_DISPATCH_TOKEN || secrets.ENTLEIN_PAT }}
+          DISPATCH_FALLBACK_TOKEN: ${{ secrets.PRIVATE_REPO_PAT }}
         run: |
           set -euo pipefail
           if [ -z "${SOC_DISPATCH_REPO}" ]; then
             echo "SOC_DISPATCH_REPO not configured; skipping repository_dispatch."
             exit 0
           fi
+          echo "::add-mask::${SOC_DISPATCH_REPO}"
+          echo "::add-mask::${SOC_DISPATCH_REPO#*/}"
           chmod +x artifacts/bobctl-linux-amd64/bobctl-linux-amd64
           sha_amd64=$(sha256sum artifacts/bobctl-linux-amd64/bobctl-linux-amd64 | awk '{print $1}')
           sha_arm64=$(sha256sum artifacts/bobctl-linux-arm64/bobctl-linux-arm64 | awk '{print $1}')
@@ -310,7 +312,7 @@ jobs:
           version="${GITHUB_REF#refs/tags/}"
 
           h_misses=0
-          if [ -n "${HARNESS_TOKEN}" ] && git clone --depth=1 "https://x-access-token:${HARNESS_TOKEN}@github.com/${SOC_DISPATCH_REPO}.git" "$RUNNER_TEMP/harness" 2>/dev/null; then
+          if [ -n "${HARNESS_TOKEN}" ] && git clone -q --depth=1 "https://x-access-token:${HARNESS_TOKEN}@github.com/${SOC_DISPATCH_REPO}.git" "$RUNNER_TEMP/harness" 2>/dev/null; then
             if [ -f "$RUNNER_TEMP/harness/runners/heuristics_gate.py" ]; then
               python3 -c 'import yaml' || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-yaml)
               python3 "$RUNNER_TEMP/harness/runners/heuristics_gate.py" \
@@ -323,12 +325,12 @@ jobs:
 
           payload=$(python3 -c 'import json, sys; print(json.dumps({"event_type": "bobctl-candidate-ready", "client_payload": {"version": sys.argv[1], "sha256_amd64": sys.argv[2], "sha256_arm64": sys.argv[3], "sbob_go_ref": sys.argv[4], "h_misses": int(sys.argv[5])}}))' \
             "$version" "$sha_amd64" "$sha_arm64" "$sbob_go_ref" "$h_misses")
-          echo "Dispatching bobctl-candidate-ready to ${SOC_DISPATCH_REPO}: $payload"
+          echo "Dispatching bobctl-candidate-ready: $payload"
 
           dispatched=0
           for tok in "$DISPATCH_PRIMARY_TOKEN" "$DISPATCH_FALLBACK_TOKEN"; do
             [ -n "$tok" ] || continue
-            if GH_TOKEN="$tok" gh api "repos/${SOC_DISPATCH_REPO}/dispatches" --method POST --input - <<<"$payload"; then
+            if GH_TOKEN="$tok" gh api "repos/${SOC_DISPATCH_REPO}/dispatches" --method POST --input - <<<"$payload" >/dev/null 2>&1; then
               dispatched=1
               break
             fi
