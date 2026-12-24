@@ -12,11 +12,13 @@ on:
     paths:
       - 'pkg'
       - 'pkg/**'
+      - 'testdata/contract/**'
       - '.github/workflows/ci-bobctl-lint.yaml'
   pull_request:
     paths:
       - 'pkg'
       - 'pkg/**'
+      - 'testdata/contract/**'
       - '.github/workflows/ci-bobctl-lint.yaml'
 
 permissions:
@@ -99,3 +101,54 @@ jobs:
           name: test-output
           path: pkg/test-output.txt
           if-no-files-found: ignore
+
+  contract:
+    name: contract & heuristics (H1..H6)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repo and private submodules
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          submodules: 'recursive'
+          token: ${{ secrets.ENTLEIN_PAT }}
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Verify golden fragment contract & submodule sync
+        run: |
+          GOWORK=off go test ./scripts/examplecheck
+          GOWORK=off go run ./scripts/examplecheck contract --golden testdata/contract/golden-fragments.yaml
+          cmp -s testdata/contract/golden-fragments.yaml pkg/internal/contractvectors/golden-fragments.yaml
+
+      - name: Run external contract & heuristics suite
+        env:
+          HARNESS_TOKEN: ${{ secrets.ENTLEIN_PAT }}
+          HARNESS_REPO: ${{ vars.SOC_DISPATCH_REPO || secrets.SOC_DISPATCH_REPO }}
+          EXTRA_CONVENTIONS: ${{ vars.EXTRA_CONVENTIONS_PATH }}
+          PRIVATE_GO_MOD: ${{ vars.PRIVATE_GO_MODULE }}
+        run: |
+          if [ -z "${HARNESS_REPO}" ] || [ -z "${HARNESS_TOKEN}" ]; then
+            echo "SOC_DISPATCH_REPO or token not configured; skipping external harness suite."
+            exit 0
+          fi
+          if [ -n "${PRIVATE_GO_MOD}" ]; then
+            git config --global url."https://x-access-token:${HARNESS_TOKEN}@${PRIVATE_GO_MOD}".insteadOf "https://${PRIVATE_GO_MOD}"
+          fi
+          git clone --depth=1 https://github.com/k8sstormcenter/sbob-spec.git "$RUNNER_TEMP/sbob-spec"
+          git clone --depth=1 "https://x-access-token:${HARNESS_TOKEN}@github.com/${HARNESS_REPO}.git" "$RUNNER_TEMP/harness"
+          python3 -c 'import yaml' || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-yaml)
+          go -C pkg build -o "$RUNNER_TEMP/bobctl" .
+          python3 "$RUNNER_TEMP/harness/runners/library_sync.py" --gomod "bobctl=$GITHUB_WORKSPACE/pkg/go.mod"
+          conv_args=("$RUNNER_TEMP/sbob-spec/conventions/conventions.yaml")
+          if [ -n "${EXTRA_CONVENTIONS}" ] && [ -f "$RUNNER_TEMP/harness/${EXTRA_CONVENTIONS}" ]; then
+            conv_args+=("$RUNNER_TEMP/harness/${EXTRA_CONVENTIONS}")
+          fi
+          python3 "$RUNNER_TEMP/harness/runners/conventions_check.py" "${conv_args[@]}" "bob=$GITHUB_WORKSPACE/pkg"
+          python3 "$RUNNER_TEMP/harness/runners/contract_sync.py" "bob=$GITHUB_WORKSPACE/pkg:internal/contractvectors" "bob-public=$GITHUB_WORKSPACE"
+          python3 "$RUNNER_TEMP/harness/runners/heuristics_gate.py" "bobctl=$GITHUB_WORKSPACE/pkg" --binary "$RUNNER_TEMP/bobctl"

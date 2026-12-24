@@ -272,3 +272,65 @@ jobs:
       provenance-name: bobctl.intoto.jsonl
       upload-assets: true
       upload-tag-name: ${{ github.ref_name }}
+
+  notify-downstream:
+    name: Notify Downstream Lockset Receiver
+    needs: [release, provenance]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo and private submodules
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          submodules: 'recursive'
+          token: ${{ secrets.ENTLEIN_PAT }}
+          persist-credentials: false
+
+      - name: Download built artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: artifacts
+
+      - name: Compute H1..H6 misses and emit bobctl-candidate-ready
+        env:
+          HARNESS_TOKEN: ${{ secrets.ENTLEIN_PAT }}
+          SOC_DISPATCH_REPO: ${{ vars.SOC_DISPATCH_REPO || secrets.SOC_DISPATCH_REPO }}
+          DISPATCH_PRIMARY_TOKEN: ${{ secrets.SOC_DISPATCH_TOKEN || secrets.PRIVATE_REPO_PAT }}
+          DISPATCH_FALLBACK_TOKEN: ${{ secrets.ENTLEIN_PAT }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SOC_DISPATCH_REPO}" ]; then
+            echo "SOC_DISPATCH_REPO not configured; skipping repository_dispatch."
+            exit 0
+          fi
+          chmod +x artifacts/bobctl-linux-amd64/bobctl-linux-amd64
+          sha_amd64=$(sha256sum artifacts/bobctl-linux-amd64/bobctl-linux-amd64 | awk '{print $1}')
+          sha_arm64=$(sha256sum artifacts/bobctl-linux-arm64/bobctl-linux-arm64 | awk '{print $1}')
+          sbob_go_ref=$(awk '$1=="github.com/k8sstormcenter/sbob-go"{print $2}' pkg/go.mod)
+          version="${GITHUB_REF#refs/tags/}"
+
+          h_misses=0
+          if [ -n "${HARNESS_TOKEN}" ] && git clone --depth=1 "https://x-access-token:${HARNESS_TOKEN}@github.com/${SOC_DISPATCH_REPO}.git" "$RUNNER_TEMP/harness" 2>/dev/null; then
+            if [ -f "$RUNNER_TEMP/harness/runners/heuristics_gate.py" ]; then
+              python3 -c 'import yaml' || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-yaml)
+              python3 "$RUNNER_TEMP/harness/runners/heuristics_gate.py" \
+                "bobctl=$GITHUB_WORKSPACE/pkg" \
+                --binary "$GITHUB_WORKSPACE/artifacts/bobctl-linux-amd64/bobctl-linux-amd64" \
+                --json "$RUNNER_TEMP/heuristics.json"
+              h_misses=$(python3 -c 'import json, sys; d = json.load(open(sys.argv[1])); print(sum((d.get("counts", {}).get("bobctl") or {}).values()))' "$RUNNER_TEMP/heuristics.json")
+            fi
+          fi
+
+          payload=$(python3 -c 'import json, sys; print(json.dumps({"event_type": "bobctl-candidate-ready", "client_payload": {"version": sys.argv[1], "sha256_amd64": sys.argv[2], "sha256_arm64": sys.argv[3], "sbob_go_ref": sys.argv[4], "h_misses": int(sys.argv[5])}}))' \
+            "$version" "$sha_amd64" "$sha_arm64" "$sbob_go_ref" "$h_misses")
+          echo "Dispatching bobctl-candidate-ready to ${SOC_DISPATCH_REPO}: $payload"
+
+          dispatched=0
+          for tok in "$DISPATCH_PRIMARY_TOKEN" "$DISPATCH_FALLBACK_TOKEN"; do
+            [ -n "$tok" ] || continue
+            if GH_TOKEN="$tok" gh api "repos/${SOC_DISPATCH_REPO}/dispatches" --method POST --input - <<<"$payload"; then
+              dispatched=1
+              break
+            fi
+          done
+          [ "$dispatched" -eq 1 ] || { echo "::error::Failed to emit repository_dispatch bobctl-candidate-ready"; exit 1; }

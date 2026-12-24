@@ -1,0 +1,741 @@
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: container
+metadata:
+  name: nginx-nginx-base
+  namespace: sim-nginx
+  annotations:
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/bundle: nginx-nginx
+    sbob/fragment-type: container
+    sbob/fragment-class: base
+    sbob/subject-type: container
+    sbob/version: "1"
+    sbob/generator: bobctl
+    sbob/generator-ref: 3c758a4
+    sbob/workload-container-name: nginx
+spec:
+  architectures:
+  - amd64
+  capabilities:
+  - CHOWN
+  - NET_BIND_SERVICE
+  - SETGID
+  - SETUID
+  execs:
+  - path: /usr/sbin/nginx
+    argsRegex: '/usr/sbin/nginx -g daemon off;'
+  - path: /usr/bin/dash
+    argsRegex: '/docker-entrypoint\.sh'
+  opens:
+  - path: /etc/nginx/nginx.conf
+    flags:
+    - O_CLOEXEC
+    - O_RDONLY
+    processes:
+    - /usr/sbin/nginx
+  - path: /var/log/nginx/access.log
+    flags:
+    - O_APPEND
+    - O_CREAT
+    - O_WRONLY
+    processes:
+    - /usr/sbin/nginx
+  syscalls:
+  - accept4
+  - epoll_wait
+  - execve
+  - openat
+  - read
+  - write
+  subtract:
+    opens:
+    - path: /etc/shadow
+      flags:
+      - O_RDONLY
+      processes:
+      - /usr/sbin/nginx
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: container
+metadata:
+  name: nginx-nginx-admission
+  namespace: sim-nginx
+  annotations:
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/bundle: nginx-nginx
+    sbob/fragment-type: container
+    sbob/fragment-class: admission
+    sbob/subject-type: container
+    sbob/version: "1"
+    sbob/generator: bobctl
+    sbob/generator-ref: 3c758a4
+    sbob/workload-container-name: nginx
+spec:
+  ingress:
+  - identifier: peer-traffic-http
+    type: internal
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: sim-nginx
+    podSelector:
+      matchLabels:
+        app: traffic
+    ports:
+    - name: TCP-8080
+      port: 8080
+      protocol: TCP
+  egress:
+  - identifier: peer-coredns
+    type: internal
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: kube-system
+    podSelector:
+      matchLabels:
+        k8s-app: kube-dns
+    ports:
+    - name: UDP-53
+      port: 53
+      protocol: UDP
+  subtract:
+    egress:
+    - identifier: deny-canary-exfil
+      type: external
+      ipAddress: 192.0.2.1
+      ports:
+      - name: TCP-443
+        port: 443
+        protocol: TCP
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: container
+metadata:
+  name: nginx-nginx-overlay-r2
+  namespace: sim-nginx
+  annotations:
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/bundle: nginx-nginx
+    sbob/fragment-type: container
+    sbob/fragment-class: overlay
+    sbob/subject-type: container
+    sbob/version: "2"
+    sbob/generator: bobctl
+    sbob/generator-ref: 3c758a4
+    sbob/workload-container-name: nginx
+spec:
+  execs:
+  - path: /usr/sbin/nginx
+    argsRegex: '/usr/sbin/nginx -s reopen'
+  opens:
+  - path: /var/run/nginx.pid
+    flags:
+    - O_RDONLY
+    processes:
+    - /usr/sbin/nginx
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: container
+metadata:
+  name: nginx-nginx-runtime
+  namespace: sim-nginx
+  annotations:
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/bundle: nginx-nginx
+    sbob/fragment-type: runtime
+    sbob/fragment-class: base
+    sbob/subject-type: container
+    sbob/version: "1"
+    sbob/generator: bobctl
+    sbob/generator-ref: 3c758a4
+    sbob/workload-container-name: nginx
+spec:
+  capabilities:
+  - SETGID
+  - SETUID
+  opens:
+  - path: /etc/passwd
+    flags:
+    - O_CLOEXEC
+    - O_RDONLY
+    processes:
+    - /runc
+  - path: /run/containerd/runc/k8s.io/⋯/exec.fifo
+    flags:
+    - O_WRONLY
+    processes:
+    - /runc
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: container
+metadata:
+  name: nginx-nginx-runtime-exec
+  namespace: sim-nginx
+  annotations:
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/bundle: nginx-nginx
+    sbob/fragment-type: runtime
+    sbob/fragment-class: overlay
+    sbob/subject-type: container
+    sbob/version: "1"
+    sbob/generator: bobctl
+    sbob/generator-ref: 3c758a4
+    sbob/workload-container-name: nginx
+spec:
+  capabilities:
+  - SYS_ADMIN
+  opens:
+  - path: /proc/⋯/ns/mnt
+    flags:
+    - O_RDONLY
+    processes:
+    - /runc
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: container
+metadata:
+  name: nginx-content-base
+  namespace: sim-nginx
+  annotations:
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/bundle: nginx-content
+    sbob/fragment-type: container
+    sbob/fragment-class: base
+    sbob/subject-type: container
+    sbob/version: "1"
+    sbob/generator: bobctl
+    sbob/generator-ref: 3c758a4
+    sbob/workload-container-name: content
+spec:
+  architectures:
+  - amd64
+  execs:
+  - path: /bin/sh
+    argsRegex: '/bin/sh -c cp /seed/index\.html /usr/share/nginx/html/index\.html'
+  - path: /bin/cp
+    argsRegex: '/bin/cp /seed/index\.html /usr/share/nginx/html/index\.html'
+  opens:
+  - path: /seed/index.html
+    flags:
+    - O_RDONLY
+    processes:
+    - /bin/cp
+  - path: /usr/share/nginx/html/index.html
+    flags:
+    - O_CREAT
+    - O_TRUNC
+    - O_WRONLY
+    processes:
+    - /bin/cp
+  syscalls:
+  - close
+  - execve
+  - openat
+  - read
+  - write
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: container
+metadata:
+  name: nginx-content-admission
+  namespace: sim-nginx
+  annotations:
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/bundle: nginx-content
+    sbob/fragment-type: container
+    sbob/fragment-class: admission
+    sbob/subject-type: container
+    sbob/version: "1"
+    sbob/generator: bobctl
+    sbob/generator-ref: 3c758a4
+    sbob/workload-container-name: content
+spec:
+  egress:
+  - identifier: peer-coredns
+    type: internal
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: kube-system
+    podSelector:
+      matchLabels:
+        k8s-app: kube-dns
+    ports:
+    - name: UDP-53
+      port: 53
+      protocol: UDP
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: container
+metadata:
+  name: nginx-content-runtime
+  namespace: sim-nginx
+  annotations:
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/bundle: nginx-content
+    sbob/fragment-type: runtime
+    sbob/fragment-class: base
+    sbob/subject-type: container
+    sbob/version: "1"
+    sbob/generator: bobctl
+    sbob/generator-ref: 3c758a4
+    sbob/workload-container-name: content
+spec:
+  opens:
+  - path: /run/containerd/runc/k8s.io/⋯/exec.fifo
+    flags:
+    - O_WRONLY
+    processes:
+    - /runc
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: container
+metadata:
+  name: traffic-traffic-base
+  namespace: sim-nginx
+  annotations:
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/bundle: traffic-traffic
+    sbob/fragment-type: container
+    sbob/fragment-class: base
+    sbob/subject-type: container
+    sbob/version: "1"
+    sbob/generator: bobctl
+    sbob/generator-ref: 3c758a4
+    sbob/workload-container-name: traffic
+spec:
+  architectures:
+  - amd64
+  execs:
+  - path: /usr/bin/curl
+    argsRegex: '/usr/bin/curl -fsS http://nginx\.sim-nginx\.svc\.cluster\.local:8080/'
+  - path: /usr/bin/sleep
+    argsRegex: '/usr/bin/sleep [0-9]+'
+  opens:
+  - path: /etc/resolv.conf
+    flags:
+    - O_CLOEXEC
+    - O_RDONLY
+    processes:
+    - /usr/bin/curl
+  syscalls:
+  - connect
+  - execve
+  - nanosleep
+  - openat
+  - socket
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: container
+metadata:
+  name: traffic-traffic-admission
+  namespace: sim-nginx
+  annotations:
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/bundle: traffic-traffic
+    sbob/fragment-type: container
+    sbob/fragment-class: admission
+    sbob/subject-type: container
+    sbob/version: "1"
+    sbob/generator: bobctl
+    sbob/generator-ref: 3c758a4
+    sbob/workload-container-name: traffic
+spec:
+  egress:
+  - identifier: peer-nginx-http
+    type: internal
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: sim-nginx
+    podSelector:
+      matchLabels:
+        app: nginx
+    ports:
+    - name: TCP-8080
+      port: 8080
+      protocol: TCP
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: container
+metadata:
+  name: traffic-traffic-overlay-r2
+  namespace: sim-nginx
+  annotations:
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/bundle: traffic-traffic
+    sbob/fragment-type: container
+    sbob/fragment-class: overlay
+    sbob/subject-type: container
+    sbob/version: "2"
+    sbob/generator: bobctl
+    sbob/generator-ref: 3c758a4
+    sbob/workload-container-name: traffic
+spec:
+  execs:
+  - path: /usr/bin/curl
+    argsRegex: '/usr/bin/curl -fsS http://nginx\.sim-nginx\.svc\.cluster\.local:8080/healthz'
+  opens:
+  - path: /etc/hosts
+    flags:
+    - O_RDONLY
+    processes:
+    - /usr/bin/curl
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: container
+metadata:
+  name: traffic-traffic-runtime
+  namespace: sim-nginx
+  annotations:
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/bundle: traffic-traffic
+    sbob/fragment-type: runtime
+    sbob/fragment-class: base
+    sbob/subject-type: container
+    sbob/version: "1"
+    sbob/generator: bobctl
+    sbob/generator-ref: 3c758a4
+    sbob/workload-container-name: traffic
+spec:
+  opens:
+  - path: /run/containerd/runc/k8s.io/⋯/exec.fifo
+    flags:
+    - O_WRONLY
+    processes:
+    - /runc
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: container
+metadata:
+  name: traffic-traffic-runtime-exec
+  namespace: sim-nginx
+  annotations:
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/bundle: traffic-traffic
+    sbob/fragment-type: runtime
+    sbob/fragment-class: overlay
+    sbob/subject-type: container
+    sbob/version: "1"
+    sbob/generator: bobctl
+    sbob/generator-ref: 3c758a4
+    sbob/workload-container-name: traffic
+spec:
+  opens:
+  - path: /proc/⋯/ns/net
+    flags:
+    - O_RDONLY
+    processes:
+    - /runc
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: host
+metadata:
+  name: k3s-kernel
+  namespace: honey
+  annotations:
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/bundle: k3s
+    sbob/fragment-type: kernel
+    sbob/fragment-class: base
+    sbob/host-fragment: base
+    sbob/subject-type: host
+    sbob/workload-container-name: host-kernel
+spec:
+  architectures:
+  - amd64
+  capabilities:
+  - NET_ADMIN
+  - SYS_ADMIN
+  opens:
+  - path: /proc/⋯/status
+    flags:
+    - O_RDONLY
+    processes:
+    - /usr/bin/cat
+  - path: /sys/devices/system/cpu/online
+    flags:
+    - O_RDONLY
+    processes:
+    - /usr/local/bin/k3s
+  syscalls:
+  - bpf
+  - execve
+  - openat
+  - read
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: host
+metadata:
+  name: k3s-packages
+  namespace: honey
+  annotations:
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/bundle: k3s
+    sbob/fragment-type: other
+    sbob/fragment-class: base
+    sbob/host-fragment: base
+    sbob/subject-type: host
+    sbob/workload-container-name: host-packages
+spec:
+  architectures:
+  - amd64
+  execs:
+  - path: /usr/bin/apt-get
+    argsRegex: '/usr/bin/apt-get update'
+  opens:
+  - path: /etc/os-release
+    flags:
+    - O_RDONLY
+    processes:
+    - /usr/local/bin/k3s
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: host
+metadata:
+  name: k3s-runtime
+  namespace: honey
+  annotations:
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/bundle: k3s
+    sbob/fragment-type: runtime
+    sbob/fragment-class: base
+    sbob/host-fragment: base
+    sbob/subject-type: host
+    sbob/workload-container-name: host-runtime
+spec:
+  architectures:
+  - amd64
+  execs:
+  - path: /usr/local/bin/k3s
+    argsRegex: '/usr/local/bin/k3s server'
+  opens:
+  - path: /run/k3s/containerd/io.containerd.runtime.v2.task/k8s.io/⋯/config.json
+    flags:
+    - O_RDONLY
+    processes:
+    - /usr/local/bin/k3s
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: host
+metadata:
+  name: k3s-custom
+  namespace: honey
+  annotations:
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/bundle: k3s
+    sbob/fragment-type: other
+    sbob/fragment-class: base
+    sbob/host-fragment: base
+    sbob/subject-type: host
+    sbob/workload-container-name: host-custom
+spec:
+  architectures:
+  - amd64
+  egress:
+  - identifier: peer-cluster-dns
+    type: external
+    ipAddress: 10.43.0.10
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: host
+metadata:
+  name: k3s-node-a-custom
+  namespace: honey
+  annotations:
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/bundle: k3s-node-a
+    sbob/fragment-type: other
+    sbob/fragment-class: overlay
+    sbob/host-fragment: overlay
+    sbob/host-fragment-base: k3s-custom
+    sbob/subject-type: host
+    sbob/workload-container-name: host-custom
+    sbob/workload-name: k3s-node-a
+spec:
+  execs:
+  - path: /usr/local/bin/health-probe.sh
+    argsRegex: '/usr/local/bin/health-probe\.sh'
+  opens:
+  - path: /var/lib/rancher/k3s/agent/etc/containerd/config.toml
+    flags:
+    - O_RDONLY
+    processes:
+    - /usr/local/bin/health-probe.sh
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: host
+metadata:
+  name: k3s-node-b-custom
+  namespace: honey
+  annotations:
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/bundle: k3s-node-b
+    sbob/fragment-type: other
+    sbob/fragment-class: overlay
+    sbob/host-fragment: overlay
+    sbob/host-fragment-base: k3s-custom
+    sbob/subject-type: host
+    sbob/workload-container-name: host-custom
+    sbob/workload-name: k3s-node-b
+spec:
+  execs:
+  - path: /usr/local/bin/metrics-sync.sh
+    argsRegex: '/usr/local/bin/metrics-sync\.sh'
+  opens:
+  - path: /srv/metrics/node-b.prom
+    flags:
+    - O_CREAT
+    - O_RDWR
+    processes:
+    - /usr/local/bin/metrics-sync.sh
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: container
+metadata:
+  name: replicaset-nginx-7d9f-nginx-4a1b-8c2d
+  namespace: sim-nginx
+  annotations:
+    sbob/completion: complete
+    sbob/instance-id: apiVersion-apps/v1/namespace-sim-nginx/kind-ReplicaSet/name-nginx-7d9f/containerName-nginx
+    sbob/status: ready
+    sbob/wlid: wlid://cluster-sample/namespace-sim-nginx/deployment-nginx
+    sbob/workload-container-type: containers
+  labels:
+    sbob/profile-role: shadow
+    sbob/subject-type: container
+    sbob/workload-api-group: apps
+    sbob/workload-api-version: v1
+    sbob/workload-container-name: nginx
+    sbob/workload-kind: Deployment
+    sbob/workload-name: nginx
+    sbob/workload-namespace: sim-nginx
+spec:
+  architectures:
+  - amd64
+  imageID: docker.io/library/nginx@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+  imageTag: nginx:1.27-alpine
+  capabilities:
+  - CHOWN
+  - NET_BIND_SERVICE
+  - SETGID
+  - SETUID
+  execs:
+  - path: /usr/sbin/nginx
+    args:
+    - /usr/sbin/nginx
+    - -g
+    - daemon off;
+  - path: /usr/bin/dash
+    args:
+    - /docker-entrypoint.sh
+  opens:
+  - path: /etc/nginx/nginx.conf
+    flags:
+    - O_CLOEXEC
+    - O_RDONLY
+    processes:
+    - /usr/sbin/nginx
+  - path: /proc/⋯/status
+    flags:
+    - O_RDONLY
+    processes:
+    - /usr/sbin/nginx
+  syscalls:
+  - accept4
+  - epoll_wait
+  - execve
+  - openat
+  - read
+  - write
+---
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+subject: host
+metadata:
+  name: node-k3s-node-a-host-kernel-6a9c-7743
+  namespace: honey
+  annotations:
+    sbob/completion: complete
+    sbob/instance-id: apiVersion-v1/namespace-honey/kind-Node/name-k3s-node-a/containerName-host-kernel
+    sbob/status: ready
+    sbob/wlid: wlid://cluster-sample/namespace-honey/node-k3s-node-a
+  labels:
+    sbob/profile-role: shadow
+    sbob/subject-type: host
+    sbob/workload-container-name: host-kernel
+    sbob/workload-kind: Node
+    sbob/workload-name: k3s-node-a
+spec:
+  architectures:
+  - amd64
+  capabilities:
+  - NET_ADMIN
+  - SYS_ADMIN
+  opens:
+  - path: /proc/⋯/status
+    flags:
+    - O_RDONLY
+    processes:
+    - /usr/bin/cat
+  syscalls:
+  - bpf
+  - execve
+  - openat
+  - read

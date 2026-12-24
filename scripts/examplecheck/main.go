@@ -22,6 +22,8 @@ func main() {
 		os.Exit(secretsCmd(os.Args[2:]))
 	case "text":
 		os.Exit(textCmd(os.Args[2:]))
+	case "contract":
+		os.Exit(contractCmd(os.Args[2:]))
 	case "staged":
 		if len(os.Args) != 4 {
 			usage()
@@ -32,7 +34,7 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: examplecheck secrets FILE... | examplecheck text FILE... | examplecheck staged BASE REPORT")
+	fmt.Fprintln(os.Stderr, "usage: examplecheck secrets FILE... | examplecheck text FILE... | examplecheck contract [--golden] FILE... | examplecheck staged BASE REPORT")
 	os.Exit(2)
 }
 

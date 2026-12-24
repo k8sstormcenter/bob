@@ -43,6 +43,8 @@ on:
     branches: [main]
     paths:
       - '.github/contrast/pins.env'
+  repository_dispatch:
+    types: [candidate-set-verify, chart-promoted]
 
 permissions:
   contents: read
@@ -69,6 +71,10 @@ jobs:
       - name: Pins and applications of this run
         id: pins
         env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+          DISPATCH_APPS: ${{ github.event.client_payload.apps }}
+          DISPATCH_CHART: ${{ github.event.client_payload.chart }}
           WANT: ${{ github.event.inputs.apps || 'all' }}
           IN_PKG_REF: ${{ github.event.inputs.pkg_ref }}
           IN_BOBCTL_TAG: ${{ github.event.inputs.bobctl_tag }}
@@ -78,6 +84,14 @@ jobs:
         run: |
           set -euo pipefail
           . .github/contrast/pins.env
+          if [ "$EVENT_NAME" = "repository_dispatch" ] && [ "$EVENT_ACTION" = "candidate-set-verify" ]; then
+            WANT="${DISPATCH_APPS:-misp-v3+misp-nginx+misp-modules wordpress}"
+          elif [ "$EVENT_NAME" = "repository_dispatch" ] && [ -n "$DISPATCH_APPS" ]; then
+            WANT="$DISPATCH_APPS"
+          fi
+          if [ -z "$IN_CHART_VER" ] && [ -n "$DISPATCH_CHART" ]; then
+            IN_CHART_VER="$DISPATCH_CHART"
+          fi
           CH="${IN_CAPTURE_HOST:-auto}"
           case "$CH" in
             auto) if [ "$WANT" = all ]; then CH=1; else CH=0; fi ;;
@@ -203,7 +217,7 @@ jobs:
         with:
           app: ${{ matrix.app }}
           replay: ${{ github.event.inputs.replay || '240' }}
-          skip-portability: ${{ github.event.inputs.skip_portability || 'false' }}
+          skip-portability: ${{ github.event.action == 'candidate-set-verify' && 'true' || github.event.inputs.skip_portability || 'false' }}
           capture-host: ${{ needs.plan.outputs.capture_host }}
           chart-ver: ${{ needs.plan.outputs.chart_ver }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -308,7 +322,7 @@ jobs:
   examples:
     name: Example SBoBs
     needs: [contrast]
-    if: ${{ always() && needs.contrast.result != 'cancelled' && (github.event.inputs.apps || 'all') == 'all' }}
+    if: ${{ always() && needs.contrast.result != 'cancelled' && github.event.action != 'candidate-set-verify' && (github.event.inputs.apps || 'all') == 'all' }}
     runs-on: ubuntu-24.04
     continue-on-error: true
     permissions:
