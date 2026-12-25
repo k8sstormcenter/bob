@@ -155,30 +155,12 @@ Everything now lives under one prefix: `sbob/`. Nothing got lost, the fragment c
 | annotation | what it says |
 |---|---|
 | `sbob/spec-version` | the spec version the document follows, `0.4.0` |
-| `sbob/managed-by: User` | written, not learned: the agent binds it as it is. Exact value. |
+| `sbob/managed-by: User` | means someone signed off on it (or told the auto-generator to explicitely "Accept") |
 | `sbob/host-fingerprint-parts` | the node it was learned on, readable: kernel release and build, OS image, arch, cgroup version, container runtime and version, kubelet version |
 | `sbob/signature`, `sbob/certificate`, `sbob/identity`, `sbob/issuer`, `sbob/timestamp`, `sbob/content` | the signature of a signed fragment. Only on signed fragments. |
 
-**On your pod:** `sbob/user-defined-profile: <label>` binds it to the SBoB `<label>-<container>`.
 
-**Renamed from before**
 
-| was | is now |
-|---|---|
-| `kubescape.io/workload-container-name` | `sbob/workload-container-name` |
-| `kubescape.io/managed-by` | `sbob/managed-by` |
-| `kubescape.io/user-defined-profile` | `sbob/user-defined-profile` |
-| `signature.kubescape.io/{bundle, fragment-class, version, generator, generator-ref, matcher-version}` | gone: they were copies of the `sbob/` labels |
-| `signature.kubescape.io/{signature, certificate, identity, issuer, timestamp, content}` | `sbob/{signature, certificate, identity, issuer, timestamp, content}` |
-
-## Also new
-
-- **Tighter paths.** `/etc/envoy/..⋯` now means the dated ConfigMap directory and nothing else. Before, we had to allow any name in there, which is exactly where an attacker would drop a file. Needs bobctl v0.2.0 or newer and the bob-daemon chart `1.41.0-duckling256` or newer.
-- **runc is not your app.** What the container runtime does to start a container, or to get you in with `kubectl exec`, no longer pollutes the application's profile. It gets its own.
-- **Coming: know what it was learned on.** A node's profile already comes in parts: kernel, packages, container runtime, and your own. Next, each part will say in plain text where it comes from: kernel release and build, the OS and its package database, the runtime and CNI with their versions. Readable by a human, no decoder ring, with a short hash of the same fields next to it for machines. `Specified, not shipped yet`: no agent writes it today.
-- **Same SBoB, different cluster.** Every SBoB gets bound a second time on a fresh cluster with a different CNI and different addresses. If it only alerts there, it wasn't portable: that's the P in D · N · P.
-- **No half-learned profiles.** If the sensor wasn't watching from the container's first breath, `--require-complete` says no.
-- **PostgreSQL sits this round out.** Its learned profile is too fat for storage right now, so it's parked in `.github/contrast/parked.txt` with that reason until storage can take it. The run shows it as parked, with no pass and no fail.
 
 ## Using bobctl
 
