@@ -1,12 +1,12 @@
 # pqc-scan: examples
 
-Four workflows for a project's own repository. Copy one to `.github/workflows/pqc-scan.yaml`, change `install` and `namespaces` to your project, and start it. What the inputs, the outputs and the report mean is in the [README](README.md).
+Four workflows for a project's own repository. Copy one to `.github/workflows/pqc-scan.yaml`, put a commit in place of `<commit>`, change `install` and `namespaces` to your project, and start it. What the inputs, the outputs and the report mean is in the [README](README.md).
 
 Each example ran as it stands here on a GitHub-hosted runner, with its trigger replaced by a push to a test branch. One run takes about three minutes and builds a cluster, so none of them runs on every push.
 
 All four have this in common:
 
-- the action is pinned to a commit of this repository. `e9182f7…` is the commit that added it; newer ones are in the [history of the action](https://github.com/k8sstormcenter/bob/commits/main/.github/actions/pqc-scan);
+- the action is pinned to a commit of this repository. `<commit>` stands for the full SHA of the newest one in the [history of the action](https://github.com/k8sstormcenter/bob/commits/main/.github/actions/pqc-scan);
 - `permissions: contents: read` and no secret. The scan needs neither a token nor an account;
 - `runs-on: ubuntu-22.04`, the runner the action is tested on.
 
@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     steps:
-      - uses: k8sstormcenter/bob/.github/actions/pqc-scan@e9182f79b79b29ee4a14514311d5059ad8623eae
+      - uses: k8sstormcenter/bob/.github/actions/pqc-scan@<commit>
         with:
           project: kyverno
           namespaces: kyverno
@@ -57,7 +57,7 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     steps:
-      - uses: k8sstormcenter/bob/.github/actions/pqc-scan@e9182f79b79b29ee4a14514311d5059ad8623eae
+      - uses: k8sstormcenter/bob/.github/actions/pqc-scan@<commit>
         with:
           project: cert-manager
           namespaces: cert-manager
@@ -112,10 +112,10 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: k8sstormcenter/bob/.github/actions/pqc-scan@e9182f79b79b29ee4a14514311d5059ad8623eae
+      - uses: k8sstormcenter/bob/.github/actions/pqc-scan@<commit>
         with:
           project: myproject
           namespaces: myproject
@@ -147,7 +147,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - id: scan
-        uses: k8sstormcenter/bob/.github/actions/pqc-scan@e9182f79b79b29ee4a14514311d5059ad8623eae
+        uses: k8sstormcenter/bob/.github/actions/pqc-scan@<commit>
         with:
           project: kyverno
           namespaces: kyverno
