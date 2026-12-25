@@ -4,12 +4,15 @@ SPDX-License-Identifier: Apache-2.0
 Licensed under the Apache License, Version 2.0; see LICENSE.
 All trademarks are expressly reserved.
 -->
-🥳 We were selected by the eBPF Foundation for their [Community& Advocacy Fellowship](https://ebpf.foundation/ebpf-foundation-announces-2026-community-advocacy-fellowship-recipients/)
+We were selected by the eBPF Foundation for their [Community& Advocacy Fellowship](https://ebpf.foundation/ebpf-foundation-announces-2026-community-advocacy-fellowship-recipients/)
 
 [Sovereign-SOC-Chart](https://github.com/k8sstormcenter/soc/blob/main/skaffold.yaml) that contains the runtime security stack, for which this tool is built and there is also a Gardener Shoot extension
 
-Following an [emerging spec](https://github.com/k8sstormcenter/sbob-spec/blob/main/spec/) , this repo is using `simulated attacks only`, so if you see a CNCF application getting a detection, that means we could detect the `weakness`, not that it `has` a weakness. This is not a pen-test-tool!
 
+BTW: just published a github action for getting a CBOM PQC scanning with PIXIE (takes 2-3 min)
+```
+uses: k8sstormcenter/bob/.github/actions/pqc-scan@4aa4e6b33f3c3d68c36fd9dec590de5c39832bca
+```
 
 # Software Bill of Behavior SBOB 
 
