@@ -1,0 +1,134 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+
+name: Post-quantum TLS scan
+description: Installs a project on a throwaway k3s on the runner and reports the key exchange of its TLS, both what every port serves and what the project's own connections negotiated. Needs no secret and no account.
+
+inputs:
+  install:
+    description: Shell commands that install the project the way it publishes itself, with pinned versions. They run in the workspace with kubectl and helm pointed at the cluster
+    required: true
+  namespaces:
+    description: The namespaces the project installs into, separated by spaces
+    required: true
+  project:
+    description: Name for the report. Default is the repository
+    required: false
+  exercise:
+    description: Shell commands that make the project do its work, so that it opens the connections it opens in use
+    required: false
+  observe-seconds:
+    description: How long the project runs before its connections are read
+    required: false
+    default: "60"
+  ready-timeout:
+    description: Seconds each workload of the project may take to become ready
+    required: false
+    default: "600"
+  require-pq:
+    description: Fail when a port serves TLS without a post-quantum key exchange, or a connection was made without one
+    required: false
+    default: "false"
+  k3s-version:
+    description: k3s release
+    required: false
+    default: v1.33.3+k3s1
+  pem-image:
+    description: The standalone PEM, the sensor that reads the handshakes
+    required: false
+    default: ghcr.io/k8sstormcenter/vizier-pem_image:0.14.23-beta.4@sha256:d9d3afe138986cb0171f0083a9848c77aa57b2676d7f28b68782a5e80bca60b8
+  tools-image:
+    description: Base image the probe runs in. OpenSSL 3.5 or newer is installed into it
+    required: false
+    default: alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+  out-dir:
+    description: Directory for the result files
+    required: false
+  artifact-name:
+    description: Name of the uploaded artifact with the report. Empty uploads nothing
+    required: false
+    default: pqc-scan
+
+outputs:
+  report:
+    description: The report as JSON (schema pqc-scan/v1alpha1)
+    value: ${{ steps.run.outputs.report }}
+  summary:
+    description: The report as markdown
+    value: ${{ steps.run.outputs.summary }}
+  cbom:
+    description: The cryptography bill of materials, CycloneDX 1.6 JSON
+    value: ${{ steps.run.outputs.cbom }}
+  served-pq:
+    description: Ports that give a current client a post-quantum key exchange
+    value: ${{ steps.run.outputs.served-pq }}
+  served-classical:
+    description: Ports with TLS 1.3 and no post-quantum key exchange
+    value: ${{ steps.run.outputs.served-classical }}
+  served-legacy:
+    description: Ports with TLS and no TLS 1.3
+    value: ${{ steps.run.outputs.served-legacy }}
+  served-refused:
+    description: Ports that speak TLS and refused the probe's handshake; their key exchange is not known
+    value: ${{ steps.run.outputs.served-refused }}
+  served-silent:
+    description: Ports that are open and answered a TLS hello with nothing
+    value: ${{ steps.run.outputs.served-silent }}
+  served-old-tls:
+    description: Ports with TLS that still accept TLS 1.0 or 1.1
+    value: ${{ steps.run.outputs.served-old-tls }}
+  served-plaintext:
+    description: Ports that answer without TLS
+    value: ${{ steps.run.outputs.served-plaintext }}
+  observed-pq:
+    description: Connections of the project that used a post-quantum key exchange
+    value: ${{ steps.run.outputs.observed-pq }}
+  observed-classical:
+    description: Connections of the project that used a classical key exchange
+    value: ${{ steps.run.outputs.observed-classical }}
+  observed-unanswered:
+    description: Handshakes the project started that got no answer
+    value: ${{ steps.run.outputs.observed-unanswered }}
+  observed-other:
+    description: Handshakes of the cluster and the node, listed and not counted
+    value: ${{ steps.run.outputs.observed-other }}
+  observed-sensor:
+    description: Handshakes of the sensor itself
+    value: ${{ steps.run.outputs.observed-sensor }}
+  handshakes-seen:
+    description: Every handshake the sensor recorded in the window
+    value: ${{ steps.run.outputs.handshakes-seen }}
+
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      env:
+        INSTALL: ${{ inputs.install }}
+        NAMESPACES: ${{ inputs.namespaces }}
+        PROJECT: ${{ inputs.project }}
+        EXERCISE: ${{ inputs.exercise }}
+        OBSERVE_SECONDS: ${{ inputs.observe-seconds }}
+        READY_TIMEOUT: ${{ inputs.ready-timeout }}
+        REQUIRE_PQ: ${{ inputs.require-pq }}
+        K3S_VERSION: ${{ inputs.k3s-version }}
+        PEM_IMAGE: ${{ inputs.pem-image }}
+        TOOLS_IMAGE: ${{ inputs.tools-image }}
+        OUT_DIR: ${{ inputs.out-dir || format('{0}/pqc-scan', runner.temp) }}
+      run: '"$GITHUB_ACTION_PATH/scan.sh"'
+
+    - if: always() && inputs.artifact-name != ''
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        if-no-files-found: ignore
+        path: |
+          ${{ inputs.out-dir || format('{0}/pqc-scan', runner.temp) }}/report.json
+          ${{ inputs.out-dir || format('{0}/pqc-scan', runner.temp) }}/report.md
+          ${{ inputs.out-dir || format('{0}/pqc-scan', runner.temp) }}/cbom.json
+          ${{ inputs.out-dir || format('{0}/pqc-scan', runner.temp) }}/served.jsonl
+          ${{ inputs.out-dir || format('{0}/pqc-scan', runner.temp) }}/observed.jsonl
+          ${{ inputs.out-dir || format('{0}/pqc-scan', runner.temp) }}/targets.txt

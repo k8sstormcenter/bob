@@ -1,0 +1,12 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Every TLS handshake the PEM saw in the window, with the pod it belongs to. The two bodies are the
+# ClientHello and the ServerHello as JSON with IANA numbers; report.jq reads them.
+import px
+
+df = px.DataFrame(table='tls_events', start_time='__WINDOW__')
+df = df[df.req_type == 22]
+df.namespace = df.ctx['namespace']
+df.pod = df.ctx['pod']
+df = df[['time_', 'namespace', 'pod', 'trace_role', 'local_addr', 'local_port', 'remote_addr', 'remote_port', 'req_body', 'resp_body']]
+px.display(df, 'handshakes')
