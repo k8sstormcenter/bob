@@ -69,7 +69,7 @@ A project that only talks when it has work to do gets that work in `exercise`:
 | `ready-timeout` | `1800` | Seconds the install may take at most until every workload is ready. The scan stops much earlier when nothing can come of it, see below |
 | `require-pq` | `false` | Fail when there is TLS without a post-quantum key exchange. A port that speaks TLS and refused the probe fails it as well: its key exchange is not known. A port without TLS does not |
 | `k3s-version` | `v1.33.3+k3s1` | k3s release |
-| `pem-image` | pinned by digest | The standalone PEM |
+| `pem-image` | pinned by digest | The standalone PEM, released as PEM Direct. It is signed by its release workflow and carries an SBOM and a build provenance; [how to verify them](https://github.com/k8sstormcenter/pixie/blob/release/pem-direct/v0.1.0-rc.3/src/vizier/services/agent/pem/PEM_DIRECT_VERIFY.md) |
 | `tools-image` | pinned by digest | Base image of the probe |
 | `out-dir` | `$RUNNER_TEMP/pqc-scan` | Directory for the result files |
 | `artifact-name` | `pqc-scan` | Name of the uploaded artifact. Empty uploads nothing |
