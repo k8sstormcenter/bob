@@ -6,7 +6,7 @@ All trademarks are expressly reserved.
 -->
 We were selected by the eBPF Foundation for their [Community& Advocacy Fellowship](https://ebpf.foundation/ebpf-foundation-announces-2026-community-advocacy-fellowship-recipients/)
 
-[Sovereign-SOC-Chart](https://github.com/k8sstormcenter/soc) that contains the runtime security stack, of which this tool is one part
+This tool is part of the [Sovereign-SOC-Chart](https://github.com/k8sstormcenter/soc) that contains the e2e runtime security stack
 <img width="2520" height="1560" alt="final-shot-1-of-2-proven-experimental-ne" src="https://github.com/user-attachments/assets/2e0de09c-f985-4312-9170-c64c3c9548df" />
 
 
