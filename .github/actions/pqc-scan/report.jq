@@ -55,13 +55,16 @@ def first_text: if type == "array" then (.[0] // "") elif type == "string" then 
     | ($r.group | tonumber? // 0) as $g
     | [($c.extensions.supported_groups // []) | nums[] | select(grease | not) | group_name] as $offered
     | owner as $own
-    | {scope: ($own.namespace | scope), pod: $own.pod, attributed: $own.attributed,
+    # The sensor recorded some handshakes without the socket they ran on (seen for the server side of
+    # PostgreSQL): no address, no port, no pod. Such a row is nobody's, and says so, and is not the node's.
+    | ((.local_port // -1) < 0 and $own.pod == "") as $nosocket
+    | {scope: (if $nosocket then "unknown" else ($own.namespace | scope) end), pod: $own.pod, attributed: $own.attributed,
        role: (if (.trace_role | tostring) == "1" then "client" else "server" end),
        # An address outside the cluster is named by the server name the client asked for; one name has many addresses.
        peer: ((.remote_addr | who) as $w | ($c.extensions.server_name | first_text) as $sn
-              | if $w == .remote_addr and $sn != "" then "outside the cluster" else $w end),
+              | if $nosocket then "not known" elif $w == .remote_addr and $sn != "" then "outside the cluster" else $w end),
        peer_in_project: ((($podinfo[.remote_addr // ""].namespace // "") as $pn | $ns | index($pn)) != null),
-       port: (if (.trace_role | tostring) == "1" then .remote_port else .local_port end),
+       port: (if $nosocket then null elif (.trace_role | tostring) == "1" then .remote_port else .local_port end),
        server_name: ($c.extensions.server_name | first_text),
        version: (if $answered then ($v | version_name) else "" end),
        suite: (if $answered then ($r.cipher_suite | tonumber? // 0 | suite_name) else "" end),
@@ -81,16 +84,28 @@ def first_text: if type == "array" then (.[0] // "") elif type == "string" then 
       elif .state == "closed" then "closed"
       else "not probed" end)}] as $s
 
-| [$observed[] | handshake] as $all
+# A handshake in which the server asks for another key share (HelloRetryRequest) is recorded twice, once with
+# the request and once with the ServerHello that follows. It is one connection: the record of the request is
+# not counted, and the connection is marked as retried. A request that no ServerHello followed stays, as a
+# handshake that was not answered. Records are matched by their socket, where the sensor has it.
+| def retry: ((.resp_body | body).group_source // "") == "hello_retry_request";
+  def socket: if (.local_port // -1) > 0 then "\(.pod // "")|\(.trace_role)|\(.local_addr):\(.local_port)|\(.remote_addr):\(.remote_port)" else null end;
+  (reduce ($observed[] | select(retry | not) | socket // empty) as $k ({}; .[$k] = true)) as $finished
+| (reduce ($observed[] | select(retry) | socket // empty) as $k ({}; .[$k] = true)) as $asked
+| [$observed[] | select(retry)] | length as $retries
+| [$observed[]
+   | (socket) as $k
+   | if retry then (select($k != null and ($finished[$k] | not)) | handshake + {verdict: "unanswered", retried: true})
+     else handshake + {retried: ($k != null and ($asked[$k] // false))} end] as $all
 | [$all[] | select(.scope == "project")]
   | group_by([.pod, .role, .peer, .port, .server_name, .version, .suite, .group, .client_offered_pq])
-  | map(.[0] + {connections: length}) as $o
+  | map(.[0] + {connections: length, retried: (map(select(.retried)) | length)}) as $o
 
 # Everything else the sensor saw, listed and not counted: the cluster's own pods, the node's processes (the API
 # server, the kubelet, the container runtime fetching images, the runner), and the sensor itself.
 | [$all[] | select(.scope != "project")]
   | group_by([.scope, .pod, .role, .peer, .port, .server_name, .version, .suite, .group, .client_offered_pq])
-  | map(.[0] + {connections: length}) as $n
+  | map(.[0] + {connections: length, retried: (map(select(.retried)) | length)}) as $n
 
 | {schema: "pqc-scan/v1alpha1", project: $project, scanned_at: $at, namespaces: $ns,
    cluster: {k3s: $k3s, pem_image: $pem},
@@ -109,5 +124,6 @@ def first_text: if type == "array" then (.[0] // "") elif type == "string" then 
      "observed-unanswered": ([$o[] | select(.verdict == "unanswered") | .connections] | add // 0),
      "observed-other": ([$n[] | select(.scope != "sensor") | .connections] | add // 0),
      "observed-sensor": ([$n[] | select(.scope == "sensor") | .connections] | add // 0),
+     "hello-retries": $retries,
      "handshakes-seen": ($all | length)},
    served: $s, observed: $o, other: $n}

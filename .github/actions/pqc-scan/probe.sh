@@ -12,6 +12,7 @@ set -u
 
 per=${PROBE_HANDSHAKE_SECONDS:-4}
 budget=${PROBE_SECONDS:-600}
+linger=${PROBE_LINGER_SECONDS:-1}
 started=$(date +%s)
 
 # Key-exchange groups, by their IANA names as OpenSSL spells them.
@@ -34,7 +35,33 @@ hs() { # host port [s_client args]
 	timeout "$per" openssl s_client -connect "$host:$port" "${sni[@]}" "$@" </dev/null 2>&1
 }
 
-took() { sed -n 's/^New, \(TLSv[0-9.]*\), Cipher is \([A-Za-z0-9_-]*\)$/\1 \2/p' | grep -v NONE | head -1; }
+# "<version> <cipher>" of a handshake that got as far as a cipher. The version is the negotiated one:
+# the "New," line names the version a cipher suite comes from, TLSv1.0 for a CBC-SHA suite under TLS 1.2.
+took() {
+	local out cipher version
+	out=$(cat)
+	cipher=$(printf '%s\n' "$out" | sed -n 's/^New, [^,]*, Cipher is \([A-Za-z0-9_-]*\)$/\1/p' | head -1)
+	[ -n "$cipher" ] || return 0
+	version=$(printf '%s\n' "$out" | sed -n 's/^ *Protocol *: *\(TLSv[0-9.]*\)$/\1/p' | head -1)
+	[ -n "$version" ] || version=$(printf '%s\n' "$out" | sed -n 's/^New, \(TLSv[0-9.]*\), Cipher is .*$/\1/p' | head -1)
+	[ -n "$version" ] && printf '%s %s\n' "$version" "$cipher"
+}
+
+# Whether the server asks the client for a certificate: none, requested or required.
+# It is read off the handshake messages: a CertificateRequest means requested, and a fatal alert after the
+# probe answered it without a certificate means required. In TLS 1.3 that alert comes after the client is
+# done, so the connection is held open for a moment to receive it.
+client_cert() { # host port
+	local out
+	out=$(sleep "$linger" | timeout "$per" openssl s_client -connect "$1:$2" "${sni[@]}" -groups "$every" -msg 2>&1)
+	if ! printf '%s\n' "$out" | grep -q -E '^<<< .*, CertificateRequest$'; then
+		echo none
+	elif printf '%s\n' "$out" | sed -n '/^<<< .*, CertificateRequest$/,$p' | grep -q -E '^<<< .*, Alert .*, fatal '; then
+		echo required
+	else
+		echo requested
+	fi
+}
 
 group_of() {
 	local out g
@@ -100,12 +127,8 @@ probe() {
 			'{target: $t, host: $h, port: $p, state: $s} + (if $a != "" then {alert: ($a | tonumber)} else {} end)'
 		return
 	fi
-	local client=none
-	if printf '%s\n' "$first" | grep -q -E 'alert number 116|certificate required'; then
-		client=required
-	elif printf '%s\n' "$first" | grep -q 'Acceptable client certificate CA names'; then
-		client=requested
-	fi
+	local client
+	client=$(client_cert "$host" "$port")
 	local version=${tookv%% *} cipher=${tookv##* } group
 	group=$(printf '%s\n' "$first" | group_of)
 	local cert
