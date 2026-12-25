@@ -1,0 +1,109 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+#
+# One standalone PEM: the Pixie edge module on its own, without Vizier, cloud or storage. It reads the TLS
+# handshakes of every process on the node from the kernel and answers queries on port 50305 to the one
+# service account named below. The image is public and pinned by digest.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pl
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: vizier-pem, namespace: pl}
+---
+# The identity scan.sh asks with. It has no rights in the cluster; the PEM accepts its token and no other.
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: pqc-scan-reader, namespace: pl}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: vizier-pem}
+rules:
+- apiGroups: [""]
+  resources: ["pods", "nodes", "services", "endpoints", "namespaces"]
+  verbs: ["get", "list", "watch"]
+- apiGroups: ["apps"]
+  resources: ["replicasets", "deployments", "statefulsets", "daemonsets"]
+  verbs: ["get", "list", "watch"]
+- apiGroups: ["batch"]
+  resources: ["jobs", "cronjobs"]
+  verbs: ["get", "list", "watch"]
+- nonResourceURLs: ["/openid/v1/jwks"]
+  verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: vizier-pem}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: vizier-pem}
+subjects:
+- {kind: ServiceAccount, name: vizier-pem, namespace: pl}
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: vizier-pem
+  namespace: pl
+  labels: {name: vizier-pem}
+spec:
+  selector:
+    matchLabels: {name: vizier-pem}
+  template:
+    metadata:
+      labels: {name: vizier-pem}
+    spec:
+      serviceAccountName: vizier-pem
+      tolerations: [{operator: Exists}]
+      hostNetwork: true
+      hostPID: true
+      dnsPolicy: ClusterFirstWithHostNet
+      containers:
+      - name: pem
+        image: ${PEM_IMAGE}
+        imagePullPolicy: IfNotPresent
+        args: ["--stirling_bpf_loop_limit=41"]
+        ports:
+        - {name: direct, containerPort: 50305, hostPort: 50305}
+        - {name: health, containerPort: 8090, hostPort: 8090}
+        env:
+        - {name: PL_STANDALONE_PEM, value: "true"}
+        - {name: PL_HOST_ENV, value: "true"}
+        - {name: PL_HOST_PATH, value: "/host"}
+        - {name: PL_TABLE_STORE_DATA_LIMIT_MB, value: "384"}
+        - {name: PX_STIRLING_ENABLE_TLS_TRACING, value: "1"}
+        - {name: PL_PEM_DIRECT_QUERY_AUDIENCE, value: "px-soc"}
+        - {name: PL_PEM_DIRECT_QUERY_ALLOWED_SUBJECTS, value: "system:serviceaccount:pl:pqc-scan-reader"}
+        - {name: PL_POD_NAME, valueFrom: {fieldRef: {fieldPath: metadata.name}}}
+        - {name: PL_POD_NAMESPACE, valueFrom: {fieldRef: {fieldPath: metadata.namespace}}}
+        - {name: PL_HOST_IP, valueFrom: {fieldRef: {fieldPath: status.hostIP}}}
+        - {name: PL_NODE_NAME, valueFrom: {fieldRef: {fieldPath: spec.nodeName}}}
+        startupProbe:
+          httpGet: {path: /healthz, port: 8090}
+          periodSeconds: 3
+          timeoutSeconds: 5
+          failureThreshold: 200
+        readinessProbe:
+          httpGet: {path: /readyz, port: 8090}
+          periodSeconds: 3
+          timeoutSeconds: 5
+          failureThreshold: 5
+        resources:
+          requests: {cpu: 100m, memory: 512Mi}
+          limits: {cpu: "2", memory: 3Gi}
+        securityContext:
+          privileged: true
+        volumeMounts:
+        - {name: sys, mountPath: /sys, readOnly: true}
+        - {name: host-root, mountPath: /host, readOnly: true}
+        - {name: tmp, mountPath: /tmp}
+      volumes:
+      - name: sys
+        hostPath: {path: /sys}
+      - name: host-root
+        hostPath: {path: /}
+      - name: tmp
+        emptyDir: {}

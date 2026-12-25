@@ -1,0 +1,106 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+
+name: CI - pqc-scan action
+
+# Runs the pqc-scan action the way a project would: each job installs one graduated CNCF project from its own
+# chart at a pinned version and scans it. Everything stays on the runner; nothing is pushed.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/actions/pqc-scan/**'
+      - '.github/workflows/ci-pqc-scan-action.yaml'
+  push:
+    branches-ignore:
+      - main
+    paths:
+      - '.github/actions/pqc-scan/**'
+      - '.github/workflows/ci-pqc-scan-action.yaml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pqc-scan-action-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  as-a-project:
+    # The workflow of the action's README with its inputs. A project calls the action by commit and without a
+    # checkout; a commit cannot name itself, so here the action is the one of the checkout.
+    name: the README's example
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/pqc-scan
+        with:
+          project: kyverno
+          namespaces: kyverno
+          artifact-name: pqc-scan-readme-example
+          install: |
+            helm repo add kyverno https://kyverno.github.io/kyverno/
+            helm install kyverno kyverno/kyverno --version 3.10.0 --namespace kyverno --create-namespace --wait --timeout 10m
+
+  scan:
+    name: ${{ matrix.project }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: kyverno
+            namespaces: kyverno
+            install: |
+              helm repo add kyverno https://kyverno.github.io/kyverno/
+              helm install kyverno kyverno/kyverno --version 3.10.0 --namespace kyverno --create-namespace --wait --timeout 10m
+          - project: falco
+            namespaces: falco
+            install: |
+              helm repo add falcosecurity https://falcosecurity.github.io/charts
+              helm install falco falcosecurity/falco --version 9.2.2 --namespace falco --create-namespace --wait --timeout 10m
+          - project: prometheus
+            namespaces: prometheus
+            install: |
+              helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+              helm install prometheus prometheus-community/prometheus --version 31.3.1 --namespace prometheus --create-namespace --wait --timeout 10m
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Scan
+        id: scan
+        uses: ./.github/actions/pqc-scan
+        with:
+          project: ${{ matrix.project }}
+          namespaces: ${{ matrix.namespaces }}
+          install: ${{ matrix.install }}
+          artifact-name: pqc-scan-${{ matrix.project }}
+
+      - name: The action's outputs
+        env:
+          REPORT: ${{ steps.scan.outputs.report }}
+          SUMMARY: ${{ steps.scan.outputs.summary }}
+        run: |
+          test -s "$SUMMARY"
+          jq -e '.schema == "pqc-scan/v1alpha1" and (.served | length) > 0' "$REPORT"
+          # Every handshake the sensor recorded is in the report, as the project's, the cluster's and node's, or the sensor's.
+          jq -e '.totals["handshakes-seen"] == ([.observed[].connections, .other[].connections] | add)' "$REPORT"
+
+      - name: The CBOM is valid CycloneDX 1.6
+        env:
+          CBOM: ${{ steps.scan.outputs.cbom }}
+        run: |
+          jq -e '.bomFormat == "CycloneDX" and .specVersion == "1.6" and (.components | length) > 0' "$CBOM" >/dev/null
+          docker run --rm -v "$(dirname "$CBOM"):/d:ro" \
+            cyclonedx/cyclonedx-cli:0.29.1@sha256:f025573a1dcc12971d711badf32bff1e030192a051a3a4987204fc6b79f91b6c \
+            validate --input-file /d/cbom.json --input-format json --input-version v1_6 --fail-on-errors
