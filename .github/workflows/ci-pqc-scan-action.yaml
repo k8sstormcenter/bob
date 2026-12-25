@@ -5,8 +5,10 @@
 
 name: CI - pqc-scan action
 
-# Runs the pqc-scan action the way a project would: each job installs one graduated CNCF project from its own
-# chart at a pinned version and scans it. Everything stays on the runner; nothing is pushed.
+# Runs the pqc-scan action the way a project would, with the eight CNCF projects whose scan failed at the install
+# (github.com/cncf/sbom, runs 51784316915 and 51809710728). `scan` installs them with corrected commands and scans
+# them; `fails-fast` runs the commands of those runs and expects the scan to stop early and to name the reason.
+# Both use the runner image and the Kubernetes version of those runs. Everything stays on the runner; nothing is pushed.
 on:
   workflow_dispatch:
   pull_request:
@@ -30,49 +32,68 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  as-a-project:
-    # The workflow of the action's README with its inputs. A project calls the action by commit and without a
-    # checkout; a commit cannot name itself, so here the action is the one of the checkout.
-    name: the README's example
+  waiting:
+    name: the wait, without a cluster
     runs-on: ubuntu-22.04
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ./.github/actions/pqc-scan
-        with:
-          project: kyverno
-          namespaces: kyverno
-          artifact-name: pqc-scan-readme-example
-          install: |
-            helm repo add kyverno https://kyverno.github.io/kyverno/
-            helm install kyverno kyverno/kyverno --version 3.10.0 --namespace kyverno --create-namespace --wait --timeout 10m
+      - run: .github/actions/pqc-scan/ready_test.sh
 
   scan:
     name: ${{ matrix.project }}
-    runs-on: ubuntu-22.04
-    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
-          - project: kyverno
-            namespaces: kyverno
+          - project: capsule
+            namespaces: capsule-system
             install: |
-              helm repo add kyverno https://kyverno.github.io/kyverno/
-              helm install kyverno kyverno/kyverno --version 3.10.0 --namespace kyverno --create-namespace --wait --timeout 10m
-          - project: falco
-            namespaces: falco
+              helm install cert-manager oci://quay.io/jetstack/charts/cert-manager --version v1.22.0 --namespace cert-manager --create-namespace --set crds.enabled=true --wait
+              helm install capsule oci://ghcr.io/projectcapsule/charts/capsule --version 0.16.1 --namespace capsule-system --create-namespace
+          - project: cadence-workflow
+            namespaces: cadencetest
             install: |
-              helm repo add falcosecurity https://falcosecurity.github.io/charts
-              helm install falco falcosecurity/falco --version 9.2.2 --namespace falco --create-namespace --wait --timeout 10m
-          - project: prometheus
-            namespaces: prometheus
+              helm repo add cadence https://cadence-workflow.github.io/cadence-charts
+              helm install cadence-release cadence/cadence --version 1.6.7 --namespace cadencetest --create-namespace --server-side=false
+          - project: caipe
+            namespaces: caipe
             install: |
-              helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
-              helm install prometheus prometheus-community/prometheus --version 31.3.1 --namespace prometheus --create-namespace --wait --timeout 10m
+              kubectl create namespace caipe
+              kubectl -n caipe create secret generic ai-platform-engineering-agentgateway-config-bridge-token --from-literal=AGENTGATEWAY_TARGETS_TOKEN="$(openssl rand -hex 24)"
+              helm install ai-platform-engineering oci://ghcr.io/caipe-io/charts/ai-platform-engineering --version 1.6.4 --namespace caipe
+          - project: artifact-hub
+            namespaces: artifact-hub
+            install: |
+              helm repo add artifact-hub https://artifacthub.github.io/helm-charts
+              helm install hub artifact-hub/artifact-hub --version 1.26.0 --namespace artifact-hub --create-namespace --set hub.deploy.initContainers.checkDbMigrator.image.tag=v1.36.2
+          - project: atlantis
+            namespaces: atlantis
+            install: |
+              helm install atlantis oci://ghcr.io/runatlantis/charts/atlantis --version 7.9.0 --namespace atlantis --create-namespace --set orgAllowlist='github.com/example/*' --set github.user=pqc-scan --set github.token=not-a-token --set github.secret=not-a-secret --set defaultTFVersion=1.17.3
+          - project: armada
+            namespaces: armada
+            install: |
+              kubectl create namespace armada
+              kubectl -n armada create deployment redis --image=redis:7.4-alpine --port=6379
+              kubectl -n armada create deployment postgres --image=postgres:16-alpine --port=5432
+              kubectl -n armada set env deployment/postgres POSTGRES_PASSWORD=psw POSTGRES_DB=lookout
+              kubectl -n armada create deployment pulsar --image=apachepulsar/pulsar:4.0.6 --port=6650 -- bin/pulsar standalone --no-functions-worker --no-stream-storage
+              for s in redis postgres pulsar; do kubectl -n armada expose deployment $s; done
+              for s in redis postgres pulsar; do kubectl -n armada rollout status deployment/$s --timeout=15m; done
+              helm repo add gresearch https://g-research.github.io/charts
+              helm install armada-server gresearch/armada --version 0.22.26 --namespace armada --set ingress.enabled=false --set applicationConfig.auth.anonymousAuth=true
+          # Installs a runtime on the node, declares no port and restarts k3s while it does.
+          - project: confidential-containers
+            namespaces: coco-system
+            ports: none
+            install: |
+              helm install coco oci://ghcr.io/confidential-containers/charts/confidential-containers --version 0.23.0 --namespace coco-system --create-namespace --set kata-as-coco-runtime.k8sDistribution=k3s
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -85,6 +106,7 @@ jobs:
         with:
           project: ${{ matrix.project }}
           namespaces: ${{ matrix.namespaces }}
+          k3s-version: v1.37.4+k3s1
           install: ${{ matrix.install }}
           artifact-name: pqc-scan-${{ matrix.project }}
 
@@ -92,17 +114,115 @@ jobs:
         env:
           REPORT: ${{ steps.scan.outputs.report }}
           SUMMARY: ${{ steps.scan.outputs.summary }}
+          LEAST: ${{ matrix.ports == 'none' && '0' || '1' }}
         run: |
           test -s "$SUMMARY"
-          jq -e '.schema == "pqc-scan/v1alpha1" and (.served | length) > 0' "$REPORT"
+          jq -e --argjson least "$LEAST" '.schema == "pqc-scan/v1alpha1" and (.served | length) >= $least' "$REPORT"
           # Every handshake the sensor recorded is in the report, as the project's, the cluster's and node's, or the sensor's.
-          jq -e '.totals["handshakes-seen"] == ([.observed[].connections, .other[].connections] | add)' "$REPORT"
+          jq -e '.totals["handshakes-seen"] == ([.observed[].connections, .other[].connections] | add // 0)' "$REPORT"
 
       - name: The CBOM is valid CycloneDX 1.6
         env:
           CBOM: ${{ steps.scan.outputs.cbom }}
+          LEAST: ${{ matrix.ports == 'none' && '0' || '1' }}
         run: |
-          jq -e '.bomFormat == "CycloneDX" and .specVersion == "1.6" and (.components | length) > 0' "$CBOM" >/dev/null
+          jq -e --argjson least "$LEAST" '.bomFormat == "CycloneDX" and .specVersion == "1.6" and (.components | length) >= $least' "$CBOM" >/dev/null
           docker run --rm -v "$(dirname "$CBOM"):/d:ro" \
             cyclonedx/cyclonedx-cli:0.29.1@sha256:f025573a1dcc12971d711badf32bff1e030192a051a3a4987204fc6b79f91b6c \
             validate --input-file /d/cbom.json --input-format json --input-version v1_6 --fail-on-errors
+
+  fails-fast:
+    name: ${{ matrix.project }} (as it failed)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: capsule
+            namespaces: capsule-system
+            reason: 'cert-manager.io'
+            minutes: 3
+            install: |
+              helm install capsule oci://ghcr.io/projectcapsule/charts/capsule --version 0.16.1 --namespace capsule-system --create-namespace --wait --timeout 10m
+          - project: cadence-workflow
+            namespaces: cadencetest
+            reason: 'fsGroup'
+            minutes: 3
+            install: |
+              helm repo add cadence https://cadence-workflow.github.io/cadence-charts
+              helm install cadence-release cadence/cadence --version 1.6.7 --namespace cadencetest --create-namespace --wait --timeout 10m
+          - project: carina, stale checksum
+            namespaces: kube-system
+            reason: 'checksum'
+            minutes: 3
+            install: |
+              helm repo add carina-csi-driver https://carina-io.github.io
+              helm install carina-csi-driver carina-csi-driver/carina-csi-driver --version v0.11.0 --namespace kube-system --create-namespace --wait --timeout 10m
+          - project: carina, images gone
+            namespaces: kube-system
+            reason: 'the image cannot be pulled'
+            minutes: 8
+            install: |
+              helm install carina-csi-driver https://github.com/carina-io/charts/releases/download/v0.11.0/carina-csi-driver-v0.11.0.tgz --namespace kube-system
+          - project: caipe
+            namespaces: caipe
+            reason: 'config-bridge-token" not found'
+            minutes: 8
+            install: |
+              helm install ai-platform-engineering oci://ghcr.io/caipe-io/charts/ai-platform-engineering --version 1.6.4 --namespace caipe --create-namespace --wait --timeout 10m
+          - project: artifact-hub
+            namespaces: artifact-hub
+            reason: 'rancher/kubectl:v1.37.4'
+            minutes: 8
+            install: |
+              helm repo add artifact-hub https://artifacthub.github.io/helm-charts
+              helm install hub artifact-hub/artifact-hub --version 1.26.0 --namespace artifact-hub --create-namespace --wait --timeout 10m
+          - project: atlantis
+            namespaces: atlantis
+            reason: 'it exits after every start'
+            minutes: 8
+            install: |
+              helm install atlantis oci://ghcr.io/runatlantis/charts/atlantis --version 7.9.0 --namespace atlantis --create-namespace --wait --timeout 10m
+          - project: armada
+            namespaces: armada
+            reason: 'at least one auth method must be specified'
+            minutes: 8
+            install: |
+              helm repo add gresearch https://g-research.github.io/charts
+              helm install armada-server gresearch/armada --set ingress.enabled=false --version 0.22.26 --namespace armada --create-namespace --wait --timeout 10m
+          - project: confidential-containers
+            namespaces: coco-system
+            reason: 'this node runs k3s, but the chart was configured for k8sDistribution "k8s"'
+            minutes: 8
+            install: |
+              helm install coco oci://ghcr.io/confidential-containers/charts/confidential-containers --version 0.23.0 --namespace coco-system --create-namespace --wait --timeout 10m
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Scan
+        id: scan
+        continue-on-error: true
+        uses: ./.github/actions/pqc-scan
+        with:
+          project: ${{ matrix.project }}
+          namespaces: ${{ matrix.namespaces }}
+          k3s-version: v1.37.4+k3s1
+          install: ${{ matrix.install }}
+          artifact-name: pqc-scan-fails-fast-${{ strategy.job-index }}
+
+      - name: It stopped early and named the reason
+        env:
+          OUTCOME: ${{ steps.scan.outcome }}
+          FAILURE: ${{ steps.scan.outputs.failure }}
+          REASON: ${{ matrix.reason }}
+          MINUTES: ${{ matrix.minutes }}
+        run: |
+          waited=$(cat "$RUNNER_TEMP/pqc-scan/waited-seconds.txt")
+          echo "after ${waited}s: $FAILURE"
+          [ "$OUTCOME" = failure ]
+          grep -qF -- "$REASON" <<<"$FAILURE"
+          [ "$waited" -le $((MINUTES * 60)) ]

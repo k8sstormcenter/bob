@@ -24,9 +24,9 @@ inputs:
     required: false
     default: "60"
   ready-timeout:
-    description: Seconds each workload of the project may take to become ready
+    description: Seconds the install may take at most until every workload is ready. The scan stops much earlier when a container cannot start or nothing moves any more
     required: false
-    default: "600"
+    default: "1800"
   require-pq:
     description: Fail when a port serves TLS without a post-quantum key exchange, or a connection was made without one
     required: false
@@ -103,6 +103,9 @@ outputs:
   handshakes-seen:
     description: Every handshake the sensor recorded in the window
     value: ${{ steps.run.outputs.handshakes-seen }}
+  failure:
+    description: Why there is no report, in one line, when the install failed or a workload cannot get ready
+    value: ${{ steps.run.outputs.failure }}
 
 runs:
   using: composite

@@ -62,8 +62,11 @@ The reason is an annotation named `pqc-scan` on the run's page.
 | Annotation | What it means | What to do |
 |---|---|---|
 | `namespace <ns> does not exist after the install` | `namespaces` names something the install did not create | Correct `namespaces` |
-| `<ns> <workload> did not become ready in <n>s` | The project did not start on a single-node k3s. The pods are listed above the message | Read the pods' state. Fix the `install` commands the way the project documents for a small cluster, or raise `ready-timeout` for a slow start |
-| `line <n> failed: bash -euo pipefail …/install.sh` (or `exercise.sh`) | A command of `install` or `exercise` returned an error | The command's own message is at the end of the step's log. Both inputs run with `bash -euo pipefail` in the workspace, so the first failing command ends them |
+| `<project>: the install failed: …` | A command of `install` returned an error; its message is the rest of the line. `no matches for kind … cert-manager.io` means the chart needs cert-manager first; `field not declared in schema` means Helm 4 rejects a field of the chart, `--server-side=false` installs it as Helm 3 did | Fix the `install` commands the way the project documents it. They run with `bash -euo pipefail` in the workspace, so the first failing command ends them |
+| `<project> cannot get ready: <pod>, container <name>: …` | The container cannot start as it is: a Secret or a setting is missing, or its image does not exist. For a container that exits, the line ends with its last error message | Give it what it asks for in `install`. A placeholder is enough where only the start depends on it. Do not raise `ready-timeout`: waiting does not help |
+| `<project>: nothing has moved for <n>s; not ready: …` | The pods run and do not get ready. They are listed above the message with their events | Read the logs of the pod named |
+| `<project> is not ready after <n>s (ready-timeout)` | It was still making progress | Raise `ready-timeout` |
+| `line <n> failed: bash -euo pipefail …/exercise.sh` | A command of `exercise` returned an error | The command's own message is at the end of the step's log |
 | `require-pq: there is TLS without a post-quantum key exchange` | The gate did what it is for | Nothing to fix in the workflow. Report the rows |
 | `k3s did not install`, `the PEM did not start`, `the PEM did not answer`, `the probe did not run` | The scan itself failed, not the project | Run it again once. If it fails the same way, report it to `k8sstormcenter/bob` with the log of the step |
 
