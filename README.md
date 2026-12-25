@@ -6,7 +6,8 @@ All trademarks are expressly reserved.
 -->
 We were selected by the eBPF Foundation for their [Community& Advocacy Fellowship](https://ebpf.foundation/ebpf-foundation-announces-2026-community-advocacy-fellowship-recipients/)
 
-[Sovereign-SOC-Chart](https://github.com/k8sstormcenter/soc) that contains the runtime security stack, for which this tool is built and there is also a Gardener Shoot extension
+[Sovereign-SOC-Chart](https://github.com/k8sstormcenter/soc) that contains the runtime security stack, of which this tool is one part
+<img width="2520" height="1560" alt="final-shot-1-of-2-proven-experimental-ne" src="https://github.com/user-attachments/assets/2e0de09c-f985-4312-9170-c64c3c9548df" />
 
 
 BTW: just published a github action for getting a CBOM PQC scanning with PIXIE (takes 2-3 min)
