@@ -1,0 +1,46 @@
+name: test-pqc-scan-waits
+on:
+  push:
+    branches: [test/pqc-scan-waits]
+permissions:
+  contents: read
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix: {"include": [{"project": "argo", "namespaces": "argo", "install": "helm repo add argo https://argoproj.github.io/argo-helm\nhelm install argo argo/argo-cd --version 10.20.14 --namespace argo --create-namespace --wait --timeout 10m"}, {"project": "armada", "namespaces": "armada", "install": "helm repo add gresearch https://g-research.github.io/charts\nhelm install armada-server gresearch/armada --set ingress.enabled=false --version 0.22.26 --namespace armada --create-namespace --wait --timeout 10m"}, {"project": "artifact-hub", "namespaces": "artifact-hub", "install": "helm repo add artifact-hub https://artifacthub.github.io/helm-charts\nhelm install hub artifact-hub/artifact-hub --version 1.26.0 --namespace artifact-hub --create-namespace --wait --timeout 10m"}, {"project": "atlantis", "namespaces": "atlantis", "install": "helm install atlantis oci://ghcr.io/runatlantis/charts/atlantis --version 7.9.0 --namespace atlantis --create-namespace --wait --timeout 10m"}, {"project": "backstage", "namespaces": "backstage", "install": "helm repo add backstage https://backstage.github.io/charts\nhelm install backstage backstage/backstage --version 2.13.0 --namespace backstage --create-namespace --wait --timeout 10m"}, {"project": "cadence-workflow", "namespaces": "cadencetest", "install": "helm repo add cadence https://cadence-workflow.github.io/cadence-charts\nhelm install cadence-release cadence/cadence --version 1.6.7 --namespace cadencetest --create-namespace --wait --timeout 10m"}, {"project": "caipe", "namespaces": "caipe", "install": "helm install ai-platform-engineering oci://ghcr.io/caipe-io/charts/ai-platform-engineering --version 1.6.4 --namespace caipe --create-namespace --wait --timeout 10m"}, {"project": "capsule", "namespaces": "capsule-system", "install": "helm install capsule oci://ghcr.io/projectcapsule/charts/capsule --version 0.16.1 --namespace capsule-system --create-namespace --wait --timeout 10m"}, {"project": "carina", "namespaces": "kube-system", "install": "helm repo add carina-csi-driver https://carina-io.github.io\nhelm install carina-csi-driver carina-csi-driver/carina-csi-driver --version v0.11.0 --namespace kube-system --create-namespace --wait --timeout 10m"}]}
+    steps:
+      - name: k3s
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/k3s-io/k3s/v1.37.4%2Bk3s1/install.sh" -o /tmp/i.sh
+          INSTALL_K3S_VERSION=v1.37.4+k3s1 INSTALL_K3S_EXEC="server --disable=traefik" sh /tmp/i.sh >/dev/null 2>&1
+          sudo install -m 0600 -o "$(id -u)" -g "$(id -g)" /etc/rancher/k3s/k3s.yaml /tmp/kubeconfig
+          for _ in $(seq 60); do KUBECONFIG=/tmp/kubeconfig kubectl get nodes 2>/dev/null | grep -q ' Ready ' && break; sleep 3; done
+          helm version --short; nproc; free -m | sed -n 2p
+      - name: install and watch
+        env:
+          KUBECONFIG: /tmp/kubeconfig
+          NS: ${{ matrix.namespaces }}
+          INSTALL: ${{ matrix.install }}
+        run: |
+          printf '%s\n' "$INSTALL" >/tmp/install.sh
+          t0=$(date +%s)
+          (rc=0; bash -euo pipefail /tmp/install.sh >/tmp/install.log 2>&1 || rc=$?; echo "$rc $(( $(date +%s) - t0 ))" >/tmp/install.rc) &
+          last=""
+          while [ $(( $(date +%s) - t0 )) -lt 780 ]; do
+            for n in $NS; do kubectl -n "$n" get pods -o json 2>/dev/null; done | jq -rs '[.[].items[]? | . as $p | ((.status.initContainerStatuses // []) + (.status.containerStatuses // [])) as $c | if ($c|length)==0 then "\($p.metadata.name) \($p.status.phase) \([$p.status.conditions[]? | select(.status=="False") | .reason // ""]|unique|join(","))" else $c[] | "\($p.metadata.name)/\(.name) ready=\(.ready) restarts=\(.restartCount) \(.state|to_entries[0]|"\(.key):\(.value.reason // "")")" end] | sort | .[]' >/tmp/now.txt
+            now=$(cat /tmp/now.txt); bytes=$(sudo k3s ctr -n k8s.io content active 2>/dev/null | awk 'NR>1{n++} END{print n+0}')
+            if [ "$now" != "$last" ]; then echo "--- $(( $(date +%s) - t0 ))s pulls=$bytes installer=$(cat /tmp/install.rc 2>/dev/null || echo running)"; diff <(printf '%s\n' "$last") <(printf '%s\n' "$now") | grep '^>' || true; last=$now; fi
+            sleep 5
+            if [ -s /tmp/install.rc ] && [ -z "$now" ]; then break; fi
+            if [ -s /tmp/install.rc ] && ! grep -qv 'ready=true\|Completed' /tmp/now.txt; then break; fi
+          done
+          echo "== installer: $(cat /tmp/install.rc 2>/dev/null || echo still running)"; tail -5 /tmp/install.log | cut -c1-600
+          for n in $NS; do
+            echo "== pods $n"; kubectl -n "$n" get pods -o wide
+            echo "== events $n"; kubectl -n "$n" get events --sort-by=.lastTimestamp -o json | jq -r '[.items[] | select(.type=="Warning") | "\(.count // 1)x \(.involvedObject.name) \(.reason): \(.message[0:220]|gsub("\n";" "))"] | unique | .[-14:][]'
+            for p in $(kubectl -n "$n" get pods -o json | jq -r '.items[] | select(any((.status.containerStatuses // [])[]; .ready|not)) | .metadata.name' | head -5); do echo "== log $p"; kubectl -n "$n" logs "$p" --all-containers --tail=6 2>&1 | cut -c1-300; done
+          done
