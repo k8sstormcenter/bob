@@ -10,8 +10,8 @@ We welcome contribution in the form of:
   * an OCI artefact that deploys this application, currently a kustomize or manifest-bundle (helm support coming soon)
   * functional test suites or a link to them
   * non-functional test suites or a link to them
-  * 
 
+- Bug Reports (in the Issues, please) 🙏
 
 - Attack types: pointers to blogs/writeups/src/exploits that can be used in the `contrast tests` under the `--simulate` suite
   * bobctl recognises the language of your app and how you built your containers, all these ecosystems have different type of weaknesses
@@ -23,6 +23,8 @@ We welcome contribution in the form of:
  
 - Code-Contributions
   * are invite only, due to ethical reasons. If you know me (in real life), lets talk first.
+ 
+ 
 
 
 
