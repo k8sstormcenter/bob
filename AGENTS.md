@@ -15,7 +15,7 @@ The reason: an operator or a chart changes what a container does (init container
 
 `.github/actions/pqc-scan` reports which TLS of a project already uses a post-quantum key exchange. When asked to run it for a project, or to add it to a project's repository:
 
-- Read `.github/actions/pqc-scan/README.md` first. The workflow to add is the one shown there; pin the action to a commit.
+- Read `.github/actions/pqc-scan/README.md` first, then `.github/actions/pqc-scan/AGENTS.md`: it has the order of work, how to try the workflow once from a branch, and what each failure means. Start from one of the workflows in `.github/actions/pqc-scan/EXAMPLES.md`; pin the action to a commit.
 - `install` holds the upstream installer at a pinned version, as the section above says. Take the commands from the project's own installation page, not from a blog or from memory, and leave the chart's defaults alone: the scan is of what users get.
 - `namespaces` lists every namespace the installer creates. Check with `kubectl get namespaces` after a trial install; a project whose namespace is missing from the list is silently left out of the report.
 - Add `exercise` only when the project opens connections only under load, and say in the workflow what it stands for.

@@ -11,7 +11,7 @@ The result is a table in the job summary, and a JSON report, a CycloneDX CBOM an
 
 ## Use it in your project
 
-Add one workflow to the project's repository. `install` holds the commands a user of the project would type; use the chart, operator or manifest the project publishes, and pin the version.
+Add one workflow to the project's repository. [EXAMPLES.md](EXAMPLES.md) has four complete ones to start from, and [AGENTS.md](AGENTS.md) is the order of work for an agent that adds the scan to a project. `install` holds the commands a user of the project would type; use the chart, operator or manifest the project publishes, and pin the version.
 
 ```yaml
 name: pqc-scan
