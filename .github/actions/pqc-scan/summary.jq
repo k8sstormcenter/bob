@@ -6,8 +6,10 @@ def mark: {"pq": "post-quantum", "classical": "classical only", "legacy": "class
            "closed": "no answer", "not probed": "not probed"}[.] // .;
 def cell: tostring | gsub("\\|"; "/");
 # The TLS version and key exchange cells of one row of handshakes.
-def kx: (if .verdict == "unanswered" then "no answer | " else "\(.version) | " end)
+def kx: (if .verdict == "unanswered" then "not completed | " else "\(.version) | " end)
   + (if .verdict == "unanswered" then "" elif .group != "" then .group elif .version == "1.2" then "classical (TLS 1.2)" else "not seen" end);
+# "12 (5 after a retry)": connections in which the server first asked for another key share.
+def count: "\(.connections)" + (if (.retried // 0) > 0 then " (\(.retried) after a retry)" else "" end);
 .totals as $t
 | ($t["served-pq"] + $t["served-classical"] + $t["served-legacy"]) as $tls
 | ($t["observed-pq"] + $t["observed-classical"]) as $seen
@@ -20,7 +22,7 @@ def kx: (if .verdict == "unanswered" then "no answer | " else "\(.version) | " e
     + (if $t["served-refused"] > 0 then " **Ports that speak TLS and refused the probe: \($t["served-refused"])**; their key exchange is not known." else "" end)
     + (if $t["served-silent"] > 0 then " Ports that are open and said nothing to a TLS hello: \($t["served-silent"]); whether they speak TLS is not known." else "" end),
   "- **Connections the project made or took while it ran:** \($seen), of which **\($t["observed-pq"])** used a post-quantum key exchange"
-    + (if $t["observed-unanswered"] > 0 then "; \($t["observed-unanswered"]) more got no answer" else "" end) + ".",
+    + (if $t["observed-unanswered"] > 0 then "; \($t["observed-unanswered"]) more were not completed" else "" end) + ".",
   "",
   "Namespaces `\(.namespaces | join("`, `"))` on k3s `\(.cluster.k3s)`, \(.scanned_at). A post-quantum key exchange here means an ML-KEM group, alone or hybrid, was negotiated.",
   "",
@@ -40,10 +42,10 @@ def kx: (if .verdict == "unanswered" then "no answer | " else "\(.version) | " e
   (if (.observed | length) == 0 then "The sensor saw no TLS handshake of these namespaces in the window." else
    "| Pod | Side | Peer | Port | Server name | TLS | Key exchange | Client offered post-quantum | Connections |",
    "|---|---|---|---|---|---|---|---|---|",
-   (.observed[] | "| `\(.pod | cell)`\(if .attributed == "address" then " (by address)" else "" end) | \(.role) | \(.peer | cell) | \(.port) | \(.server_name | cell) | \(kx) | \(if .client_offered_pq then "yes" else "no" end) | \(.connections) |")
+   (.observed[] | "| `\(.pod | cell)`\(if .attributed == "address" then " (by address)" else "" end) | \(.role) | \(.peer | cell) | \(.port) | \(.server_name | cell) | \(kx) | \(if .client_offered_pq then "yes" else "no" end) | \(count) |")
    end),
   "",
-  "A row that says the client offered post-quantum but the key exchange is classical names the server as the side to change, and the other way round.",
+  "A row that says the client offered post-quantum but the key exchange is classical names the server as the side to change, and the other way round. \"After a retry\" means the server did not take the group the client sent a key for and asked for another (HelloRetryRequest); such a connection is counted once.",
   "",
   "### Everything else the sensor saw",
   "",
@@ -52,5 +54,5 @@ def kx: (if .verdict == "unanswered" then "no answer | " else "\(.version) | " e
   (if ((.other // []) | length) == 0 then "None." else
    "| Whose | Pod | Side | Peer | Port | Server name | TLS | Key exchange | Client offered post-quantum | Connections |",
    "|---|---|---|---|---|---|---|---|---|---|",
-   (.other[] | "| \(.scope) | \(if .pod != "" then "`\(.pod | cell)`" else "" end) | \(.role) | \(if .peer_in_project then "**\(.peer | cell)**" else (.peer | cell) end) | \(.port) | \(.server_name | cell) | \(kx) | \(if .client_offered_pq then "yes" else "no" end) | \(.connections) |")
+   (.other[] | "| \(.scope) | \(if .pod != "" then "`\(.pod | cell)`" else "" end) | \(.role) | \(if .peer_in_project then "**\(.peer | cell)**" else (.peer | cell) end) | \(.port // "") | \(.server_name | cell) | \(kx) | \(if .client_offered_pq then "yes" else "no" end) | \(count) |")
    end)

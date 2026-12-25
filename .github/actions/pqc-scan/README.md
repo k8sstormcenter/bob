@@ -90,9 +90,10 @@ A project that only talks when it has work to do gets that work in `exercise`:
 | `served-old-tls` | Ports with TLS that still accept TLS 1.0 or 1.1 |
 | `observed-pq` | Connections of the project that used a post-quantum key exchange |
 | `observed-classical` | Connections of the project that used a classical one |
-| `observed-unanswered` | Handshakes the project started that got no answer |
+| `observed-unanswered` | Handshakes of the project for which the sensor recorded no ServerHello. A hello to a port that stays silent leaves no record and is not in this number |
 | `observed-other` | Handshakes of the cluster and the node, listed and not counted |
 | `observed-sensor` | Handshakes of the sensor itself |
+| `hello-retries` | Handshakes in which the server asked for another key share (HelloRetryRequest). Each is one connection |
 | `handshakes-seen` | Every handshake the sensor recorded in the window |
 
 ## Reading the report
@@ -105,11 +106,12 @@ A **post-quantum key exchange** means that an ML-KEM group was negotiated, alone
   - **open, said nothing**: the port took the connection and sent nothing, or closed it. Whether it speaks TLS is not known; a protocol that starts TLS later looks like this.
   - **no answer**: nothing took the connection.
   - A port that still accepts TLS 1.0 or 1.1 is counted in `served-old-tls` and named in the summary. It does not change the row's result, which is about the key exchange.
-- *What the project's own connections did* has one row per kind of connection. "Client offered post-quantum" tells who has to change: offered and not negotiated means the server declined; not offered means the client is the older side.
+- *What the project's own connections did* has one row per kind of connection. "Client offered post-quantum" tells who has to change: offered and not negotiated means the server declined; not offered means the client is the older side. "12 (5 after a retry)" in the last column means that in five of the twelve the server did not take the group the client sent a key for and asked for another one (HelloRetryRequest). The sensor records such a handshake twice; the report counts it once.
 - *Everything else the sensor saw* is the rest, listed and not counted. Nothing the sensor recorded is left out of the report:
   - **cluster**: pods outside the project's namespaces, such as the metrics server of k3s;
   - **node**: processes outside any pod. The API server and the kubelet are here, and so is the container runtime fetching the project's images, which shows whether the registries the project is published on accept a post-quantum key exchange. The runner's own housekeeping is in here too;
   - **sensor**: the PEM itself. It is the only thing the scan adds to the cluster.
+  - **unknown**: handshakes the sensor recorded without the socket they ran on, so that neither the pod nor the peer is known. Seen for the server side of PostgreSQL connections; the same connections are in the report in full from their client side, when the client is a pod.
 
   A peer in bold in that table is a pod of the project: the row is one of the project's connections seen from its other end.
 - A handshake belongs to the project when the process that made or took it runs in a pod of the project's namespaces. Where the sensor could not name the pod of a process, the pod that holds the local address is taken, and the row says "(by address)". A connection between two pods of the project is there twice, once from each end, and is counted twice.
@@ -130,7 +132,9 @@ Only the project's own handshakes are in it; the rest of what the sensor saw is 
 
 - Only the namespaces named are scanned, and only connections that happen while the scan watches. A code path that was not exercised is not in the report.
 - TLS over TCP only. QUIC is not read.
-- The probe starts TLS at once. A port that upgrades to TLS inside its own protocol (PostgreSQL, SMTP, and others that use STARTTLS) is reported as "no TLS" or "open, said nothing" in the first table; its handshakes still appear in the second when something connects to it.
+- The probe starts TLS at once. A port that upgrades to TLS inside its own protocol (PostgreSQL up to 16, SMTP, and others that use STARTTLS) is reported as "no TLS" or "open, said nothing" in the first table; its handshakes still appear in the second when something connects to it. PostgreSQL 17 also takes a TLS handshake directly and is probed like any other TLS port.
+- The probe connects from the node, not from a pod. A NetworkPolicy does not apply to it: a port that the policy closes to every pod is still reported with what it serves.
+- The sensor records a handshake when the answer to the ClientHello arrives. A hello that is never answered leaves no record, so `observed-unanswered` does not count connections to a port that stays silent; the first table shows such a port as "open, said nothing".
 - For TLS 1.2 the sensor does not read the group; such a connection is counted as classical, which it is.
 - The probe is a client without a certificate. A port that demands one is reported with what its handshake allowed up to that point.
 - The scan shows the defaults of one install. A setting that turns a group on or off elsewhere is not found by it.

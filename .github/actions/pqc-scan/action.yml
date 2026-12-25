@@ -89,7 +89,7 @@ outputs:
     description: Connections of the project that used a classical key exchange
     value: ${{ steps.run.outputs.observed-classical }}
   observed-unanswered:
-    description: Handshakes the project started that got no answer
+    description: Handshakes of the project for which the sensor recorded no ServerHello; a hello to a silent port leaves no record and is not in this number
     value: ${{ steps.run.outputs.observed-unanswered }}
   observed-other:
     description: Handshakes of the cluster and the node, listed and not counted
@@ -97,6 +97,9 @@ outputs:
   observed-sensor:
     description: Handshakes of the sensor itself
     value: ${{ steps.run.outputs.observed-sensor }}
+  hello-retries:
+    description: Handshakes in which the server asked for another key share (HelloRetryRequest); each is one connection
+    value: ${{ steps.run.outputs.hello-retries }}
   handshakes-seen:
     description: Every handshake the sensor recorded in the window
     value: ${{ steps.run.outputs.handshakes-seen }}
