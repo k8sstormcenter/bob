@@ -106,11 +106,11 @@ Blue is yours, white is bobctl, green is the result.
 | ![MongoDB](docs/contrast/mongodb.gif) | **MongoDB as unknown to bobctl:** only applicationtype=database. |
 | ![nginx](docs/contrast/nginx2root.gif) | **Nginx2root.** nginx serving static files over TLS, under the same check. |
 
-The GIF at the top of this page is Flux's helm-controller. In each GIF: left, what was tried and detected; middle, the SBoB (allow list as bars, subtract list below); right, D, N and P.
 
-## An SBoB now comes in pieces 🧩
 
-One file per container still works. But `nobody knows everything`: the vendor knows the software, you know your backups, your platform knows your network. So the same SBoB now also ships as a **bundle** of fragments, and everybody writes (and signs) only the piece they actually know.
+## An good SBoB comes in pieces 🧩
+
+Key to getting runtime profiles working is to realize that `nobody knows everything`: the vendor knows the core software, local devs create their own software with/on-top, platform-teams know their network. So, an SBoB is understood as a **bundle** of fragments, and everybody writes (and signs) only the piece they actually understand and own.
 
 | fragment | what's in it | who knows that |
 |---|---|---|
@@ -120,9 +120,8 @@ One file per container still works. But `nobody knows everything`: the vendor kn
 | `runtime` | what runc does to set the container up, before your program even starts | learned per cluster, examples coming |
 
 - One bundle per container, named `<label>-<container>`. The agent glues together every fragment carrying that name.
-- In `example/` the pieces sit right next to the whole: `cp-redis.yaml` = `cp-redis.base.yaml` + `cp-redis.overlay-operations.yaml` + `cp-redis.admission.yaml`. Init containers get their own.
-- `bobctl bundle sbob.yaml --name <label>-<container> -d fragments/` cuts an SBoB into pieces for you.
-- ⚠️ The examples are `unsigned`. The agent only takes a fragment that is signed by a key it trusts for that kind of fragment, and a bundle that doesn't verify means deny-all. Bring your own keys. Signing ships with the agent release on the roadmap above.
+
+(the host can also have fragments)
 
 Here is Prometheus from `example/prometheus`, cut into pieces, with the host fragments of a node next to it and the two labels that bind it all 👇
 
