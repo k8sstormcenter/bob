@@ -42,7 +42,7 @@ jobs:
 To scan what a pull request builds instead of the last release, check the repository out first and install from the working tree. The commands run in the workspace:
 
 ```yaml
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: k8sstormcenter/bob/.github/actions/pqc-scan@<commit>
         with:
           namespaces: kyverno
