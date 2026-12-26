@@ -34,7 +34,7 @@ jobs:
           namespaces: kyverno
           install: |
             helm repo add kyverno https://kyverno.github.io/kyverno/
-            helm install kyverno kyverno/kyverno --version 3.10.0 --namespace kyverno --create-namespace --wait --timeout 10m
+            helm install kyverno kyverno/kyverno --version 3.10.0 --namespace kyverno --create-namespace
 ```
 
 `<commit>` is the full SHA of the commit of this repository you want to run, from the [history of the action](https://github.com/k8sstormcenter/bob/commits/main/.github/actions/pqc-scan). Pin a commit, not a branch: the action runs privileged on your runner.
@@ -46,7 +46,7 @@ To scan what a pull request builds instead of the last release, check the reposi
       - uses: k8sstormcenter/bob/.github/actions/pqc-scan@<commit>
         with:
           namespaces: kyverno
-          install: helm install kyverno ./charts/kyverno --namespace kyverno --create-namespace --wait --timeout 10m
+          install: helm install kyverno ./charts/kyverno --namespace kyverno --create-namespace
 ```
 
 A project that only talks when it has work to do gets that work in `exercise`:
@@ -66,13 +66,24 @@ A project that only talks when it has work to do gets that work in `exercise`:
 | `project` | the repository | Name for the report |
 | `exercise` | | Shell commands that make the project do its work |
 | `observe-seconds` | `60` | How long the project runs before its connections are read |
-| `ready-timeout` | `600` | Seconds each workload may take to become ready |
+| `ready-timeout` | `1800` | Seconds the install may take at most until every workload is ready. The scan stops much earlier when nothing can come of it, see below |
 | `require-pq` | `false` | Fail when there is TLS without a post-quantum key exchange. A port that speaks TLS and refused the probe fails it as well: its key exchange is not known. A port without TLS does not |
 | `k3s-version` | `v1.33.3+k3s1` | k3s release |
-| `pem-image` | pinned by digest | The standalone PEM |
+| `pem-image` | pinned by digest | The standalone PEM, released as PEM Direct. It is signed by its release workflow and carries an SBOM and a build provenance; [how to verify them](https://github.com/k8sstormcenter/pixie/blob/release/pem-direct/v0.1.0-rc.3/src/vizier/services/agent/pem/PEM_DIRECT_VERIFY.md) |
 | `tools-image` | pinned by digest | Base image of the probe |
 | `out-dir` | `$RUNNER_TEMP/pqc-scan` | Directory for the result files |
 | `artifact-name` | `pqc-scan` | Name of the uploaded artifact. Empty uploads nothing |
+
+### Waiting for the install
+
+`install` needs no `--wait` and no `--timeout`: the scan watches the workloads in `namespaces` itself while the commands run. It goes on as soon as all of them are ready, and it keeps waiting as long as something moves: a pod starts, a container gets ready, an image arrives. It stops, with the reason as an annotation, in the job summary and in the output `failure`, when
+
+- a command of `install` fails;
+- a container cannot start as it is (a Secret is missing, its image does not exist, it exits after every start) and nothing else has moved for a minute;
+- nothing at all has moved for six minutes;
+- `ready-timeout` is over.
+
+Use `--wait` only between two charts when the second needs the first, cert-manager for instance.
 
 ## Outputs
 
@@ -159,4 +170,4 @@ The 41 graduated projects in the CNCF landscape on 2026-12-24 ([source](https://
 | Is the cluster or its runtime; the scan sees it only as the other end of a connection | Kubernetes, containerd, CRI-O |
 | A specification, a library or a command-line tool; nothing to install | Buildpacks, CloudEvents, Helm, in-toto, SPIFFE, The Update Framework |
 
-CI in this repository runs the action for Kyverno, Falco and Prometheus (`.github/workflows/ci-pqc-scan-action.yaml`).
+CI in this repository runs the action for CNCF projects whose install failed at first, with the commands that fixed it: Armada, Artifact Hub, Atlantis, Cadence, CAIPE, Capsule and Confidential Containers (`.github/workflows/ci-pqc-scan-action.yaml`).

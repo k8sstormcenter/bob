@@ -15,7 +15,7 @@ namespaces=${NAMESPACES:?namespaces: the namespaces the project installs into}
 install=${INSTALL:?install: the commands that install the project}
 exercise=${EXERCISE:-}
 observe=${OBSERVE_SECONDS:-60}
-ready=${READY_TIMEOUT:-600}
+ready=${READY_TIMEOUT:-1800}
 k3s=${K3S_VERSION:-v1.33.3+k3s1}
 pem=${PEM_IMAGE:?pem-image}
 tools=${TOOLS_IMAGE:?tools-image}
@@ -24,9 +24,19 @@ require=${REQUIRE_PQ:-false}
 mkdir -p "$out"
 step() { printf '\n== %s\n' "$*"; }
 # Failures are annotations on the run, so that the reason is on the run's page and not only in the log.
-die() { echo "::error title=pqc-scan::$*"; exit 1; }
+die() {
+	local why
+	why=$(tr '\n' ' ' <<<"$*")
+	echo "::error title=pqc-scan::$why"
+	[ -z "${GITHUB_OUTPUT:-}" ] || printf 'failure=%s\n' "$why" >>"$GITHUB_OUTPUT"
+	[ -z "${GITHUB_STEP_SUMMARY:-}" ] || printf '## %s: not scanned\n\n```\n%s\n```\n' "$project" "$why" >>"$GITHUB_STEP_SUMMARY"
+	exit 1
+}
 trap 'echo "::error title=pqc-scan::line $LINENO failed: ${BASH_COMMAND:0:200}"' ERR
 case "$observe$ready" in *[!0-9]*) die "observe-seconds and ready-timeout are whole seconds" ;; esac
+
+# shellcheck source=ready.sh
+. "$here/ready.sh"
 
 # The reader of the PEM first: a runner that cannot build it should say so before anything is installed.
 # It is a module of its own: GOWORK=off keeps a go.work of the calling repository out of the build, and
@@ -49,19 +59,14 @@ kubectl wait --for=condition=Ready node --all --timeout=120s
 
 step "standalone PEM"
 sed "s|\${PEM_IMAGE}|$pem|" "$here/pem.yaml" | kubectl apply -f - >/dev/null
-kubectl -n pl rollout status daemonset/vizier-pem --timeout=600s ||
-	{ kubectl -n pl describe pods | tail -30; kubectl -n pl logs daemonset/vizier-pem --tail=60 || true; die "the PEM did not start"; }
+wait_ready "the PEM" 1200 pl
 since=$(date +%s)
 
 step "install $project"
 printf '%s\n' "$install" >"$out/install.sh"
-bash -euo pipefail "$out/install.sh"
+wait_ready "$project" "$ready" "$namespaces" "$out/install.sh"
 for ns in $namespaces; do
 	kubectl get namespace "$ns" >/dev/null 2>&1 || die "namespace $ns does not exist after the install"
-	for w in $(kubectl -n "$ns" get deployments,statefulsets,daemonsets -o name); do
-		kubectl -n "$ns" rollout status "$w" --timeout="${ready}s" ||
-			{ kubectl -n "$ns" get pods -o wide; die "$ns $w did not become ready in ${ready}s"; }
-	done
 done
 
 if [ -n "$exercise" ]; then

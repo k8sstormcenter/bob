@@ -33,7 +33,7 @@ jobs:
           namespaces: kyverno
           install: |
             helm repo add kyverno https://kyverno.github.io/kyverno/
-            helm install kyverno kyverno/kyverno --version 3.10.0 --namespace kyverno --create-namespace --wait --timeout 10m
+            helm install kyverno kyverno/kyverno --version 3.10.0 --namespace kyverno --create-namespace
 ```
 
 The tables are in the run's summary; `report.json`, `report.md` and `cbom.json` are in the artifact `pqc-scan`.
@@ -123,8 +123,7 @@ jobs:
             docker build -t myproject:pr .
             docker save myproject:pr | sudo k3s ctr images import -
             helm install myproject ./charts/myproject --namespace myproject --create-namespace \
-              --set image.repository=myproject --set image.tag=pr --set image.pullPolicy=Never \
-              --wait --timeout 10m
+              --set image.repository=myproject --set image.tag=pr --set image.pullPolicy=Never
 ```
 
 Change the image name, the chart's path and the three `--set` values to what your chart calls them. `pullPolicy=Never` makes sure the pod runs the image that was just built and not one from a registry. This example ran with a one-file TLS server and a two-template chart standing in for a project.
@@ -153,7 +152,7 @@ jobs:
           namespaces: kyverno
           install: |
             helm repo add kyverno https://kyverno.github.io/kyverno/
-            helm install kyverno kyverno/kyverno --version 3.10.0 --namespace kyverno --create-namespace --wait --timeout 10m
+            helm install kyverno kyverno/kyverno --version 3.10.0 --namespace kyverno --create-namespace
 
       - name: Every port of ours that serves TLS gives a post-quantum key exchange
         env:
