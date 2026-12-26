@@ -6,7 +6,8 @@ All trademarks are expressly reserved.
 -->
 We were selected by the eBPF Foundation for their [Community& Advocacy Fellowship](https://ebpf.foundation/ebpf-foundation-announces-2026-community-advocacy-fellowship-recipients/)
 
-[Sovereign-SOC-Chart](https://github.com/k8sstormcenter/soc/blob/main/skaffold.yaml) that contains the runtime security stack, for which this tool is built and there is also a Gardener Shoot extension
+This tool is part of the [Sovereign-SOC-Chart](https://github.com/k8sstormcenter/soc) that contains the e2e runtime security stack
+<img width="2520" height="1560" alt="final-shot-1-of-2-proven-experimental-ne" src="https://github.com/user-attachments/assets/2e0de09c-f985-4312-9170-c64c3c9548df" />
 
 
 BTW: just published a github action for getting a CBOM PQC scanning with PIXIE (takes 2-3 min)
@@ -105,11 +106,11 @@ Blue is yours, white is bobctl, green is the result.
 | ![MongoDB](docs/contrast/mongodb.gif) | **MongoDB as unknown to bobctl:** only applicationtype=database. |
 | ![nginx](docs/contrast/nginx2root.gif) | **Nginx2root.** nginx serving static files over TLS, under the same check. |
 
-The GIF at the top of this page is Flux's helm-controller. In each GIF: left, what was tried and detected; middle, the SBoB (allow list as bars, subtract list below); right, D, N and P.
 
-## An SBoB now comes in pieces 🧩
 
-One file per container still works. But `nobody knows everything`: the vendor knows the software, you know your backups, your platform knows your network. So the same SBoB now also ships as a **bundle** of fragments, and everybody writes (and signs) only the piece they actually know.
+## An good SBoB comes in pieces 🧩
+
+Key to getting runtime profiles working is to realize that `nobody knows everything`: the vendor knows the core software, local devs create their own software with/on-top, platform-teams know their network. So, an SBoB is understood as a **bundle** of fragments, and everybody writes (and signs) only the piece they actually understand and own.
 
 | fragment | what's in it | who knows that |
 |---|---|---|
@@ -119,9 +120,8 @@ One file per container still works. But `nobody knows everything`: the vendor kn
 | `runtime` | what runc does to set the container up, before your program even starts | learned per cluster, examples coming |
 
 - One bundle per container, named `<label>-<container>`. The agent glues together every fragment carrying that name.
-- In `example/` the pieces sit right next to the whole: `cp-redis.yaml` = `cp-redis.base.yaml` + `cp-redis.overlay-operations.yaml` + `cp-redis.admission.yaml`. Init containers get their own.
-- `bobctl bundle sbob.yaml --name <label>-<container> -d fragments/` cuts an SBoB into pieces for you.
-- ⚠️ The examples are `unsigned`. The agent only takes a fragment that is signed by a key it trusts for that kind of fragment, and a bundle that doesn't verify means deny-all. Bring your own keys. Signing ships with the agent release on the roadmap above.
+
+(the host can also have fragments)
 
 Here is Prometheus from `example/prometheus`, cut into pieces, with the host fragments of a node next to it and the two labels that bind it all 👇
 
@@ -155,30 +155,12 @@ Everything now lives under one prefix: `sbob/`. Nothing got lost, the fragment c
 | annotation | what it says |
 |---|---|
 | `sbob/spec-version` | the spec version the document follows, `0.4.0` |
-| `sbob/managed-by: User` | written, not learned: the agent binds it as it is. Exact value. |
+| `sbob/managed-by: User` | means someone signed off on it (or told the auto-generator to explicitely "Accept") |
 | `sbob/host-fingerprint-parts` | the node it was learned on, readable: kernel release and build, OS image, arch, cgroup version, container runtime and version, kubelet version |
 | `sbob/signature`, `sbob/certificate`, `sbob/identity`, `sbob/issuer`, `sbob/timestamp`, `sbob/content` | the signature of a signed fragment. Only on signed fragments. |
 
-**On your pod:** `sbob/user-defined-profile: <label>` binds it to the SBoB `<label>-<container>`.
 
-**Renamed from before**
 
-| was | is now |
-|---|---|
-| `kubescape.io/workload-container-name` | `sbob/workload-container-name` |
-| `kubescape.io/managed-by` | `sbob/managed-by` |
-| `kubescape.io/user-defined-profile` | `sbob/user-defined-profile` |
-| `signature.kubescape.io/{bundle, fragment-class, version, generator, generator-ref, matcher-version}` | gone: they were copies of the `sbob/` labels |
-| `signature.kubescape.io/{signature, certificate, identity, issuer, timestamp, content}` | `sbob/{signature, certificate, identity, issuer, timestamp, content}` |
-
-## Also new
-
-- **Tighter paths.** `/etc/envoy/..⋯` now means the dated ConfigMap directory and nothing else. Before, we had to allow any name in there, which is exactly where an attacker would drop a file. Needs bobctl v0.2.0 or newer and the bob-daemon chart `1.41.0-duckling256` or newer.
-- **runc is not your app.** What the container runtime does to start a container, or to get you in with `kubectl exec`, no longer pollutes the application's profile. It gets its own.
-- **Coming: know what it was learned on.** A node's profile already comes in parts: kernel, packages, container runtime, and your own. Next, each part will say in plain text where it comes from: kernel release and build, the OS and its package database, the runtime and CNI with their versions. Readable by a human, no decoder ring, with a short hash of the same fields next to it for machines. `Specified, not shipped yet`: no agent writes it today.
-- **Same SBoB, different cluster.** Every SBoB gets bound a second time on a fresh cluster with a different CNI and different addresses. If it only alerts there, it wasn't portable: that's the P in D · N · P.
-- **No half-learned profiles.** If the sensor wasn't watching from the container's first breath, `--require-complete` says no.
-- **PostgreSQL sits this round out.** Its learned profile is too fat for storage right now, so it's parked in `.github/contrast/parked.txt` with that reason until storage can take it. The run shows it as parked, with no pass and no fail.
 
 ## Using bobctl
 
