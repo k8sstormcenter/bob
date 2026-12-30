@@ -39,6 +39,11 @@ on:
       capture_host:
         description: capture host profiles (auto = 1 when apps is all, 0 otherwise; or 1 / 0)
         default: auto
+      runner:
+        description: runner image the applications run on; it decides the kernel
+        type: choice
+        options: [ubuntu-22.04, ubuntu-24.04, ubuntu-26.04]
+        default: ubuntu-22.04
   push:
     branches: [main]
     paths:
@@ -164,7 +169,7 @@ jobs:
     name: ${{ matrix.app }}
     needs: [plan, images]
     if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.images.result == 'success' || needs.images.result == 'skipped') }}
-    runs-on: ubuntu-22.04
+    runs-on: ${{ github.event.inputs.runner || 'ubuntu-22.04' }}
     timeout-minutes: 110
     permissions:
       contents: read
@@ -177,6 +182,9 @@ jobs:
       matrix:
         app: ${{ fromJson(needs.plan.outputs.apps) }}
     steps:
+      - name: Kernel
+        run: echo "- kernel $(uname -r), chart ${{ needs.plan.outputs.chart_ver }}" | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
