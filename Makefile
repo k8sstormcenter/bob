@@ -51,7 +51,7 @@ ifneq ($(BOB_LEARN_OK),yes)
 $(error BOB_LEARN_PERIOD must be a Go duration like 15m or 900s, got "$(BOB_LEARN_PERIOD)")
 endif
 endif
-BOB_LEARN_FLAGS := $(if $(BOB_LEARN_PERIOD),--set learningPeriod=$(BOB_LEARN_PERIOD) --set nodeAgent.config.maxLearningPeriod=$(BOB_LEARN_PERIOD))
+BOB_LEARN_FLAGS := $(if $(BOB_LEARN_PERIOD),--set learningPeriod=$(BOB_LEARN_PERIOD))
 
 # Further helm flags, e.g. BOB_EXTRA='--set logger.level=debug'.
 BOB_EXTRA ?=
