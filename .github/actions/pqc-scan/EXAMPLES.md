@@ -12,6 +12,8 @@ One complete workflow, and four changes to it. Copy the workflow to `.github/wor
 | to fail the job on a result | [4](#4-your-own-rule-on-the-result) |
 | to scan many projects from one list | [5](#5-many-projects-from-one-list) |
 
+The sensor image is built in the open in [k8sstormcenter/pixie](https://github.com/k8sstormcenter/pixie), a fork of pixie-io/pixie: [source](https://github.com/k8sstormcenter/pixie/tree/release/pem-direct/v0.1.0-rc.3/src/vizier/services/agent/pem), [release workflow](https://github.com/k8sstormcenter/pixie/blob/release/pem-direct/v0.1.0-rc.3/.github/workflows/pem_direct_release.yaml). Its source is 100 percent Pixie code under [Apache-2.0](https://github.com/k8sstormcenter/pixie/blob/release/pem-direct/v0.1.0-rc.3/LICENSE).
+
 ## 1. A released Helm chart
 
 ```yaml

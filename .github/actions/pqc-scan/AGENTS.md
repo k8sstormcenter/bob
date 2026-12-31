@@ -91,6 +91,10 @@ Do not make a failing run green with `continue-on-error`, with a retry loop arou
 - Do not call a classical result a vulnerability, and do not change the project to turn a row green in the same change. For most ports the key exchange is decided by the Go or OpenSSL version the release was built with; the fix is a rebuild, and that is the maintainers' decision.
 - What the scan does not see is in the README under *What it does not tell you*. Say which of those limits apply to the project, for example a database port that starts TLS inside its own protocol.
 
+## Where the sensor comes from
+
+When a maintainer asks what runs privileged on their runner: the sensor image is built in the open in [k8sstormcenter/pixie](https://github.com/k8sstormcenter/pixie), a fork of pixie-io/pixie: [source](https://github.com/k8sstormcenter/pixie/tree/release/pem-direct/v0.1.0-rc.3/src/vizier/services/agent/pem), [release workflow](https://github.com/k8sstormcenter/pixie/blob/release/pem-direct/v0.1.0-rc.3/.github/workflows/pem_direct_release.yaml). Its source is 100 percent Pixie code under [Apache-2.0](https://github.com/k8sstormcenter/pixie/blob/release/pem-direct/v0.1.0-rc.3/LICENSE). The image is pinned by digest in the action and signed by that workflow; the README links how to verify it.
+
 ## Never
 
 - `pull_request_target`, a write permission, or a secret in this workflow. A workflow that needs one of them is wrong.

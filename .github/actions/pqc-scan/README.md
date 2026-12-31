@@ -7,6 +7,8 @@ The action installs the project on a throwaway k3s on the GitHub runner, the way
 1. **What every port serves.** Every TCP port of every Service and every declared container port in the project's namespaces is asked, with OpenSSL 3.5, which TLS versions and key-exchange groups it accepts, and what a current client gets by default.
 2. **What the project's own connections did.** A standalone PEM, the Pixie edge module run on its own, reads the ClientHello and ServerHello of every handshake on the node from the kernel. That shows the connections the project opens itself: to the API server, to registries, to webhooks, to whatever it is configured to talk to. A project without a single listening TLS port still shows up here.
 
+The sensor image is built in the open in [k8sstormcenter/pixie](https://github.com/k8sstormcenter/pixie), a fork of pixie-io/pixie: [source](https://github.com/k8sstormcenter/pixie/tree/release/pem-direct/v0.1.0-rc.3/src/vizier/services/agent/pem), [release workflow](https://github.com/k8sstormcenter/pixie/blob/release/pem-direct/v0.1.0-rc.3/.github/workflows/pem_direct_release.yaml). Its source is 100 percent Pixie code under [Apache-2.0](https://github.com/k8sstormcenter/pixie/blob/release/pem-direct/v0.1.0-rc.3/LICENSE).
+
 The result is a table in the job summary, and a JSON report, a CycloneDX CBOM and the raw data as an artifact. The cluster exists only on the runner and ends with the job; what the action sends anywhere is the artifact it uploads to the run. The action needs no secret, no account and no image that is not public.
 
 ## Use it in your project
