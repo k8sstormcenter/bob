@@ -4,7 +4,7 @@ For an agent that was asked to add this scan to the CI of a project. People read
 
 ## What you add
 
-One file in the project's repository, `.github/workflows/pqc-scan.yaml`. Nothing else: no secret, no permission beyond `contents: read`, no change to the project's code, chart or other workflows.
+One file in the project's repository, `.github/workflows/pqc-scan.yaml`. A repository that scans a list of projects adds a second one, the list. Nothing else: no secret, no permission beyond `contents: read`, no change to the project's code, chart or other workflows.
 
 ## Find out first
 
@@ -19,15 +19,16 @@ Start from the example that fits and change `install`, `namespaces` and `project
 
 | The project | Start from |
 |---|---|
-| publishes a Helm chart | [example 1](EXAMPLES.md#1-a-released-helm-chart-started-by-hand) |
-| publishes a manifest, or does nothing until it is used | [example 2](EXAMPLES.md#2-a-manifest-and-something-for-the-project-to-do) |
+| publishes a Helm chart | [example 1](EXAMPLES.md#1-a-released-helm-chart) |
+| publishes a manifest, or does nothing until it is used | [example 2](EXAMPLES.md#2-a-manifest-and-work-for-the-project) |
 | wants the scan on pull requests that change the image or the chart | [example 3](EXAMPLES.md#3-the-image-a-pull-request-builds) |
 | wants the job to fail on a result | [example 4](EXAMPLES.md#4-your-own-rule-on-the-result), or `require-pq: true` |
+| is a list of projects scanned from one repository | [example 5](EXAMPLES.md#5-many-projects-from-one-list) |
 
 Keep these as they are in the examples:
 
 - `uses: k8sstormcenter/bob/.github/actions/pqc-scan@<full commit SHA>`. Take the newest commit from the [history of the action](https://github.com/k8sstormcenter/bob/commits/main/.github/actions/pqc-scan). Never a branch name: the action runs privileged on the runner.
-- `permissions: contents: read`, `runs-on: ubuntu-22.04`, a `timeout-minutes`.
+- `permissions: contents: read`, a GitHub-hosted runner (`ubuntu-latest` or `ubuntu-22.04`), a `timeout-minutes`.
 - If the repository pins the actions it uses by commit, pin `actions/checkout` the same way.
 
 Leave these out unless the maintainers ask for them:
@@ -35,6 +36,17 @@ Leave these out unless the maintainers ask for them:
 - `require-pq` or any step that fails the job on a result. The scan is a report first.
 - A schedule.
 - Anything that sends the report somewhere: a commit, a comment, an upload to another service. The artifact of the run is where it lives.
+
+## A list of projects
+
+For a repository that scans many projects, as cncf/sbom does for the CNCF projects:
+
+- One matrix job per project, `fail-fast: false`, and a `max-parallel` so the runners are not all taken at once.
+- `artifact-name: pqc-scan-${{ matrix.project }}`. With the default name every job after the first fails at the upload.
+- Pass only the project names through the job output and read `install` and `namespaces` from the list file inside the scan job. GitHub drops a job output that contains anything matching a secret.
+- Set `k3s-version` once for all projects when one of them needs a newer Kubernetes than the default.
+- To see why a project did not come up, add a step with `if: failure()` and `KUBECONFIG: ${{ runner.temp }}/pqc-scan/kubeconfig`. The cluster is still there until the job ends.
+- One project's install that fails is that project's row to fix in the list. Do not take the project out to make the run green.
 
 ## Run it once before you hand it over
 
@@ -53,7 +65,7 @@ The run is right when:
 - the job is green and its summary starts with `Post-quantum TLS scan: <project>`;
 - *What every declared port serves* has a row for every port you know the project has. A project's port that is missing means a namespace is missing from `namespaces`;
 - *What the project's own connections did* is not empty for a project that talks to anything. If it is empty, the project opened no TLS connection while the scan watched: add `exercise` or raise `observe-seconds`;
-- the artifact `pqc-scan` holds `report.json`, `report.md` and `cbom.json`.
+- the artifact `pqc-scan`, or the name given as `artifact-name`, holds `report.json`, `report.md` and `cbom.json`.
 
 ## When the run fails
 

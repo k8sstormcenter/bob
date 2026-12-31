@@ -11,7 +11,7 @@ The result is a table in the job summary, and a JSON report, a CycloneDX CBOM an
 
 ## Use it in your project
 
-Add one workflow to the project's repository. [EXAMPLES.md](EXAMPLES.md) has four complete ones to start from, and [AGENTS.md](AGENTS.md) is the order of work for an agent that adds the scan to a project. `install` holds the commands a user of the project would type; use the chart, operator or manifest the project publishes, and pin the version.
+Add one workflow to the project's repository. [EXAMPLES.md](EXAMPLES.md) has five to start from, one of them for a list of projects, and [AGENTS.md](AGENTS.md) is the order of work for an agent that adds the scan to a project. `install` holds the commands a user of the project would type; use the chart, operator or manifest the project publishes, and pin the version.
 
 ```yaml
 name: pqc-scan
@@ -71,8 +71,8 @@ A project that only talks when it has work to do gets that work in `exercise`:
 | `k3s-version` | `v1.33.3+k3s1` | k3s release |
 | `pem-image` | pinned by digest | The standalone PEM, released as PEM Direct. It is signed by its release workflow and carries an SBOM and a build provenance; [how to verify them](https://github.com/k8sstormcenter/pixie/blob/release/pem-direct/v0.1.0-rc.3/src/vizier/services/agent/pem/PEM_DIRECT_VERIFY.md) |
 | `tools-image` | pinned by digest | Base image of the probe |
-| `out-dir` | `$RUNNER_TEMP/pqc-scan` | Directory for the result files |
-| `artifact-name` | `pqc-scan` | Name of the uploaded artifact. Empty uploads nothing |
+| `out-dir` | `$RUNNER_TEMP/pqc-scan` | Directory for the result files. The cluster's `kubeconfig` is in it until the job ends |
+| `artifact-name` | `pqc-scan` | Name of the uploaded artifact. Empty uploads nothing. Give every job of a matrix its own name |
 
 ### Waiting for the install
 
@@ -156,7 +156,7 @@ Only the project's own handshakes are in it; the rest of what the sensor saw is 
 
 ## What it needs
 
-- A GitHub-hosted `ubuntu-22.04` runner, or a Linux machine with `sudo`, Docker, Go, `jq`, `kubectl` and `helm`. The sensor loads eBPF programs and runs privileged; do not point the action at a machine you share.
+- A GitHub-hosted `ubuntu-22.04` or `ubuntu-latest` runner, or a Linux machine with `sudo`, Docker, Go, `jq`, `kubectl` and `helm`. The sensor loads eBPF programs and runs privileged; do not point the action at a machine you share.
 - In the CI runs so far each of the three projects took about three minutes, install included.
 - Network access to GitHub, to the registries of the project's images, to `ghcr.io` for the sensor and to the Alpine package mirror for OpenSSL.
 
