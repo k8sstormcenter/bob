@@ -337,7 +337,7 @@ jobs:
   examples:
     name: Example SBoBs
     needs: [contrast]
-    if: ${{ always() && needs.contrast.result != 'cancelled' && github.event.action != 'candidate-set-verify' && (github.event.inputs.apps || 'all') == 'all' }}
+    if: ${{ always() && needs.contrast.result != 'cancelled' && github.event.action != 'candidate-set-verify' && (github.event.inputs.apps || 'all') == 'all' && (github.event.inputs.clusters || 'k3s to k3s-cilium') == 'k3s to k3s-cilium' }}
     runs-on: ubuntu-24.04
     continue-on-error: true
     permissions:
