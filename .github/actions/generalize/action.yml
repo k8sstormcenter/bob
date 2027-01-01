@@ -115,6 +115,7 @@ runs:
           K=.github/contrast/demo-keys
           mkdir -p out/bundle-keys
           cp "$K/root.pem" out/bundle-keys/root.pem; cp "$K/vendor.pem" out/bundle-keys/base.pem; cp "$K/operator.pem" out/bundle-keys/operator.pem
+          cp "$K/vendor.crt" out/bundle-keys/base.crt; cp "$K/operator.crt" out/bundle-keys/operator.crt
           for k in root base operator; do openssl pkey -in "out/bundle-keys/$k.pem" -pubout -out "out/bundle-keys/$k.pem.pub"; done
           cp .github/contrast/trust-policy.signed.json out/bundle-keys/trust-policy.signed.json
           { echo "PUBLISH_SIGNED=1"; echo "PUBLISH_SIGNED_CONTENT=1"; } >> "$GITHUB_ENV"

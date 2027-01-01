@@ -20,6 +20,8 @@ read this directory.
 | `vendor.pem` | Profiles: signs the `base`-class learned profile. Rules: signs `overlay`-class bundle rules. |
 | `operator.pem` | Profiles: signs `admission`- and `overlay`-class fragments. Rules: signs the `base`-class user baseline. |
 
+`vendor.crt` and `operator.crt` are the self-signed certificates of `vendor.pem` and `operator.pem` (subject `local-key`, valid 2026 to 2046). Every fragment signed in the Contrast workflow carries them, so the certificate of an example SBoB changes only when the key does.
+
 ## Never do this in a real cluster
 
 - Do **not** run a real workload against a `node-agent` image that embeds
