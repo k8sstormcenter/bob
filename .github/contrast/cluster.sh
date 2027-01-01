@@ -67,8 +67,14 @@ up() {
   echo "cluster: $what, pods $(kubectl get nodes -o jsonpath='{.items[0].spec.podCIDR}')${runc:+, runc at $runc}"
 }
 
+import() {
+  [ -f /tmp/cluster.env ] && . /tmp/cluster.env
+  if [ "${CLUSTER_KIND:-k3s}" = k0s ]; then sudo k0s ctr images import -; else sudo k3s ctr images import -; fi
+}
+
 case "${1:-}" in
   up) up "${2:-k3s}" ;;
   down) down ;;
-  *) echo "usage: cluster.sh up <k3s|k3s-cilium|k0s> | down"; exit 2 ;;
+  import) import ;;
+  *) echo "usage: cluster.sh up <k3s|k3s-cilium|k0s> | down | import"; exit 2 ;;
 esac
