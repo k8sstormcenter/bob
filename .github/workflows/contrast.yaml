@@ -33,14 +33,14 @@ on:
         description: seconds of usual traffic before the simulation (empty = the action's default, 240)
         default: ''
       skip_portability:
-        description: skip the second cluster Cilium rebuild for Portability measurement
+        description: skip the second cluster rebuild for Portability measurement
         type: boolean
         default: false
-      second_cluster:
-        description: what the second cluster runs for the Portability measurement
+      clusters:
+        description: the cluster the SBoBs are learned on, then the cluster they are bound on for Portability
         type: choice
-        options: [cilium, k0s]
-        default: cilium
+        options: [k3s to k3s-cilium, k3s to k0s, k0s to k3s]
+        default: k3s to k3s-cilium
       capture_host:
         description: capture host profiles (auto = 1 when apps is all, 0 otherwise; or 1 / 0)
         default: auto
@@ -214,6 +214,7 @@ jobs:
           bobctl-tag: ${{ needs.plan.outputs.bobctl_tag }}
           bobctl-sha256: ${{ needs.plan.outputs.bobctl_sha256 }}
           chart-ver: ${{ needs.plan.outputs.chart_ver }}
+          cluster: ${{ github.event.inputs.clusters == 'k0s to k3s' && 'k0s' || 'k3s' }}
           learn: ${{ github.event.inputs.learn || '600' }}
           capture-host: ${{ needs.plan.outputs.capture_host }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -231,7 +232,7 @@ jobs:
           app: ${{ matrix.app }}
           replay: ${{ github.event.inputs.replay || '240' }}
           skip-portability: ${{ github.event.action == 'candidate-set-verify' && 'true' || github.event.inputs.skip_portability || 'false' }}
-          second-cluster: ${{ github.event.inputs.second_cluster || 'cilium' }}
+          second-cluster: ${{ github.event.inputs.clusters == 'k3s to k0s' && 'k0s' || github.event.inputs.clusters == 'k0s to k3s' && 'k3s' || 'k3s-cilium' }}
           capture-host: ${{ needs.plan.outputs.capture_host }}
           chart-ver: ${{ needs.plan.outputs.chart_ver }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
