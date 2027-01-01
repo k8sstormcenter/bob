@@ -1,0 +1,508 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+metadata:
+  annotations:
+    sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#86~22.04.1-Ubuntu SMP Thu Dec  3 01:05:53 UTC 2026","kernelRelease":"6.8.0-1077-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+    sbob/certificate: "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJYRENDQVFLZ0F3SUJBZ0lSQUkrV1dIWVVGSXdjR2tDeEFhTlNxUGt3Q2dZSUtvWkl6ajBFQXdJd0ZERVMKTUJBR0ExVUVBeE1KYkc5allXd3RhMlY1TUI0WERUSTNNREV3TVRBeU5UTXdOMW9YRFRJNE1ERXdNVEF5TlRNdwpOMW93RkRFU01CQUdBMVVFQXhNSmJHOWpZV3d0YTJWNU1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEClFnQUVGblhoTzlwWGdJOE9tREl4OGI1VUtCRnhKQkhzc2dEc2FLK0xJcmxKSnl2ZjY5bHpQUXZGUXY5bXhpOHMKWnorSW9FODd2aC83a1lqNkpOZW84c1lhK0tNMU1ETXdEZ1lEVlIwUEFRSC9CQVFEQWdlQU1CTUdBMVVkSlFRTQpNQW9HQ0NzR0FRVUZCd01ETUF3R0ExVWRFd0VCL3dRQ01BQXdDZ1lJS29aSXpqMEVBd0lEU0FBd1JRSWhBTlBpCmswdGx0SHlMelRBc1p2clRNTzNRWlk4ZkRHd3ZxN2hnQk1UNldRdnhBaUFWYmZkblR5Zk52UFp1MmtvSmsyd1gKQjFjbHc4KzdHUi9ORTNaczZGajhxUT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K"
+    sbob/content: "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"
+    sbob/identity: "local-key"
+    sbob/issuer: "local"
+    sbob/signature: "MEQCIF1un3d9BJAG3CnHvf+srqprd3Gk/YbYQDuPj6glRL9IAiBlg8RwEJ0pEfacp2wOiUd+Gfl7d8gYz3qrqHlynEjCsg=="
+    sbob/timestamp: "1798771987"
+  labels:
+    sbob/bundle: sim-elk-elasticsearch
+    sbob/fragment-class: base
+    sbob/fragment-type: container
+    sbob/generator: bobctl
+    sbob/generator-ref: 246a38c
+    sbob/host-fingerprint: 07d84c3b4588be1881a5a4417ed342ad
+    sbob/matcher-version: b8bd756992d2e456
+    sbob/subject-type: container
+    sbob/version: "1"
+    sbob/workload-container-name: elasticsearch
+  name: sim-elk-elasticsearch-base
+  namespace: sim-elk
+spec:
+  architectures:
+    - amd64
+  capabilities:
+    - CAP_DAC_OVERRIDE
+    - CAP_NET_ADMIN
+    - CAP_SYS_ADMIN
+  egress: null
+  endpoints: null
+  execs:
+    - {args: [/usr/bin/bash, -c, /mnt/elastic-internal/scripts/pre-stop-hook-script.sh], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash -c /mnt/elastic-internal/scripts/pre-stop-hook-script\.sh, path: /usr/bin/bash}
+    - {args: [/usr/bin/bash, /mnt/elastic-internal/scripts/pre-stop-hook-script.sh], path: /usr/bin/bash}
+    - {argsRegex: /usr/bin/bash /mnt/elastic-internal/scripts/pre-stop-hook-script\.sh, path: /usr/bin/bash}
+    - {args: [/usr/local/bin/docker-entrypoint.sh, ⋯⋯], path: /usr/bin/bash}
+    - {argsRegex: '/usr/local/bin/docker-entrypoint\.sh( [^ ]*)*', path: /usr/bin/bash}
+    - {args: [/usr/share/elasticsearch/bin/elasticsearch], path: /usr/bin/bash}
+    - {argsRegex: /usr/share/elasticsearch/bin/elasticsearch, path: /usr/bin/bash}
+    - {args: [/mnt/elastic-internal/scripts/pre-stop-hook-script.sh], path: /usr/bin/coreutils}
+    - {argsRegex: /mnt/elastic-internal/scripts/pre-stop-hook-script\.sh, path: /usr/bin/coreutils}
+    - {args: [/usr/bin/basename, /usr/share/elasticsearch/bin], path: /usr/bin/coreutils}
+    - {argsRegex: /usr/bin/basename /usr/share/elasticsearch/bin, path: /usr/bin/coreutils}
+    - {args: [/usr/bin/cut, -d, "=", -f, ⋯], path: /usr/bin/coreutils}
+    - {argsRegex: '/usr/bin/cut -d = -f [A-Za-z0-9._-]+', path: /usr/bin/coreutils}
+    - {args: [/usr/bin/cut, -f, ⋯, -d, ' '], path: /usr/bin/coreutils}
+    - {argsRegex: '/usr/bin/cut -f [A-Za-z0-9._-]+ -d \x20', path: /usr/bin/coreutils}
+    - {args: [/usr/bin/date, +%s], path: /usr/bin/coreutils}
+    - {argsRegex: /usr/bin/date \+%s, path: /usr/bin/coreutils}
+    - {args: [/usr/bin/date, --iso-8601=seconds], path: /usr/bin/coreutils}
+    - {argsRegex: /usr/bin/date --iso-8601=seconds, path: /usr/bin/coreutils}
+    - {args: [/usr/bin/dirname, /usr/share/elasticsearch/bin], path: /usr/bin/coreutils}
+    - {argsRegex: /usr/bin/dirname /usr/share/elasticsearch/bin, path: /usr/bin/coreutils}
+    - {args: [/usr/bin/dirname, /usr/share/elasticsearch/bin/elasticsearch], path: /usr/bin/coreutils}
+    - {argsRegex: /usr/bin/dirname /usr/share/elasticsearch/bin/elasticsearch, path: /usr/bin/coreutils}
+    - {args: [/usr/bin/mktemp], path: /usr/bin/coreutils}
+    - {argsRegex: /usr/bin/mktemp, path: /usr/bin/coreutils}
+    - {args: [/usr/bin/rm, -f, /tmp/⋯], path: /usr/bin/coreutils}
+    - {argsRegex: '/usr/bin/rm -f /tmp/[A-Za-z0-9._-]+', path: /usr/bin/coreutils}
+    - {args: [/usr/bin/sleep, ⋯], path: /usr/bin/coreutils}
+    - {argsRegex: '/usr/bin/sleep [A-Za-z0-9._-]+', path: /usr/bin/coreutils}
+    - {args: [/usr/bin/tee, /proc/⋯/fd/⋯], path: /usr/bin/coreutils}
+    - {argsRegex: '/usr/bin/tee /proc/[^/ ]*/fd/[^/ ]*', path: /usr/bin/coreutils}
+    - {args: [/usr/bin/tr, -d, '"'], path: /usr/bin/coreutils}
+    - {argsRegex: /usr/bin/tr -d ", path: /usr/bin/coreutils}
+    - {args: [/usr/bin/uname, -s], path: /usr/bin/coreutils}
+    - {argsRegex: /usr/bin/uname -s, path: /usr/bin/coreutils}
+    - {argsRegex: '/usr/bin/curl -k -sS -o /tmp/[A-Za-z0-9._-]+ -w %\{http_code\} -X GET http://el-es-internal-http\.sim-elk\.svc:9200/_nodes/[A-Za-z0-9_-]+/shutdown -u [A-Za-z0-9._:=+@-]+', path: /usr/bin/curl}
+    - {argsRegex: "/usr/bin/curl -k -sS -o /tmp/[A-Za-z0-9._-]+ -w %\\{http_code\\} -X PUT http://el-es-internal-http\\.sim-elk\\.svc:9200/_nodes/[A-Za-z0-9_-]+/shutdown -u [A-Za-z0-9._:=+@-]+ -H Content-Type:\\x20application/json -d\n\\{\n\\x20\\x20\"type\":\\x20\"restart\",\n\\x20\\x20\"reason\":\\x20\"pre-stop\\x20hook\"\n\\}", path: /usr/bin/curl}
+    - {args: [/usr/bin/curl, -k, -sS, -o, /tmp/⋯, -w, '%{http_code}', -X, GET, 'http://el-es-internal-http.sim-elk.svc:9200/_cat/nodes?full_id=true&h=id,name', -u, ⋯], path: /usr/bin/curl}
+    - {argsRegex: '/usr/bin/curl -k -sS -o /tmp/[A-Za-z0-9._-]+ -w %\{http_code\} -X GET http://el-es-internal-http\.sim-elk\.svc:9200/_cat/nodes\?full_id=true&h=id,name -u [A-Za-z0-9._:=+@-]+', path: /usr/bin/curl}
+    - {args: [/usr/bin/curl, -k, -sS, -o, /tmp/⋯, -w, '%{http_code}', -X, GET, 'http://el-es-internal-http.sim-elk.svc:9200/_nodes/Xsac2bBhQOSp4boxjlKIIw/shutdown', -u, ⋯], path: /usr/bin/curl}
+    - {argsRegex: '/usr/bin/curl -k -sS -o /tmp/[^/ ]* -w %\{http_code\} -X GET http://el-es-internal-http\.sim-elk\.svc:9200/_nodes/Xsac2bBhQOSp4boxjlKIIw/shutdown -u [^ ]*', path: /usr/bin/curl}
+    - {args: [/usr/bin/curl, -k, -sS, -o, /tmp/⋯, -w, '%{http_code}', -X, PUT, 'http://el-es-internal-http.sim-elk.svc:9200/_nodes/Xsac2bBhQOSp4boxjlKIIw/shutdown', -u, ⋯, -H, 'Content-Type: application/json', "-d\n{\n  \"type\": \"restart\",\n  \"reason\": \"pre-stop hook\"\n}"], path: /usr/bin/curl}
+    - {argsRegex: "/usr/bin/curl -k -sS -o /tmp/[^/ ]* -w %\\{http_code\\} -X PUT http://el-es-internal-http\\.sim-elk\\.svc:9200/_nodes/Xsac2bBhQOSp4boxjlKIIw/shutdown -u [^ ]* -H Content-Type:\\x20application/json -d\n\\{\n\\x20\\x20\"type\":\\x20\"restart\",\n\\x20\\x20\"reason\":\\x20\"pre-stop\\x20hook\"\n\\}", path: /usr/bin/curl}
+    - {args: [/usr/bin/grep, -q, -v, '"nodes":\[\]', /tmp/⋯], path: /usr/bin/grep}
+    - {argsRegex: '/usr/bin/grep -q -v "nodes":\\\[\\\] /tmp/[A-Za-z0-9._-]+', path: /usr/bin/grep}
+    - {args: [/usr/bin/grep, -q, -v, IN_PROGRESS\|STALLED, /tmp/⋯], path: /usr/bin/grep}
+    - {argsRegex: '/usr/bin/grep -q -v IN_PROGRESS\\\|STALLED /tmp/[A-Za-z0-9._-]+', path: /usr/bin/grep}
+    - {args: [/usr/bin/grep, el-es-default-0, /tmp/⋯], path: /usr/bin/grep}
+    - {argsRegex: '/usr/bin/grep el-es-default-0 /tmp/[A-Za-z0-9._-]+', path: /usr/bin/grep}
+    - {args: [/usr/bin/grep, elasticsearch.k8s.elastic.co/version, /mnt/elastic-internal/downward-api/labels], path: /usr/bin/grep}
+    - {argsRegex: /usr/bin/grep elasticsearch\.k8s\.elastic\.co/version /mnt/elastic-internal/downward-api/labels, path: /usr/bin/grep}
+    - {args: [/bin/tini, ⋯⋯], path: /usr/bin/tini}
+    - {argsRegex: '/bin/tini( [^ ]*)*', path: /usr/bin/tini}
+    - {args: [/usr/share/elasticsearch/jdk/bin/java, -Des.networkaddress.cache.ttl=60, -Des.networkaddress.cache.negative.ttl=10, '-XX:+AlwaysPreTouch', -Xss1m, -Djava.awt.headless=true, -Dfile.encoding=UTF-8, -Djna.nosys=true, '-XX:-OmitStackTraceInFastThrow', -Dio.netty.noUnsafe=true, -Dio.netty.noKeySetOptimization=true, -Dio.netty.recycler.maxCapacityPerThread=0, --add-opens=org.apache.lucene.core/org.apache.lucene.codecs.lucene99=org.elasticsearch.server, --add-opens=org.apache.lucene.core/org.apache.lucene.codecs.hnsw=org.elasticsearch.server, --add-opens=org.apache.lucene.core/org.apache.lucene.internal.vectorization=org.elasticsearch.server, -Dlog4j.shutdownHookEnabled=false, -Dlog4j2.disable.jmx=true, -Dlog4j2.formatMsgNoLookups=true, -Djava.locale.providers=CLDR, -Dorg.apache.lucene.vectorization.upperJavaFeatureVersion=25], path: /usr/share/elasticsearch/jdk/bin/java}
+    - {argsRegex: '/usr/share/elasticsearch/jdk/bin/java -Des\.networkaddress\.cache\.ttl=60 -Des\.networkaddress\.cache\.negative\.ttl=10 -XX:\+AlwaysPreTouch -Xss1m -Djava\.awt\.headless=true -Dfile\.encoding=UTF-8 -Djna\.nosys=true -XX:-OmitStackTraceInFastThrow -Dio\.netty\.noUnsafe=true -Dio\.netty\.noKeySetOptimization=true -Dio\.netty\.recycler\.maxCapacityPerThread=0 --add-opens=org\.apache\.lucene\.core/org\.apache\.lucene\.codecs\.lucene99=org\.elasticsearch\.server --add-opens=org\.apache\.lucene\.core/org\.apache\.lucene\.codecs\.hnsw=org\.elasticsearch\.server --add-opens=org\.apache\.lucene\.core/org\.apache\.lucene\.internal\.vectorization=org\.elasticsearch\.server -Dlog4j\.shutdownHookEnabled=false -Dlog4j2\.disable\.jmx=true -Dlog4j2\.formatMsgNoLookups=true -Djava\.locale\.providers=CLDR -Dorg\.apache\.lucene\.vectorization\.upperJavaFeatureVersion=25', path: /usr/share/elasticsearch/jdk/bin/java}
+    - {args: [/usr/share/elasticsearch/jdk/bin/java, '-XX:+UseG1GC', -Djava.io.tmpdir=/tmp/elasticsearch-6656231412774790080, --add-modules=jdk.incubator.vector, -Dorg.apache.lucene.store.defaultReadAdvice=normal, -Dorg.apache.lucene.store.MMapDirectory.sharedArenaMaxPermits=1, '-XX:+HeapDumpOnOutOfMemoryError', '-XX:+ExitOnOutOfMemoryError', '-XX:ErrorFile=hs_err_pid%p.log', '-Xlog:gc*,gc+age=trace,safepoint:file=gc.log:utctime,level,pid,tags:filecount=32,filesize=64m', '-XX:+PrintFlagsFinal', -version], path: /usr/share/elasticsearch/jdk/bin/java}
+    - {argsRegex: '/usr/share/elasticsearch/jdk/bin/java -XX:\+UseG1GC -Djava\.io\.tmpdir=/tmp/elasticsearch-[0-9A-Fa-f-]+ --add-modules=jdk\.incubator\.vector -Dorg\.apache\.lucene\.store\.defaultReadAdvice=normal -Dorg\.apache\.lucene\.store\.MMapDirectory\.sharedArenaMaxPermits=1 -XX:\+HeapDumpOnOutOfMemoryError -XX:\+ExitOnOutOfMemoryError -XX:ErrorFile=hs_err_pid%p\.log -Xlog:gc\*,gc\+age=trace,safepoint:file=gc\.log:utctime,level,pid,tags:filecount=32,filesize=64m -XX:\+PrintFlagsFinal -version', path: /usr/share/elasticsearch/jdk/bin/java}
+    - {args: [/usr/share/elasticsearch/jdk/bin/java, '-XX:+UseG1GC', -Djava.io.tmpdir=/tmp/elasticsearch-6656231412774790080, --add-modules=jdk.incubator.vector, -Dorg.apache.lucene.store.defaultReadAdvice=normal, -Dorg.apache.lucene.store.MMapDirectory.sharedArenaMaxPermits=1, '-XX:+HeapDumpOnOutOfMemoryError', '-XX:+ExitOnOutOfMemoryError', '-XX:ErrorFile=hs_err_pid%p.log', '-Xlog:gc*,gc+age=trace,safepoint:file=gc.log:utctime,level,pid,tags:filecount=32,filesize=64m', -Xms974m, -Xmx974m, '-XX:+PrintFlagsFinal', -version], path: /usr/share/elasticsearch/jdk/bin/java}
+    - {argsRegex: '/usr/share/elasticsearch/jdk/bin/java -XX:\+UseG1GC -Djava\.io\.tmpdir=/tmp/elasticsearch-[0-9A-Fa-f-]+ --add-modules=jdk\.incubator\.vector -Dorg\.apache\.lucene\.store\.defaultReadAdvice=normal -Dorg\.apache\.lucene\.store\.MMapDirectory\.sharedArenaMaxPermits=1 -XX:\+HeapDumpOnOutOfMemoryError -XX:\+ExitOnOutOfMemoryError -XX:ErrorFile=hs_err_pid%p\.log -Xlog:gc\*,gc\+age=trace,safepoint:file=gc\.log:utctime,level,pid,tags:filecount=32,filesize=64m -Xms974m -Xmx974m -XX:\+PrintFlagsFinal -version', path: /usr/share/elasticsearch/jdk/bin/java}
+    - {args: [/usr/share/elasticsearch/jdk/bin/java, -Xms4m, -Xmx64m, '-XX:+UseSerialGC', -Dcli.name=server, -Dcli.script=/usr/share/elasticsearch/bin/elasticsearch, -Dcli.libs=lib/tools/server-cli, -Des.path.home=/usr/share/elasticsearch, -Des.path.conf=/usr/share/elasticsearch/config, -Des.distribution.type=docker, -Des.java.type=bundled JDK, -cp, '/usr/share/elasticsearch/lib/*:/usr/share/elasticsearch/lib/cli-launcher/*', org.elasticsearch.launcher.CliToolLauncher], path: /usr/share/elasticsearch/jdk/bin/java}
+    - {argsRegex: '/usr/share/elasticsearch/jdk/bin/java -Xms4m -Xmx64m -XX:\+UseSerialGC -Dcli\.name=server -Dcli\.script=/usr/share/elasticsearch/bin/elasticsearch -Dcli\.libs=lib/tools/server-cli -Des\.path\.home=/usr/share/elasticsearch -Des\.path\.conf=/usr/share/elasticsearch/config -Des\.distribution\.type=docker -Des\.java\.type=bundled\x20JDK -cp /usr/share/elasticsearch/lib/\*:/usr/share/elasticsearch/lib/cli-launcher/\* org\.elasticsearch\.launcher\.CliToolLauncher', path: /usr/share/elasticsearch/jdk/bin/java}
+    - {args: [/usr/share/elasticsearch/jdk/lib/jspawnhelper, ⋯, ⋯], path: /usr/share/elasticsearch/jdk/lib/jspawnhelper}
+    - {argsRegex: '/usr/share/elasticsearch/jdk/lib/jspawnhelper [A-Za-z0-9._:=+@-]+ [A-Za-z0-9._:=+@-]+', path: /usr/share/elasticsearch/jdk/lib/jspawnhelper}
+    - {args: [/usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller], path: /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller}
+    - {argsRegex: /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller, path: /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller}
+  identifiedCallStacks: null
+  imageID: docker.elastic.co/elasticsearch/elasticsearch@sha256:4f6bdcb742e892539c6ac49b0dd3e4e182e90218546e8c6a22db378c344acb60
+  imageTag: docker.elastic.co/elasticsearch/elasticsearch:9.3.0
+  ingress: null
+  opens:
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /dev/null, processes: [/usr/bin/bash]}
+    - {flags: [O_RDONLY], path: /dev/random, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_NONBLOCK, O_RDWR], path: /dev/tty, processes: [/usr/bin/bash]}
+    - {flags: [O_RDONLY], path: /dev/urandom, processes: [/usr/bin/coreutils, /usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/gai.conf, processes: [/usr/bin/bash, /usr/bin/coreutils, /usr/bin/curl, /usr/bin/grep, /usr/bin/tini, /usr/share/elasticsearch/jdk/bin/java, /usr/share/elasticsearch/jdk/lib/jspawnhelper, /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/usr/bin/bash, /usr/bin/coreutils, /usr/bin/curl, /usr/bin/grep, /usr/bin/tini, /usr/share/elasticsearch/jdk/bin/java, /usr/share/elasticsearch/jdk/lib/jspawnhelper, /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/host.conf, processes: [/usr/bin/bash, /usr/bin/coreutils, /usr/bin/curl, /usr/bin/grep, /usr/bin/tini, /usr/share/elasticsearch/jdk/bin/java, /usr/share/elasticsearch/jdk/lib/jspawnhelper, /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/usr/bin/bash, /usr/bin/coreutils, /usr/bin/curl, /usr/bin/grep, /usr/bin/tini, /usr/share/elasticsearch/jdk/bin/java, /usr/share/elasticsearch/jdk/lib/jspawnhelper, /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache, processes: [/usr/bin/bash, /usr/bin/coreutils, /usr/bin/curl, /usr/bin/grep, /usr/bin/tini, /usr/share/elasticsearch/jdk/bin/java, /usr/share/elasticsearch/jdk/lib/jspawnhelper, /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/localtime, processes: [/usr/bin/bash, /usr/bin/coreutils, /usr/bin/curl, /usr/bin/grep, /usr/bin/tini, /usr/share/elasticsearch/jdk/bin/java, /usr/share/elasticsearch/jdk/lib/jspawnhelper, /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/mtab, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/usr/bin/bash, /usr/bin/coreutils, /usr/bin/curl, /usr/bin/grep, /usr/bin/tini, /usr/share/elasticsearch/jdk/bin/java, /usr/share/elasticsearch/jdk/lib/jspawnhelper, /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/usr/bin/bash, /usr/bin/curl, /usr/bin/grep, /usr/bin/tini, /usr/share/elasticsearch/jdk/bin/java, /usr/share/elasticsearch/jdk/lib/jspawnhelper, /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller]}
+    - {flags: [O_RDONLY], path: /etc/pki/ca-trust/extracted/java/cacerts, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_RDONLY], path: /etc/pki/tls/openssl.cnf, processes: [/usr/bin/curl]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /etc/pki/tls/openssl.d, processes: [/usr/bin/curl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/protocols, processes: [/usr/bin/bash, /usr/bin/coreutils, /usr/bin/curl, /usr/bin/grep, /usr/bin/tini, /usr/share/elasticsearch/jdk/bin/java, /usr/share/elasticsearch/jdk/lib/jspawnhelper, /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/usr/bin/bash, /usr/bin/coreutils, /usr/bin/curl, /usr/bin/grep, /usr/bin/tini, /usr/share/elasticsearch/jdk/bin/java, /usr/share/elasticsearch/jdk/lib/jspawnhelper, /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/services, processes: [/usr/bin/bash, /usr/bin/coreutils, /usr/bin/curl, /usr/bin/grep, /usr/bin/tini, /usr/share/elasticsearch/jdk/bin/java, /usr/share/elasticsearch/jdk/lib/jspawnhelper, /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib64/*, processes: [/usr/bin/bash]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib64/*, processes: [/usr/bin/bash, /usr/bin/coreutils, /usr/bin/curl, /usr/bin/grep, /usr/bin/tini, /usr/share/elasticsearch/jdk/bin/java, /usr/share/elasticsearch/jdk/lib/jspawnhelper]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib64/*, processes: [/usr/bin/coreutils]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib64/*, processes: [/usr/bin/coreutils, /usr/bin/curl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib64/*, processes: [/usr/bin/curl]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib64/*, processes: [/usr/bin/curl, /usr/share/elasticsearch/jdk/bin/java, /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib64/*, processes: [/usr/bin/grep]}
+    - {flags: [MAPPED], path: /lib64/*, processes: [/usr/bin/tini, /usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib64/*, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib64/*, processes: [/usr/share/elasticsearch/jdk/bin/java, /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller]}
+    - {flags: [O_NOCTTY, O_RDONLY], path: /mnt/elastic-internal/downward-api/..⋯/labels, processes: [/usr/bin/grep]}
+    - {flags: [O_RDONLY], path: /mnt/elastic-internal/elasticsearch-config/..⋯/elasticsearch.yml, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_RDONLY], path: /mnt/elastic-internal/pod-mounted-users/..⋯/elastic-internal-pre-stop, processes: [/usr/bin/bash]}
+    - {flags: [O_RDONLY], path: /mnt/elastic-internal/scripts/..⋯/pre-stop-hook-script.sh, processes: [/usr/bin/bash]}
+    - {flags: [O_RDONLY], path: /mnt/elastic-internal/unicast-hosts/..⋯/unicast_hosts.txt, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_RDONLY], path: /mnt/elastic-internal/xpack-file-realm/..⋯/roles.yml, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_RDONLY], path: /mnt/elastic-internal/xpack-file-realm/..⋯/service_tokens, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_RDONLY], path: /mnt/elastic-internal/xpack-file-realm/..⋯/users, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_RDONLY], path: /mnt/elastic-internal/xpack-file-realm/..⋯/users_roles, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_RDONLY], path: /proc/cgroups, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/cpuinfo, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_RDONLY], path: /proc/diskstats, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/filesystems, processes: [/usr/bin/coreutils, /usr/bin/curl]}
+    - {flags: [O_RDONLY], path: /proc/loadavg, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/meminfo, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/stat, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_RDONLY], path: /proc/sys/crypto/fips_enabled, processes: [/usr/bin/curl]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/vm/mmap_min_addr, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/vm/overcommit_memory, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/cgroup, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_RDWR, O_TRUNC, O_WRONLY], path: /proc/⋯/coredump_filter, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /proc/⋯/fd, processes: [/usr/share/elasticsearch/jdk/bin/java, /usr/share/elasticsearch/jdk/lib/jspawnhelper]}
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /proc/⋯/fd/⋯, processes: [/usr/bin/coreutils]}
+    - {flags: [O_RDONLY], path: /proc/⋯/maps, processes: [/usr/bin/grep]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/mountinfo, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/mounts, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_RDONLY], path: /proc/⋯/net/*, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_RDONLY], path: /proc/⋯/stat, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_RDONLY], path: /proc/⋯/status, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /sys/devices/*, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /sys/kernel/mm/hugepages, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/enabled, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/shmem_enabled, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [MAPPED, O_APPEND, O_CLOEXEC, O_CREAT, O_DIRECTORY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /tmp/*, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /tmp/*, processes: [/usr/share/elasticsearch/jdk/bin/java, /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller]}
+    - {flags: [O_CREAT, O_EXCL, O_NOCTTY, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /tmp/⋯, processes: [/usr/bin/coreutils, /usr/bin/curl, /usr/bin/grep]}
+    - {flags: [MAPPED], path: /usr/bin/tini, processes: [/usr/bin/tini]}
+    - {flags: [O_RDONLY], path: /usr/lib/os-release, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib64/*, processes: [/usr/bin/bash, /usr/bin/coreutils, /usr/bin/curl, /usr/bin/grep, /usr/bin/tini, /usr/share/elasticsearch/jdk/bin/java, /usr/share/elasticsearch/jdk/lib/jspawnhelper, /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller]}
+    - {flags: [O_RDONLY], path: /usr/local/bin/docker-entrypoint.sh, processes: [/usr/bin/bash]}
+    - {flags: [MAPPED, O_APPEND, O_CLOEXEC, O_CREAT, O_DIRECTORY, O_EXCL, O_NONBLOCK, O_RDONLY, O_RDWR, O_WRONLY], path: /usr/share/*, processes: [/usr/share/elasticsearch/jdk/bin/java]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/*, processes: [/usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller]}
+    - {flags: [O_RDONLY], path: /usr/share/crypto-policies/DEFAULT/opensslcnf.txt, processes: [/usr/bin/curl]}
+    - {flags: [O_RDONLY], path: /usr/share/elasticsearch/*, processes: [/usr/bin/bash, /usr/bin/coreutils, /usr/bin/curl, /usr/bin/grep, /usr/bin/tini, /usr/share/elasticsearch/jdk/bin/java, /usr/share/elasticsearch/jdk/lib/jspawnhelper, /usr/share/elasticsearch/modules/x-pack-ml/platform/linux-x86_64/bin/controller]}
+  rulePolicies: {}
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  subtract:
+    execs:
+      - path: /*/apk
+      - path: /*/apt
+      - path: /*/apt-get
+      - path: /*/aria2c
+      - path: /*/arp
+      - path: /*/ash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/ash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/ash
+      - path: /*/auditctl
+      - path: /*/autossh
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/awk
+      - argsRegex: '[^ ]+( .*)? (-d|-D|--decode)( .*)?'
+        path: /*/base64
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/bash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/bash
+      - argsRegex: ([^ ]+ )?(sh|ash|dash|bash)( .*)?
+        path: /*/busybox
+      - argsRegex: ([^ ]+ )?(wget|nc|ncat|telnet|tftp|ftpget)( .*)?
+        path: /*/busybox
+      - argsRegex: ([^ ]+ )?nc( .*)? (-e|-c)( .*)?
+        path: /*/busybox
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/busybox
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/busybox
+      - argsRegex: '[^ ]+ chmod [^ ]+ (.* )?(0?[4-7][0-7]{3}|[ugoa]*u[ugoa]*[+=][rwxXst]*s[rwxXst]*|[+=][rwxXst]*s[rwxXst]*)( .*)?'
+        path: /*/busybox
+      - path: /*/capsh
+      - path: /*/chattr
+      - path: /*/chisel
+      - argsRegex: '[^ ]+ (.* )?(0?[4-7][0-7]{3}|[ugoa]*u[ugoa]*[+=][rwxXst]*s[rwxXst]*|[+=][rwxXst]*s[rwxXst]*)( .*)?'
+        path: /*/chmod
+      - path: /*/cloudflared
+      - path: /*/cpuminer
+      - path: /*/csh
+      - path: /*/dash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/dash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/dash
+      - path: /*/dbclient
+      - path: /*/depmod
+      - path: /*/df
+      - path: /*/dnf
+      - path: /*/doas
+      - path: /*/dpkg
+      - path: /*/dropbear
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/env
+      - path: /*/ethminer
+      - path: /*/frpc
+      - path: /*/frps
+      - path: /*/fscan
+      - path: /*/ftpget
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/gawk
+      - path: /*/gost
+      - path: /*/hostname
+      - path: /*/id
+      - path: /*/ifconfig
+      - path: /*/insmod
+      - path: /*/ip
+      - path: /*/ip6tables
+      - path: /*/iptables
+      - path: /*/kdevtmpfsi
+      - path: /*/kinsing
+      - path: /*/kmod
+      - path: /*/ksh
+      - path: /*/lscpu
+      - path: /*/masscan
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/mawk
+      - path: /*/microdnf
+      - path: /*/minerd
+      - path: /*/modprobe
+      - path: /*/mount
+      - path: /*/naabu
+      - path: /*/nc
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc
+      - path: /*/nc.openbsd
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc.openbsd
+      - path: /*/nc.traditional
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc.traditional
+      - path: /*/ncat
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/ncat
+      - path: /*/netcat
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/netcat
+      - path: /*/netstat
+      - path: /*/nft
+      - path: /*/ngrok
+      - path: /*/nmap
+      - argsRegex: '[^ ]+( -[A-Za-z-]+)* (-e|-p|--eval|--print) .*'
+        path: /*/node
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/nohup
+      - path: /*/npc
+      - path: /*/nps
+      - argsRegex: '[^ ]+ s_client( .*)?'
+        path: /*/openssl
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
+        path: /*/perl
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -r .*'
+        path: /*/php
+      - path: /*/pip
+      - path: /*/pip3
+      - path: /*/pkexec
+      - path: /*/pnscan
+      - path: /*/printenv
+      - path: /*/proxychains
+      - path: /*/proxychains4
+      - path: /*/ps
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
+        path: /*/python
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
+        path: /*/python3
+      - path: /*/rmmod
+      - path: /*/rpm
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
+        path: /*/ruby
+      - path: /*/scp
+      - path: /*/script
+      - path: /*/setcap
+      - path: /*/setenforce
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/setsid
+      - path: /*/sftp
+      - path: /*/sh
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/sh
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/sh
+      - path: /*/shred
+      - path: /*/socat
+      - argsRegex: '[^ ]+ .*EXEC:.*'
+        path: /*/socat
+      - path: /*/ss
+      - path: /*/ssh
+      - path: /*/ssh-add
+      - path: /*/ssh-agent
+      - path: /*/ssh-keygen
+      - path: /*/ssh-keyscan
+      - path: /*/sshd
+      - path: /*/sshpass
+      - path: /*/su
+      - path: /*/sudo
+      - path: /*/tcsh
+      - path: /*/telnet
+      - path: /*/tftp
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/timeout
+      - path: /*/tmate
+      - path: /*/tor
+      - argsRegex: ([^ ]+ )?(sh|ash|dash|bash)( .*)?
+        path: /*/toybox
+      - argsRegex: ([^ ]+ )?(wget|nc|ncat|telnet|tftp|ftpget)( .*)?
+        path: /*/toybox
+      - argsRegex: ([^ ]+ )?nc( .*)? (-e|-c)( .*)?
+        path: /*/toybox
+      - path: /*/wget
+      - path: /*/whoami
+      - path: /*/xmr-stak
+      - path: /*/xmrig
+      - path: /*/yum
+      - path: /*/zgrab
+      - path: /*/zgrab2
+      - path: /*/zmap
+      - path: /*/zsh
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/zsh
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/zsh
+      - path: /dev/fd/*
+      - path: /dev/shm/*
+      - path: /proc/*/fd/*
+      - path: /tmp/*
+      - path: /var/tmp/*
+    opens:
+      - flags: null
+        path: /*/*/*/.env
+      - flags: null
+        path: /*/*/.env
+      - flags: null
+        path: /*/.ash_history
+      - flags: null
+        path: /*/.aws/*
+      - flags: null
+        path: /*/.azure/*
+      - flags: null
+        path: /*/.bash_history
+      - flags: null
+        path: /*/.bash_profile
+      - flags: null
+        path: /*/.bashrc
+      - flags: null
+        path: /*/.config/autostart/*
+      - flags: null
+        path: /*/.config/gcloud/*
+      - flags: null
+        path: /*/.config/systemd/user/*
+      - flags: null
+        path: /*/.docker/config.json
+      - flags: null
+        path: /*/.env
+      - flags: null
+        path: /*/.git-credentials
+      - flags: null
+        path: /*/.htpasswd
+      - flags: null
+        path: /*/.kube/*
+      - flags: null
+        path: /*/.my.cnf
+      - flags: null
+        path: /*/.mysql_history
+      - flags: null
+        path: /*/.netrc
+      - flags: null
+        path: /*/.node_repl_history
+      - flags: null
+        path: /*/.npmrc
+      - flags: null
+        path: /*/.pgpass
+      - flags: null
+        path: /*/.profile
+      - flags: null
+        path: /*/.psql_history
+      - flags: null
+        path: /*/.pypirc
+      - flags: null
+        path: /*/.python_history
+      - flags: null
+        path: /*/.rediscli_history
+      - flags: null
+        path: /*/.ssh/*
+      - flags: null
+        path: /*/env.php
+      - flags: null
+        path: /*/terraform.tfstate
+      - flags: null
+        path: /*/wp-config.php
+      - flags: null
+        path: /etc/cron.d/*
+      - flags: null
+        path: /etc/cron.daily/*
+      - flags: null
+        path: /etc/cron.hourly/*
+      - flags: null
+        path: /etc/cron.monthly/*
+      - flags: null
+        path: /etc/cron.weekly/*
+      - flags: null
+        path: /etc/crontab
+      - flags: null
+        path: /etc/gshadow
+      - flags: null
+        path: /etc/init.d/*
+      - flags: null
+        path: /etc/kubernetes/admin.conf
+      - flags: null
+        path: /etc/ld.so.preload
+      - flags: null
+        path: /etc/profile.d/*
+      - flags: null
+        path: /etc/rancher/k3s/k3s.yaml
+      - flags: null
+        path: /etc/rc.local
+      - flags: null
+        path: /etc/shadow
+      - flags: null
+        path: /etc/sudoers
+      - flags: null
+        path: /etc/sudoers.d/*
+      - flags: null
+        path: /etc/systemd/system/*
+      - flags: null
+        path: /lib/systemd/system/*
+      - flags: null
+        path: /proc/*/environ
+      - flags: null
+        path: /proc/*/mem
+      - flags: null
+        path: /proc/*/task/*/environ
+      - flags: null
+        path: /proc/*/task/*/mem
+      - flags: null
+        path: /proc/thread-self/environ
+      - flags: null
+        path: /proc/thread-self/mem
+      - flags: null
+        path: /run/secrets/kubernetes.io/serviceaccount/token
+      - flags: null
+        path: /run/secrets/kubernetes.io/serviceaccount/⋯/token
+      - flags: null
+        path: /usr/lib/systemd/system/*
+      - flags: null
+        path: /var/lib/postgresql/.pgpass
+      - flags: null
+        path: /var/run/secrets/kubernetes.io/serviceaccount/token
+      - flags: null
+        path: /var/run/secrets/kubernetes.io/serviceaccount/⋯/token
+      - flags: null
+        path: /var/spool/cron/*
+      - flags: null
+        path: /var/www/*/.htaccess
+  syscalls: null
+status: {}
+subject: container

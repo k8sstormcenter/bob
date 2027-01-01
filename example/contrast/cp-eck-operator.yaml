@@ -1,0 +1,398 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+metadata:
+  annotations:
+    sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#86~22.04.1-Ubuntu SMP Thu Dec  3 01:05:53 UTC 2026","kernelRelease":"6.8.0-1077-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+  labels:
+    sbob/generator: bobctl
+    sbob/generator-ref: 246a38c
+    sbob/host-fingerprint: 07d84c3b4588be1881a5a4417ed342ad
+    sbob/matcher-version: b8bd756992d2e456
+    sbob/subject-type: container
+    sbob/workload-container-name: manager
+  name: sim-elk-manager
+  namespace: elastic-system
+spec:
+  architectures:
+    - amd64
+  capabilities:
+    - CAP_NET_ADMIN
+  egress:
+    - {dns: "", dnsNames: null, identifier: 'address:127.0.0.1', ipAddress: 127.0.0.1, namespaceSelector: null, podSelector: null, ports: [{name: TCP-8200, port: 8200, protocol: TCP}], type: external}
+    - {dns: "", dnsNames: null, identifier: 'address:169.254.169.254', ipAddress: 169.254.169.254, namespaceSelector: null, podSelector: null, ports: [{name: TCP-80, port: 80, protocol: TCP}], type: external}
+    - {dns: el-es-default-0.el-es-default.sim-elk.svc.cluster.local., dnsNames: [el-es-default-0.el-es-default.sim-elk.svc.cluster.local.], identifier: 'dns:el-es-default-0.el-es-default.sim-elk.svc.cluster.local', ipAddress: "", namespaceSelector: null, podSelector: null, ports: [{name: lookup-only, port: null, protocol: ""}], type: external}
+    - {dns: "", dnsNames: null, identifier: 'pods:metadata.name=sim-elk/app=elasticsearch,cluster-name=el,http-scheme=http,node-data=true,node-data_cold=true,node-data_content=true,node-data_frozen=true,node-data_hot=true,node-data_warm=true,node-ingest=true,node-master=true,node-ml=true,node-remote_cluster_client=true,node-transform=true,node-voting_only=false,statefulset-name=el-es-default,type=elasticsearch,version=9.3.0', ipAddress: "", namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: sim-elk}}, podSelector: {matchLabels: {app: elasticsearch, common.k8s.elastic.co/type: elasticsearch, elasticsearch.k8s.elastic.co/cluster-name: el, elasticsearch.k8s.elastic.co/http-scheme: http, elasticsearch.k8s.elastic.co/node-data: "true", elasticsearch.k8s.elastic.co/node-data_cold: "true", elasticsearch.k8s.elastic.co/node-data_content: "true", elasticsearch.k8s.elastic.co/node-data_frozen: "true", elasticsearch.k8s.elastic.co/node-data_hot: "true", elasticsearch.k8s.elastic.co/node-data_warm: "true", elasticsearch.k8s.elastic.co/node-ingest: "true", elasticsearch.k8s.elastic.co/node-master: "true", elasticsearch.k8s.elastic.co/node-ml: "true", elasticsearch.k8s.elastic.co/node-remote_cluster_client: "true", elasticsearch.k8s.elastic.co/node-transform: "true", elasticsearch.k8s.elastic.co/node-voting_only: "false", elasticsearch.k8s.elastic.co/statefulset-name: el-es-default, elasticsearch.k8s.elastic.co/version: 9.3.0}}, ports: [{name: TCP-9200, port: 9200, protocol: TCP}], type: internal}
+    - {dns: "", dnsNames: [kubernetes., kubernetes.cluster.local., kubernetes.default.svc.cluster.local., kubernetes.svc.cluster.local.], identifier: 'service:default/kubernetes', ipAddress: "", namespaceSelector: null, podSelector: null, ports: [{name: TCP-443, port: 443, protocol: TCP}], serviceRefName: kubernetes, serviceRefNamespace: default, type: internal}
+    - {dns: "", dnsNames: [kube-dns., kube-dns.cluster.local., kube-dns.kube-system.svc.cluster.local., kube-dns.svc.cluster.local.], identifier: 'service:kube-system/kube-dns', ipAddress: "", namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}, podSelector: {matchLabels: {k8s-app: kube-dns}}, ports: [{name: UDP-53, port: 53, protocol: UDP}], serviceRefName: kube-dns, serviceRefNamespace: kube-system, type: internal}
+  endpoints: null
+  execs:
+    - {args: [/elastic-operator, manager, --config=/conf/eck.yaml], path: /elastic-operator}
+    - {argsRegex: /elastic-operator manager --config=/conf/eck\.yaml, path: /elastic-operator}
+  identifiedCallStacks: null
+  imageID: docker.elastic.co/eck/eck-operator@sha256:8c933444cb78d632d2d15851daf7bcb1fc4ec57689bb4aebf7b3353e6bf395a9
+  imageTag: docker.elastic.co/eck/eck-operator:3.3.0
+  ingress: null
+  opens:
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /conf/..⋯/eck.yaml, processes: [/elastic-operator]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /elastic-operator, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/apache/mime.types, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/apache2/mime.types, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/httpd/conf/mime.types, processes: [/elastic-operator]}
+    - {flags: [O_RDONLY], path: /etc/localtime, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/lsb-release, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/machine-id, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/mime.types, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/os-release, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/meminfo, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/stat, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/kernel/arch, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/net/core/somaxconn, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/cgroup, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/mountinfo, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/stat, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/elastic-operator]}
+    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /tmp/*, processes: [/elastic-operator]}
+    - {flags: [O_RDONLY], path: /usr/lib/go/lib/time/zoneinfo.zip, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/local/share/mime/globs2, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/mime/globs2, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/db/dbus/machine-id, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/dbus/machine-id, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/run/secrets/kubernetes.io/serviceaccount/..⋯/ca.crt, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/run/secrets/kubernetes.io/serviceaccount/⋯/token, processes: [/elastic-operator]}
+  rulePolicies:
+    R0002:
+      processAllowed:
+        - runc:[1:INIT]
+        - runc:[1:CHILD]
+        - runc:[2:INIT]
+        - runc:[3:INIT]
+    R0004:
+      processAllowed:
+        - runc:[1:INIT]
+        - runc:[1:CHILD]
+        - runc:[2:INIT]
+        - runc:[3:INIT]
+    R0006:
+      processAllowed:
+        - elastic-operato
+        - helm-controller
+        - kustomize-contr
+        - source-controll
+        - notification-co
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  subtract:
+    egress:
+      - dns: ""
+        dnsNames: null
+        identifier: signature-container-api-egress
+        ipAddress: ""
+        namespaceSelector: null
+        podSelector: null
+        ports:
+          - name: TCP-2375
+            port: 2375
+            protocol: TCP
+          - name: TCP-2376
+            port: 2376
+            protocol: TCP
+        type: external
+      - dns: ""
+        dnsNames: null
+        identifier: signature-metadata-egress-ecs
+        ipAddress: 169.254.170.2
+        namespaceSelector: null
+        podSelector: null
+        ports: null
+        type: external
+      - dns: ""
+        dnsNames:
+          - metadata.google.internal.
+        identifier: signature-metadata-egress-name
+        ipAddress: ""
+        namespaceSelector: null
+        podSelector: null
+        ports: null
+        type: external
+      - dns: ""
+        dnsNames: null
+        identifier: signature-pool-egress
+        ipAddress: ""
+        namespaceSelector: null
+        podSelector: null
+        ports:
+          - name: TCP-3333
+            port: 3333
+            protocol: TCP
+          - name: TCP-4444
+            port: 4444
+            protocol: TCP
+          - name: TCP-5555
+            port: 5555
+            protocol: TCP
+          - name: TCP-7777
+            port: 7777
+            protocol: TCP
+          - name: TCP-14444
+            port: 14444
+            protocol: TCP
+        type: external
+    execs:
+      - path: /*/apk
+      - path: /*/apt
+      - path: /*/apt-get
+      - path: /*/aria2c
+      - path: /*/arp
+      - path: /*/ash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/ash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/ash
+      - path: /*/auditctl
+      - path: /*/autossh
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/awk
+      - argsRegex: '[^ ]+( .*)? (-d|-D|--decode)( .*)?'
+        path: /*/base64
+      - path: /*/bash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/bash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/bash
+      - argsRegex: ([^ ]+ )?(sh|ash|dash|bash)( .*)?
+        path: /*/busybox
+      - argsRegex: ([^ ]+ )?(wget|nc|ncat|telnet|tftp|ftpget)( .*)?
+        path: /*/busybox
+      - argsRegex: ([^ ]+ )?nc( .*)? (-e|-c)( .*)?
+        path: /*/busybox
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/busybox
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/busybox
+      - argsRegex: '[^ ]+ chmod [^ ]+ (.* )?(0?[4-7][0-7]{3}|[ugoa]*u[ugoa]*[+=][rwxXst]*s[rwxXst]*|[+=][rwxXst]*s[rwxXst]*)( .*)?'
+        path: /*/busybox
+      - path: /*/capsh
+      - path: /*/chattr
+      - path: /*/chisel
+      - argsRegex: '[^ ]+ (.* )?(0?[4-7][0-7]{3}|[ugoa]*u[ugoa]*[+=][rwxXst]*s[rwxXst]*|[+=][rwxXst]*s[rwxXst]*)( .*)?'
+        path: /*/chmod
+      - path: /*/cloudflared
+      - path: /*/cpuminer
+      - path: /*/csh
+      - path: /*/curl
+      - path: /*/dash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/dash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/dash
+      - path: /*/dbclient
+      - path: /*/depmod
+      - path: /*/df
+      - path: /*/dnf
+      - path: /*/doas
+      - path: /*/dpkg
+      - path: /*/dropbear
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/env
+      - path: /*/ethminer
+      - path: /*/frpc
+      - path: /*/frps
+      - path: /*/fscan
+      - path: /*/ftpget
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/gawk
+      - path: /*/gost
+      - path: /*/hostname
+      - path: /*/id
+      - path: /*/ifconfig
+      - path: /*/insmod
+      - path: /*/ip
+      - path: /*/ip6tables
+      - path: /*/iptables
+      - path: /*/kdevtmpfsi
+      - path: /*/kinsing
+      - path: /*/kmod
+      - path: /*/ksh
+      - path: /*/lscpu
+      - path: /*/masscan
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/mawk
+      - path: /*/microdnf
+      - path: /*/minerd
+      - path: /*/modprobe
+      - path: /*/mount
+      - path: /*/naabu
+      - path: /*/nc
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc
+      - path: /*/nc.openbsd
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc.openbsd
+      - path: /*/nc.traditional
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc.traditional
+      - path: /*/ncat
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/ncat
+      - path: /*/netcat
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/netcat
+      - path: /*/netstat
+      - path: /*/nft
+      - path: /*/ngrok
+      - path: /*/nmap
+      - argsRegex: '[^ ]+( -[A-Za-z-]+)* (-e|-p|--eval|--print) .*'
+        path: /*/node
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/nohup
+      - path: /*/npc
+      - path: /*/nps
+      - argsRegex: '[^ ]+ s_client( .*)?'
+        path: /*/openssl
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
+        path: /*/perl
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -r .*'
+        path: /*/php
+      - path: /*/pip
+      - path: /*/pip3
+      - path: /*/pkexec
+      - path: /*/pnscan
+      - path: /*/printenv
+      - path: /*/proxychains
+      - path: /*/proxychains4
+      - path: /*/ps
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
+        path: /*/python
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
+        path: /*/python3
+      - path: /*/rmmod
+      - path: /*/rpm
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
+        path: /*/ruby
+      - path: /*/scp
+      - path: /*/script
+      - path: /*/setcap
+      - path: /*/setenforce
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/setsid
+      - path: /*/sftp
+      - path: /*/sh
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/sh
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/sh
+      - path: /*/shred
+      - path: /*/socat
+      - argsRegex: '[^ ]+ .*EXEC:.*'
+        path: /*/socat
+      - path: /*/ss
+      - path: /*/ssh
+      - path: /*/ssh-add
+      - path: /*/ssh-agent
+      - path: /*/ssh-keygen
+      - path: /*/ssh-keyscan
+      - path: /*/sshd
+      - path: /*/sshpass
+      - path: /*/su
+      - path: /*/sudo
+      - path: /*/tcsh
+      - path: /*/telnet
+      - path: /*/tftp
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/timeout
+      - path: /*/tmate
+      - path: /*/tor
+      - argsRegex: ([^ ]+ )?(sh|ash|dash|bash)( .*)?
+        path: /*/toybox
+      - argsRegex: ([^ ]+ )?(wget|nc|ncat|telnet|tftp|ftpget)( .*)?
+        path: /*/toybox
+      - argsRegex: ([^ ]+ )?nc( .*)? (-e|-c)( .*)?
+        path: /*/toybox
+      - path: /*/uname
+      - path: /*/wget
+      - path: /*/whoami
+      - path: /*/xmr-stak
+      - path: /*/xmrig
+      - path: /*/yum
+      - path: /*/zgrab
+      - path: /*/zgrab2
+      - path: /*/zmap
+      - path: /*/zsh
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/zsh
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/zsh
+      - path: /dev/fd/*
+      - path: /dev/shm/*
+      - path: /proc/*/fd/*
+      - path: /tmp/*
+      - path: /var/tmp/*
+    opens:
+      - flags: null
+        path: /etc/cron.d/*
+      - flags: null
+        path: /etc/cron.daily/*
+      - flags: null
+        path: /etc/cron.hourly/*
+      - flags: null
+        path: /etc/cron.monthly/*
+      - flags: null
+        path: /etc/cron.weekly/*
+      - flags: null
+        path: /etc/crontab
+      - flags: null
+        path: /etc/gshadow
+      - flags: null
+        path: /etc/init.d/*
+      - flags: null
+        path: /etc/kubernetes/admin.conf
+      - flags: null
+        path: /etc/ld.so.preload
+      - flags: null
+        path: /etc/profile.d/*
+      - flags: null
+        path: /etc/rancher/k3s/k3s.yaml
+      - flags: null
+        path: /etc/rc.local
+      - flags: null
+        path: /etc/shadow
+      - flags: null
+        path: /etc/sudoers
+      - flags: null
+        path: /etc/sudoers.d/*
+      - flags: null
+        path: /etc/systemd/system/*
+      - flags: null
+        path: /lib/systemd/system/*
+      - flags: null
+        path: /proc/*/environ
+      - flags: null
+        path: /proc/*/mem
+      - flags: null
+        path: /proc/*/task/*/environ
+      - flags: null
+        path: /proc/*/task/*/mem
+      - flags: null
+        path: /proc/thread-self/environ
+      - flags: null
+        path: /proc/thread-self/mem
+      - flags: null
+        path: /usr/lib/systemd/system/*
+      - flags: null
+        path: /var/lib/postgresql/.pgpass
+      - flags: null
+        path: /var/spool/cron/*
+  syscalls: null
+status: {}
+subject: container

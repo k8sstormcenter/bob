@@ -1,0 +1,335 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+metadata:
+  annotations:
+    sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#86~22.04.1-Ubuntu SMP Thu Dec  3 01:05:53 UTC 2026","kernelRelease":"6.8.0-1077-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+    sbob/certificate: "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJXekNDQVFHZ0F3SUJBZ0lRTTZoU1drdkluTWwrYy8xaUEzYmdKREFLQmdncWhrak9QUVFEQWpBVU1SSXcKRUFZRFZRUURFd2xzYjJOaGJDMXJaWGt3SGhjTk1qY3dNVEF4TURJMU5ERTVXaGNOTWpnd01UQXhNREkxTkRFNQpXakFVTVJJd0VBWURWUVFERXdsc2IyTmhiQzFyWlhrd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DCkFBUVdkZUU3MmxlQWp3NllNakh4dmxRb0VYRWtFZXl5QU94b3I0c2l1VWtuSzkvcjJYTTlDOFZDLzJiR0x5eG4KUDRpZ1R6dStIL3VSaVBvazE2anl4aHI0b3pVd016QU9CZ05WSFE4QkFmOEVCQU1DQjRBd0V3WURWUjBsQkF3dwpDZ1lJS3dZQkJRVUhBd013REFZRFZSMFRBUUgvQkFJd0FEQUtCZ2dxaGtqT1BRUURBZ05JQURCRkFpRUF4T2hiClNGQStabTg0Mm9VdVI2OUl2OC9lSWFJT2d0VVh6cE1iL1VKMjZGc0NJQVJRSmFXMVk4aVVGU3lwV01YQnVVQmsKN0tYM2Rsb1RTUHR5Tjg1Q0dVbHMKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
+    sbob/content: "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"
+    sbob/identity: "local-key"
+    sbob/issuer: "local"
+    sbob/signature: "MEYCIQDwItyRcnxq8cHEt0E+kcQeb90PJ+eyjf5FzQscx9RnuQIhAPVfezTnfWPTNDx/k36rocvf16VCGZ7XbnC1zfpoVP0B"
+    sbob/timestamp: "1798772059"
+  labels:
+    sbob/bundle: sim-elk-manager
+    sbob/fragment-class: base
+    sbob/fragment-type: container
+    sbob/generator: bobctl
+    sbob/generator-ref: 246a38c
+    sbob/host-fingerprint: 07d84c3b4588be1881a5a4417ed342ad
+    sbob/matcher-version: b8bd756992d2e456
+    sbob/subject-type: container
+    sbob/version: "1"
+    sbob/workload-container-name: manager
+  name: sim-elk-manager-base
+  namespace: elastic-system
+spec:
+  architectures:
+    - amd64
+  capabilities:
+    - CAP_NET_ADMIN
+  egress: null
+  endpoints: null
+  execs:
+    - {args: [/elastic-operator, manager, --config=/conf/eck.yaml], path: /elastic-operator}
+    - {argsRegex: /elastic-operator manager --config=/conf/eck\.yaml, path: /elastic-operator}
+  identifiedCallStacks: null
+  imageID: docker.elastic.co/eck/eck-operator@sha256:8c933444cb78d632d2d15851daf7bcb1fc4ec57689bb4aebf7b3353e6bf395a9
+  imageTag: docker.elastic.co/eck/eck-operator:3.3.0
+  ingress: null
+  opens:
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /conf/..⋯/eck.yaml, processes: [/elastic-operator]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /elastic-operator, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/apache/mime.types, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/apache2/mime.types, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/httpd/conf/mime.types, processes: [/elastic-operator]}
+    - {flags: [O_RDONLY], path: /etc/localtime, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/lsb-release, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/machine-id, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/mime.types, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/os-release, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/meminfo, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/stat, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/kernel/arch, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/sys/net/core/somaxconn, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/cgroup, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/mountinfo, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/⋯/stat, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /sys/fs/cgroup/*, processes: [/elastic-operator]}
+    - {flags: [O_RDONLY], path: /sys/kernel/mm/transparent_hugepage/hpage_pmd_size, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /tmp/*, processes: [/elastic-operator]}
+    - {flags: [O_RDONLY], path: /usr/lib/go/lib/time/zoneinfo.zip, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/local/share/mime/globs2, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/mime/globs2, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/db/dbus/machine-id, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/lib/dbus/machine-id, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/run/secrets/kubernetes.io/serviceaccount/..⋯/ca.crt, processes: [/elastic-operator]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /var/run/secrets/kubernetes.io/serviceaccount/⋯/token, processes: [/elastic-operator]}
+  rulePolicies:
+    R0006:
+      processAllowed:
+        - elastic-operato
+        - helm-controller
+        - kustomize-contr
+        - source-controll
+        - notification-co
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  subtract:
+    execs:
+      - path: /*/apk
+      - path: /*/apt
+      - path: /*/apt-get
+      - path: /*/aria2c
+      - path: /*/arp
+      - path: /*/ash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/ash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/ash
+      - path: /*/auditctl
+      - path: /*/autossh
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/awk
+      - argsRegex: '[^ ]+( .*)? (-d|-D|--decode)( .*)?'
+        path: /*/base64
+      - path: /*/bash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/bash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/bash
+      - argsRegex: ([^ ]+ )?(sh|ash|dash|bash)( .*)?
+        path: /*/busybox
+      - argsRegex: ([^ ]+ )?(wget|nc|ncat|telnet|tftp|ftpget)( .*)?
+        path: /*/busybox
+      - argsRegex: ([^ ]+ )?nc( .*)? (-e|-c)( .*)?
+        path: /*/busybox
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/busybox
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/busybox
+      - argsRegex: '[^ ]+ chmod [^ ]+ (.* )?(0?[4-7][0-7]{3}|[ugoa]*u[ugoa]*[+=][rwxXst]*s[rwxXst]*|[+=][rwxXst]*s[rwxXst]*)( .*)?'
+        path: /*/busybox
+      - path: /*/capsh
+      - path: /*/chattr
+      - path: /*/chisel
+      - argsRegex: '[^ ]+ (.* )?(0?[4-7][0-7]{3}|[ugoa]*u[ugoa]*[+=][rwxXst]*s[rwxXst]*|[+=][rwxXst]*s[rwxXst]*)( .*)?'
+        path: /*/chmod
+      - path: /*/cloudflared
+      - path: /*/cpuminer
+      - path: /*/csh
+      - path: /*/curl
+      - path: /*/dash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/dash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/dash
+      - path: /*/dbclient
+      - path: /*/depmod
+      - path: /*/df
+      - path: /*/dnf
+      - path: /*/doas
+      - path: /*/dpkg
+      - path: /*/dropbear
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/env
+      - path: /*/ethminer
+      - path: /*/frpc
+      - path: /*/frps
+      - path: /*/fscan
+      - path: /*/ftpget
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/gawk
+      - path: /*/gost
+      - path: /*/hostname
+      - path: /*/id
+      - path: /*/ifconfig
+      - path: /*/insmod
+      - path: /*/ip
+      - path: /*/ip6tables
+      - path: /*/iptables
+      - path: /*/kdevtmpfsi
+      - path: /*/kinsing
+      - path: /*/kmod
+      - path: /*/ksh
+      - path: /*/lscpu
+      - path: /*/masscan
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/mawk
+      - path: /*/microdnf
+      - path: /*/minerd
+      - path: /*/modprobe
+      - path: /*/mount
+      - path: /*/naabu
+      - path: /*/nc
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc
+      - path: /*/nc.openbsd
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc.openbsd
+      - path: /*/nc.traditional
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc.traditional
+      - path: /*/ncat
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/ncat
+      - path: /*/netcat
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/netcat
+      - path: /*/netstat
+      - path: /*/nft
+      - path: /*/ngrok
+      - path: /*/nmap
+      - argsRegex: '[^ ]+( -[A-Za-z-]+)* (-e|-p|--eval|--print) .*'
+        path: /*/node
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/nohup
+      - path: /*/npc
+      - path: /*/nps
+      - argsRegex: '[^ ]+ s_client( .*)?'
+        path: /*/openssl
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
+        path: /*/perl
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -r .*'
+        path: /*/php
+      - path: /*/pip
+      - path: /*/pip3
+      - path: /*/pkexec
+      - path: /*/pnscan
+      - path: /*/printenv
+      - path: /*/proxychains
+      - path: /*/proxychains4
+      - path: /*/ps
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
+        path: /*/python
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
+        path: /*/python3
+      - path: /*/rmmod
+      - path: /*/rpm
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
+        path: /*/ruby
+      - path: /*/scp
+      - path: /*/script
+      - path: /*/setcap
+      - path: /*/setenforce
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/setsid
+      - path: /*/sftp
+      - path: /*/sh
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/sh
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/sh
+      - path: /*/shred
+      - path: /*/socat
+      - argsRegex: '[^ ]+ .*EXEC:.*'
+        path: /*/socat
+      - path: /*/ss
+      - path: /*/ssh
+      - path: /*/ssh-add
+      - path: /*/ssh-agent
+      - path: /*/ssh-keygen
+      - path: /*/ssh-keyscan
+      - path: /*/sshd
+      - path: /*/sshpass
+      - path: /*/su
+      - path: /*/sudo
+      - path: /*/tcsh
+      - path: /*/telnet
+      - path: /*/tftp
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/timeout
+      - path: /*/tmate
+      - path: /*/tor
+      - argsRegex: ([^ ]+ )?(sh|ash|dash|bash)( .*)?
+        path: /*/toybox
+      - argsRegex: ([^ ]+ )?(wget|nc|ncat|telnet|tftp|ftpget)( .*)?
+        path: /*/toybox
+      - argsRegex: ([^ ]+ )?nc( .*)? (-e|-c)( .*)?
+        path: /*/toybox
+      - path: /*/uname
+      - path: /*/wget
+      - path: /*/whoami
+      - path: /*/xmr-stak
+      - path: /*/xmrig
+      - path: /*/yum
+      - path: /*/zgrab
+      - path: /*/zgrab2
+      - path: /*/zmap
+      - path: /*/zsh
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/zsh
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/zsh
+      - path: /dev/fd/*
+      - path: /dev/shm/*
+      - path: /proc/*/fd/*
+      - path: /tmp/*
+      - path: /var/tmp/*
+    opens:
+      - flags: null
+        path: /etc/cron.d/*
+      - flags: null
+        path: /etc/cron.daily/*
+      - flags: null
+        path: /etc/cron.hourly/*
+      - flags: null
+        path: /etc/cron.monthly/*
+      - flags: null
+        path: /etc/cron.weekly/*
+      - flags: null
+        path: /etc/crontab
+      - flags: null
+        path: /etc/gshadow
+      - flags: null
+        path: /etc/init.d/*
+      - flags: null
+        path: /etc/kubernetes/admin.conf
+      - flags: null
+        path: /etc/ld.so.preload
+      - flags: null
+        path: /etc/profile.d/*
+      - flags: null
+        path: /etc/rancher/k3s/k3s.yaml
+      - flags: null
+        path: /etc/rc.local
+      - flags: null
+        path: /etc/shadow
+      - flags: null
+        path: /etc/sudoers
+      - flags: null
+        path: /etc/sudoers.d/*
+      - flags: null
+        path: /etc/systemd/system/*
+      - flags: null
+        path: /lib/systemd/system/*
+      - flags: null
+        path: /proc/*/environ
+      - flags: null
+        path: /proc/*/mem
+      - flags: null
+        path: /proc/*/task/*/environ
+      - flags: null
+        path: /proc/*/task/*/mem
+      - flags: null
+        path: /proc/thread-self/environ
+      - flags: null
+        path: /proc/thread-self/mem
+      - flags: null
+        path: /usr/lib/systemd/system/*
+      - flags: null
+        path: /var/lib/postgresql/.pgpass
+      - flags: null
+        path: /var/spool/cron/*
+  syscalls: null
+status: {}
+subject: container

@@ -6,13 +6,13 @@ apiVersion: profiles.sbob/v1beta1
 kind: RuntimeProfile
 metadata:
   annotations:
-    sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026","kernelRelease":"6.8.0-1073-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
+    sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#86~22.04.1-Ubuntu SMP Thu Dec  3 01:05:53 UTC 2026","kernelRelease":"6.8.0-1077-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
     sbob/managed-by: User
     sbob/spec-version: 0.4.0
   labels:
     sbob/generator: bobctl
-    sbob/generator-ref: b1276e1
-    sbob/host-fingerprint: 9ea8f18094697a48f01eb50e94d31a08
+    sbob/generator-ref: 246a38c
+    sbob/host-fingerprint: 07d84c3b4588be1881a5a4417ed342ad
     sbob/matcher-version: b8bd756992d2e456
     sbob/subject-type: container
     sbob/workload-container-name: wordpress
@@ -36,9 +36,9 @@ spec:
     - {args: [/usr/local/bin/apache2-foreground], path: /usr/bin/bash}
     - {argsRegex: /usr/local/bin/apache2-foreground, path: /usr/bin/bash}
     - {args: [/usr/bin/cwebp, -quiet, -q, ⋯, /var/www/html/wp-content/uploads/⋯/⋯/⋯, -o, /var/www/html/wp-content/uploads/⋯/⋯/⋯], path: /usr/bin/cwebp}
-    - {argsRegex: '/usr/bin/cwebp -quiet -q [^ ]* /var/www/html/wp-content/uploads/[^/ ]*/[^/ ]*/[^/ ]* -o /var/www/html/wp-content/uploads/[^/ ]*/[^/ ]*/[^/ ]*', path: /usr/bin/cwebp}
-    - {argsRegex: '/bin/sh -c -- /usr/bin/nice\x20/var/www/html/wp-content/ewww/jpegtran\x20-copy\x20none\x20-optimize\x20\x20-outfile\x20''/var/www/html/wp-content/uploads/2026/12/[A-Za-z0-9][A-Za-z0-9._-]*''\x20''/var/www/html/wp-content/uploads/2026/12/[A-Za-z0-9][A-Za-z0-9._-]*''', path: /usr/bin/dash}
-    - {argsRegex: '/bin/sh -c -- /usr/bin/nice\x20/var/www/html/wp-content/ewww/optipng\x20-o2\x20-quiet\x20-strip\x20all\x20\x20''/var/www/html/wp-content/uploads/2026/12/[A-Za-z0-9][A-Za-z0-9._-]*''', path: /usr/bin/dash}
+    - {argsRegex: '/usr/bin/cwebp -quiet -q [A-Za-z0-9._-]+ /var/www/html/wp-content/uploads/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+ -o /var/www/html/wp-content/uploads/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+', path: /usr/bin/cwebp}
+    - {argsRegex: '/bin/sh -c -- /usr/bin/nice\x20/var/www/html/wp-content/ewww/jpegtran\x20-copy\x20none\x20-optimize\x20\x20-outfile\x20''/var/www/html/wp-content/uploads/2027/01/[A-Za-z0-9][A-Za-z0-9._-]*''\x20''/var/www/html/wp-content/uploads/2027/01/[A-Za-z0-9][A-Za-z0-9._-]*''', path: /usr/bin/dash}
+    - {argsRegex: '/bin/sh -c -- /usr/bin/nice\x20/var/www/html/wp-content/ewww/optipng\x20-o2\x20-quiet\x20-strip\x20all\x20\x20''/var/www/html/wp-content/uploads/2027/01/[A-Za-z0-9][A-Za-z0-9._-]*''', path: /usr/bin/dash}
     - {args: [/bin/sh, -c, --, /usr/bin/nice 2>&1], path: /usr/bin/dash}
     - {argsRegex: /bin/sh -c -- /usr/bin/nice\x202>&1, path: /usr/bin/dash}
     - {args: [/bin/sh, -c, --, /usr/sbin/sendmail -t -i], path: /usr/bin/dash}
@@ -49,25 +49,26 @@ spec:
     - {argsRegex: /bin/sh -c -- /var/www/html/wp-content/ewww/jpegtran\x20-v\x20/var/www/html/wp-content/plugins/ewww-image-optimizer/images/sample\.jpg\x202>&1, path: /usr/bin/dash}
     - {args: [/bin/sh, -c, --, /var/www/html/wp-content/ewww/optipng -v 2>&1], path: /usr/bin/dash}
     - {argsRegex: /bin/sh -c -- /var/www/html/wp-content/ewww/optipng\x20-v\x202>&1, path: /usr/bin/dash}
-    - {args: [/bin/sh, -c, --, df -h '/var/www/html/wp-content/uploads' 2>&1], path: /usr/bin/dash}
-    - {args: [/bin/sh, -c, --, du -sh '/var/www/html/wp-content/uploads' 2>&1], path: /usr/bin/dash}
-    - {argsRegex: '/bin/sh -c -- [A-Za-z0-9][A-Za-z0-9._-]*\x20-[A-Za-z0-9][A-Za-z0-9._-]*\x20''/var/www/html/wp-content/uploads''\x202>&1', path: /usr/bin/dash}
     - {args: [/bin/sh, -c, --, 'cd ''/var/www/html/wp-content/updraft''; /bin/zip -n .jpg:.JPG:.jpeg:.JPEG:.png:.PNG:.gif:.GIF:.zip:.ZIP:.gz:.GZ:.bz2:.BZ2:.xz:.XZ:.rar:.RAR:.mp3:.MP3:.mp4:.MP4:.mpeg:.MPEG:.avi:.AVI:.mov:.MOV -v -u -r binziptest/test.zip binziptest/subdir1'], path: /usr/bin/dash}
     - {argsRegex: '/bin/sh -c -- cd\x20''/var/www/html/wp-content/updraft'';\x20/bin/zip\x20-n\x20\.jpg:\.JPG:\.jpeg:\.JPEG:\.png:\.PNG:\.gif:\.GIF:\.zip:\.ZIP:\.gz:\.GZ:\.bz2:\.BZ2:\.xz:\.XZ:\.rar:\.RAR:\.mp3:\.MP3:\.mp4:\.MP4:\.mpeg:\.MPEG:\.avi:\.AVI:\.mov:\.MOV\x20-v\x20-u\x20-r\x20binziptest/test\.zip\x20binziptest/subdir1', path: /usr/bin/dash}
     - {argsRegex: '/bin/sh -c -- cd\x20''/var/www/html/wp-content/updraft'';\x20/usr/bin/mysqldump\x20--defaults-file=[0-9A-Fa-f-]+\.tmp\x20--max_allowed_packet=1M\x20--quote-names\x20--add-drop-table\x20--no-tablespaces\x20--skip-comments\x20--skip-set-charset\x20--allow-keywords\x20--dump-date\x20--extend[^ ]*', path: /usr/bin/dash}
     - {args: [/bin/sh, -c, --, 'cd ''/var/www/html/wp-content/updraft''; /usr/bin/zip -n .jpg:.JPG:.jpeg:.JPEG:.png:.PNG:.gif:.GIF:.zip:.ZIP:.gz:.GZ:.bz2:.BZ2:.xz:.XZ:.rar:.RAR:.mp3:.MP3:.mp4:.MP4:.mpeg:.MPEG:.avi:.AVI:.mov:.MOV -v -u -r binziptest/test.zip binziptest/subdir1'], path: /usr/bin/dash}
     - {argsRegex: '/bin/sh -c -- cd\x20''/var/www/html/wp-content/updraft'';\x20/usr/bin/zip\x20-n\x20\.jpg:\.JPG:\.jpeg:\.JPEG:\.png:\.PNG:\.gif:\.GIF:\.zip:\.ZIP:\.gz:\.GZ:\.bz2:\.BZ2:\.xz:\.XZ:\.rar:\.RAR:\.mp3:\.MP3:\.mp4:\.MP4:\.mpeg:\.MPEG:\.avi:\.AVI:\.mov:\.MOV\x20-v\x20-u\x20-r\x20binziptest/test\.zip\x20binziptest/subdir1', path: /usr/bin/dash}
-    - {argsRegex: '/bin/sh -c -- convert\x20''/var/www/html/wp-content/uploads/2026/12/[A-Za-z0-9][A-Za-z0-9._-]*''\x20-resize\x20768x\x20''/var/www/html/wp-content/uploads/2026/12/[A-Za-z0-9][A-Za-z0-9._-]*''\x202>&1', path: /usr/bin/dash}
-    - {argsRegex: '/bin/sh -c -- convert\x20''/var/www/html/wp-content/uploads/2026/12/[A-Za-z0-9][A-Za-z0-9._-]*''\x20-strip\x20-resize\x201600x1600\x20-quality\x2082\x20''/var/www/html/wp-content/uploads/2026/12/[A-Za-z0-9][A-Za-z0-9._-]*''\x202>&1', path: /usr/bin/dash}
-    - {argsRegex: '/bin/sh -c -- convert\x20''/var/www/html/wp-content/uploads/2026/12/[A-Za-z0-9][A-Za-z0-9._-]*''\x20-thumbnail\x20150x150\^\x20-gravity\x20center\x20-extent\x20150x150\x20''/var/www/html/wp-content/uploads/2026/12/[A-Za-z0-9][A-Za-z0-9._-]*''\x202>&1', path: /usr/bin/dash}
-    - {argsRegex: '/bin/sh -c -- cwebp\x20-quiet\x20-q\x2080\x20''/var/www/html/wp-content/uploads/2026/12/[A-Za-z0-9][A-Za-z0-9._-]*''\x20-o\x20''/var/www/html/wp-content/uploads/2026/12/[A-Za-z0-9][A-Za-z0-9._-]*''\x202>&1', path: /usr/bin/dash}
-    - {argsRegex: '/bin/sh -c -- exiftool\x20-q\x20-all=\x20-overwrite_original\x20''/var/www/html/wp-content/uploads/2026/12/[A-Za-z0-9][A-Za-z0-9._-]*''\x202>&1', path: /usr/bin/dash}
+    - {argsRegex: '/bin/sh -c -- convert\x20''/var/www/html/wp-content/uploads/2027/01/[A-Za-z0-9][A-Za-z0-9._-]*''\x20-resize\x20768x\x20''/var/www/html/wp-content/uploads/2027/01/[A-Za-z0-9][A-Za-z0-9._-]*''\x202>&1', path: /usr/bin/dash}
+    - {argsRegex: '/bin/sh -c -- convert\x20''/var/www/html/wp-content/uploads/2027/01/[A-Za-z0-9][A-Za-z0-9._-]*''\x20-strip\x20-resize\x201600x1600\x20-quality\x2082\x20''/var/www/html/wp-content/uploads/2027/01/[A-Za-z0-9][A-Za-z0-9._-]*''\x202>&1', path: /usr/bin/dash}
+    - {argsRegex: '/bin/sh -c -- convert\x20''/var/www/html/wp-content/uploads/2027/01/[A-Za-z0-9][A-Za-z0-9._-]*''\x20-thumbnail\x20150x150\^\x20-gravity\x20center\x20-extent\x20150x150\x20''/var/www/html/wp-content/uploads/2027/01/[A-Za-z0-9][A-Za-z0-9._-]*''\x202>&1', path: /usr/bin/dash}
+    - {argsRegex: '/bin/sh -c -- cwebp\x20-quiet\x20-q\x2080\x20''/var/www/html/wp-content/uploads/2027/01/[A-Za-z0-9][A-Za-z0-9._-]*''\x20-o\x20''/var/www/html/wp-content/uploads/2027/01/[A-Za-z0-9][A-Za-z0-9._-]*''\x202>&1', path: /usr/bin/dash}
+    - {args: [/bin/sh, -c, --, df -h '/var/www/html/wp-content/uploads' 2>&1], path: /usr/bin/dash}
+    - {argsRegex: /bin/sh -c -- df\x20-h\x20'/var/www/html/wp-content/uploads'\x202>&1, path: /usr/bin/dash}
+    - {args: [/bin/sh, -c, --, du -sh '/var/www/html/wp-content/uploads' 2>&1], path: /usr/bin/dash}
+    - {argsRegex: /bin/sh -c -- du\x20-sh\x20'/var/www/html/wp-content/uploads'\x202>&1, path: /usr/bin/dash}
+    - {argsRegex: '/bin/sh -c -- exiftool\x20-q\x20-all=\x20-overwrite_original\x20''/var/www/html/wp-content/uploads/2027/01/[A-Za-z0-9][A-Za-z0-9._-]*''\x202>&1', path: /usr/bin/dash}
     - {args: [/bin/sh, -c, --, find '/var/www/html/wp-content/uploads' -type f -name '*.tmp' -mtime +0 -delete 2>&1], path: /usr/bin/dash}
     - {argsRegex: /bin/sh -c -- find\x20'/var/www/html/wp-content/uploads'\x20-type\x20f\x20-name\x20'\*\.tmp'\x20-mtime\x20\+0\x20-delete\x202>&1, path: /usr/bin/dash}
-    - {argsRegex: '/bin/sh -c -- identify\x20-format\x20''%wx%h\x20%m''\x20''/var/www/html/wp-content/uploads/2026/12/[A-Za-z0-9][A-Za-z0-9._-]*''\x202>&1', path: /usr/bin/dash}
-    - {argsRegex: '/bin/sh -c -- jpegoptim\x20--strip-all\x20--quiet\x20''/var/www/html/wp-content/uploads/2026/12/[A-Za-z0-9][A-Za-z0-9._-]*''\x202>&1', path: /usr/bin/dash}
-    - {argsRegex: '/bin/sh -c -- mogrify\x20-auto-orient\x20''/var/www/html/wp-content/uploads/2026/12/[A-Za-z0-9][A-Za-z0-9._-]*''\x202>&1', path: /usr/bin/dash}
-    - {argsRegex: '/bin/sh -c -- optipng\x20-quiet\x20-o2\x20''/var/www/html/wp-content/uploads/2026/12/[A-Za-z0-9][A-Za-z0-9._-]*''\x202>&1', path: /usr/bin/dash}
+    - {argsRegex: '/bin/sh -c -- identify\x20-format\x20''%wx%h\x20%m''\x20''/var/www/html/wp-content/uploads/2027/01/[A-Za-z0-9][A-Za-z0-9._-]*''\x202>&1', path: /usr/bin/dash}
+    - {argsRegex: '/bin/sh -c -- jpegoptim\x20--strip-all\x20--quiet\x20''/var/www/html/wp-content/uploads/2027/01/[A-Za-z0-9][A-Za-z0-9._-]*''\x202>&1', path: /usr/bin/dash}
+    - {argsRegex: '/bin/sh -c -- mogrify\x20-auto-orient\x20''/var/www/html/wp-content/uploads/2027/01/[A-Za-z0-9][A-Za-z0-9._-]*''\x202>&1', path: /usr/bin/dash}
+    - {argsRegex: '/bin/sh -c -- optipng\x20-quiet\x20-o2\x20''/var/www/html/wp-content/uploads/2027/01/[A-Za-z0-9][A-Za-z0-9._-]*''\x202>&1', path: /usr/bin/dash}
     - {args: [/bin/sh, -c, --, tar czf '/var/www/html/wp-content/uploads/.export.tgz' -C '/var/www/html/wp-content/uploads' . 2>&1], path: /usr/bin/dash}
     - {argsRegex: /bin/sh -c -- tar\x20czf\x20'/var/www/html/wp-content/uploads/\.export\.tgz'\x20-C\x20'/var/www/html/wp-content/uploads'\x20\.\x202>&1, path: /usr/bin/dash}
     - {args: [/bin/sh, -c, '/bin/zip -n .jpg:.JPG:.jpeg:.JPEG:.png:.PNG:.gif:.GIF:.zip:.ZIP:.gz:.GZ:.bz2:.BZ2:.xz:.XZ:.rar:.RAR:.mp3:.MP3:.mp4:.MP4:.mpeg:.MPEG:.avi:.AVI:.mov:.MOV -v -@ binziptest/test.zip'], path: /usr/bin/dash}
@@ -93,19 +94,19 @@ spec:
     - {args: [/usr/bin/gzip], path: /usr/bin/gzip}
     - {argsRegex: /usr/bin/gzip, path: /usr/bin/gzip}
     - {args: [/usr/bin/jpegoptim, --strip-all, --quiet, /var/www/html/wp-content/uploads/⋯/⋯/⋯], path: /usr/bin/jpegoptim}
-    - {argsRegex: '/usr/bin/jpegoptim --strip-all --quiet /var/www/html/wp-content/uploads/[^/ ]*/[^/ ]*/[^/ ]*', path: /usr/bin/jpegoptim}
+    - {argsRegex: '/usr/bin/jpegoptim --strip-all --quiet /var/www/html/wp-content/uploads/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+', path: /usr/bin/jpegoptim}
     - {args: [/usr/bin/convert, /var/www/html/wp-content/uploads/⋯/⋯/⋯, -resize, 768x, /var/www/html/wp-content/uploads/⋯/⋯/⋯], path: /usr/bin/magick-im7.q16}
-    - {argsRegex: '/usr/bin/convert /var/www/html/wp-content/uploads/[^/ ]*/[^/ ]*/[^/ ]* -resize 768x /var/www/html/wp-content/uploads/[^/ ]*/[^/ ]*/[^/ ]*', path: /usr/bin/magick-im7.q16}
+    - {argsRegex: '/usr/bin/convert /var/www/html/wp-content/uploads/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+ -resize 768x /var/www/html/wp-content/uploads/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+', path: /usr/bin/magick-im7.q16}
     - {args: [/usr/bin/convert, /var/www/html/wp-content/uploads/⋯/⋯/⋯, -strip, -resize, 1600x1600, -quality, ⋯, /var/www/html/wp-content/uploads/⋯/⋯/⋯], path: /usr/bin/magick-im7.q16}
-    - {argsRegex: '/usr/bin/convert /var/www/html/wp-content/uploads/[^/ ]*/[^/ ]*/[^/ ]* -strip -resize 1600x1600 -quality [^ ]* /var/www/html/wp-content/uploads/[^/ ]*/[^/ ]*/[^/ ]*', path: /usr/bin/magick-im7.q16}
+    - {argsRegex: '/usr/bin/convert /var/www/html/wp-content/uploads/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+ -strip -resize 1600x1600 -quality [A-Za-z0-9._-]+ /var/www/html/wp-content/uploads/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+', path: /usr/bin/magick-im7.q16}
     - {args: [/usr/bin/convert, /var/www/html/wp-content/uploads/⋯/⋯/⋯, -thumbnail, 150x150^, -gravity, center, -extent, 150x150, /var/www/html/wp-content/uploads/⋯/⋯/⋯], path: /usr/bin/magick-im7.q16}
-    - {argsRegex: '/usr/bin/convert /var/www/html/wp-content/uploads/[^/ ]*/[^/ ]*/[^/ ]* -thumbnail 150x150\^ -gravity center -extent 150x150 /var/www/html/wp-content/uploads/[^/ ]*/[^/ ]*/[^/ ]*', path: /usr/bin/magick-im7.q16}
+    - {argsRegex: '/usr/bin/convert /var/www/html/wp-content/uploads/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+ -thumbnail 150x150\^ -gravity center -extent 150x150 /var/www/html/wp-content/uploads/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+', path: /usr/bin/magick-im7.q16}
     - {args: [/usr/bin/identify, -format, '%wx%h %m', /var/www/html/wp-content/uploads/⋯/⋯/⋯], path: /usr/bin/magick-im7.q16}
-    - {argsRegex: '/usr/bin/identify -format %wx%h\x20%m /var/www/html/wp-content/uploads/[^/ ]*/[^/ ]*/[^/ ]*', path: /usr/bin/magick-im7.q16}
+    - {argsRegex: '/usr/bin/identify -format %wx%h\x20%m /var/www/html/wp-content/uploads/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+', path: /usr/bin/magick-im7.q16}
     - {args: [/usr/bin/mogrify, -auto-orient, /var/www/html/wp-content/uploads/⋯/⋯/⋯], path: /usr/bin/magick-im7.q16}
-    - {argsRegex: '/usr/bin/mogrify -auto-orient /var/www/html/wp-content/uploads/[^/ ]*/[^/ ]*/[^/ ]*', path: /usr/bin/magick-im7.q16}
+    - {argsRegex: '/usr/bin/mogrify -auto-orient /var/www/html/wp-content/uploads/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+', path: /usr/bin/magick-im7.q16}
     - {args: [/usr/bin/mysqldump, ⋯, --max_allowed_packet=1M, --quote-names, --add-drop-table, --no-tablespaces, --skip-comments, --skip-set-charset, --allow-keywords, --dump-date, --extended-insert, --where=option_name='siteurl', --user=wordpress, --host=mariadb.wordpress-db.svc.cluster.local, wordpress, wp_options], path: /usr/bin/mariadb-dump}
-    - {argsRegex: '/usr/bin/mysqldump [^ ]* --max_allowed_packet=1M --quote-names --add-drop-table --no-tablespaces --skip-comments --skip-set-charset --allow-keywords --dump-date --extended-insert --where=option_name=''siteurl'' --user=wordpress --host=mariadb\.wordpress-db\.svc\.cluster\.local wordpress wp_options', path: /usr/bin/mariadb-dump}
+    - {argsRegex: '/usr/bin/mysqldump [A-Za-z0-9._:=+@-]+ --max_allowed_packet=1M --quote-names --add-drop-table --no-tablespaces --skip-comments --skip-set-charset --allow-keywords --dump-date --extended-insert --where=option_name=''siteurl'' --user=wordpress --host=mariadb\.wordpress-db\.svc\.cluster\.local wordpress wp_options', path: /usr/bin/mariadb-dump}
     - {args: [/usr/bin/mkdir, -p, /var/lock/apache2], path: /usr/bin/mkdir}
     - {argsRegex: /usr/bin/mkdir -p /var/lock/apache2, path: /usr/bin/mkdir}
     - {args: [/usr/bin/mkdir, -p, /var/log/apache2], path: /usr/bin/mkdir}
@@ -115,11 +116,11 @@ spec:
     - {args: [/usr/bin/nice], path: /usr/bin/nice}
     - {argsRegex: /usr/bin/nice, path: /usr/bin/nice}
     - {args: [/usr/bin/nice, /var/www/html/wp-content/ewww/jpegtran, -copy, none, -optimize, -outfile, /var/www/html/wp-content/uploads/⋯/⋯/⋯, /var/www/html/wp-content/uploads/⋯/⋯/⋯], path: /usr/bin/nice}
-    - {argsRegex: '/usr/bin/nice /var/www/html/wp-content/ewww/jpegtran -copy none -optimize -outfile /var/www/html/wp-content/uploads/[^/ ]*/[^/ ]*/[^/ ]* /var/www/html/wp-content/uploads/[^/ ]*/[^/ ]*/[^/ ]*', path: /usr/bin/nice}
+    - {argsRegex: '/usr/bin/nice /var/www/html/wp-content/ewww/jpegtran -copy none -optimize -outfile /var/www/html/wp-content/uploads/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+ /var/www/html/wp-content/uploads/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+', path: /usr/bin/nice}
     - {args: [/usr/bin/nice, /var/www/html/wp-content/ewww/optipng, -o2, -quiet, -strip, all, /var/www/html/wp-content/uploads/⋯/⋯/⋯], path: /usr/bin/nice}
-    - {argsRegex: '/usr/bin/nice /var/www/html/wp-content/ewww/optipng -o2 -quiet -strip all /var/www/html/wp-content/uploads/[^/ ]*/[^/ ]*/[^/ ]*', path: /usr/bin/nice}
+    - {argsRegex: '/usr/bin/nice /var/www/html/wp-content/ewww/optipng -o2 -quiet -strip all /var/www/html/wp-content/uploads/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+', path: /usr/bin/nice}
     - {args: [/usr/bin/optipng, -quiet, -o2, /var/www/html/wp-content/uploads/⋯/⋯/⋯], path: /usr/bin/optipng}
-    - {argsRegex: '/usr/bin/optipng -quiet -o2 /var/www/html/wp-content/uploads/[^/ ]*/[^/ ]*/[^/ ]*', path: /usr/bin/optipng}
+    - {argsRegex: '/usr/bin/optipng -quiet -o2 /var/www/html/wp-content/uploads/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+', path: /usr/bin/optipng}
     - {args: [/usr/bin/exiftool, ⋯⋯], path: /usr/bin/perl}
     - {argsRegex: '/usr/bin/exiftool( [^ ]*)*', path: /usr/bin/perl}
     - {args: [/usr/bin/rm, -f, /var/run/apache2/apache2.pid], path: /usr/bin/rm}
@@ -141,15 +142,15 @@ spec:
     - {args: [/var/www/html/wp-content/ewww/gifsicle, --version], path: /var/www/html/wp-content/ewww/gifsicle}
     - {argsRegex: /var/www/html/wp-content/ewww/gifsicle --version, path: /var/www/html/wp-content/ewww/gifsicle}
     - {args: [/var/www/html/wp-content/ewww/jpegtran, -copy, none, -optimize, -outfile, /var/www/html/wp-content/uploads/⋯/⋯/⋯, /var/www/html/wp-content/uploads/⋯/⋯/⋯], path: /var/www/html/wp-content/ewww/jpegtran}
-    - {argsRegex: '/var/www/html/wp-content/ewww/jpegtran -copy none -optimize -outfile /var/www/html/wp-content/uploads/[^/ ]*/[^/ ]*/[^/ ]* /var/www/html/wp-content/uploads/[^/ ]*/[^/ ]*/[^/ ]*', path: /var/www/html/wp-content/ewww/jpegtran}
+    - {argsRegex: '/var/www/html/wp-content/ewww/jpegtran -copy none -optimize -outfile /var/www/html/wp-content/uploads/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+ /var/www/html/wp-content/uploads/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+', path: /var/www/html/wp-content/ewww/jpegtran}
     - {args: [/var/www/html/wp-content/ewww/jpegtran, -v, /var/www/html/wp-content/plugins/ewww-image-optimizer/images/sample.jpg], path: /var/www/html/wp-content/ewww/jpegtran}
     - {argsRegex: /var/www/html/wp-content/ewww/jpegtran -v /var/www/html/wp-content/plugins/ewww-image-optimizer/images/sample\.jpg, path: /var/www/html/wp-content/ewww/jpegtran}
     - {args: [/var/www/html/wp-content/ewww/optipng, -o2, -quiet, -strip, all, /var/www/html/wp-content/uploads/⋯/⋯/⋯], path: /var/www/html/wp-content/ewww/optipng}
-    - {argsRegex: '/var/www/html/wp-content/ewww/optipng -o2 -quiet -strip all /var/www/html/wp-content/uploads/[^/ ]*/[^/ ]*/[^/ ]*', path: /var/www/html/wp-content/ewww/optipng}
+    - {argsRegex: '/var/www/html/wp-content/ewww/optipng -o2 -quiet -strip all /var/www/html/wp-content/uploads/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+', path: /var/www/html/wp-content/ewww/optipng}
     - {args: [/var/www/html/wp-content/ewww/optipng, -v], path: /var/www/html/wp-content/ewww/optipng}
     - {argsRegex: /var/www/html/wp-content/ewww/optipng -v, path: /var/www/html/wp-content/ewww/optipng}
   identifiedCallStacks: null
-  imageID: sha256:0bf0bf6d0a5784d313b7937bdbf88c41e863cc5e1255bbec150c481045ee493f
+  imageID: sha256:cc88b353c6af290da3d14115f72b8df89f774e972b1e768936359db7acea0bd5
   imageTag: docker.io/library/php2shell-wordpress:demo
   ingress:
     - {dns: "", dnsNames: null, entity: host, identifier: 'entity:host', ipAddress: "", namespaceSelector: null, podSelector: null, ports: [{name: TCP-80, port: 80, protocol: TCP}], type: internal}
@@ -217,9 +218,9 @@ spec:
     - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/services, processes: [/usr/bin/bash, /usr/bin/cwebp, /usr/bin/dash, /usr/bin/df, /usr/bin/dirname, /usr/bin/du, /usr/bin/find, /usr/bin/gzip, /usr/bin/jpegoptim, /usr/bin/magick-im7.q16, /usr/bin/mariadb-dump, /usr/bin/mkdir, /usr/bin/nice, /usr/bin/optipng, /usr/bin/perl, /usr/bin/rm, /usr/bin/tar, /usr/bin/zip, /usr/sbin/apache2, /var/www/html/wp-content/ewww/gifsicle, /var/www/html/wp-content/ewww/jpegtran, /var/www/html/wp-content/ewww/optipng]}
     - {flags: [O_RDONLY], path: /etc/ssl/certs/ca-certificates.crt, processes: [/usr/bin/mariadb-dump]}
     - {flags: [O_RDONLY], path: /etc/ssl/openssl.cnf, processes: [/usr/bin/mariadb-dump, /usr/sbin/apache2]}
-    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/bash, /usr/bin/cwebp, /usr/bin/dash, /usr/bin/df, /usr/bin/dirname, /usr/bin/du, /usr/bin/find, /usr/bin/gzip, /usr/bin/jpegoptim, /usr/bin/magick-im7.q16, /usr/bin/mariadb-dump, /usr/bin/mkdir, /usr/bin/nice, /usr/bin/optipng, /usr/bin/perl, /usr/bin/rm, /usr/bin/tar, /usr/bin/zip, /usr/sbin/apache2]}
     - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/bash, /usr/sbin/apache2]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/cwebp]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/cwebp, /usr/bin/dash, /usr/bin/df, /usr/bin/dirname, /usr/bin/du, /usr/bin/find, /usr/bin/gzip, /usr/bin/jpegoptim, /usr/bin/magick-im7.q16, /usr/bin/mariadb-dump, /usr/bin/mkdir, /usr/bin/nice, /usr/bin/optipng, /usr/bin/perl, /usr/bin/rm, /usr/bin/tar, /usr/bin/zip, /usr/sbin/apache2]}
     - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/cwebp, /usr/bin/find, /usr/bin/jpegoptim, /usr/bin/magick-im7.q16, /usr/bin/mariadb-dump, /usr/bin/optipng, /usr/bin/perl, /usr/sbin/apache2]}
     - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/cwebp, /usr/bin/jpegoptim, /usr/bin/magick-im7.q16]}
     - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/cwebp, /usr/bin/magick-im7.q16, /usr/bin/mariadb-dump, /usr/bin/optipng, /usr/sbin/apache2]}
@@ -298,6 +299,7 @@ spec:
     - {flags: [O_CLOEXEC, O_CREAT, O_DIRECTORY, O_EXCL, O_NONBLOCK, O_RDONLY, O_RDWR], path: /var/www/html/wp-content/updraft/binziptest/⋯, processes: [/usr/bin/zip]}
     - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/updraft/⋯, processes: [/usr/bin/mariadb-dump, /usr/sbin/apache2]}
     - {flags: [O_CLOEXEC, O_CREAT, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_RDWR, O_TRUNC], path: /var/www/html/wp-content/uploads/*, processes: [/usr/bin/cwebp, /usr/bin/jpegoptim, /usr/bin/magick-im7.q16, /usr/bin/perl, /usr/bin/tar, /usr/sbin/apache2]}
+    - {flags: [O_CLOEXEC, O_CREAT, O_RDONLY, O_RDWR, O_TRUNC], path: /var/www/html/wp-content/uploads/*, processes: [/usr/bin/cwebp, /usr/bin/jpegoptim, /usr/bin/magick-im7.q16, /usr/bin/perl, /usr/sbin/apache2]}
     - {flags: [O_CLOEXEC, O_CREAT, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/uploads/*, processes: [/usr/bin/cwebp, /usr/bin/magick-im7.q16, /usr/bin/optipng, /usr/bin/tar, /usr/sbin/apache2]}
     - {flags: [O_CREAT, O_RDONLY, O_RDWR, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/uploads/*, processes: [/usr/bin/cwebp, /usr/bin/magick-im7.q16, /usr/bin/optipng, /usr/sbin/apache2]}
     - {flags: [O_CLOEXEC, O_CREAT, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY, O_TRUNC, O_WRONLY], path: /var/www/html/wp-content/uploads/*, processes: [/usr/bin/cwebp, /usr/bin/tar, /usr/sbin/apache2]}
@@ -328,6 +330,20 @@ spec:
     egress:
       - dns: ""
         dnsNames: null
+        identifier: signature-container-api-egress
+        ipAddress: ""
+        namespaceSelector: null
+        podSelector: null
+        ports:
+          - name: TCP-2375
+            port: 2375
+            protocol: TCP
+          - name: TCP-2376
+            port: 2376
+            protocol: TCP
+        type: external
+      - dns: ""
+        dnsNames: null
         identifier: signature-metadata-egress-ecs
         ipAddress: 169.254.170.2
         namespaceSelector: null
@@ -351,6 +367,29 @@ spec:
         podSelector: null
         ports: null
         type: external
+      - dns: ""
+        dnsNames: null
+        identifier: signature-pool-egress
+        ipAddress: ""
+        namespaceSelector: null
+        podSelector: null
+        ports:
+          - name: TCP-3333
+            port: 3333
+            protocol: TCP
+          - name: TCP-4444
+            port: 4444
+            protocol: TCP
+          - name: TCP-5555
+            port: 5555
+            protocol: TCP
+          - name: TCP-7777
+            port: 7777
+            protocol: TCP
+          - name: TCP-14444
+            port: 14444
+            protocol: TCP
+        type: external
     execs:
       - path: /*/apk
       - path: /*/apt
@@ -364,15 +403,25 @@ spec:
         path: /*/ash
       - path: /*/auditctl
       - path: /*/autossh
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/awk
       - argsRegex: '[^ ]+( .*)? (-d|-D|--decode)( .*)?'
         path: /*/base64
       - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
         path: /*/bash
       - argsRegex: .*stratum\+(tcp|ssl)://.*
         path: /*/bash
+      - argsRegex: ([^ ]+ )?(sh|ash|dash|bash)( .*)?
+        path: /*/busybox
+      - argsRegex: ([^ ]+ )?(wget|nc|ncat|telnet|tftp|ftpget)( .*)?
+        path: /*/busybox
+      - argsRegex: ([^ ]+ )?nc( .*)? (-e|-c)( .*)?
+        path: /*/busybox
       - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
         path: /*/busybox
       - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/busybox
+      - argsRegex: '[^ ]+ chmod [^ ]+ (.* )?(0?[4-7][0-7]{3}|[ugoa]*u[ugoa]*[+=][rwxXst]*s[rwxXst]*|[+=][rwxXst]*s[rwxXst]*)( .*)?'
         path: /*/busybox
       - path: /*/capsh
       - path: /*/chattr
@@ -381,6 +430,7 @@ spec:
         path: /*/chmod
       - path: /*/cloudflared
       - path: /*/cpuminer
+      - path: /*/csh
       - path: /*/curl
       - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
         path: /*/dash
@@ -392,40 +442,63 @@ spec:
       - path: /*/doas
       - path: /*/dpkg
       - path: /*/dropbear
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/env
       - path: /*/ethminer
       - path: /*/frpc
       - path: /*/frps
       - path: /*/fscan
       - path: /*/ftpget
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/gawk
       - path: /*/gost
       - path: /*/hostname
       - path: /*/id
       - path: /*/ifconfig
       - path: /*/insmod
+      - path: /*/ip
       - path: /*/ip6tables
       - path: /*/iptables
       - path: /*/kdevtmpfsi
       - path: /*/kinsing
       - path: /*/kmod
+      - path: /*/ksh
       - path: /*/lscpu
       - path: /*/masscan
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/mawk
       - path: /*/microdnf
       - path: /*/minerd
       - path: /*/modprobe
+      - path: /*/mount
       - path: /*/naabu
       - path: /*/nc
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc
       - path: /*/nc.openbsd
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc.openbsd
       - path: /*/nc.traditional
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc.traditional
       - path: /*/ncat
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/ncat
       - path: /*/netcat
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/netcat
       - path: /*/netstat
       - path: /*/nft
       - path: /*/ngrok
       - path: /*/nmap
       - argsRegex: '[^ ]+( -[A-Za-z-]+)* (-e|-p|--eval|--print) .*'
         path: /*/node
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/nohup
       - path: /*/npc
       - path: /*/nps
+      - argsRegex: '[^ ]+ s_client( .*)?'
+        path: /*/openssl
       - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
         path: /*/perl
       - argsRegex: '[^ ]+( -[A-Za-z]+)* -r .*'
@@ -437,6 +510,7 @@ spec:
       - path: /*/printenv
       - path: /*/proxychains
       - path: /*/proxychains4
+      - path: /*/ps
       - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
         path: /*/python
       - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
@@ -446,8 +520,11 @@ spec:
       - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
         path: /*/ruby
       - path: /*/scp
+      - path: /*/script
       - path: /*/setcap
       - path: /*/setenforce
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/setsid
       - path: /*/sftp
       - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
         path: /*/sh
@@ -455,6 +532,9 @@ spec:
         path: /*/sh
       - path: /*/shred
       - path: /*/socat
+      - argsRegex: '[^ ]+ .*EXEC:.*'
+        path: /*/socat
+      - path: /*/ss
       - path: /*/ssh
       - path: /*/ssh-add
       - path: /*/ssh-agent
@@ -464,10 +544,19 @@ spec:
       - path: /*/sshpass
       - path: /*/su
       - path: /*/sudo
+      - path: /*/tcsh
       - path: /*/telnet
       - path: /*/tftp
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/timeout
       - path: /*/tmate
       - path: /*/tor
+      - argsRegex: ([^ ]+ )?(sh|ash|dash|bash)( .*)?
+        path: /*/toybox
+      - argsRegex: ([^ ]+ )?(wget|nc|ncat|telnet|tftp|ftpget)( .*)?
+        path: /*/toybox
+      - argsRegex: ([^ ]+ )?nc( .*)? (-e|-c)( .*)?
+        path: /*/toybox
       - path: /*/uname
       - path: /*/wget
       - path: /*/whoami
@@ -489,7 +578,15 @@ spec:
       - path: /var/tmp/*
     opens:
       - flags: null
+        path: /*/*/*/.env
+      - flags: null
+        path: /*/*/.env
+      - flags: null
+        path: /*/.ash_history
+      - flags: null
         path: /*/.aws/*
+      - flags: null
+        path: /*/.azure/*
       - flags: null
         path: /*/.bash_history
       - flags: null
@@ -519,6 +616,8 @@ spec:
       - flags: null
         path: /*/.netrc
       - flags: null
+        path: /*/.node_repl_history
+      - flags: null
         path: /*/.npmrc
       - flags: null
         path: /*/.pgpass
@@ -526,6 +625,10 @@ spec:
         path: /*/.profile
       - flags: null
         path: /*/.psql_history
+      - flags: null
+        path: /*/.pypirc
+      - flags: null
+        path: /*/.python_history
       - flags: null
         path: /*/.rediscli_history
       - flags: null
@@ -551,6 +654,8 @@ spec:
       - flags: null
         path: /etc/init.d/*
       - flags: null
+        path: /etc/kubernetes/admin.conf
+      - flags: null
         path: /etc/ld.so.preload
       - flags: null
         path: /etc/mysql/*
@@ -558,6 +663,8 @@ spec:
         path: /etc/mysql/debian.cnf
       - flags: null
         path: /etc/profile.d/*
+      - flags: null
+        path: /etc/rancher/k3s/k3s.yaml
       - flags: null
         path: /etc/rc.local
       - flags: null
@@ -575,11 +682,21 @@ spec:
       - flags: null
         path: /proc/*/mem
       - flags: null
+        path: /proc/*/task/*/environ
+      - flags: null
+        path: /proc/*/task/*/mem
+      - flags: null
+        path: /proc/thread-self/environ
+      - flags: null
+        path: /proc/thread-self/mem
+      - flags: null
         path: /run/secrets/kubernetes.io/serviceaccount/token
       - flags: null
         path: /run/secrets/kubernetes.io/serviceaccount/⋯/token
       - flags: null
         path: /usr/lib/systemd/system/*
+      - flags: null
+        path: /var/lib/postgresql/.pgpass
       - flags: null
         path: /var/run/secrets/kubernetes.io/serviceaccount/token
       - flags: null

@@ -6,13 +6,13 @@ apiVersion: profiles.sbob/v1beta1
 kind: RuntimeProfile
 metadata:
   annotations:
-    sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026","kernelRelease":"6.8.0-1073-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
+    sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#86~22.04.1-Ubuntu SMP Thu Dec  3 01:05:53 UTC 2026","kernelRelease":"6.8.0-1077-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
     sbob/managed-by: User
     sbob/spec-version: 0.4.0
   labels:
     sbob/generator: bobctl
-    sbob/generator-ref: 7668b81
-    sbob/host-fingerprint: 9ea8f18094697a48f01eb50e94d31a08
+    sbob/generator-ref: 246a38c
+    sbob/host-fingerprint: 07d84c3b4588be1881a5a4417ed342ad
     sbob/matcher-version: b8bd756992d2e456
     sbob/subject-type: container
     sbob/workload-container-name: envoy
@@ -21,8 +21,7 @@ metadata:
 spec:
   architectures:
     - amd64
-  capabilities:
-    - CAP_DAC_OVERRIDE
+  capabilities: null
   egress:
     - {dns: envoy-gateway.envoy-gateway-system.svc.cluster.local., dnsNames: [envoy-gateway., envoy-gateway.cluster.local., envoy-gateway.envoy-gateway-system.svc.cluster.local., envoy-gateway.svc.cluster.local.], identifier: 'dns:envoy-gateway', ipAddress: "", namespaceSelector: null, podSelector: null, ports: [{name: lookup-only, port: null, protocol: ""}], type: external}
     - {dns: "", dnsNames: null, identifier: 'pods:metadata.name=sim-envoy-gateway/app=backend', ipAddress: "", namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: sim-envoy-gateway}}, podSelector: {matchLabels: {app: backend}}, ports: [{name: TCP-8081, port: 8081, protocol: TCP}, {name: TCP-8082, port: 8082, protocol: TCP}], type: internal}
@@ -91,6 +90,20 @@ spec:
     egress:
       - dns: ""
         dnsNames: null
+        identifier: signature-container-api-egress
+        ipAddress: ""
+        namespaceSelector: null
+        podSelector: null
+        ports:
+          - name: TCP-2375
+            port: 2375
+            protocol: TCP
+          - name: TCP-2376
+            port: 2376
+            protocol: TCP
+        type: external
+      - dns: ""
+        dnsNames: null
         identifier: signature-metadata-egress-ecs
         ipAddress: 169.254.170.2
         namespaceSelector: null
@@ -114,6 +127,29 @@ spec:
         podSelector: null
         ports: null
         type: external
+      - dns: ""
+        dnsNames: null
+        identifier: signature-pool-egress
+        ipAddress: ""
+        namespaceSelector: null
+        podSelector: null
+        ports:
+          - name: TCP-3333
+            port: 3333
+            protocol: TCP
+          - name: TCP-4444
+            port: 4444
+            protocol: TCP
+          - name: TCP-5555
+            port: 5555
+            protocol: TCP
+          - name: TCP-7777
+            port: 7777
+            protocol: TCP
+          - name: TCP-14444
+            port: 14444
+            protocol: TCP
+        type: external
     execs:
       - path: /*/apk
       - path: /*/apt
@@ -127,6 +163,8 @@ spec:
         path: /*/ash
       - path: /*/auditctl
       - path: /*/autossh
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/awk
       - argsRegex: '[^ ]+( .*)? (-d|-D|--decode)( .*)?'
         path: /*/base64
       - path: /*/bash
@@ -134,9 +172,17 @@ spec:
         path: /*/bash
       - argsRegex: .*stratum\+(tcp|ssl)://.*
         path: /*/bash
+      - argsRegex: ([^ ]+ )?(sh|ash|dash|bash)( .*)?
+        path: /*/busybox
+      - argsRegex: ([^ ]+ )?(wget|nc|ncat|telnet|tftp|ftpget)( .*)?
+        path: /*/busybox
+      - argsRegex: ([^ ]+ )?nc( .*)? (-e|-c)( .*)?
+        path: /*/busybox
       - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
         path: /*/busybox
       - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/busybox
+      - argsRegex: '[^ ]+ chmod [^ ]+ (.* )?(0?[4-7][0-7]{3}|[ugoa]*u[ugoa]*[+=][rwxXst]*s[rwxXst]*|[+=][rwxXst]*s[rwxXst]*)( .*)?'
         path: /*/busybox
       - path: /*/capsh
       - path: /*/chattr
@@ -145,6 +191,7 @@ spec:
         path: /*/chmod
       - path: /*/cloudflared
       - path: /*/cpuminer
+      - path: /*/csh
       - path: /*/curl
       - path: /*/dash
       - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
@@ -153,44 +200,68 @@ spec:
         path: /*/dash
       - path: /*/dbclient
       - path: /*/depmod
+      - path: /*/df
       - path: /*/dnf
       - path: /*/doas
       - path: /*/dpkg
       - path: /*/dropbear
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/env
       - path: /*/ethminer
       - path: /*/frpc
       - path: /*/frps
       - path: /*/fscan
       - path: /*/ftpget
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/gawk
       - path: /*/gost
       - path: /*/hostname
       - path: /*/id
       - path: /*/ifconfig
       - path: /*/insmod
+      - path: /*/ip
       - path: /*/ip6tables
       - path: /*/iptables
       - path: /*/kdevtmpfsi
       - path: /*/kinsing
       - path: /*/kmod
+      - path: /*/ksh
       - path: /*/lscpu
       - path: /*/masscan
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/mawk
       - path: /*/microdnf
       - path: /*/minerd
       - path: /*/modprobe
+      - path: /*/mount
       - path: /*/naabu
       - path: /*/nc
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc
       - path: /*/nc.openbsd
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc.openbsd
       - path: /*/nc.traditional
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc.traditional
       - path: /*/ncat
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/ncat
       - path: /*/netcat
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/netcat
       - path: /*/netstat
       - path: /*/nft
       - path: /*/ngrok
       - path: /*/nmap
       - argsRegex: '[^ ]+( -[A-Za-z-]+)* (-e|-p|--eval|--print) .*'
         path: /*/node
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/nohup
       - path: /*/npc
       - path: /*/nps
+      - argsRegex: '[^ ]+ s_client( .*)?'
+        path: /*/openssl
       - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
         path: /*/perl
       - argsRegex: '[^ ]+( -[A-Za-z]+)* -r .*'
@@ -202,6 +273,7 @@ spec:
       - path: /*/printenv
       - path: /*/proxychains
       - path: /*/proxychains4
+      - path: /*/ps
       - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
         path: /*/python
       - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
@@ -211,8 +283,11 @@ spec:
       - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
         path: /*/ruby
       - path: /*/scp
+      - path: /*/script
       - path: /*/setcap
       - path: /*/setenforce
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/setsid
       - path: /*/sftp
       - path: /*/sh
       - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
@@ -221,6 +296,9 @@ spec:
         path: /*/sh
       - path: /*/shred
       - path: /*/socat
+      - argsRegex: '[^ ]+ .*EXEC:.*'
+        path: /*/socat
+      - path: /*/ss
       - path: /*/ssh
       - path: /*/ssh-add
       - path: /*/ssh-agent
@@ -230,10 +308,19 @@ spec:
       - path: /*/sshpass
       - path: /*/su
       - path: /*/sudo
+      - path: /*/tcsh
       - path: /*/telnet
       - path: /*/tftp
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/timeout
       - path: /*/tmate
       - path: /*/tor
+      - argsRegex: ([^ ]+ )?(sh|ash|dash|bash)( .*)?
+        path: /*/toybox
+      - argsRegex: ([^ ]+ )?(wget|nc|ncat|telnet|tftp|ftpget)( .*)?
+        path: /*/toybox
+      - argsRegex: ([^ ]+ )?nc( .*)? (-e|-c)( .*)?
+        path: /*/toybox
       - path: /*/uname
       - path: /*/wget
       - path: /*/whoami
@@ -255,7 +342,15 @@ spec:
       - path: /var/tmp/*
     opens:
       - flags: null
+        path: /*/*/*/.env
+      - flags: null
+        path: /*/*/.env
+      - flags: null
+        path: /*/.ash_history
+      - flags: null
         path: /*/.aws/*
+      - flags: null
+        path: /*/.azure/*
       - flags: null
         path: /*/.bash_history
       - flags: null
@@ -285,6 +380,8 @@ spec:
       - flags: null
         path: /*/.netrc
       - flags: null
+        path: /*/.node_repl_history
+      - flags: null
         path: /*/.npmrc
       - flags: null
         path: /*/.pgpass
@@ -292,6 +389,10 @@ spec:
         path: /*/.profile
       - flags: null
         path: /*/.psql_history
+      - flags: null
+        path: /*/.pypirc
+      - flags: null
+        path: /*/.python_history
       - flags: null
         path: /*/.rediscli_history
       - flags: null
@@ -319,9 +420,13 @@ spec:
       - flags: null
         path: /etc/init.d/*
       - flags: null
+        path: /etc/kubernetes/admin.conf
+      - flags: null
         path: /etc/ld.so.preload
       - flags: null
         path: /etc/profile.d/*
+      - flags: null
+        path: /etc/rancher/k3s/k3s.yaml
       - flags: null
         path: /etc/rc.local
       - flags: null
@@ -339,11 +444,21 @@ spec:
       - flags: null
         path: /proc/*/mem
       - flags: null
+        path: /proc/*/task/*/environ
+      - flags: null
+        path: /proc/*/task/*/mem
+      - flags: null
+        path: /proc/thread-self/environ
+      - flags: null
+        path: /proc/thread-self/mem
+      - flags: null
         path: /run/secrets/kubernetes.io/serviceaccount/token
       - flags: null
         path: /run/secrets/kubernetes.io/serviceaccount/⋯/token
       - flags: null
         path: /usr/lib/systemd/system/*
+      - flags: null
+        path: /var/lib/postgresql/.pgpass
       - flags: null
         path: /var/run/secrets/kubernetes.io/serviceaccount/token
       - flags: null
