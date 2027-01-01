@@ -36,6 +36,11 @@ on:
         description: skip the second cluster Cilium rebuild for Portability measurement
         type: boolean
         default: false
+      second_cluster:
+        description: what the second cluster runs for the Portability measurement
+        type: choice
+        options: [cilium, k0s]
+        default: cilium
       capture_host:
         description: capture host profiles (auto = 1 when apps is all, 0 otherwise; or 1 / 0)
         default: auto
@@ -226,6 +231,7 @@ jobs:
           app: ${{ matrix.app }}
           replay: ${{ github.event.inputs.replay || '240' }}
           skip-portability: ${{ github.event.action == 'candidate-set-verify' && 'true' || github.event.inputs.skip_portability || 'false' }}
+          second-cluster: ${{ github.event.inputs.second_cluster || 'cilium' }}
           capture-host: ${{ needs.plan.outputs.capture_host }}
           chart-ver: ${{ needs.plan.outputs.chart_ver }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
