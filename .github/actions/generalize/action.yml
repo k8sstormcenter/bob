@@ -7,6 +7,10 @@ name: Generalize
 description: Bring up a cluster with the agent, run the application under its usual traffic, and turn what was learned into a bound SBoB.
 
 inputs:
+  cluster:
+    description: what the first cluster runs, k3s or k0s
+    required: false
+    default: k3s
   app:
     description: application to run (a row of pkg/workloads/apps.txt)
     required: true
@@ -77,15 +81,9 @@ runs:
           ) || { rm -f bin/sign-object; echo "::warning::the fragment signer $SIGN_OBJECT_TAG could not be fetched: fragments cannot be signed in this job"; }
         fi
 
-    - name: Set up k3s natively on the runner VM
+    - name: Set up the first cluster natively on the runner VM
       shell: bash
-      run: |
-        set -euo pipefail
-        for try in 1 2 3; do curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION=v1.33.3+k3s1 sh -s - --write-kubeconfig-mode 644 && break; [ $try = 3 ] && exit 1; echo "k3s install failed, try $try: again in 30 s"; sleep 30; done
-        mkdir -p ~/.kube && sudo cp /etc/rancher/k3s/k3s.yaml ~/.kube/config && sudo chown "$(id -u):$(id -g)" ~/.kube/config
-        command -v helm >/dev/null 2>&1 || curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
-        for i in $(seq 1 30); do kubectl get nodes --no-headers 2>/dev/null | grep -q . && break; sleep 2; done
-        kubectl wait --for=condition=ready node --all --timeout=150s
+      run: bash .github/contrast/cluster.sh up "${{ inputs.cluster }}"
 
     - name: Install the agent
       shell: bash
@@ -95,6 +93,10 @@ runs:
         set -euo pipefail
         echo "$UID" > /proc/self/loginuid 2>/dev/null || true
         echo "${{ inputs.dockerhub-pat }}" | docker login docker.io -u "${{ inputs.dockerhub-username }}" --password-stdin
+        jq '{auths: (.auths | with_entries(select(.key | test("docker\\.io"))))}' ~/.docker/config.json > "$RUNNER_TEMP/pull.json"
+        chmod 600 "$RUNNER_TEMP/pull.json"
+        export BOB_PULL_CONFIG="$RUNNER_TEMP/pull.json"
+        echo "BOB_PULL_CONFIG=$BOB_PULL_CONFIG" >> "$GITHUB_ENV"
         echo "${{ inputs.entlein-pat }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
         for try in 1 2 3; do make bob-daemon BOB_CHART_VER=${{ inputs.chart-ver }} BOB_LEARN_PERIOD=8m && break; [ $try = 3 ] && exit 1; echo "agent install failed, try $try: again in 30 s"; sleep 30; done
         mkdir -p out
@@ -103,7 +105,11 @@ runs:
           echo "${{ inputs.enable-rules }}" > out/enabled-rules.txt
         fi
         kubectl -n honey get ds/bob-daemon deploy/bob-keeper -o jsonpath='{range .items[*]}{.metadata.name}{" "}{.spec.template.spec.containers[0].image}{" pullSecrets="}{.spec.template.spec.imagePullSecrets[*].name}{"\n"}{end}' | tee /tmp/agent-images.txt
-        [ "$(grep -c -E ' docker\.io/billofbehavior/bob-(daemon|keeper)[:@][^ ]* pullSecrets=$' /tmp/agent-images.txt)" = 2 ] || { echo "::error::the agent and storage must run the public images without a pull secret"; exit 1; }
+        helm show values "https://github.com/k8sstormcenter/helm-charts/releases/download/bob-daemon-${{ inputs.chart-ver }}/bob-daemon-${{ inputs.chart-ver }}.tgz" > /tmp/chart-values.yaml
+        for part in nodeAgent storage; do
+          tag=$(yq ".$part.image.tag" /tmp/chart-values.yaml)
+          grep -qF ":$tag" /tmp/agent-images.txt || { echo "::error::$part does not run the image of chart ${{ inputs.chart-ver }} ($tag)"; exit 1; }
+        done
         kubectl -n honey rollout status deploy/bob-keeper --timeout=300s
         if [ -x bin/sign-object ] && [ -f .github/contrast/trust-policy.signed.json ]; then
           K=.github/contrast/demo-keys

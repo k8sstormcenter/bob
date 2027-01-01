@@ -6,7 +6,7 @@ TAG="$(git rev-parse HEAD:example/php2shell-wordpress | cut -c1-12)-$(git hash-o
 echo "${GH_TOKEN}" | docker login ghcr.io -u "${GITHUB_ACTOR}" --password-stdin
 docker pull -q "$IMG:$TAG"
 docker tag "$IMG:$TAG" php2shell-wordpress:demo
-docker save php2shell-wordpress:demo | sudo k3s ctr images import -
+docker save php2shell-wordpress:demo | bash "$(dirname "$0")/cluster.sh" import
 for f in mariadb wordpress loadgen; do
   sed -e 's#ghcr.io/k8sstormcenter/php2shell-wordpress:latest#php2shell-wordpress:demo#' -e '/sbob\/user-defined-profile/d' \
     "example/php2shell-wordpress/$f.yaml" | kubectl apply -f -

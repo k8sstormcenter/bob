@@ -6,7 +6,7 @@ TAG="$(git rev-parse HEAD:example/php2shell | cut -c1-12)-$(git hash-object exam
 echo "${GH_TOKEN}" | docker login ghcr.io -u "${GITHUB_ACTOR}" --password-stdin
 docker pull -q "$IMG:$TAG"
 docker tag "$IMG:$TAG" php2shell-vulnerable:demo
-docker save php2shell-vulnerable:demo | sudo k3s ctr images import -
+docker save php2shell-vulnerable:demo | bash "$(dirname "$0")/cluster.sh" import
 sed -e 's#ghcr.io/k8sstormcenter/php2shell-vulnerable:latest#php2shell-vulnerable:demo#' -e '/sbob\/user-defined-profile/d' \
   example/php2shell/php2shell.yaml | kubectl apply -f -
 sed -e '/sbob\/user-defined-profile/d' example/php2shell/loadgen.yaml | kubectl apply -f -
