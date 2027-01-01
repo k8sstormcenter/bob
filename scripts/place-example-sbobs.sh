@@ -6,7 +6,7 @@
 #
 # Copies the SBoBs of a Contrast run into example/, but only those whose gate passed in that run.
 # A file is the run's artifact with the licence header in front; nothing else is changed.
-# An example is not replaced when the run's SBoB says the same and only the generator version differs.
+# An example is not replaced when the run's SBoB says the same and only the generator version or the signature differs.
 # The fragments of a placed SBoB go beside it: <example file without .yaml>.<fragment>.yaml (base, overlay-<name>, admission,
 # and the same for each init container as init-<container>.<fragment>). They carry the signature the run made with the published demo keys, which authenticate nothing: sign them with your own keys.
 # A fragment file the run no longer produces is removed.
@@ -16,7 +16,7 @@ SRC=${1:?directory with the downloaded sbob-* artifacts}
 MAP=${2:-.github/contrast/examples.txt}
 REPORT=${3:-/dev/stdout}
 placed=0 held=0 same=0 fragments=0
-content() { grep -v -e '^#' -e 'sbob/generator-ref:' "$1"; }
+content() { grep -v -E -e '^#' -e '^ +(sbob|signature\.kubescape\.io)/(generator-ref|signature|certificate|identity|issuer|timestamp|content|rekor-bundle|bundle-manifest):' "$1"; }
 header() {
   echo '# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>'
   echo '# SPDX-License-Identifier: Apache-2.0'
@@ -69,7 +69,7 @@ while IFS= read -r f; do
     fi
   fi
   if [ -f "$dest" ] && cmp -s <(content "$dest") <(content "$f"); then
-    echo "| $app | pass | $dest left as it is | the run's SBoB says the same as the example; only the generator version differs |" >> "$REPORT"
+    echo "| $app | pass | $dest left as it is | the run's SBoB says the same as the example; only the generator version or the signature differs |" >> "$REPORT"
     same=$((same + 1))
     place_fragments "$(dirname "$f")" "$app" "$dest"
     continue
