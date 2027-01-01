@@ -1,0 +1,420 @@
+# Maintainer: Constanze Roedig <constanze.roedig@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+# Licensed under the Apache License, Version 2.0; see LICENSE.
+# All trademarks are expressly reserved.
+apiVersion: profiles.sbob/v1beta1
+kind: RuntimeProfile
+metadata:
+  annotations:
+    sbob/host-fingerprint-parts: '{"arch":"amd64","cgroupVersion":"v2","kernelBuild":"#86~22.04.1-Ubuntu SMP Thu Dec  3 01:05:53 UTC 2026","kernelRelease":"6.8.0-1077-azure","kubeletVersion":"v1.33.3+k3s1","osImage":"Ubuntu 22.04.5 LTS","runtime":"containerd","runtimeVersion":"2.0.5-k3s2"}'
+    sbob/managed-by: User
+    sbob/spec-version: 0.4.0
+    sbob/certificate: "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJTekNCOHFBREFnRUNBZ0VCTUFvR0NDcUdTTTQ5QkFNQ01CUXhFakFRQmdOVkJBTU1DV3h2WTJGc0xXdGwKZVRBZUZ3MHlOakF4TURFd01EQXdNREJhRncwME5qQXhNREV3TURBd01EQmFNQlF4RWpBUUJnTlZCQU1NQ1d4dgpZMkZzTFd0bGVUQlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJCWjE0VHZhVjRDUERwZ3lNZkcrClZDZ1JjU1FSN0xJQTdHaXZpeUs1U1NjcjMrdlpjejBMeFVML1pzWXZMR2MvaUtCUE83NGYrNUdJK2lUWHFQTEcKR3Zpak5UQXpNQXdHQTFVZEV3RUIvd1FDTUFBd0RnWURWUjBQQVFIL0JBUURBZ2VBTUJNR0ExVWRKUVFNTUFvRwpDQ3NHQVFVRkJ3TURNQW9HQ0NxR1NNNDlCQU1DQTBnQU1FVUNJRHF0dC9TTnI0eEtybmFwb2NGMGREMnlLUis0CkdjTUs5YlRZeVgrc3Z1SzVBaUVBK09BRHNoQlFJTXV4US9ZejUxWERaU0xFZml6TUt4UjdWcnVBSUUwaW4xcz0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
+    sbob/content: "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"
+    sbob/identity: "local-key"
+    sbob/issuer: "local"
+    sbob/signature: "MEQCIBQpl+OlAXLuqWCIkB9FK152lOo1Mc37ufI1tDQM9RNUAiBcZMIPz2fqrRZGC6wUhC5QUJD1To7g2miE+oRajnUxxA=="
+    sbob/timestamp: "1798842126"
+  labels:
+    sbob/bundle: sim-envoy-envoy
+    sbob/fragment-class: base
+    sbob/fragment-type: container
+    sbob/generator: bobctl
+    sbob/generator-ref: 24c0602
+    sbob/host-fingerprint: 07d84c3b4588be1881a5a4417ed342ad
+    sbob/matcher-version: b8bd756992d2e456
+    sbob/subject-type: container
+    sbob/version: "1"
+    sbob/workload-container-name: envoy
+  name: sim-envoy-envoy-base
+  namespace: sim-envoy
+spec:
+  architectures:
+    - amd64
+  capabilities:
+    - CAP_CHOWN
+    - CAP_DAC_OVERRIDE
+    - CAP_DAC_READ_SEARCH
+    - CAP_FSETID
+    - CAP_KILL
+    - CAP_SETGID
+    - CAP_SETUID
+  egress: null
+  endpoints: null
+  execs:
+    - {args: [/usr/bin/chown, 'envoy:envoy', /dev/stdout, /dev/stderr], path: /usr/bin/chown}
+    - {argsRegex: '/usr/bin/chown envoy:envoy /dev/stdout /dev/stderr', path: /usr/bin/chown}
+    - {args: [/bin/sh, -c, gzip], path: /usr/bin/dash}
+    - {argsRegex: /bin/sh -c gzip, path: /usr/bin/dash}
+    - {args: [/usr/bin/sh, /docker-entrypoint.sh, ⋯⋯], path: /usr/bin/dash}
+    - {argsRegex: '/usr/bin/sh /docker-entrypoint\.sh( [^ ]*)*', path: /usr/bin/dash}
+    - {args: [/docker-entrypoint.sh, ⋯⋯], path: /usr/bin/env}
+    - {argsRegex: '/docker-entrypoint\.sh( [^ ]*)*', path: /usr/bin/env}
+    - {args: [/usr/bin/gzip, -d], path: /usr/bin/gzip}
+    - {argsRegex: /usr/bin/gzip -d, path: /usr/bin/gzip}
+    - {args: [/usr/bin/id, -u], path: /usr/bin/id}
+    - {argsRegex: /usr/bin/id -u, path: /usr/bin/id}
+    - {args: [/usr/local/bin/envoy, ⋯⋯], path: /usr/local/bin/envoy}
+    - {argsRegex: '/usr/local/bin/envoy( [^ ]*)*', path: /usr/local/bin/envoy}
+    - {args: [envoy, ⋯⋯], path: /usr/local/bin/envoy}
+    - {argsRegex: 'envoy( [^ ]*)*', path: /usr/local/bin/envoy}
+    - {args: [/usr/local/bin/su-exec, envoy, envoy, -c, /etc/envoy/envoy.yaml, --concurrency, ⋯, --service-cluster, sim-envoy, --service-node, envoy], path: /usr/local/bin/su-exec}
+    - {argsRegex: '/usr/local/bin/su-exec envoy envoy -c /etc/envoy/envoy\.yaml --concurrency [A-Za-z0-9._-]+ --service-cluster sim-envoy --service-node envoy', path: /usr/local/bin/su-exec}
+  identifiedCallStacks: null
+  imageID: docker.io/envoyproxy/envoy@sha256:1fde8efee875e4e4f6a39a90fe49d9338e1caacce5762034ef9fb4bbb9ad6aed
+  imageTag: docker.io/envoyproxy/envoy:v1.39.6
+  ingress: null
+  opens:
+    - {flags: [O_CREAT, O_TRUNC, O_WRONLY], path: /dev/null, processes: [/usr/bin/dash]}
+    - {flags: [MAPPED, O_CLOEXEC, O_CREAT, O_EXCL, O_NOFOLLOW, O_RDWR], path: /dev/shm/envoy_shared_memory_0, processes: [/usr/local/bin/envoy]}
+    - {flags: [O_RDONLY], path: /docker-entrypoint.sh, processes: [/usr/bin/dash]}
+    - {flags: [O_RDONLY], path: /etc/envoy-tls/tls.crt, processes: [/usr/local/bin/envoy]}
+    - {flags: [O_RDONLY], path: /etc/envoy-tls/tls.key, processes: [/usr/local/bin/envoy]}
+    - {flags: [O_CLOEXEC, O_NOCTTY, O_NONBLOCK, O_RDONLY], path: /etc/envoy/..⋯/envoy.yaml, processes: [/usr/local/bin/envoy]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/gai.conf, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/env, /usr/bin/gzip, /usr/bin/id, /usr/local/bin/envoy, /usr/local/bin/su-exec]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/group, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/env, /usr/bin/gzip, /usr/bin/id, /usr/local/bin/envoy, /usr/local/bin/su-exec]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/host.conf, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/env, /usr/bin/gzip, /usr/bin/id, /usr/local/bin/envoy, /usr/local/bin/su-exec]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/hosts, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/env, /usr/bin/gzip, /usr/bin/id, /usr/local/bin/envoy, /usr/local/bin/su-exec]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/ld.so.cache, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/env, /usr/bin/gzip, /usr/bin/id, /usr/local/bin/envoy, /usr/local/bin/su-exec]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/localtime, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/env, /usr/bin/gzip, /usr/bin/id, /usr/local/bin/envoy, /usr/local/bin/su-exec]}
+    - {flags: [O_RDONLY], path: /etc/netsvc.conf, processes: [/usr/local/bin/envoy]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/nsswitch.conf, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/env, /usr/bin/gzip, /usr/bin/id, /usr/local/bin/envoy, /usr/local/bin/su-exec]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/passwd, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/env, /usr/bin/gzip, /usr/bin/id, /usr/local/bin/envoy, /usr/local/bin/su-exec]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/protocols, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/env, /usr/bin/gzip, /usr/bin/id, /usr/local/bin/envoy, /usr/local/bin/su-exec]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/resolv.conf, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/env, /usr/bin/gzip, /usr/bin/id, /usr/local/bin/envoy, /usr/local/bin/su-exec]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /etc/services, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/env, /usr/bin/gzip, /usr/bin/id, /usr/local/bin/envoy, /usr/local/bin/su-exec]}
+    - {flags: [O_RDONLY], path: /etc/svc.conf, processes: [/usr/local/bin/envoy]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/env, /usr/bin/gzip, /usr/bin/id, /usr/local/bin/envoy, /usr/local/bin/su-exec]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/bin/id]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/local/bin/envoy]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /lib/*, processes: [/usr/local/bin/envoy, /usr/local/bin/su-exec]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /proc/filesystems, processes: [/usr/bin/id]}
+    - {flags: [O_RDONLY], path: /proc/⋯/maps, processes: [/usr/local/bin/envoy]}
+    - {flags: [O_RDWR], path: /proc/⋯/task/*, processes: [/usr/local/bin/envoy]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NONBLOCK, O_RDONLY], path: /sys/devices/*, processes: [/usr/local/bin/envoy]}
+    - {flags: [MAPPED, O_CLOEXEC, O_RDONLY], path: /usr/lib/*, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/env, /usr/bin/gzip, /usr/bin/id, /usr/local/bin/envoy, /usr/local/bin/su-exec]}
+    - {flags: [MAPPED], path: /usr/local/bin/envoy, processes: [/usr/local/bin/envoy]}
+    - {flags: [O_CLOEXEC, O_RDONLY], path: /usr/share/zoneinfo/*, processes: [/usr/bin/chown, /usr/bin/dash, /usr/bin/env, /usr/bin/gzip, /usr/bin/id, /usr/local/bin/envoy, /usr/local/bin/su-exec]}
+    - {flags: [O_CLOEXEC, O_DIRECTORY, O_NOCTTY, O_NOFOLLOW, O_NONBLOCK, O_RDONLY], path: /var/log/envoy, processes: [/usr/bin/gzip]}
+    - {flags: [O_APPEND, O_CREAT, O_RDONLY, O_WRONLY], path: /var/log/envoy/access-errors.log, processes: [/usr/local/bin/envoy]}
+    - {flags: [O_NOCTTY, O_NONBLOCK, O_RDONLY], path: /var/log/envoy/access-errors.log.1, processes: [/usr/bin/gzip]}
+    - {flags: [O_CREAT, O_EXCL, O_WRONLY], path: /var/log/envoy/access-errors.log.1.gz, processes: [/usr/bin/gzip]}
+  rulePolicies: {}
+  seccompProfile:
+    spec:
+      defaultAction: ""
+  subtract:
+    execs:
+      - path: /*/apk
+      - path: /*/apt
+      - path: /*/apt-get
+      - path: /*/aria2c
+      - path: /*/arp
+      - path: /*/ash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/ash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/ash
+      - path: /*/auditctl
+      - path: /*/autossh
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/awk
+      - argsRegex: '[^ ]+( .*)? (-d|-D|--decode)( .*)?'
+        path: /*/base64
+      - path: /*/bash
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/bash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/bash
+      - argsRegex: ([^ ]+ )?(sh|ash|dash|bash)( .*)?
+        path: /*/busybox
+      - argsRegex: ([^ ]+ )?(wget|nc|ncat|telnet|tftp|ftpget)( .*)?
+        path: /*/busybox
+      - argsRegex: ([^ ]+ )?nc( .*)? (-e|-c)( .*)?
+        path: /*/busybox
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/busybox
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/busybox
+      - argsRegex: '[^ ]+ chmod [^ ]+ (.* )?(0?[4-7][0-7]{3}|[ugoa]*u[ugoa]*[+=][rwxXst]*s[rwxXst]*|[+=][rwxXst]*s[rwxXst]*)( .*)?'
+        path: /*/busybox
+      - path: /*/capsh
+      - path: /*/chattr
+      - path: /*/chisel
+      - argsRegex: '[^ ]+ (.* )?(0?[4-7][0-7]{3}|[ugoa]*u[ugoa]*[+=][rwxXst]*s[rwxXst]*|[+=][rwxXst]*s[rwxXst]*)( .*)?'
+        path: /*/chmod
+      - path: /*/cloudflared
+      - path: /*/cpuminer
+      - path: /*/csh
+      - path: /*/curl
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/dash
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/dash
+      - path: /*/dbclient
+      - path: /*/depmod
+      - path: /*/dnf
+      - path: /*/doas
+      - path: /*/dpkg
+      - path: /*/dropbear
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/env
+      - path: /*/ethminer
+      - path: /*/frpc
+      - path: /*/frps
+      - path: /*/fscan
+      - path: /*/ftpget
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/gawk
+      - path: /*/gost
+      - path: /*/hostname
+      - path: /*/ifconfig
+      - path: /*/insmod
+      - path: /*/ip
+      - path: /*/ip6tables
+      - path: /*/iptables
+      - path: /*/kdevtmpfsi
+      - path: /*/kinsing
+      - path: /*/kmod
+      - path: /*/ksh
+      - path: /*/lscpu
+      - path: /*/masscan
+      - argsRegex: '[^ ]+ .*system\(.*'
+        path: /*/mawk
+      - path: /*/microdnf
+      - path: /*/minerd
+      - path: /*/modprobe
+      - path: /*/mount
+      - path: /*/naabu
+      - path: /*/nc
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc
+      - path: /*/nc.openbsd
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc.openbsd
+      - path: /*/nc.traditional
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/nc.traditional
+      - path: /*/ncat
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/ncat
+      - path: /*/netcat
+      - argsRegex: '[^ ]+( .*)? (-e|-c)( .*)?'
+        path: /*/netcat
+      - path: /*/netstat
+      - path: /*/nft
+      - path: /*/ngrok
+      - path: /*/nmap
+      - argsRegex: '[^ ]+( -[A-Za-z-]+)* (-e|-p|--eval|--print) .*'
+        path: /*/node
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/nohup
+      - path: /*/npc
+      - path: /*/nps
+      - argsRegex: '[^ ]+ s_client( .*)?'
+        path: /*/openssl
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
+        path: /*/perl
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -r .*'
+        path: /*/php
+      - path: /*/pip
+      - path: /*/pip3
+      - path: /*/pkexec
+      - path: /*/pnscan
+      - path: /*/printenv
+      - path: /*/proxychains
+      - path: /*/proxychains4
+      - path: /*/ps
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
+        path: /*/python
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -c .*'
+        path: /*/python3
+      - path: /*/rmmod
+      - path: /*/rpm
+      - argsRegex: '[^ ]+( -[A-Za-z]+)* -[eE] .*'
+        path: /*/ruby
+      - path: /*/scp
+      - path: /*/script
+      - path: /*/setcap
+      - path: /*/setenforce
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/setsid
+      - path: /*/sftp
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/sh
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/sh
+      - path: /*/shred
+      - path: /*/socat
+      - argsRegex: '[^ ]+ .*EXEC:.*'
+        path: /*/socat
+      - path: /*/ss
+      - path: /*/ssh
+      - path: /*/ssh-add
+      - path: /*/ssh-agent
+      - path: /*/ssh-keygen
+      - path: /*/ssh-keyscan
+      - path: /*/sshd
+      - path: /*/sshpass
+      - path: /*/su
+      - path: /*/sudo
+      - path: /*/tcsh
+      - path: /*/telnet
+      - path: /*/tftp
+      - argsRegex: '[^ ]+( .*)? (sh|bash|dash|ash)( .*)?'
+        path: /*/timeout
+      - path: /*/tmate
+      - path: /*/tor
+      - argsRegex: ([^ ]+ )?(sh|ash|dash|bash)( .*)?
+        path: /*/toybox
+      - argsRegex: ([^ ]+ )?(wget|nc|ncat|telnet|tftp|ftpget)( .*)?
+        path: /*/toybox
+      - argsRegex: ([^ ]+ )?nc( .*)? (-e|-c)( .*)?
+        path: /*/toybox
+      - path: /*/uname
+      - path: /*/wget
+      - path: /*/whoami
+      - path: /*/xmr-stak
+      - path: /*/xmrig
+      - path: /*/yum
+      - path: /*/zgrab
+      - path: /*/zgrab2
+      - path: /*/zmap
+      - path: /*/zsh
+      - argsRegex: .*(/dev/(tcp|udp)/|(curl|wget)[^|]*\|.?(ba|da|a|z)?sh).*
+        path: /*/zsh
+      - argsRegex: .*stratum\+(tcp|ssl)://.*
+        path: /*/zsh
+      - path: /dev/fd/*
+      - path: /dev/shm/*
+      - path: /proc/*/fd/*
+      - path: /tmp/*
+      - path: /var/tmp/*
+    opens:
+      - flags: null
+        path: /*/*/*/.env
+      - flags: null
+        path: /*/*/.env
+      - flags: null
+        path: /*/.ash_history
+      - flags: null
+        path: /*/.aws/*
+      - flags: null
+        path: /*/.azure/*
+      - flags: null
+        path: /*/.bash_history
+      - flags: null
+        path: /*/.bash_profile
+      - flags: null
+        path: /*/.bashrc
+      - flags: null
+        path: /*/.config/autostart/*
+      - flags: null
+        path: /*/.config/gcloud/*
+      - flags: null
+        path: /*/.config/systemd/user/*
+      - flags: null
+        path: /*/.docker/config.json
+      - flags: null
+        path: /*/.env
+      - flags: null
+        path: /*/.git-credentials
+      - flags: null
+        path: /*/.htpasswd
+      - flags: null
+        path: /*/.kube/*
+      - flags: null
+        path: /*/.my.cnf
+      - flags: null
+        path: /*/.mysql_history
+      - flags: null
+        path: /*/.netrc
+      - flags: null
+        path: /*/.node_repl_history
+      - flags: null
+        path: /*/.npmrc
+      - flags: null
+        path: /*/.pgpass
+      - flags: null
+        path: /*/.profile
+      - flags: null
+        path: /*/.psql_history
+      - flags: null
+        path: /*/.pypirc
+      - flags: null
+        path: /*/.python_history
+      - flags: null
+        path: /*/.rediscli_history
+      - flags: null
+        path: /*/.ssh/*
+      - flags: null
+        path: /*/env.php
+      - flags: null
+        path: /*/terraform.tfstate
+      - flags: null
+        path: /*/wp-config.php
+      - flags: null
+        path: /etc/cron.d/*
+      - flags: null
+        path: /etc/cron.daily/*
+      - flags: null
+        path: /etc/cron.hourly/*
+      - flags: null
+        path: /etc/cron.monthly/*
+      - flags: null
+        path: /etc/cron.weekly/*
+      - flags: null
+        path: /etc/crontab
+      - flags: null
+        path: /etc/gshadow
+      - flags: null
+        path: /etc/init.d/*
+      - flags: null
+        path: /etc/kubernetes/admin.conf
+      - flags: null
+        path: /etc/ld.so.preload
+      - flags: null
+        path: /etc/profile.d/*
+      - flags: null
+        path: /etc/rancher/k3s/k3s.yaml
+      - flags: null
+        path: /etc/rc.local
+      - flags: null
+        path: /etc/shadow
+      - flags: null
+        path: /etc/sudoers
+      - flags: null
+        path: /etc/sudoers.d/*
+      - flags: null
+        path: /etc/systemd/system/*
+      - flags: null
+        path: /lib/systemd/system/*
+      - flags: null
+        path: /proc/*/environ
+      - flags: null
+        path: /proc/*/mem
+      - flags: null
+        path: /proc/*/task/*/environ
+      - flags: null
+        path: /proc/*/task/*/mem
+      - flags: null
+        path: /proc/thread-self/environ
+      - flags: null
+        path: /proc/thread-self/mem
+      - flags: null
+        path: /run/secrets/kubernetes.io/serviceaccount/token
+      - flags: null
+        path: /run/secrets/kubernetes.io/serviceaccount/⋯/token
+      - flags: null
+        path: /usr/lib/systemd/system/*
+      - flags: null
+        path: /var/lib/postgresql/.pgpass
+      - flags: null
+        path: /var/run/secrets/kubernetes.io/serviceaccount/token
+      - flags: null
+        path: /var/run/secrets/kubernetes.io/serviceaccount/⋯/token
+      - flags: null
+        path: /var/spool/cron/*
+  syscalls: null
+status: {}
+subject: container
