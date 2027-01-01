@@ -312,6 +312,11 @@ jobs:
           print("%d applications planned, %d measured, %d passed, %d not measured" % (len(planned), len([x for x in planned if x in r["apps"]]), len([x for x in planned if (r["apps"].get(x) or {}).get("gate", {}).get("pass")]), len(missing)))
           PY
 
+      - name: Alerts on the second cluster, per rule and container
+        env:
+          CLUSTERS: ${{ github.event.inputs.clusters || 'k3s to k3s-cilium' }}
+        run: python3 -I .github/contrast/breakdown.py dl "$CLUSTERS" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Set up Go
         uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
