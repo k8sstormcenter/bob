@@ -106,13 +106,10 @@ runs:
         [ "$(grep -c -E ' docker\.io/billofbehavior/bob-(daemon|keeper)[:@][^ ]* pullSecrets=$' /tmp/agent-images.txt)" = 2 ] || { echo "::error::the agent and storage must run the public images without a pull secret"; exit 1; }
         kubectl -n honey rollout status deploy/bob-keeper --timeout=300s
         if [ -x bin/sign-object ] && [ -f .github/contrast/trust-policy.signed.json ]; then
-          K=.github/contrast/demo-keys
-          mkdir -p out/bundle-keys
-          cp "$K/root.pem" out/bundle-keys/root.pem; cp "$K/vendor.pem" out/bundle-keys/base.pem; cp "$K/operator.pem" out/bundle-keys/operator.pem
-          for k in root base operator; do openssl pkey -in "out/bundle-keys/$k.pem" -pubout -out "out/bundle-keys/$k.pem.pub"; done
-          cp .github/contrast/trust-policy.signed.json out/bundle-keys/trust-policy.signed.json
-          { echo "PUBLISH_SIGNED=1"; echo "PUBLISH_SIGNED_CONTENT=1"; } >> "$GITHUB_ENV"
-          export PUBLISH_SIGNED=1 PUBLISH_SIGNED_CONTENT=1
+          K="$GITHUB_WORKSPACE/.github/contrast/demo-keys"
+          P="$GITHUB_WORKSPACE/.github/contrast/trust-policy.signed.json"
+          { echo "KEYS=$K"; echo "TRUST_POLICY=$P"; echo "PUBLISH_SIGNED=1"; echo "PUBLISH_SIGNED_CONTENT=1"; } >> "$GITHUB_ENV"
+          export KEYS="$K" TRUST_POLICY="$P" PUBLISH_SIGNED=1 PUBLISH_SIGNED_CONTENT=1
           echo "Fragments are signed with the published demo keys (base and runtime: vendor.pem; overlay and admission: operator.pem) under the trust policy the chart ships."
         fi
         B="$GITHUB_WORKSPACE/bin/bobctl" env -u GH_TOKEN pkg/workloads/run-live.sh "$GITHUB_WORKSPACE/out" trust > /tmp/trust.out 2>&1 || true

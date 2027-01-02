@@ -20,6 +20,8 @@ read this directory.
 | `vendor.pem` | Profiles: signs the `base`-class learned profile. Rules: signs `overlay`-class bundle rules. |
 | `operator.pem` | Profiles: signs `admission`- and `overlay`-class fragments. Rules: signs the `base`-class user baseline. |
 
+`vendor.pem` and `operator.pem` each hold the key and, after it, the self-signed certificate of that key (subject `local-key`, valid 2026 to 2046). The Contrast workflow reads the keys from this directory, makes no copy of them and no other key, and puts that certificate into every fragment it signs, so the certificate of an example SBoB changes only when the key does.
+
 ## Never do this in a real cluster
 
 - Do **not** run a real workload against a `node-agent` image that embeds
